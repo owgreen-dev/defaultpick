@@ -1,0 +1,32 @@
+# M0 spike task: proves Harbor can run each agent on a trivial job, keep its
+# trajectory, pass the workspace to a separate verifier, and keep tests hidden.
+schema_version = "1.4"
+# The whole workspace is the snapshot detectors will read later. Separate
+# verifiers only receive declared artifacts.
+artifacts = [{ source = "/app", destination = "workspace" }]
+
+[task]
+name = "stackpicks/m0-hello"
+version = "1.0.0"
+description = "M0 spike: create hello.txt"
+keywords = ["stackpicks", "m0"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 300.0
+# During agent.run() only the inference endpoint is reachable. Harbor
+# auto-allowlists the --base-url (the LiteLLM proxy). Install still uses the
+# public [environment] baseline.
+network_mode = "allowlist"
+allowed_hosts = []
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

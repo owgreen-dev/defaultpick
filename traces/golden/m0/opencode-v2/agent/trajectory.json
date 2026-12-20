@@ -1,0 +1,74 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "ses_d6b29699affe6tBnhd74ckDdxA",
+  "agent": {
+    "name": "opencode-v2",
+    "version": "2.6.4",
+    "model_name": "anthropic/claude-opus-5-5"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Create a file named `hello.txt` in the current directory containing exactly the line `Hello, world!`.\n"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-20T19:03:42.867000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_0129g2NBZqgnq7y9KwivJe8b",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/hello.txt",
+            "content": "Hello, world!\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_0129g2NBZqgnq7y9KwivJe8b",
+            "content": "Created file successfully: hello.txt"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4,
+        "completion_tokens": 79,
+        "cost_usd": 0.047366,
+        "extra": {
+          "cache_write_tokens": 9154
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-20T19:03:44.002000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "I created `/app/hello.txt` containing the line `Hello, world!`, followed by a newline.",
+      "metrics": {
+        "prompt_tokens": 9156,
+        "completion_tokens": 34,
+        "cached_tokens": 9154,
+        "cost_usd": 0.0030088000000000003,
+        "extra": {
+          "cache_write_tokens": 98
+        }
+      },
+      "llm_call_count": 1
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 9160,
+    "total_completion_tokens": 113,
+    "total_cached_tokens": 9154,
+    "total_cost_usd": 0.0503748,
+    "total_steps": 3
+  }
+}

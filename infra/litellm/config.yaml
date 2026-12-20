@@ -1,0 +1,26 @@
+# LiteLLM proxy for StackPicks runs. Real vendor keys live only in this
+# container's env; agents get budget-capped virtual keys.
+model_list:
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  # Claude Code may call a smaller model for background work (titles, summaries).
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_key: os.environ/OPENAI_API_KEY
+    # Not in LiteLLM 1.112.2's price table (only on main as of 2026-12-20).
+    # Without explicit prices spend is recorded as $0 and budgets never trip.
+    model_info:
+      input_cost_per_token: 0.000008
+      output_cost_per_token: 0.00004
+      cache_read_input_token_cost: 0.0000004
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
