@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.DS_Store
+.claude/settings.local.json
+# Harbor job output and LiteLLM proxy state stay local
+jobs/
+trials/
+# run outputs stay local; curated traces go under traces/golden
+runs/
+# secrets never live on disk: only op:// references and names-only examples are committed
+.env
+.env.*
+!.env.op
+!.env.example
