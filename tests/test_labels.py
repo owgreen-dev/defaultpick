@@ -24,7 +24,7 @@ def test_twenty_labelled_trajectories() -> None:
     assert len(ROWS) == 20
     assert len({r["id"] for r in ROWS}) == 20
     for r in ROWS:
-        assert (ROOT / r["trace"] / "agent").is_dir(), r["trace"]
+        assert (ROOT / r["trace"] / "result.json").is_file(), r["trace"]
 
 
 @pytest.mark.parametrize("label", ROWS, ids=[r["id"] for r in ROWS])
