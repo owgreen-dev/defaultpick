@@ -17,6 +17,7 @@ from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
 from stackpicks.run.runner import run as run_matrix
 from stackpicks.schemas import Scenario, TrialResult, load_scenario
+from stackpicks.stats import min_trials
 
 app = typer.Typer(help="Measure whether coding agents pick and correctly use libraries.")
 console = Console()
@@ -121,14 +122,35 @@ def run(
 def plan(
     scenarios: ScenarioArgs,
     agents: AgentsOpt = "claude-code",
-    trials: TrialsOpt = 30,
+    trials: Annotated[
+        int | None,
+        typer.Option("--trials", min=1, help="Trials per scenario x agent cell (default 30)."),
+    ] = None,
     seed: SeedOpt = None,
+    target_halfwidth: Annotated[
+        float | None,
+        typer.Option(
+            "--target-halfwidth",
+            min=0.001,
+            max=0.5,
+            help="Trials per cell for this worst-case 95% half-width (0.10 = ±10 points).",
+        ),
+    ] = None,
 ) -> None:
     """Expand the matrix and print trials with an upper-bound cost estimate."""
+    if trials is not None and target_halfwidth is not None:
+        typer.echo("give --trials or --target-halfwidth, not both", err=True)
+        raise typer.Exit(code=2)
+    if target_halfwidth is not None:
+        trials = min_trials(target_halfwidth)
+        typer.echo(
+            f"{trials} trials per cell for a 95% interval of ±{target_halfwidth * 100:g} points "
+            "at worst (p = 0.5)"
+        )
     agent_list = _agents(agents)
     loaded = [load_scenario(s) for s in scenarios]
     by_id = {s.id: s for s in loaded}
-    planned = expand(loaded, agent_list, trials, seed if seed is not None else 0)
+    planned = expand(loaded, agent_list, trials or 30, seed if seed is not None else 0)
     for t in planned:
         typer.echo(f"{t.trial_id}  {t.agent}  {t.prompt_id}/{t.persona}")
     bound = sum(by_id[t.scenario_id].budget.max_usd for t in planned if AGENTS[t.agent].live)

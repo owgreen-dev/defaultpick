@@ -115,6 +115,22 @@ def test_cli_plan() -> None:
     assert "$10.00" in result.output  # upper bound: 5 x max_usd 2.00
 
 
+def test_cli_plan_target_halfwidth() -> None:
+    args = ["plan", str(SCENARIO_DIR), "--agents", "claude-code", "--target-halfwidth", "0.10"]
+    result = CliRunner().invoke(app, args)
+    assert result.exit_code == 0, result.output
+    assert result.output.count("background-jobs-ts-next-claude-code-") == 97
+    assert "97 trials per cell for a 95% interval of ±10 points at worst (p = 0.5)" in result.output
+    assert "$194.00" in result.output  # 97 x max_usd 2.00
+
+
+def test_cli_plan_rejects_both_trials_and_halfwidth() -> None:
+    args = ["plan", str(SCENARIO_DIR), "--trials", "5", "--target-halfwidth", "0.1"]
+    result = CliRunner().invoke(app, args)
+    assert result.exit_code == 2
+    assert "not both" in result.output
+
+
 def test_cli_rescore(tmp_path: Path, fake_harbor: Path) -> None:
     run_dir = run(
         [SCENARIO_DIR],

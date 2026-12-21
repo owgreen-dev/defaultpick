@@ -28,4 +28,7 @@ is done only when its acceptance check passes.
 
 ## Before saying done
 uv run pytest && uv run ruff check . && uv run pyright, then the current
-milestone's acceptance command.
+milestone's acceptance command. At the end of a milestone, write
+docs/walkthroughs/<milestone>.md with `uvx showboat@0.6.1` (recorded data only,
+no live agent runs) and check that `uvx showboat@0.6.1 verify` exits 0. Then update
+docs/STATUS.md in place.

@@ -9,10 +9,13 @@ requires-python = ">=3.12"
 dependencies = [
     "harbor==0.30.0",
     "litellm==1.112.2",
+    "numpy==2.5.5",
     "packaging==26.4",
     "pydantic==2.14.4",
     "pyyaml==6.0.5",
     "rich==15.0.0",
+    "scipy==1.18.1",
+    "statsmodels==0.15.0",
     "tree-sitter==0.27.0",
     "tree-sitter-go==0.25.0",
     "tree-sitter-typescript==0.23.2",
