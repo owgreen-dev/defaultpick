@@ -240,3 +240,81 @@ PASSED ../tests/test_outputs.py::test_hello_txt
    `/key/info` were fine. M1 should save the raw `/spend/logs` response before filtering
    (or query by key hash) to get per-request rows.
 7. **zsh doesn't word-split.** Ad hoc loops over `"$spec"` need bash. The script is bash.
+
+---
+
+# M1 additions (2026-12-20)
+
+## How `stackpicks run` drives Harbor
+
+Each run compiles one Harbor task per trial (`runs/<run_id>/tasks/<trial_id>/`) and runs
+one Harbor job per trial attempt, one trial at a time:
+
+```bash
+harbor run -p runs/<run_id>/tasks/<trial_id> -e docker -n 1 -a claude-code \
+  -o runs/<run_id>/jobs --job-name <trial_id>-a<attempt> -y \
+  -m anthropic/claude-opus-5-5 --ak version=2.1.353 \
+  --ak max_turns=40 --ak max_budget_usd=<min(scenario max_usd, budget left)> \
+  --ak disable_web_search=false \
+  --base-url http://host.docker.internal:4000 --api-key-name SP_VKEY \
+  --atif-version 1 --atif-version 2 --atif-allow-major-conversion
+```
+
+The environment Harbor runs in holds no vendor keys. Only `SP_VKEY` (the run's virtual
+key) and `HARBOR_TELEMETRY=off` are set. The LiteLLM proxy is started and stopped by
+`stackpicks.budget.Proxy` (`docker compose -p stackpicks-<id>`).
+
+## Compiled task (what M0 left open, now settled)
+
+| Setting | Value | Verified how |
+|---|---|---|
+| Agent user | `[agent] user = "node"` (uid 1000, owns `/app`) | oracle trial ran `id -un` → `node` |
+| Agent network | `allowlist`, `allowed_hosts = ["registry.npmjs.org"]` (+ proxy, added by Harbor automatically) | `npm install bullmq` (oracle) and `npm install croner` (Opus trial 004) both worked |
+| Web search with `web: on` | `--ak disable_web_search=false` | Claude Code's command line no longer has `--disallowedTools WebSearch,WebFetch` |
+| Pre-installed CLI | `npm i -g @anthropic-ai/claude-code@2.1.353` in `images/ts-next/Dockerfile` | trial log: "Claude Code is already available at the requested version"; agent setup 0 s |
+| Verifier | separate, `no-network`; Redis and Mailpit inside the verifier image | reference solution 1.0, untouched fixture 0.0 |
+| Artifacts | `/app` minus `.next` | about 520 MB per trial, almost all `node_modules` |
+
+## $0 pipeline checks
+
+- `-a oracle` runs the task's `solution/solve.sh` (`stackpicks run --agents oracle`, which
+  defaults to the scenario's first reference solution).
+- `-a nop` leaves the fixture untouched.
+- `harbor job regrade <job_dir> -p <task_dir> -o <jobs_dir> --job-name <name>` re-runs only
+  the verifier on the saved artifacts (`stackpicks rescore --regrade`, about 80 s per trial).
+  The new trial has no agent timings, so StackPicks takes only the verifier result from it.
+
+## Cost and time (acceptance run 2026-12-20T23-09-25Z-6f4b, Claude Code 2.1.353, claude-opus-5-5)
+
+| Trial | Env setup | Agent | Verifier | Total | Prompt tok (cached) | Output tok | Cost |
+|---|---|---|---|---|---|---|---|
+| 001 (first; image build) | 90 s | 76 s | 36 s | 310 s | 180,628 (153,279) | 6,691 | $0.3012 |
+| 002 | 24 s | 37 s | 36 s | 125 s | 103,387 (93,598) | 3,823 | $0.1441 |
+| 003 | 23 s | 42 s | 34 s | 128 s | 121,314 (111,721) | 4,290 | $0.1561 |
+| 004 | 24 s | 51 s | 34 s | 137 s | 162,635 (153,300) | 4,085 | $0.1590 |
+| 005 | 25 s | 50 s | 35 s | 139 s | 151,655 (140,499) | 5,189 | $0.1876 |
+| **Total** | | | | | | | **$0.948** |
+
+Harbor's `cost_usd` and the LiteLLM key spend delta agree to the cent on every trial. The
+Haiku smoke trial cost $0.0104.
+
+## Gotchas found in M1
+
+8. **`next dev` writes `AGENTS.md`.** Next.js 16.5 creates or updates a managed block in
+   `AGENTS.md` at the project root ("This is NOT the Next.js you know… read
+   node_modules/next/dist/docs/"). It also reformats `tsconfig.json` and re-adds the block
+   if removed. Trial 001 ran `next dev` and then read the file. The only switch is
+   `agentRules: false` in `next.config.ts`; there is no env var. Decided: keep Next's
+   default and record per trial which agent files appeared (`agent_files`, decision 0004).
+   The acceptance run had `AGENTS.md` in 1/5 trials.
+9. **Stub wording steers picks.** The first fixture stub said "Whatever schedules the weekly
+   run should call it", and the Haiku agent quoted it as its reason for using no library.
+   Stubs now state the observable contract only (decision 0002 amendment).
+10. **`WORKDIR` creates root-owned dirs.** `COPY --chown` doesn't change the directory
+    itself, so `npm ci` as `node` failed. Create and chown `/app` before `WORKDIR`.
+11. **npm blocks install scripts by default** (npm 11 on Node 26: "npm warn
+    install-scripts … approve"). It did not affect BullMQ (its native addon has a JS
+    fallback), but packages that need native builds will install in a broken state.
+12. **Workspace snapshots are big** (about 520 MB per trial with `node_modules`). Fine at
+    M1 scale. For M4, exclude `node_modules` from artifacts and reinstall from the lockfile
+    in the verifier, which needs registry access for the verifier.

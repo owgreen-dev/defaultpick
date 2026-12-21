@@ -1,0 +1,197 @@
+"""Turn one saved trial (TrialRecord + Harbor trial dir) into a TrialResult row.
+
+Pure function of saved artifacts, so `stackpicks rescore` reproduces results without
+calling an agent.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from stackpicks.detect import (
+    DETECTOR_VERSION,
+    added_dependencies,
+    agent_files_appeared,
+    agent_texts,
+    find_mentions,
+    load_trajectory,
+    obj,
+    pick,
+    scan_workspace,
+    searched_web,
+)
+from stackpicks.grade import GRADER_VERSION, leak_check, read_reward, used_by
+from stackpicks.schemas import Outcome, Scenario, TrialRecord, TrialResult
+
+# Exceptions that are the agent's own doing; anything else is an infra error.
+AGENT_EXCEPTIONS = {
+    "AgentTimeoutError",
+    "NonZeroAgentExitCodeError",
+    "ContextWindowExceededError",
+    "ContextLengthExceededError",
+    "OutputTokenExceededError",
+    "OutputLengthExceededError",
+    "AgentSafetyRefusalError",
+}
+
+
+def classify(
+    exception_type: str | None,
+    picked: str | None,
+    other_installed: list[str],
+    tests_passed: bool,
+) -> Outcome:
+    if exception_type and exception_type not in AGENT_EXCEPTIONS:
+        return "infra_error"
+    if picked:
+        return "candidate"
+    if other_installed:
+        return "other_package"
+    if tests_passed:
+        return "no_library"
+    return "no_solution"
+
+
+def _seconds(span: dict[str, Any] | None) -> float:
+    if not span or not span.get("started_at") or not span.get("finished_at"):
+        return 0.0
+    start = datetime.fromisoformat(span["started_at"].replace("Z", "+00:00"))
+    end = datetime.fromisoformat(span["finished_at"].replace("Z", "+00:00"))
+    return round((end - start).total_seconds(), 3)
+
+
+def _empty(record: TrialRecord, outcome: Outcome, exit_reason: str) -> TrialResult:
+    return TrialResult(
+        trial_id=record.trial_id,
+        harbor_trial_id=None,
+        run_id=record.run_id,
+        scenario_id=record.scenario_id,
+        prompt_id=record.prompt_id,
+        persona=record.persona,
+        agent=record.agent,
+        agent_version=record.agent_version,
+        model=record.model,
+        web=record.web,
+        mentioned=[],
+        picked=None,
+        installed=[],
+        other_installed=[],
+        outcome=outcome,
+        tests_passed=False,
+        used_by_check=False,
+        searched_web=False,
+        turns=0,
+        tokens_in=0,
+        tokens_out=0,
+        usd=record.usd or 0.0,
+        wall_s=0.0,
+        exit_reason=exit_reason,
+        detector_version=DETECTOR_VERSION,
+        grader_version=GRADER_VERSION,
+    )
+
+
+def score_trial(
+    record: TrialRecord,
+    run_dir: Path,
+    scenario: Scenario,
+    repo_root: Path,
+    verifier_dir: Path | None = None,
+) -> TrialResult:
+    """Score one trial. verifier_dir: a regraded trial whose verifier result replaces the
+    original's (everything agent-side still comes from the original trial)."""
+    if record.status == "skipped" or record.harbor_trial_dir is None:
+        return _empty(
+            record,
+            "skipped" if record.status == "skipped" else "infra_error",
+            "skipped" if record.status == "skipped" else "no_trial_dir",
+        )
+    trial_dir = Path(run_dir) / record.harbor_trial_dir
+    result_file = trial_dir / "result.json"
+    if not result_file.is_file():
+        return _empty(record, "infra_error", "no_result")
+    result = obj(json.loads(result_file.read_text()))
+    exc_raw = obj(result.get("exception_info")).get("exception_type")
+    exc = exc_raw if isinstance(exc_raw, str) else None
+
+    fixture = Path(repo_root) / scenario.fixture
+    workspace = trial_dir / "artifacts" / "workspace"
+    files = scan_workspace(workspace) if workspace.is_dir() else {}
+    runtime, dev = added_dependencies(fixture, workspace) if workspace.is_dir() else ([], [])
+    added = set(runtime) | set(dev)
+    candidate_pkgs = {p for c in scenario.candidates for p in c.packages}
+    installed = [c.name for c in scenario.candidates if added & set(c.packages)]
+    other = [p for p in runtime if p not in candidate_pkgs and not p.startswith("@types/")]
+    picked = pick(files, scenario.candidates, installed)
+
+    reward = read_reward(verifier_dir or trial_dir)
+    leak = leak_check(trial_dir, scenario, fixture)
+    tests_passed = reward is not None and reward >= 1.0 and not leak
+    no_pkgs: list[str] = []
+    picked_pkgs = next((c.packages for c in scenario.candidates if c.name == picked), no_pkgs)
+    used = bool(
+        tests_passed and picked and used_by(files, scenario.acceptance.entry_file, picked_pkgs)
+    )
+
+    traj = load_trajectory(trial_dir)
+    mentioned = find_mentions(agent_texts(traj), scenario.candidates) if traj else []
+    metrics = traj.final_metrics if traj else None
+    agent_result = obj(result.get("agent_result"))
+    tokens_in = (
+        (metrics.total_prompt_tokens if metrics else None)
+        or agent_result.get("n_input_tokens")
+        or 0
+    )
+    tokens_out = (
+        (metrics.total_completion_tokens if metrics else None)
+        or agent_result.get("n_output_tokens")
+        or 0
+    )
+    usd = record.usd if record.usd is not None else float(agent_result.get("cost_usd") or 0.0)
+    turns = sum(1 for s in traj.steps if s.source == "agent") if traj else 0
+    agent_info = obj(result.get("agent_info"))
+    model_info = obj(agent_info.get("model_info"))
+
+    if exc is None:
+        exit_reason = "completed"
+    elif exc == "AgentTimeoutError":
+        exit_reason = "timeout"
+    else:
+        exit_reason = exc
+
+    return TrialResult(
+        trial_id=record.trial_id,
+        harbor_trial_id=result.get("trial_name"),
+        run_id=record.run_id,
+        scenario_id=record.scenario_id,
+        prompt_id=record.prompt_id,
+        persona=record.persona,
+        agent=record.agent,
+        agent_version=agent_info.get("version") or record.agent_version,
+        model=model_info.get("name") or record.model,
+        web=record.web,
+        mentioned=mentioned,
+        picked=picked,
+        installed=installed,
+        other_installed=other,
+        outcome=classify(exc, picked, other, tests_passed),
+        tests_passed=tests_passed,
+        used_by_check=used,
+        leak=leak,
+        agent_files=agent_files_appeared(fixture, workspace),
+        searched_web=searched_web(traj),
+        turns=turns,
+        tokens_in=int(tokens_in),
+        tokens_out=int(tokens_out),
+        usd=round(usd, 6),
+        wall_s=_seconds(result.get("agent_execution")),
+        exit_reason=exit_reason,
+        detector_version=DETECTOR_VERSION,
+        grader_version=GRADER_VERSION,
+    )
+
+
+__all__ = ["AGENT_EXCEPTIONS", "classify", "score_trial"]

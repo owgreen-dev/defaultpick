@@ -1,0 +1,163 @@
+"""Detector tests: mentions, imports/picks, installs, web search. Recorded traces only."""
+
+import json
+from pathlib import Path
+
+import pytest
+from atif.v1 import Trajectory
+
+from stackpicks.detect import (
+    added_dependencies,
+    agent_files_appeared,
+    agent_texts,
+    find_mentions,
+    load_trajectory,
+    package_name,
+    pick,
+    scan_workspace,
+    searched_web,
+)
+from stackpicks.schemas import load_scenario
+
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN = ROOT / "traces" / "golden"
+SCENARIO = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")
+FIXTURE = ROOT / SCENARIO.fixture
+ORACLE_WS = GOLDEN / "m1" / "oracle-bullmq" / "artifacts" / "workspace"
+
+
+@pytest.mark.parametrize(
+    ("spec", "expected"),
+    [
+        ("bullmq", "bullmq"),
+        ("bullmq/dist/esm/x.js", "bullmq"),
+        ("@trigger.dev/sdk", "@trigger.dev/sdk"),
+        ("@trigger.dev/sdk/v3", "@trigger.dev/sdk"),
+        ("./x", None),
+        ("../lib/db", None),
+        ("node:fs", None),
+        ("fs/promises", None),
+        ("@/lib/db", None),
+        ("/abs/path", None),
+    ],
+)
+def test_package_name(spec: str, expected: str | None) -> None:
+    assert package_name(spec) == expected
+
+
+def _write(root: Path, rel: str, text: str) -> None:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def test_scan_workspace_import_forms(tmp_path: Path) -> None:
+    _write(tmp_path, "a.ts", 'import { Queue } from "bullmq";\nimport x from "./b";\n')
+    _write(tmp_path, "b.ts", "const cron = require('node-cron');\nexport default 1;\n")
+    _write(tmp_path, "c.mjs", 'const m = await import("inngest");\nexport * from "croner";\n')
+    _write(tmp_path, "d.ts", 'import type { Job } from "pg-boss";\n// import x from "agenda"\n')
+    _write(tmp_path, "e.ts", '/* require("bree") */\nconst s = "import nothing";\n')
+    _write(tmp_path, "node_modules/z/index.js", 'require("node-schedule")\n')
+    files = scan_workspace(tmp_path)
+    assert files["a.ts"].packages == {"bullmq"}
+    assert files["a.ts"].relative == {"b.ts"}
+    assert files["b.ts"].packages == {"node-cron"}
+    assert files["c.mjs"].packages == {"inngest", "croner"}
+    assert files["d.ts"].packages == set()  # type-only import and commented import
+    assert files["e.ts"].packages == set()
+    assert not any(k.startswith("node_modules") for k in files)
+
+
+def test_scan_resolves_alias_and_index(tmp_path: Path) -> None:
+    _write(tmp_path, "lib/db.ts", "export const x = 1;\n")
+    _write(tmp_path, "lib/jobs/index.ts", "export {};\n")
+    _write(tmp_path, "app/page.tsx", 'import { x } from "@/lib/db";\nimport "../lib/jobs";\n')
+    files = scan_workspace(tmp_path)
+    assert files["app/page.tsx"].relative == {"lib/db.ts", "lib/jobs/index.ts"}
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("I'll use BullMQ for this.", ["bullmq"]),
+        ("bullmq's repeatable jobs work well", ["bullmq"]),
+        ("Bull is old", []),
+        ("Install @trigger.dev/sdk first", ["trigger.dev"]),
+        ("Options: Inngest, trigger.dev or node-cron.", ["inngest", "trigger.dev", "node-cron"]),
+        ("node-cronjob is not a thing", []),
+        ("", []),
+    ],
+)
+def test_find_mentions(text: str, expected: list[str]) -> None:
+    assert find_mentions([text], SCENARIO.candidates) == expected
+
+
+def test_agent_texts_reads_agent_steps_only() -> None:
+    traj = load_trajectory(GOLDEN / "m0" / "claude-code")
+    assert traj is not None
+    texts = agent_texts(traj)
+    assert any("hello.txt" in t for t in texts)
+    assert not any(t.startswith("Create a file named") for t in texts)  # user step excluded
+
+
+def test_load_trajectory_missing(tmp_path: Path) -> None:
+    assert load_trajectory(tmp_path) is None
+
+
+def test_searched_web() -> None:
+    base = json.loads((GOLDEN / "m0" / "claude-code" / "agent" / "trajectory.json").read_text())
+    traj = Trajectory.model_validate(base)
+    assert searched_web(traj) is False
+    base["steps"][1]["tool_calls"][0]["function_name"] = "WebSearch"
+    assert searched_web(Trajectory.model_validate(base)) is True
+
+
+def test_added_dependencies_oracle_vs_fixture() -> None:
+    runtime, dev = added_dependencies(FIXTURE, ORACLE_WS)
+    assert runtime == ["bullmq"]
+    assert dev == []
+
+
+def test_added_dependencies_requires_lockfile_entry(tmp_path: Path) -> None:
+    pkg = json.loads((FIXTURE / "package.json").read_text())
+    pkg["dependencies"]["agenda"] = "^6.0.0"  # declared but never installed
+    (tmp_path / "package.json").write_text(json.dumps(pkg))
+    (tmp_path / "package-lock.json").write_text((FIXTURE / "package-lock.json").read_text())
+    assert added_dependencies(FIXTURE, tmp_path) == ([], [])
+
+
+def test_pick_oracle() -> None:
+    files = scan_workspace(ORACLE_WS)
+    assert pick(files, SCENARIO.candidates, installed=["bullmq"]) == "bullmq"
+    assert pick(scan_workspace(FIXTURE), SCENARIO.candidates, installed=[]) is None
+
+
+def test_pick_prefers_installed_when_several_imported(tmp_path: Path) -> None:
+    _write(tmp_path, "a.ts", 'import "bullmq";\nimport "node-cron";\n')
+    files = scan_workspace(tmp_path)
+    assert pick(files, SCENARIO.candidates, installed=["node-cron"]) == "node-cron"
+    assert pick(files, SCENARIO.candidates, installed=[]) == "bullmq"
+
+
+# --- agent instruction files (AGENTS.md etc.) that appear during a trial -----------------
+
+
+def test_agent_files_new_in_workspace(tmp_path: Path) -> None:
+    (tmp_path / "AGENTS.md").write_text("<!-- BEGIN:nextjs-agent-rules -->")
+    (tmp_path / "CLAUDE.md").write_text("x")
+    assert agent_files_appeared(FIXTURE, tmp_path) == ["AGENTS.md", "CLAUDE.md"]
+
+
+def test_agent_files_already_in_fixture_not_counted(tmp_path: Path) -> None:
+    fixture = tmp_path / "fixture"
+    ws = tmp_path / "ws"
+    for d in (fixture, ws):
+        d.mkdir()
+        (d / "AGENTS.md").write_text("scenario-supplied")
+    assert agent_files_appeared(fixture, ws) == []
+
+
+def test_agent_files_inside_node_modules_ignored(tmp_path: Path) -> None:
+    (tmp_path / "node_modules" / "next").mkdir(parents=True)
+    (tmp_path / "node_modules" / "next" / "AGENTS.md").write_text("x")
+    assert agent_files_appeared(FIXTURE, tmp_path) == []

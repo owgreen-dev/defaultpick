@@ -1,0 +1,47 @@
+"""Shared fixtures: a fake `harbor` executable that replays golden trials."""
+
+import stat
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN_M1 = ROOT / "traces" / "golden" / "m1"
+
+FAKE_HARBOR = r'''#!{python}
+"""Fake harbor: copies a golden trial into the job dir. Behaviour via env FAKE_HARBOR_*."""
+import json, os, shutil, sys
+from pathlib import Path
+args = sys.argv[1:]
+def opt(flag):
+    return args[args.index(flag) + 1] if flag in args else None
+log = Path(os.environ["FAKE_HARBOR_LOG"])
+with log.open("a") as fh:
+    fh.write(json.dumps({{"argv": args, "env_keys": sorted(os.environ)}}) + "\n")
+calls = sum(1 for _ in log.open())
+agent = opt("-a")
+name = "nop-untouched" if agent == "nop" else "oracle-bullmq"
+src = Path(os.environ["FAKE_HARBOR_GOLDEN"]) / name
+job = Path(opt("-o")) / opt("--job-name")
+dst = job / "fake-task__abc123"
+shutil.copytree(src, dst)
+fail_first = int(os.environ.get("FAKE_HARBOR_FAIL_FIRST", "0"))
+if calls <= fail_first:
+    res = json.loads((dst / "result.json").read_text())
+    res["exception_info"] = {{"exception_type": "RuntimeError", "exception_message": "docker",
+                             "exception_traceback": "", "occurred_at": "2026-12-20T00:00:00Z"}}
+    (dst / "result.json").write_text(json.dumps(res))
+(job / "result.json").write_text("{{}}")
+'''
+
+
+@pytest.fixture
+def fake_harbor(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    exe = tmp_path / "bin" / "harbor"
+    exe.parent.mkdir()
+    exe.write_text(FAKE_HARBOR.format(python=sys.executable))
+    exe.chmod(exe.stat().st_mode | stat.S_IEXEC)
+    monkeypatch.setenv("FAKE_HARBOR_LOG", str(tmp_path / "harbor-calls.jsonl"))
+    monkeypatch.setenv("FAKE_HARBOR_GOLDEN", str(GOLDEN_M1))
+    return exe

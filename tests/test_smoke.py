@@ -32,4 +32,7 @@ def test_cli_version() -> None:
 
 
 def test_cli_stub_exits_nonzero() -> None:
-    assert CliRunner().invoke(app, ["run"]).exit_code == 2
+    # compare arrives in M6; stubs exit 2 with a pointer to the spec
+    result = CliRunner().invoke(app, ["compare"])
+    assert result.exit_code == 2
+    assert "M6" in result.output

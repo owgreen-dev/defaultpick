@@ -9,6 +9,9 @@ requires-python = ">=3.12"
 dependencies = [
     "harbor==0.30.0",
     "litellm==1.112.2",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.5",
+    "rich==15.0.0",
     "typer>=0.29.5",
 ]
 
@@ -41,4 +44,5 @@ dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261220",
 ]

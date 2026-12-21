@@ -24,3 +24,5 @@ model_list:
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
   database_url: os.environ/DATABASE_URL
+  # Write key spend to the DB every 2 s (default 10 s) so per-trial spend deltas are exact.
+  proxy_batch_write_at: 2

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "trial_id": "background-jobs-ts-next-claude-code-003",
+  "run_id": "2026-12-20T23-09-25Z-6f4b",
+  "scenario_id": "background-jobs/ts-next",
+  "prompt_id": "p2",
+  "persona": "detailed",
+  "agent": "claude-code",
+  "harbor_agent": "claude-code",
+  "model": "anthropic/claude-opus-5-5",
+  "agent_version": "2.1.353",
+  "web": true,
+  "harbor_trial_dir": "jobs/background-jobs-ts-next-claude-code-003-a1/background-jobs-ts-next-claude-c__TQCWta9",
+  "usd": 0.156097,
+  "attempts": 1,
+  "status": "done"
+}

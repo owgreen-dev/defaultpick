@@ -1,6 +1,7 @@
 # Local LiteLLM proxy + throwaway Postgres (needed for virtual keys).
 # All secrets come from the environment at `up` time; nothing is stored on disk.
-# Start it under 1Password: op run --env-file=.env.op -- docker compose ... up
+# Started by `stackpicks run` (stackpicks.budget.Proxy); vendor keys are optional here
+# and checked per agent by the runner.
 services:
   db:
     image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
@@ -26,8 +27,8 @@ services:
     environment:
       DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@db:5432/litellm
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:?set OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LITELLM_TELEMETRY_DISABLED: "true"
     ports:
       - "127.0.0.1:4000:4000"

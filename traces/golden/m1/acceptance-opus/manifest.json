@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-20T23-09-25Z-6f4b",
+  "stackpicks_version": "0.1.0",
+  "harbor_version": "0.30.0",
+  "git_sha": "f13905be7b7a26ed8036db2af0c65cf2a0160a73-dirty",
+  "agents": [
+    {
+      "id": "claude-code",
+      "harbor_agent": "claude-code",
+      "agent_version": "2.1.353",
+      "model": "anthropic/claude-opus-5-5"
+    }
+  ],
+  "scenarios": [
+    "background-jobs/ts-next"
+  ],
+  "trials_per_cell": 5,
+  "sampling_seed": 1833892731,
+  "images": {
+    "ts-next": "inputs-sha256:29efe4dc4b762034a88a742ec918d7abc59df6430391f68c9516b2bd90322152"
+  },
+  "budget_usd": 10.0,
+  "litellm_key_alias": "run-2026-12-20T23-09-25Z-6f4b",
+  "host": {
+    "os": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "docker": "28.1.1"
+  }
+}
