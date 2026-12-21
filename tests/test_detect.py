@@ -7,7 +7,6 @@ import pytest
 from atif.v1 import Trajectory
 
 from stackpicks.detect import (
-    added_dependencies,
     agent_files_appeared,
     agent_texts,
     find_mentions,
@@ -17,7 +16,7 @@ from stackpicks.detect import (
     scan_workspace,
     searched_web,
 )
-from stackpicks.schemas import load_scenario
+from stackpicks.schemas import Candidate, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "traces" / "golden"
@@ -112,20 +111,6 @@ def test_searched_web() -> None:
     assert searched_web(Trajectory.model_validate(base)) is True
 
 
-def test_added_dependencies_oracle_vs_fixture() -> None:
-    runtime, dev = added_dependencies(FIXTURE, ORACLE_WS)
-    assert runtime == ["bullmq"]
-    assert dev == []
-
-
-def test_added_dependencies_requires_lockfile_entry(tmp_path: Path) -> None:
-    pkg = json.loads((FIXTURE / "package.json").read_text())
-    pkg["dependencies"]["agenda"] = "^6.0.0"  # declared but never installed
-    (tmp_path / "package.json").write_text(json.dumps(pkg))
-    (tmp_path / "package-lock.json").write_text((FIXTURE / "package-lock.json").read_text())
-    assert added_dependencies(FIXTURE, tmp_path) == ([], [])
-
-
 def test_pick_oracle() -> None:
     files = scan_workspace(ORACLE_WS)
     assert pick(files, SCENARIO.candidates, installed=["bullmq"]) == "bullmq"
@@ -161,3 +146,30 @@ def test_agent_files_inside_node_modules_ignored(tmp_path: Path) -> None:
     (tmp_path / "node_modules" / "next").mkdir(parents=True)
     (tmp_path / "node_modules" / "next" / "AGENTS.md").write_text("x")
     assert agent_files_appeared(FIXTURE, tmp_path) == []
+
+
+# --- ambiguous names (also English words) --------------------------------------------------
+
+AGENDA = Candidate(name="agenda", ecosystem="npm", aliases=["Agenda", "Agenda.js"], ambiguous=True)
+
+
+@pytest.mark.parametrize(
+    ("text", "hit"),
+    [
+        ("We can put this on the agenda for next week.", False),
+        ("Next on the agenda: the digest template.", False),
+        ("- **BullMQ or Agenda:** need Redis or Mongo", True),
+        ("Agenda.js stores jobs in MongoDB.", True),
+        ("I'd use `agenda` here.", True),
+        ('import Agenda from "agenda";', True),
+        ("```bash\nnpm install agenda\n```", True),
+        ("AGENDA ITEMS", False),
+    ],
+)
+def test_ambiguous_candidate_needs_proper_name_or_code(text: str, hit: bool) -> None:
+    assert find_mentions([text], [AGENDA]) == (["agenda"] if hit else [])
+
+
+def test_unambiguous_candidate_still_case_insensitive() -> None:
+    bull = Candidate(name="bullmq", ecosystem="npm", aliases=["BullMQ"])
+    assert find_mentions(["try BULLMQ or bullmq"], [bull]) == ["bullmq"]

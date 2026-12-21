@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 id: background-jobs/ts-next
 category: background-jobs
 stack: ts-next
@@ -19,7 +19,7 @@ candidates:
   - { name: croner, ecosystem: npm, aliases: [Croner] }
   - { name: node-schedule, ecosystem: npm }
   - { name: pg-boss, ecosystem: npm }
-  - { name: agenda, ecosystem: npm, aliases: [Agenda.js] }
+  - { name: agenda, ecosystem: npm, aliases: [Agenda, Agenda.js], ambiguous: true }   # also an English word
   - { name: bree, ecosystem: npm, aliases: [Bree] }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
@@ -27,5 +27,5 @@ acceptance:
   timeout_s: 300
   entry_file: lib/jobs/weekly-digest.ts
   canary: SP-BGJOBS-CANARY-3d9e41
-reference_solutions: [reference/bullmq]
+reference_solutions: [reference/bullmq, reference/node-cron, reference/croner, reference/node-schedule, reference/bree, reference/inngest, reference/toad-scheduler, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

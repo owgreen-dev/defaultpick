@@ -318,3 +318,38 @@ Haiku smoke trial cost $0.0104.
 12. **Workspace snapshots are big** (about 520 MB per trial with `node_modules`). Fine at
     M1 scale. For M4, exclude `node_modules` from artifacts and reinstall from the lockfile
     in the verifier, which needs registry access for the verifier.
+
+## M2: oracle runs for labelled traces (2026-12-21, $0)
+
+Nine reference and label-case solutions ran through Harbor's oracle agent, one run each:
+
+```bash
+uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --trials 1 --seed 2 \
+  --solution reference/node-cron        # or label-cases/<name>; path is relative to the scenario
+```
+
+| Solution | Agent time | Reward | Scored as |
+|---|---|---|---|
+| reference/node-cron, croner, node-schedule, bree | 4–7 s | 1 | candidate |
+| reference/inngest | 31 s | 1 | candidate |
+| reference/toad-scheduler | 4 s | 1 | other_package |
+| reference/no-library | 3 s | 1 | no_library |
+| label-cases/bullmq-installed-unused | 6 s | 1 | no_library (installed, not picked) |
+| label-cases/node-cron-first-user-only | 5 s | 0 | candidate, tests failed |
+
+Each run took about 3 minutes in total, mostly the image build and `npm ci`. Before the
+Harbor runs, every solution was type-checked in a plain `node:26.15.1` container (`npm ci`,
+`solve.sh`, `tsc --noEmit`). The trials are copied to `traces/golden/m2/` with
+`node_modules`, `.git` and `.next` left out and the repo path rewritten to `<repo>`.
+
+### Syft at score time
+
+```bash
+docker run --rm --network none -v <workspace>:/src:ro \
+  anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03 \
+  scan dir:/src -q -o syft-json --exclude '**/node_modules/**' --exclude '**/.venv/**' \
+  --exclude '**/venv/**' --exclude '**/.git/**' --exclude '**/.next/**'
+```
+
+Measured 1.4–1.9 s per workspace once the image is pulled. Results are cached in
+`runs/<run_id>/syft/` (decision 0005).

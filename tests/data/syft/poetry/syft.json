@@ -1,0 +1,1031 @@
+{
+ "artifacts": [
+  {
+   "id": "bf412cc6f1b77a87",
+   "name": "anyio",
+   "version": "4.16.0",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:python-anyio:python-anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-anyio:python_anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_anyio:python-anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_anyio:python_anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python-anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python_anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:anyio:python-anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:anyio:python_anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-anyio:anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_anyio:anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:anyio:anyio:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "purl": "pkg:pypi/anyio@4.16.0",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": [
+     {
+      "name": "idna",
+      "version": ">=2.8",
+      "optional": false
+     },
+     {
+      "name": "typing_extensions",
+      "version": ">=4.16.0",
+      "optional": false,
+      "markers": "python_version < \"3.15\""
+     }
+    ],
+    "extras": [
+     {
+      "name": "trio",
+      "dependencies": [
+       "trio (>=0.32.0)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "8726bd6df5859d39",
+   "name": "certifi",
+   "version": "2026.11.20",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:certifi:certifi:2026.11.20:*:*:*:*:python:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "purl": "pkg:pypi/certifi@2026.11.20",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": null
+   }
+  },
+  {
+   "id": "eb9fe3a945d9c1c9",
+   "name": "h11",
+   "version": "0.16.0",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:python-h11:python-h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-h11:python_h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_h11:python-h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_h11:python_h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python-h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python_h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:h11:python-h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:h11:python_h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-h11:h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_h11:h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:h11:h11:0.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "purl": "pkg:pypi/h11@0.16.0",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": null
+   }
+  },
+  {
+   "id": "933f0c7a979e0551",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:python-httpcore:python-httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-httpcore:python_httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_httpcore:python-httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_httpcore:python_httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:httpcore:python-httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:httpcore:python_httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-httpcore:httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_httpcore:httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python-httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python_httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:httpcore:httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:httpcore:1.0.9:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "purl": "pkg:pypi/httpcore@1.0.9",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": [
+     {
+      "name": "certifi",
+      "version": "*",
+      "optional": false
+     },
+     {
+      "name": "h11",
+      "version": ">=0.16",
+      "optional": false
+     }
+    ],
+    "extras": [
+     {
+      "name": "asyncio",
+      "dependencies": [
+       "anyio (>=4.0,<5.0)"
+      ]
+     },
+     {
+      "name": "http2",
+      "dependencies": [
+       "h2 (>=3,<5)"
+      ]
+     },
+     {
+      "name": "socks",
+      "dependencies": [
+       "socksio (==1.*)"
+      ]
+     },
+     {
+      "name": "trio",
+      "dependencies": [
+       "trio (>=0.22.0,<1.0)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "611c010fb13f03ea",
+   "name": "httpx",
+   "version": "0.28.1",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:encode:httpx:0.28.1:*:*:*:*:python:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "purl": "pkg:pypi/httpx@0.28.1",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": [
+     {
+      "name": "anyio",
+      "version": "*",
+      "optional": false
+     },
+     {
+      "name": "certifi",
+      "version": "*",
+      "optional": false
+     },
+     {
+      "name": "httpcore",
+      "version": "==1.*",
+      "optional": false
+     },
+     {
+      "name": "idna",
+      "version": "*",
+      "optional": false
+     }
+    ],
+    "extras": [
+     {
+      "name": "brotli",
+      "dependencies": [
+       "brotli ; platform_python_implementation == \"CPython\"",
+       "brotlicffi ; platform_python_implementation != \"CPython\""
+      ]
+     },
+     {
+      "name": "cli",
+      "dependencies": [
+       "click (==8.*)",
+       "pygments (==2.*)",
+       "rich (>=10,<14)"
+      ]
+     },
+     {
+      "name": "http2",
+      "dependencies": [
+       "h2 (>=3,<5)"
+      ]
+     },
+     {
+      "name": "socks",
+      "dependencies": [
+       "socksio (==1.*)"
+      ]
+     },
+     {
+      "name": "zstd",
+      "dependencies": [
+       "zstandard (>=0.18.0)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "c15d7a5ec242fd81",
+   "name": "idna",
+   "version": "3.22",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:kjd:internationalized_domain_names_in_applications:3.22:*:*:*:*:python:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "purl": "pkg:pypi/idna@3.22",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": null,
+    "extras": [
+     {
+      "name": "all",
+      "dependencies": [
+       "coverage (>=7.10.0)",
+       "hypothesis (>=6.141.1)",
+       "mypy (>=1.11.2)",
+       "pytest (>=8.3.2)",
+       "ruff (>=0.16.0)",
+       "ty (>=0.0.37)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "09cf0a2d0d41f421",
+   "name": "typing-extensions",
+   "version": "4.16.0",
+   "type": "python",
+   "foundBy": "python-package-cataloger",
+   "locations": [
+    {
+     "path": "/poetry.lock",
+     "accessPath": "/poetry.lock",
+     "annotations": {
+      "evidence": "primary"
+     }
+    }
+   ],
+   "licenses": [],
+   "language": "python",
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:python-typing-extensions:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing-extensions:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing_extensions:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing_extensions:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing-extensions:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing-extensions:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing_extensions:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing_extensions:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing-extensions:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing-extensions:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing_extensions:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing_extensions:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing-extensions:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing-extensions:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing_extensions:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing_extensions:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-typing:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_typing:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing:python-typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing:python_typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing:typing-extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:typing:typing_extensions:4.16.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "purl": "pkg:pypi/typing-extensions@4.16.0",
+   "metadataType": "python-poetry-lock-entry",
+   "metadata": {
+    "index": "https://pypi.org/simple",
+    "dependencies": null
+   }
+  }
+ ],
+ "artifactRelationships": [
+  {
+   "parent": "09cf0a2d0d41f421",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "09cf0a2d0d41f421",
+   "child": "bf412cc6f1b77a87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "09cf0a2d0d41f421",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "611c010fb13f03ea",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "8726bd6df5859d39",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "933f0c7a979e0551",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "bf412cc6f1b77a87",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "c15d7a5ec242fd81",
+   "type": "contains"
+  },
+  {
+   "parent": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+   "child": "eb9fe3a945d9c1c9",
+   "type": "contains"
+  },
+  {
+   "parent": "611c010fb13f03ea",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "8726bd6df5859d39",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "8726bd6df5859d39",
+   "child": "611c010fb13f03ea",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8726bd6df5859d39",
+   "child": "933f0c7a979e0551",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "933f0c7a979e0551",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "933f0c7a979e0551",
+   "child": "611c010fb13f03ea",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bf412cc6f1b77a87",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "bf412cc6f1b77a87",
+   "child": "611c010fb13f03ea",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bf412cc6f1b77a87",
+   "child": "933f0c7a979e0551",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15d7a5ec242fd81",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "c15d7a5ec242fd81",
+   "child": "611c010fb13f03ea",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15d7a5ec242fd81",
+   "child": "bf412cc6f1b77a87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "eb9fe3a945d9c1c9",
+   "child": "4490038dd0eaaf1f",
+   "type": "evident-by",
+   "metadata": {
+    "kind": "primary"
+   }
+  },
+  {
+   "parent": "eb9fe3a945d9c1c9",
+   "child": "933f0c7a979e0551",
+   "type": "dependency-of"
+  }
+ ],
+ "files": [
+  {
+   "id": "4490038dd0eaaf1f",
+   "location": {
+    "path": "/poetry.lock"
+   },
+   "metadata": {
+    "mode": 644,
+    "type": "RegularFile",
+    "userID": 0,
+    "groupID": 0,
+    "mimeType": "text/plain",
+    "size": 4230
+   },
+   "digests": [
+    {
+     "algorithm": "sha1",
+     "value": "17cfd5a50aeb636d9609bbf5946595eb08231298"
+    },
+    {
+     "algorithm": "sha256",
+     "value": "67ac3268896c08bc8dad62208d07734aa614d4d1478686b5461be7ec1be23663"
+    }
+   ]
+  }
+ ],
+ "source": {
+  "id": "56c9e1c4b5360a5b089004396ed37fe3a20f7c4f5954072098039789ba3ab68a",
+  "name": "/src",
+  "version": "",
+  "type": "directory",
+  "metadata": {
+   "path": "/src"
+  }
+ },
+ "distro": {},
+ "descriptor": {
+  "name": "syft",
+  "version": "1.58.0",
+  "configuration": {
+   "archive": {
+    "include-indexed-archives": true,
+    "include-unindexed-archives": false,
+    "max-depth": 0,
+    "max-disk-bytes": 107374182400,
+    "max-memory-bytes": 2147483648
+   },
+   "catalogers": {
+    "requested": {
+     "default": [
+      "directory",
+      "file"
+     ]
+    },
+    "used": [
+     "alpm-db-cataloger",
+     "apk-db-cataloger",
+     "apple-app-bundle-cataloger",
+     "binary-classifier-cataloger",
+     "cargo-auditable-binary-cataloger",
+     "cocoapods-cataloger",
+     "conan-cataloger",
+     "conda-meta-cataloger",
+     "dart-pubspec-cataloger",
+     "dart-pubspec-lock-cataloger",
+     "deb-archive-cataloger",
+     "dotnet-deps-binary-cataloger",
+     "dotnet-packages-lock-cataloger",
+     "dpkg-db-cataloger",
+     "elf-binary-package-cataloger",
+     "elixir-mix-lock-cataloger",
+     "erlang-otp-application-cataloger",
+     "erlang-rebar-lock-cataloger",
+     "file-content-cataloger",
+     "file-digest-cataloger",
+     "file-executable-cataloger",
+     "file-metadata-cataloger",
+     "gguf-cataloger",
+     "github-action-workflow-usage-cataloger",
+     "github-actions-usage-cataloger",
+     "go-module-binary-cataloger",
+     "go-module-file-cataloger",
+     "graalvm-native-image-cataloger",
+     "haskell-cataloger",
+     "homebrew-cataloger",
+     "java-archive-cataloger",
+     "java-gradle-lockfile-cataloger",
+     "java-jvm-cataloger",
+     "java-pom-cataloger",
+     "javascript-lock-cataloger",
+     "linux-kernel-cataloger",
+     "lua-rock-cataloger",
+     "nix-cataloger",
+     "opam-cataloger",
+     "pe-binary-package-cataloger",
+     "perl-cpan-installed-cataloger",
+     "perl-cpan-meta-cataloger",
+     "php-composer-lock-cataloger",
+     "php-interpreter-cataloger",
+     "php-pear-serialized-cataloger",
+     "portage-cataloger",
+     "python-installed-package-cataloger",
+     "python-package-cataloger",
+     "r-package-cataloger",
+     "rpm-archive-cataloger",
+     "rpm-db-cataloger",
+     "ruby-gemfile-cataloger",
+     "ruby-gemspec-cataloger",
+     "rust-cargo-lock-cataloger",
+     "safetensors-cataloger",
+     "snap-cataloger",
+     "swift-package-manager-cataloger",
+     "swipl-pack-cataloger",
+     "terraform-lock-cataloger",
+     "vcpkg-manifest-cataloger",
+     "wordpress-plugins-cataloger"
+    ]
+   },
+   "data-generation": {
+    "generate-cpes": true
+   },
+   "files": {
+    "content": {
+     "globs": null,
+     "skip-files-above-size": 0
+    },
+    "hashers": [
+     "sha-1",
+     "sha-256"
+    ],
+    "selection": "owned-by-package"
+   },
+   "licenses": {
+    "coverage": 75,
+    "include-content": "none"
+   },
+   "packages": {
+    "binary": [
+     "python-binary",
+     "python-binary-lib",
+     "pypy-binary-lib",
+     "go-binary",
+     "julia-binary",
+     "julia-binary",
+     "helm",
+     "redis-binary",
+     "valkey-binary",
+     "nodejs-binary",
+     "nodejs-binary-lib",
+     "busybox-binary",
+     "util-linux-binary",
+     "haproxy-binary",
+     "perl-binary",
+     "php-composer-binary",
+     "httpd-binary",
+     "memcached-binary",
+     "traefik-binary",
+     "arangodb-binary",
+     "postgresql-binary",
+     "mysql-binary",
+     "mysql-binary",
+     "mysql-binary",
+     "mysqld-mysql-cluster-legacy-binary",
+     "mysqld-binary",
+     "ndbd-binary",
+     "ndbmtd-binary",
+     "ndb_mgmd-binary",
+     "xtrabackup-binary",
+     "mariadb-binary",
+     "rust-standard-library-linux",
+     "rust-standard-library-macos",
+     "ruby-binary",
+     "erlang-binary",
+     "erlang-alpine-binary",
+     "erlang-library",
+     "swipl-binary",
+     "dart-binary",
+     "deno-binary",
+     "bun-binary",
+     "haskell-ghc-binary",
+     "haskell-cabal-binary",
+     "haskell-stack-binary",
+     "consul-binary",
+     "hashicorp-vault-binary",
+     "nginx-binary",
+     "bash-binary",
+     "openssl-binary",
+     "openldap-search-binary",
+     "qt-qtbase-lib",
+     "gcc-binary",
+     "fluent-bit-binary",
+     "wordpress-cli-binary",
+     "curl-binary",
+     "lighttpd-binary",
+     "proftpd-binary",
+     "zstd-binary",
+     "xz-binary",
+     "gzip-binary",
+     "sqlcipher-binary",
+     "jq-binary",
+     "chrome-binary",
+     "firefox-binary",
+     "ffmpeg-binary",
+     "ffmpeg-library",
+     "ffmpeg-library",
+     "elixir-binary",
+     "elixir-library",
+     "istio-binary",
+     "istio-binary",
+     "grafana-binary",
+     "grafana-binary",
+     "envoy-binary",
+     "mongodb-binary",
+     "ingress-nginx-binary",
+     "filebeat-binary",
+     "metricbeat-binary",
+     "heartbeat-binary",
+     "packetbeat-binary",
+     "auditbeat-binary",
+     "elastic-agent-binary",
+     "krb5-library",
+     "heimdal-krb5-library",
+     "java-binary",
+     "java-jdb-binary"
+    ],
+    "cpp": {
+     "vcpkg-allow-git-clone": false
+    },
+    "dotnet": {
+     "dep-packages-must-claim-dll": true,
+     "dep-packages-must-have-dll": false,
+     "exclude-project-references": true,
+     "propagate-dll-claims-to-parents": true,
+     "relax-dll-claims-when-bundling-detected": true
+    },
+    "golang": {
+     "capture-symbols": "none",
+     "local-mod-cache-dir": "/go/pkg/mod",
+     "local-vendor-dir": "",
+     "main-module-version": {
+      "from-build-settings": true,
+      "from-contents": false,
+      "from-ld-flags": true
+     },
+     "proxies": [
+      "https://proxy.golang.org",
+      "direct"
+     ],
+     "search-local-mod-cache-licenses": false,
+     "search-local-vendor-licenses": false,
+     "search-remote-licenses": false,
+     "use-packages-lib": true
+    },
+    "java-archive": {
+     "include-indexed-archives": true,
+     "include-unindexed-archives": false,
+     "maven-base-url": "https://repo1.maven.org/maven2",
+     "maven-localrepository-dir": "/.m2/repository",
+     "max-depth": 0,
+     "max-disk-bytes": 0,
+     "max-memory-bytes": 0,
+     "max-parent-recursive-depth": 0,
+     "resolve-transitive-dependencies": false,
+     "use-maven-localrepository": false,
+     "use-network": false
+    },
+    "javascript": {
+     "include-dev-dependencies": false,
+     "npm-base-url": "https://registry.npmjs.org",
+     "search-remote-licenses": false
+    },
+    "linux-kernel": {
+     "catalog-modules": true
+    },
+    "nix": {
+     "capture-owned-files": false
+    },
+    "python": {
+     "guess-unpinned-requirements": false,
+     "pypi-base-url": "https://pypi.org/pypi",
+     "search-remote-licenses": false
+    }
+   },
+   "relationships": {
+    "exclude-binary-packages-with-file-ownership-overlap": true,
+    "package-file-ownership": true,
+    "package-file-ownership-overlap": true
+   },
+   "search": {
+    "scope": "squashed"
+   }
+  }
+ },
+ "schema": {
+  "version": "16.1.13",
+  "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json"
+ }
+}

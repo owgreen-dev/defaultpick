@@ -1,5 +1,6 @@
 """Shared fixtures: a fake `harbor` executable that replays golden trials."""
 
+import json
 import stat
 import sys
 from pathlib import Path
@@ -45,3 +46,24 @@ def fake_harbor(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("FAKE_HARBOR_LOG", str(tmp_path / "harbor-calls.jsonl"))
     monkeypatch.setenv("FAKE_HARBOR_GOLDEN", str(GOLDEN_M1))
     return exe
+
+
+RECORDED_SYFT = Path(__file__).parent / "data" / "syft" / "recorded"
+
+
+@pytest.fixture(autouse=True)
+def _recorded_syft(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests never run Syft: they get real Syft output recorded for the same manifests and
+    lockfiles (scripts/record_syft.py). A missing recording fails the test."""
+    from stackpicks.detect.install import inputs_digest
+
+    def recorded(project: Path) -> dict[str, object]:
+        f = RECORDED_SYFT / f"{inputs_digest(project)}.json"
+        if not f.is_file():
+            raise AssertionError(
+                f"no recorded Syft output for {project}; "
+                f"run: uv run python scripts/record_syft.py {project}"
+            )
+        return json.loads(f.read_text())
+
+    monkeypatch.setattr("stackpicks.detect.install.run_syft", recorded)

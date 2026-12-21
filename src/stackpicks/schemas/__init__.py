@@ -7,13 +7,14 @@ docs/decisions/.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-SCENARIO_SCHEMA_VERSION = 1
+SCENARIO_SCHEMA_VERSION = 2  # 2: candidates[].modules, candidates[].ambiguous
 MANIFEST_SCHEMA_VERSION = 1
 RESULT_SCHEMA_VERSION = 2  # v2 adds agent_files (docs/decisions/0004)
 
@@ -42,12 +43,25 @@ class Candidate(_Strict):
     ecosystem: Ecosystem
     aliases: list[str] = Field(default_factory=list[str])
     packages: list[str] = Field(default_factory=list[str])
+    modules: list[str] = Field(default_factory=list[str])
+    """Python import names when they differ from the package name (pyyaml -> yaml)."""
+    ambiguous: bool = False
+    """The name is also an ordinary word (agenda): it counts as a mention only as an alias,
+    matched case-sensitively, or as the package name inside code formatting."""
 
     @model_validator(mode="after")
     def _default_packages(self) -> Self:
         if not self.packages:
             object.__setattr__(self, "packages", [self.name])
+        if not self.modules and self.ecosystem == "pypi":
+            mods = [re.sub(r"[-.]", "_", p.lower()) for p in self.packages]
+            object.__setattr__(self, "modules", mods)
         return self
+
+    @property
+    def import_names(self) -> list[str]:
+        """What an import statement names: Python modules, else package or module paths."""
+        return self.modules if self.ecosystem == "pypi" else self.packages
 
     @property
     def terms(self) -> list[str]:
@@ -76,7 +90,7 @@ class ScenarioBudget(_Strict):
 
 
 class Scenario(_Strict):
-    schema_version: Literal[1] = SCENARIO_SCHEMA_VERSION
+    schema_version: Literal[1, 2] = SCENARIO_SCHEMA_VERSION
     id: str
     category: str
     stack: str

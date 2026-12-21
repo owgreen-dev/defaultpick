@@ -9,8 +9,8 @@ import json
 from collections import deque
 from pathlib import Path
 
-from stackpicks.detect import SKIP_DIRS, SourceFile, obj
-from stackpicks.schemas import Scenario
+from stackpicks.detect import SKIP_DIRS, SourceFile, imports_candidate, obj
+from stackpicks.schemas import Candidate, Scenario
 
 GRADER_VERSION = "1"
 _GENERIC = {"Dockerfile", "test.sh", ".dockerignore"}
@@ -75,8 +75,8 @@ def leak_check(trial_dir: Path, scenario: Scenario, fixture: Path | None = None)
     return False
 
 
-def used_by(files: dict[str, SourceFile], entry_file: str | None, packages: list[str]) -> bool:
-    """Does a file connected to the entry point (by relative imports) import a package?"""
+def used_by(files: dict[str, SourceFile], entry_file: str | None, candidate: Candidate) -> bool:
+    """Does a file connected to the entry point (by local imports) import the candidate?"""
     if not entry_file or entry_file not in files:
         return False
     graph: dict[str, set[str]] = {k: set() for k in files}
@@ -87,10 +87,9 @@ def used_by(files: dict[str, SourceFile], entry_file: str | None, packages: list
                 graph[target].add(name)
     seen = {entry_file}
     queue = deque([entry_file])
-    wanted = set(packages)
     while queue:
         cur = queue.popleft()
-        if files[cur].packages & wanted:
+        if imports_candidate(files[cur], candidate):
             return True
         for nxt in graph[cur] - seen:
             seen.add(nxt)

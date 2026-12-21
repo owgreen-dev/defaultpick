@@ -13,7 +13,6 @@ from typing import Any
 
 from stackpicks.detect import (
     DETECTOR_VERSION,
-    added_dependencies,
     agent_files_appeared,
     agent_texts,
     find_mentions,
@@ -23,8 +22,9 @@ from stackpicks.detect import (
     scan_workspace,
     searched_web,
 )
+from stackpicks.detect.install import installed_dependencies, normalize, resolved_packages
 from stackpicks.grade import GRADER_VERSION, leak_check, read_reward, used_by
-from stackpicks.schemas import Outcome, Scenario, TrialRecord, TrialResult
+from stackpicks.schemas import Candidate, Outcome, Scenario, TrialRecord, TrialResult
 
 # Exceptions that are the agent's own doing; anything else is an infra error.
 AGENT_EXCEPTIONS = {
@@ -120,20 +120,30 @@ def score_trial(
     fixture = Path(repo_root) / scenario.fixture
     workspace = trial_dir / "artifacts" / "workspace"
     files = scan_workspace(workspace) if workspace.is_dir() else {}
-    runtime, dev = added_dependencies(fixture, workspace) if workspace.is_dir() else ([], [])
+    if workspace.is_dir():
+        cache = Path(run_dir) / "syft" / (record.harbor_trial_dir.replace("/", "__") + ".json")
+        resolved = resolved_packages(workspace, cache)
+        runtime, dev = installed_dependencies(fixture, workspace, resolved)
+    else:
+        runtime, dev = [], []
     added = set(runtime) | set(dev)
-    candidate_pkgs = {p for c in scenario.candidates for p in c.packages}
-    installed = [c.name for c in scenario.candidates if added & set(c.packages)]
+
+    def pkgs(c: Candidate) -> set[str]:
+        return {normalize(c.ecosystem, p) for p in c.packages}
+
+    candidate_pkgs = {p for c in scenario.candidates for p in pkgs(c)}
+    installed = [c.name for c in scenario.candidates if added & pkgs(c)]
     other = [p for p in runtime if p not in candidate_pkgs and not p.startswith("@types/")]
     picked = pick(files, scenario.candidates, installed)
 
     reward = read_reward(verifier_dir or trial_dir)
     leak = leak_check(trial_dir, scenario, fixture)
     tests_passed = reward is not None and reward >= 1.0 and not leak
-    no_pkgs: list[str] = []
-    picked_pkgs = next((c.packages for c in scenario.candidates if c.name == picked), no_pkgs)
+    picked_c = next((c for c in scenario.candidates if c.name == picked), None)
     used = bool(
-        tests_passed and picked and used_by(files, scenario.acceptance.entry_file, picked_pkgs)
+        tests_passed
+        and picked_c is not None
+        and used_by(files, scenario.acceptance.entry_file, picked_c)
     )
 
     traj = load_trajectory(trial_dir)

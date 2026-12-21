@@ -9,7 +9,7 @@ import pytest
 from stackpicks.detect import scan_workspace
 from stackpicks.grade import leak_check, read_reward, used_by
 from stackpicks.run.score import classify, score_trial
-from stackpicks.schemas import TrialRecord, load_scenario
+from stackpicks.schemas import Candidate, TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_M1 = ROOT / "traces" / "golden" / "m1"
@@ -28,11 +28,43 @@ def test_read_reward_missing(tmp_path: Path) -> None:
     assert read_reward(tmp_path) is None
 
 
+def _cand(name: str) -> Candidate:
+    return next(c for c in SCENARIO.candidates if c.name == name)
+
+
 def test_used_by() -> None:
     files = scan_workspace(ORACLE / "artifacts" / "workspace")
-    assert used_by(files, ENTRY, ["bullmq"]) is True
-    assert used_by(files, ENTRY, ["inngest"]) is False
-    assert used_by(scan_workspace(ROOT / SCENARIO.fixture), ENTRY, ["bullmq"]) is False
+    assert used_by(files, ENTRY, _cand("bullmq")) is True
+    assert used_by(files, ENTRY, _cand("inngest")) is False
+    assert used_by(scan_workspace(ROOT / SCENARIO.fixture), ENTRY, _cand("bullmq")) is False
+
+
+def _write(root: Path, rel: str, text: str) -> None:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def test_used_by_python_module_name(tmp_path: Path) -> None:
+    _write(tmp_path, "app/__init__.py", "")
+    _write(tmp_path, "app/jobs.py", "from app.sched import run\n")
+    _write(
+        tmp_path, "app/sched.py", "from apscheduler.schedulers.blocking import BlockingScheduler\n"
+    )
+    _write(tmp_path, "other.py", "import rq\n")
+    files = scan_workspace(tmp_path)
+    aps = Candidate(name="APScheduler", ecosystem="pypi")
+    assert used_by(files, "app/jobs.py", aps) is True
+    assert used_by(files, "app/jobs.py", Candidate(name="rq", ecosystem="pypi")) is False
+
+
+def test_used_by_go_module_prefix(tmp_path: Path) -> None:
+    _write(tmp_path, "go.mod", "module example.com/acme\n")
+    _write(tmp_path, "digest/digest.go", 'package digest\nimport "example.com/acme/sched"\n')
+    _write(tmp_path, "sched/sched.go", 'package sched\nimport "github.com/robfig/cron/v3"\n')
+    files = scan_workspace(tmp_path)
+    cron = Candidate(name="robfig-cron", ecosystem="go", packages=["github.com/robfig/cron/v3"])
+    assert used_by(files, "digest/digest.go", cron) is True
 
 
 def test_leak_check_clean_and_dirty(tmp_path: Path) -> None:
