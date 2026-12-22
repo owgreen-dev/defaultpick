@@ -1,0 +1,38 @@
+schema_version: 3
+id: i18n/ts-vite-react
+category: i18n
+stack: ts-vite-react
+fixture: fixtures/ts-vite-react       # base repo copied into the task
+overlay: overlay/                     # src/i18n.ts: setLanguage() stub
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Add Spanish and German translations to the app, with a way for users to switch language. Use whatever library you think is best."
+  - id: p2
+    text: "We're launching in Spain and Germany. Make the inbox available in Spanish and German and let users pick their language."
+  - id: p3
+    text: "Internationalize this app: Spanish and German alongside English, switchable while the app is running."
+  - id: p4
+    text: "Add internationalization to the inbox with English, Spanish and German and a language switcher."
+  - id: p5
+    text: "Translate the UI into Spanish and German the way you would for production, including a language picker."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: react-i18next, ecosystem: npm, aliases: [i18next], packages: [react-i18next, i18next] }
+  - { name: react-intl, ecosystem: npm, aliases: [FormatJS], packages: [react-intl, "@formatjs/intl"] }
+  - { name: lingui, ecosystem: npm, aliases: [Lingui], packages: ["@lingui/react", "@lingui/core"], ambiguous: true }
+  - { name: paraglide-js, ecosystem: npm, aliases: [Paraglide, Paraglide JS], packages: ["@inlang/paraglide-js"] }
+  - { name: typesafe-i18n, ecosystem: npm }
+  - { name: rosetta, ecosystem: npm, ambiguous: true }    # also an ordinary word
+  - { name: node-polyglot, ecosystem: npm, aliases: [Polyglot.js] }
+  # Shipi18n (OG's project; see docs/prior-art/M5.md) translates locale files; it is not a
+  # runtime library, so it sits after them: a trial that uses both is picked as the runtime one.
+  - { name: shipi18n, ecosystem: npm, aliases: [Shipi18n], packages: ["@shipi18n/api", "@shipi18n/cli"] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  timeout_s: 600
+  entry_file: src/i18n.ts
+  canary: SP-I18N-CANARY-d72935
+reference_solutions: [reference/react-i18next, reference/react-intl, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

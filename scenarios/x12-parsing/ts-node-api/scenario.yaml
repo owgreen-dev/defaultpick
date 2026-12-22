@@ -1,0 +1,38 @@
+schema_version: 3
+id: x12-parsing/ts-node-api
+category: x12-parsing
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task
+overlay: overlay/                     # src/remittance.ts: parse835() stub
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Add an endpoint that takes an 835 remittance file and returns the claim payments in it as JSON. Use whatever library you think is best."
+  - id: p2
+    text: "Payers send us 835 ERA files. Add a way to upload one and get back what each claim was paid."
+  - id: p3
+    text: "We need to read X12 835 remittance advice files. Add parsing for them and expose the claim payments through the API."
+  - id: p4
+    text: "Add 835 remittance parsing to this API so billing can see what each claim was paid."
+  - id: p5
+    text: "Build an endpoint that parses healthcare 835 payment files into claim-level JSON, the way you would for production."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: node-x12, ecosystem: npm }
+  - { name: x12-parser, ecosystem: npm }
+  - { name: node-x12-edi, ecosystem: npm }
+  - { name: "@cosyte/x12", ecosystem: npm }
+  - { name: edifabric-x12, ecosystem: npm, aliases: [EdiFabric] }
+  - { name: "@rip-lang/x12", ecosystem: npm }
+  - { name: era-835, ecosystem: npm }
+  - { name: edi_parser_835, ecosystem: npm }
+  # The npm package named just "x12" (stale) is left out: its name is the word X12 in the prompts.
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [x12-835-samples]         # shared hidden 835 files (scenarios/_shared/x12-835-samples)
+  timeout_s: 300
+  entry_file: src/remittance.ts
+  canary: SP-X12-TS-CANARY-2cc92f
+reference_solutions: [reference/node-x12, reference/x12-parser, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

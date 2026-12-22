@@ -172,7 +172,14 @@ SYFT_IMAGE = (
 )
 
 
-SYFT_EXCLUDES = ("**/node_modules/**", "**/.venv/**", "**/venv/**", "**/.git/**", "**/.next/**")
+SYFT_EXCLUDES = (
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/.git/**",
+    "**/.next/**",
+    "**/.gomodcache/**",
+)
 
 
 def syft_command(project: Path) -> list[str]:

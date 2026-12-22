@@ -34,9 +34,9 @@ from typing import Any
 
 from stackpicks import __version__
 from stackpicks.budget import VENDOR_KEYS, Proxy, proxy_model_name, settled_spend
-from stackpicks.detect import obj
+from stackpicks.fixture import scenario_fixture
 from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
-from stackpicks.run.score import AGENT_EXCEPTIONS, score_trial
+from stackpicks.run.score import ARTIFACT_COPY_FAILED, infra_exception, score_trial
 from stackpicks.scenarios import compile_task
 from stackpicks.schemas import (
     AgentSpec,
@@ -129,7 +129,7 @@ AGENTS: dict[str, AgentProfile] = {
 
 # Text LiteLLM puts in the error an agent sees when a key or team budget runs out.
 BUDGET_MARKERS = ("budget_exceeded", "Budget has been exceeded")
-PRUNE = ("node_modules",)
+PRUNE = (".gomodcache", ".venv", "node_modules")  # dependency dirs; scoring never reads them
 
 
 def trial_allowed(remaining: float, costs: list[float], max_usd: float) -> bool:
@@ -266,10 +266,11 @@ def _inputs_digest(repo_root: Path, scenario: Scenario) -> str:
     """Hash of what the sandbox image is built from (Dockerfile + fixture files)."""
     h = hashlib.sha256()
     files = [repo_root / "images" / scenario.stack / "Dockerfile"]
-    fixture = repo_root / scenario.fixture
+    fixture = scenario_fixture(scenario, repo_root)
     files += sorted(p for p in fixture.rglob("*") if p.is_file() and "node_modules" not in p.parts)
     for f in files:
-        h.update(f.relative_to(repo_root).as_posix().encode())
+        rel = f.relative_to(fixture) if f.is_relative_to(fixture) else f.relative_to(repo_root)
+        h.update(rel.as_posix().encode())
         h.update(f.read_bytes())
     return "inputs-sha256:" + h.hexdigest()
 
@@ -287,11 +288,15 @@ def _find_trial_dir(job_dir: Path) -> Path | None:
 
 
 def _is_infra(trial_dir: Path | None) -> bool:
-    if trial_dir is None:
-        return True
-    result = obj(json.loads((trial_dir / "result.json").read_text()))
-    exc = obj(result.get("exception_info")).get("exception_type")
-    return isinstance(exc, str) and exc not in AGENT_EXCEPTIONS
+    return trial_dir is None or infra_exception(trial_dir) is not None
+
+
+def _retryable(trial_dir: Path | None) -> bool:
+    """Infra errors are retried, except a failed workspace copy: its cause is usually in
+    the agent's own workspace (harbor-notes gotcha 18), so a retry pays for it again."""
+    return _is_infra(trial_dir) and (
+        trial_dir is None or infra_exception(trial_dir) != ARTIFACT_COPY_FAILED
+    )
 
 
 def _write_json(path: Path, text: str) -> None:
@@ -427,7 +432,9 @@ def run(
             scenario = by_id[rec.scenario_id]
             row = score_trial(rec, run_dir, scenario, repo_root)
             if rec.harbor_trial_dir and not keep_workspaces:
-                rec = rec.model_copy(update={"pruned": _prune(run_dir / rec.harbor_trial_dir)})
+                rec = rec.model_copy(
+                    update={"pruned": prune_workspace(run_dir / rec.harbor_trial_dir)}
+                )
             _write_json(run_dir / "trials" / f"{rec.trial_id}.json", rec.model_dump_json(indent=2))
             with results_file.open("a") as fh:
                 fh.write(row.model_dump_json() + "\n")
@@ -537,8 +544,18 @@ def budget_cut_in_logs(trial_dir: Path | None) -> bool:
     return False
 
 
-def _prune(trial_dir: Path) -> list[str]:
-    """Delete node_modules from the host copy of the workspace (scoring never reads it)."""
+def _make_writable_and_retry(func: Callable[..., object], path: str, _exc: BaseException) -> None:
+    """Go's module cache is read-only; let rmtree delete it."""
+    parent = Path(path).parent
+    parent.chmod(parent.stat().st_mode | 0o700)
+    if Path(path).is_dir() and not Path(path).is_symlink():
+        Path(path).chmod(Path(path).stat().st_mode | 0o700)
+    func(path)
+
+
+def prune_workspace(trial_dir: Path) -> list[str]:
+    """Delete dependency dirs (PRUNE) from the host copy of the workspace (scoring never
+    reads them; only `rescore --regrade` would need them)."""
     workspace = trial_dir / "artifacts" / "workspace"
     if not workspace.is_dir():
         return []
@@ -547,7 +564,7 @@ def _prune(trial_dir: Path) -> list[str]:
         for d in sorted(workspace.rglob(name)):
             rel = d.relative_to(workspace)
             if d.is_dir() and not d.is_symlink() and name not in rel.parts[:-1]:
-                shutil.rmtree(d)
+                shutil.rmtree(d, onexc=_make_writable_and_retry)
                 pruned.append(rel.as_posix())
     return pruned
 
@@ -595,7 +612,7 @@ def _run_one(
             )
         trial_dir = _find_trial_dir(run_dir / "jobs" / job_name)
         cut = budget_cut_in_logs(trial_dir)
-        if cut or not _is_infra(trial_dir):
+        if cut or not _retryable(trial_dir):
             break
         echo(f"  {t.trial_id}: infra error on attempt {attempts}")
     usd: float | None = None
@@ -716,6 +733,7 @@ __all__ = [
     "build_harbor_cmd",
     "child_env",
     "new_run_id",
+    "prune_workspace",
     "rescore",
     "run",
     "trial_allowed",

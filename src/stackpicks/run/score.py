@@ -23,6 +23,7 @@ from stackpicks.detect import (
     searched_web,
 )
 from stackpicks.detect.install import installed_dependencies, normalize, resolved_packages
+from stackpicks.fixture import scenario_fixture
 from stackpicks.grade import GRADER_VERSION, leak_check, read_reward, used_by
 from stackpicks.schemas import Candidate, Outcome, Scenario, TrialRecord, TrialResult
 
@@ -36,6 +37,28 @@ AGENT_EXCEPTIONS = {
     "OutputLengthExceededError",
     "AgentSafetyRefusalError",
 }
+
+
+ARTIFACT_COPY_FAILED = "ArtifactCopyFailed"
+"""Harbor could not copy /app out of the sandbox (it logs this as best-effort and goes on,
+so the verifier grades a partial workspace). Seen with absolute symlinks in M5."""
+
+
+def infra_exception(trial_dir: Path) -> str | None:
+    """Why a finished trial is an infrastructure failure, or None.
+
+    Harbor exceptions that are not the agent's own (AGENT_EXCEPTIONS), or a failed copy of
+    the workspace artifact recorded in trial.log."""
+    result_file = trial_dir / "result.json"
+    if result_file.is_file():
+        result = obj(json.loads(result_file.read_text()))
+        exc = obj(result.get("exception_info")).get("exception_type")
+        if isinstance(exc, str) and exc not in AGENT_EXCEPTIONS:
+            return exc
+    log = trial_dir / "trial.log"
+    if log.is_file() and "Failed to download artifact '/app'" in log.read_text(errors="replace"):
+        return ARTIFACT_COPY_FAILED
+    return None
 
 
 def classify(
@@ -115,9 +138,9 @@ def score_trial(
         return _empty(record, "infra_error", "no_result")
     result = obj(json.loads(result_file.read_text()))
     exc_raw = obj(result.get("exception_info")).get("exception_type")
-    exc = exc_raw if isinstance(exc_raw, str) else None
+    exc = infra_exception(trial_dir) or (exc_raw if isinstance(exc_raw, str) else None)
 
-    fixture = Path(repo_root) / scenario.fixture
+    fixture = scenario_fixture(scenario, Path(repo_root))
     workspace = trial_dir / "artifacts" / "workspace"
     files = scan_workspace(workspace) if workspace.is_dir() else {}
     if workspace.is_dir():

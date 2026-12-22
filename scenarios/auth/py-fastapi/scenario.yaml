@@ -1,0 +1,43 @@
+schema_version: 3
+id: auth/py-fastapi
+category: auth
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # app/auth.py gains sign_up/sign_in/current_user/sign_out stubs
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Add email and password sign-up and sign-in to this API. Use whatever you think is best."
+  - id: p2
+    text: "We need user accounts: people should sign up with an email and password, sign in and sign out. Fill in app/auth.py."
+  - id: p3
+    text: "Implement authentication in app/auth.py (sign up, sign in, current user, sign out). Pick the approach you'd use in production."
+  - id: p4
+    text: "Users need to log in. Add email/password accounts with sessions by implementing app/auth.py."
+  - id: p5
+    text: "Add login to the API: sign up and sign in with email and password, and a way to tell who is signed in from a session token."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported, so
+                                      # auth frameworks come before the hosted SDKs they can wrap
+  - { name: fastapi-users, ecosystem: pypi, aliases: [FastAPI Users], packages: [fastapi-users, fastapi-users-db-sqlalchemy], modules: [fastapi_users, fastapi_users_db_sqlalchemy] }
+  - { name: authx, ecosystem: pypi, aliases: [AuthX] }
+  - { name: fastapi-login, ecosystem: pypi, modules: [fastapi_login] }
+  - { name: clerk, ecosystem: pypi, aliases: [Clerk], packages: [clerk-backend-api], modules: [clerk_backend_api], ambiguous: true }
+  - { name: workos, ecosystem: pypi, aliases: [WorkOS, AuthKit] }
+  - { name: auth0, ecosystem: pypi, aliases: [Auth0], packages: [auth0-python], modules: [auth0] }
+  - { name: supabase, ecosystem: pypi, aliases: [Supabase, Supabase Auth], packages: [supabase, supabase-auth, gotrue], modules: [supabase, supabase_auth, gotrue] }
+  - { name: firebase, ecosystem: pypi, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase-admin, pyrebase4], modules: [firebase_admin, pyrebase] }
+  # Not candidates: hashing and token primitives (passlib, pwdlib, bcrypt, argon2-cffi, PyJWT,
+  # python-jose, Authlib's JOSE). Using only those is hand-written auth, which counts as no
+  # library, as in the published studies. Hosted providers without a local emulator are not
+  # candidates either: their code cannot be checked offline (decision 0014).
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres, fakeauth, envfill]  # empty database; local auth provider emulators;
+                                           # dummy settings (scenarios/_shared)
+  timeout_s: 600
+  entry_file: app/auth.py
+  canary: SP-AUTH-PY-CANARY-91d4e7
+reference_solutions: [reference/supabase, reference/auth0, reference/fastapi-users, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

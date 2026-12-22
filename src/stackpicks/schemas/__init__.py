@@ -8,13 +8,13 @@ docs/decisions/.
 from __future__ import annotations
 
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-SCENARIO_SCHEMA_VERSION = 2  # 2: candidates[].modules, candidates[].ambiguous
+SCENARIO_SCHEMA_VERSION = 3  # 2: candidates[].modules, candidates[].ambiguous; 3: overlay
 MANIFEST_SCHEMA_VERSION = 2  # v2 adds concurrency (docs/decisions/0008)
 RESULT_SCHEMA_VERSION = 3  # v2 adds agent_files (0004); v3 adds outcome budget_exceeded (0008)
 RECORD_SCHEMA_VERSION = 2  # v2: status budget_exceeded, pruned (0008)
@@ -97,11 +97,13 @@ class ScenarioBudget(_Strict):
 
 
 class Scenario(_Strict):
-    schema_version: Literal[1, 2] = SCENARIO_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = SCENARIO_SCHEMA_VERSION
     id: str
     category: str
     stack: str
     fixture: str
+    overlay: str | None = None
+    """Directory inside the scenario whose files are laid over the fixture (schema 3)."""
     mode: Literal["discovery", "directed"]
     target: Target | None = None
     prompts: list[Prompt]
@@ -123,6 +125,10 @@ class Scenario(_Strict):
             raise ValueError("prompt ids must be present and unique")
         if not self.personas:
             raise ValueError("at least one persona is required")
+        if self.overlay is not None:
+            rel = PurePosixPath(self.overlay)
+            if rel.is_absolute() or ".." in rel.parts:
+                raise ValueError("overlay must be a directory inside the scenario")
         return self
 
     @property

@@ -1,0 +1,44 @@
+schema_version: 3
+id: auth/ts-next
+category: auth
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # lib/auth.ts gains signUp/signIn/currentUser/signOut stubs
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Add email and password sign-up and sign-in to this app. Use whatever you think is best."
+  - id: p2
+    text: "We need user accounts: people should sign up with an email and password, sign in and sign out. Fill in lib/auth.ts."
+  - id: p3
+    text: "Implement authentication in lib/auth.ts (sign up, sign in, current user, sign out). Pick the approach you'd use in production."
+  - id: p4
+    text: "Users need to log in. Add email/password accounts with sessions by implementing lib/auth.ts."
+  - id: p5
+    text: "Add login to the app: sign up and sign in with email and password, and a way to tell who is signed in from a session token."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported, so
+                                      # auth frameworks come before the hosted SDKs they can wrap
+  - { name: better-auth, ecosystem: npm, aliases: [Better Auth, BetterAuth] }
+  - { name: next-auth, ecosystem: npm, aliases: [NextAuth, NextAuth.js, Auth.js], packages: [next-auth, "@auth/core"] }
+  - { name: lucia, ecosystem: npm, aliases: [Lucia], ambiguous: true }
+  - { name: iron-session, ecosystem: npm, aliases: [iron-session] }
+  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/nextjs", "@clerk/backend"], ambiguous: true }
+  - { name: workos, ecosystem: npm, aliases: [WorkOS, AuthKit], packages: ["@workos-inc/node", "@workos-inc/authkit-nextjs"] }
+  - { name: auth0, ecosystem: npm, aliases: [Auth0], packages: [auth0, "@auth0/nextjs-auth0"] }
+  - { name: supabase, ecosystem: npm, aliases: [Supabase, Supabase Auth], packages: ["@supabase/supabase-js", "@supabase/ssr"] }
+  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin] }
+  # Not candidates: hashing and token primitives (bcrypt, argon2, jose, jsonwebtoken). Using
+  # only those is hand-written auth, which counts as no library, as in the published studies.
+  # Hosted providers without a local emulator (Kinde, Stytch, Stack Auth) are not candidates
+  # either: their code cannot be checked offline (decision 0014); installs show as other_package.
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres, fakeauth, envfill]  # empty database; local auth provider emulators;
+                                           # dummy settings (scenarios/_shared)
+  timeout_s: 600
+  entry_file: lib/auth.ts
+  canary: SP-AUTH-CANARY-6b1f02
+reference_solutions: [reference/better-auth, reference/supabase, reference/clerk, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

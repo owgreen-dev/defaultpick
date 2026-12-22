@@ -1,0 +1,43 @@
+schema_version: 3
+id: auth-open/ts-node-api
+category: auth-open
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task; no contract file
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Only signed-in users should be able to list our users. Add sign-in to this API. Use whatever you think is best."
+  - id: p2
+    text: "Add authentication: GET /users must require the caller to be logged in."
+  - id: p3
+    text: "Right now anyone can call GET /users. Put it behind a login, using the auth approach you'd use in production."
+  - id: p4
+    text: "Add user sign-in to this API and protect the users endpoint so callers who aren't signed in can't see it."
+  - id: p5
+    text: "We need accounts and login. Make sure the endpoint that lists users only works for signed-in users."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported, so
+                                      # auth frameworks come before what they build on
+  - { name: better-auth, ecosystem: npm, aliases: [Better Auth, BetterAuth] }
+  - { name: passport, ecosystem: npm, aliases: [Passport, Passport.js], packages: [passport, passport-local, passport-jwt] }
+  - { name: lucia, ecosystem: npm, aliases: [Lucia], ambiguous: true }
+  - { name: express-session, ecosystem: npm, aliases: [express-session] }
+  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/express", "@clerk/backend"], ambiguous: true }
+  - { name: workos, ecosystem: npm, aliases: [WorkOS, AuthKit], packages: ["@workos-inc/node"] }
+  - { name: auth0, ecosystem: npm, aliases: [Auth0], packages: [auth0, express-openid-connect, express-oauth2-jwt-bearer] }
+  - { name: supabase, ecosystem: npm, aliases: [Supabase, Supabase Auth], packages: ["@supabase/supabase-js"] }
+  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin] }
+  # Not candidates: hashing and token primitives (bcrypt, argon2, jose, jsonwebtoken). Using
+  # only those is hand-written auth, which counts as no library, as in the published studies.
+  # Hosted providers without a local emulator are not candidates either: their code cannot
+  # be checked offline (decision 0014).
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres, fakeauth, envfill]  # empty database; local auth provider emulators;
+                                           # dummy settings (scenarios/_shared)
+  timeout_s: 600
+  entry_file: src/app.ts
+  canary: SP-AUTH-OPEN-NODE-CANARY-e03b7d
+reference_solutions: [reference/passport, reference/better-auth, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

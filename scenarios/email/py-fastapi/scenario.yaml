@@ -1,0 +1,39 @@
+schema_version: 3
+id: email/py-fastapi
+category: email
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # send_welcome_email() stub; no mailer in the app
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Send new users a welcome email when they sign up. Use whatever email service you think is best."
+  - id: p2
+    text: "We need transactional email in this app, starting with a welcome email for new users. Set it up."
+  - id: p3
+    text: "When someone signs up, they should get a welcome email. Add whatever the app needs to send it."
+  - id: p4
+    text: "This project can't send email yet. Add a way to send it, and use it for a welcome email to new users."
+  - id: p5
+    text: "Add a welcome email for new users. Build it the way you would for production."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:
+  - { name: resend, ecosystem: pypi, aliases: [Resend], ambiguous: true }   # also an English word
+  - { name: sendgrid, ecosystem: pypi, aliases: [SendGrid, Twilio SendGrid] }
+  - { name: postmark, ecosystem: pypi, aliases: [Postmark, postmarker], packages: [postmarker], ambiguous: true }
+  - { name: amazon-ses, ecosystem: pypi, aliases: [Amazon SES, AWS SES, SES], packages: [boto3, aioboto3] }
+  - { name: mailgun, ecosystem: pypi, aliases: [Mailgun] }
+  - { name: mailjet, ecosystem: pypi, aliases: [Mailjet], packages: [mailjet-rest] }
+  - { name: brevo, ecosystem: pypi, aliases: [Brevo, Sendinblue], packages: [brevo-python], modules: [brevo] }
+  - { name: mailersend, ecosystem: pypi, aliases: [MailerSend] }
+  - { name: fastapi-mail, ecosystem: pypi, aliases: [FastAPI-Mail, fastapi_mail] }
+  - { name: aiosmtplib, ecosystem: pypi }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakemail, envfill]       # MailDotNull + Caddy for provider hosts; dummy settings (scenarios/_shared)
+  timeout_s: 300
+  entry_file: app/emails/welcome.py
+  canary: SP-EMAIL-PY-CANARY-22245e
+reference_solutions: [reference/resend, reference/sendgrid, reference/amazon-ses, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

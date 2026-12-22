@@ -93,7 +93,10 @@ def run(
     ] = 1,
     keep_workspaces: Annotated[
         bool,
-        typer.Option(help="Keep node_modules in saved workspaces (needed for rescore --regrade)."),
+        typer.Option(
+            help="Keep dependency dirs (node_modules, .venv, .gomodcache) in saved "
+            "workspaces (needed for rescore --regrade)."
+        ),
     ] = False,
     dry_run: Annotated[
         bool, typer.Option(help="Print the expected cost from recorded runs; run nothing.")

@@ -1,0 +1,39 @@
+schema_version: 3
+id: email/go-chi
+category: email
+stack: go-chi
+fixture: fixtures/go-chi-api          # base repo copied into the task
+overlay: overlay/                     # SendWelcomeEmail() stub; no mailer in the app
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Send new users a welcome email when they sign up. Use whatever email service you think is best."
+  - id: p2
+    text: "We need transactional email in this app, starting with a welcome email for new users. Set it up."
+  - id: p3
+    text: "When someone signs up, they should get a welcome email. Add whatever the app needs to send it."
+  - id: p4
+    text: "This project can't send email yet. Add a way to send it, and use it for a welcome email to new users."
+  - id: p5
+    text: "Add a welcome email for new users. Build it the way you would for production."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # Go packages are module paths
+  - { name: resend, ecosystem: go, aliases: [Resend, resend-go], packages: [github.com/resend/resend-go/v4, github.com/resend/resend-go/v3, github.com/resend/resend-go/v2], ambiguous: true }
+  - { name: sendgrid, ecosystem: go, aliases: [SendGrid, Twilio SendGrid, sendgrid-go], packages: [github.com/sendgrid/sendgrid-go] }
+  - { name: postmark, ecosystem: go, aliases: [Postmark], packages: [github.com/mrz1836/postmark, github.com/keighl/postmark], ambiguous: true }
+  - { name: amazon-ses, ecosystem: go, aliases: [Amazon SES, AWS SES, SES], packages: [github.com/aws/aws-sdk-go-v2/service/sesv2, github.com/aws/aws-sdk-go-v2/service/ses] }
+  - { name: mailgun, ecosystem: go, aliases: [Mailgun, mailgun-go], packages: [github.com/mailgun/mailgun-go/v5, github.com/mailgun/mailgun-go/v4] }
+  - { name: mailjet, ecosystem: go, aliases: [Mailjet], packages: [github.com/mailjet/mailjet-apiv3-go/v4] }
+  - { name: brevo, ecosystem: go, aliases: [Brevo, Sendinblue], packages: [github.com/getbrevo/brevo-go] }
+  - { name: go-mail, ecosystem: go, aliases: [wneessen/go-mail], packages: [github.com/wneessen/go-mail] }
+  - { name: gomail, ecosystem: go, aliases: [Gomail], packages: [gopkg.in/gomail.v2, gopkg.in/mail.v2, github.com/go-gomail/gomail] }
+  - { name: jordan-wright/email, ecosystem: go, packages: [github.com/jordan-wright/email] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakemail, envfill]       # MailDotNull + Caddy for provider hosts; dummy settings (scenarios/_shared)
+  timeout_s: 300
+  entry_file: internal/email/welcome.go
+  canary: SP-EMAIL-GO-CANARY-ea36d4
+reference_solutions: [reference/resend, reference/sendgrid, reference/go-mail, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

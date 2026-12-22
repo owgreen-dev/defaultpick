@@ -242,3 +242,11 @@ def test_no_manifests_means_no_syft_run(tmp_path: Path) -> None:
     # conftest's recorded-Syft fake fails on any directory it has no recording for
     _write(tmp_path, "hello.txt", "hi")
     assert resolved_packages(tmp_path, tmp_path / "cache.json") == set()
+
+
+def test_go_module_cache_in_workspace_ignored(tmp_path: Path) -> None:
+    """The go-chi image keeps GOMODCACHE in /app/.gomodcache so the offline verifier has
+    the modules; the go.mod files of cached modules are not the project's dependencies."""
+    _write(tmp_path, ".gomodcache/github.com/x/y@v1.0.0/go.mod", "module github.com/x/y\n")
+    assert declared_deps(tmp_path) == {}
+    assert "**/.gomodcache/**" in install.SYFT_EXCLUDES

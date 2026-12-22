@@ -38,6 +38,7 @@ SKIP_DIRS = {
     ".mypy_cache",
     ".pytest_cache",
     ".ruff_cache",
+    ".gomodcache",  # GOMODCACHE inside the workspace (images/go-chi)
     "vendor",
 }
 NODE_BUILTINS = {

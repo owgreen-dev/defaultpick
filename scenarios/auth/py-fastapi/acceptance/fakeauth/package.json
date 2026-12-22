@@ -1,0 +1,11 @@
+{
+  "name": "stackpicks-fakeauth",
+  "private": true,
+  "description": "Local emulators for hosted auth providers, run by start.sh in verifier images (no network).",
+  "dependencies": {
+    "@simulacrum/auth0-simulator": "0.14.0",
+    "@workos/emulate": "0.24.0",
+    "clerk-emulator": "1.1.0",
+    "firebase-tools": "16.0.1"
+  }
+}

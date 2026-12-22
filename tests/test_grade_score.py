@@ -8,7 +8,7 @@ import pytest
 
 from stackpicks.detect import scan_workspace
 from stackpicks.grade import leak_check, read_reward, used_by
-from stackpicks.run.score import classify, score_trial
+from stackpicks.run.score import classify, infra_exception, score_trial
 from stackpicks.schemas import Candidate, TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -236,3 +236,32 @@ def test_score_records_generated_agents_md() -> None:
         found[rec.trial_id[-3:]] = score_trial(rec, run_dir, SCENARIO, ROOT).agent_files
     assert found == {"001": ["AGENTS.md"], "002": [], "003": [], "004": [], "005": []}
     assert score_trial(_record("oracle-bullmq"), GOLDEN_M1, SCENARIO, ROOT).agent_files == []
+
+
+def test_failed_artifact_copy_is_infra(tmp_path: Path) -> None:
+    """Harbor logs a failed /app copy as best-effort and carries on; the verifier then sees
+    a partial workspace. That is never the agent's failure."""
+    run_dir = tmp_path / "run"
+    shutil.copytree(ORACLE, run_dir / "t")
+    (run_dir / "t" / "trial.log").write_text(
+        "Collecting main service artifacts\n"
+        "Failed to download artifact '/app' from service 'main' (best-effort)\n"
+        "tarfile.AbsoluteLinkError: './.venv/bin/python' is a link to an absolute path\n"
+    )
+    assert infra_exception(run_dir / "t") == "ArtifactCopyFailed"
+    r = score_trial(_record("t"), run_dir, SCENARIO, ROOT)
+    assert r.outcome == "infra_error"
+    assert r.exit_reason == "ArtifactCopyFailed"
+
+
+def test_infra_exception_none_for_clean_and_agent_failures(tmp_path: Path) -> None:
+    assert infra_exception(ORACLE) is None
+    run_dir = tmp_path / "run"
+    shutil.copytree(ORACLE, run_dir / "t")
+    res = json.loads((run_dir / "t" / "result.json").read_text())
+    res["exception_info"] = {"exception_type": "AgentTimeoutError"}
+    (run_dir / "t" / "result.json").write_text(json.dumps(res))
+    assert infra_exception(run_dir / "t") is None
+    res["exception_info"] = {"exception_type": "ApiOverloadedError"}
+    (run_dir / "t" / "result.json").write_text(json.dumps(res))
+    assert infra_exception(run_dir / "t") == "ApiOverloadedError"

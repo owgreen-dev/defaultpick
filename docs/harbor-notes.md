@@ -457,3 +457,19 @@ Live smoke trials (one each, `--budget-usd 2`):
     setup was no faster and each trial left two image tags. The rest of a trial is
     copying the workspace out (~22 s) and into the verifier (~26 s), plus a 10 s stop
     grace period for each of the two containers (SIGTERM is ignored).
+
+## Gotchas found in M5
+
+18. **An absolute symlink in `/app` silently truncates the workspace artifact.** Harbor
+    copies `/app` out as a tar and extracts it on the host with `tarfile.data_filter`
+    (`transfer_tar_filter` in `harbor/environments/base.py`), which raises on a link to an
+    absolute path. Harbor logs `Failed to download artifact '/app' from service 'main'
+    (best-effort)` and goes on, so the verifier grades whatever was extracted before the
+    error. The first py-fastapi oracle runs kept only `.git`, `.venv` and `app/`, because
+    `uv sync` made `.venv/bin/python -> /usr/local/bin/python3.14`; the untouched fixture
+    then failed even "entry point exists". The filter is a host-safety check, so we keep
+    it. Fixes: the py-fastapi image creates the venv with `python3 -m venv --copies` before
+    `uv sync` (no links leave `/app`; `uv add` keeps the venv), and the scorer treats that
+    log line as an infrastructure error (`ArtifactCopyFailed`). The runner does not retry it,
+    since the cause is usually in the workspace. An agent that recreates the venv with links
+    would still hit this; it shows up as `infra_error`, never as the agent's failure.

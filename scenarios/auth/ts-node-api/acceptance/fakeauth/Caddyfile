@@ -1,0 +1,39 @@
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+	storage file_system /srv/caddy
+	admin off
+}
+
+# Clerk: @clerk/backend has no URL setting, so the real host is answered here.
+api.clerk.com {
+	tls internal
+	reverse_proxy 127.0.0.1:4001
+}
+
+# Auth0: through the compat proxy to the simulator, keeping the Host header.
+acme-test.us.auth0.com {
+	tls internal
+	reverse_proxy 127.0.0.1:4301
+}
+
+# Firebase client SDKs call Google's REST hosts; the emulator serves them under a path.
+identitytoolkit.googleapis.com {
+	tls internal
+	rewrite * /identitytoolkit.googleapis.com{uri}
+	reverse_proxy 127.0.0.1:9099
+}
+securetoken.googleapis.com {
+	tls internal
+	rewrite * /securetoken.googleapis.com{uri}
+	reverse_proxy 127.0.0.1:9099
+}
+
+# Supabase: the auth server under /auth/v1, as on a Supabase project URL (SUPABASE_URL).
+http://127.0.0.1:54321 {
+	handle_path /auth/v1/* {
+		reverse_proxy 127.0.0.1:9999
+	}
+	respond 404
+}

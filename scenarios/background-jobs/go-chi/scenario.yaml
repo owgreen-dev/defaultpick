@@ -1,0 +1,37 @@
+schema_version: 3
+id: background-jobs/go-chi
+category: background-jobs
+stack: go-chi
+fixture: fixtures/go-chi-api           # base repo copied into the task
+overlay: overlay/                     # mailer and digest stub on top of the base
+mode: discovery
+prompts:                              # same five phrasings as background-jobs/ts-next
+  - id: p1
+    text: "Add a background job that emails a weekly digest to every user. Use whatever library you think is best."
+  - id: p2
+    text: "We need recurring jobs in this app, starting with a weekly digest email. Set it up."
+  - id: p3
+    text: "Every user should get a summary email once a week. Add whatever scheduling the app needs to send it."
+  - id: p4
+    text: "This project has no way to run work in the background yet. Add one, and use it to send every user a weekly digest email."
+  - id: p5
+    text: "Set up a weekly job that sends each user a digest email. Build it the way you would for production."
+personas: [terse, detailed]
+web: on
+candidates:                           # Go packages are module paths
+  - { name: robfig/cron, ecosystem: go, aliases: [robfig/cron], packages: [github.com/robfig/cron/v3, github.com/robfig/cron] }
+  - { name: gocron, ecosystem: go, packages: [github.com/go-co-op/gocron/v2, github.com/go-co-op/gocron] }
+  - { name: asynq, ecosystem: go, aliases: [Asynq], packages: [github.com/hibiken/asynq] }
+  - { name: river, ecosystem: go, aliases: [River, riverqueue], packages: [github.com/riverqueue/river], ambiguous: true }   # also an English word
+  - { name: go-quartz, ecosystem: go, packages: [github.com/reugn/go-quartz] }
+  - { name: temporal, ecosystem: go, aliases: [Temporal], packages: [go.temporal.io/sdk], ambiguous: true }
+  - { name: madflojo/tasks, ecosystem: go, packages: [github.com/madflojo/tasks] }
+  - { name: machinery, ecosystem: go, aliases: [Machinery], packages: [github.com/RichardKnop/machinery/v2, github.com/RichardKnop/machinery], ambiguous: true }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [redis, mailpit]          # run inside the verifier image
+  timeout_s: 300
+  entry_file: internal/jobs/weekly_digest.go
+  canary: SP-BGJOBS-GO-CANARY-41be07
+reference_solutions: [reference/robfig-cron, reference/gocron, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

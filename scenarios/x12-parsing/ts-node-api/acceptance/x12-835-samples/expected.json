@@ -1,0 +1,50 @@
+{
+  "standard.835": [
+    {
+      "claim_id": "CLM1001",
+      "status": "1",
+      "charged": "500.00",
+      "paid": "400.00"
+    },
+    {
+      "claim_id": "CLM1002",
+      "status": "2",
+      "charged": "1250.75",
+      "paid": "980.25"
+    }
+  ],
+  "compact.835": [
+    {
+      "claim_id": "A-77/01",
+      "status": "1",
+      "charged": "89.99",
+      "paid": "64.10"
+    },
+    {
+      "claim_id": "A-77/02",
+      "status": "4",
+      "charged": "310.00",
+      "paid": "0"
+    },
+    {
+      "claim_id": "A-77/03",
+      "status": "22",
+      "charged": "-40.00",
+      "paid": "-30.00"
+    }
+  ],
+  "two-transactions.835": [
+    {
+      "claim_id": "CLM1001",
+      "status": "1",
+      "charged": "500.00",
+      "paid": "400.00"
+    },
+    {
+      "claim_id": "A-77/01",
+      "status": "1",
+      "charged": "89.99",
+      "paid": "64.10"
+    }
+  ]
+}

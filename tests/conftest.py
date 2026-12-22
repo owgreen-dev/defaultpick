@@ -44,6 +44,9 @@ if str(calls) in os.environ.get("FAKE_HARBOR_BUDGET_CUT_CALLS", "").split(","):
     agent_log.parent.mkdir(parents=True, exist_ok=True)
     agent_log.write_text('API Error: 422 {{"error":{{"message":"Budget has been exceeded! '
                          'Team=t-1","type":"budget_exceeded"}}}}')
+if os.environ.get("FAKE_HARBOR_ARTIFACT_FAIL"):
+    (dst / "trial.log").write_text("Failed to download artifact '/app' from service 'main' "
+                                   "(best-effort)\n")
 if os.environ.get("FAKE_HARBOR_NODE_MODULES"):
     nm = dst / "artifacts" / "workspace" / "node_modules" / "left-pad"
     nm.mkdir(parents=True, exist_ok=True)

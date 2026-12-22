@@ -10,6 +10,7 @@ from collections import deque
 from pathlib import Path
 
 from stackpicks.detect import SKIP_DIRS, SourceFile, imports_candidate, obj
+from stackpicks.fixture import scenario_fixture
 from stackpicks.schemas import Candidate, Scenario
 
 GRADER_VERSION = "1"
@@ -60,7 +61,7 @@ def leak_check(trial_dir: Path, scenario: Scenario, fixture: Path | None = None)
     trial_dir = Path(trial_dir)
     canary = scenario.acceptance.canary
     if fixture is None:  # scenarios/<category>/<stack>/ -> repo root
-        fixture = scenario.root.parents[2] / scenario.fixture
+        fixture = scenario_fixture(scenario, scenario.root.parents[2])
     names = _distinctive_names(scenario, fixture)
     workspace = trial_dir / "artifacts" / "workspace"
     for p in _text_files(workspace):

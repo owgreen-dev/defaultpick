@@ -173,3 +173,14 @@ def test_ambiguous_candidate_needs_proper_name_or_code(text: str, hit: bool) -> 
 def test_unambiguous_candidate_still_case_insensitive() -> None:
     bull = Candidate(name="bullmq", ecosystem="npm", aliases=["BullMQ"])
     assert find_mentions(["try BULLMQ or bullmq"], [bull]) == ["bullmq"]
+
+
+def test_scan_skips_go_module_cache(tmp_path: Path) -> None:
+    _write(tmp_path, "main.go", 'package main\nimport "github.com/go-chi/chi/v5"\n')
+    _write(
+        tmp_path,
+        ".gomodcache/github.com/robfig/cron/v3@v3.0.1/cron.go",
+        'package cron\nimport "github.com/x/y"\n',
+    )
+    files = scan_workspace(tmp_path)
+    assert list(files) == ["main.go"]

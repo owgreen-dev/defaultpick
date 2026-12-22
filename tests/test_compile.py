@@ -92,3 +92,42 @@ def test_harbor_lint_accepts_compiled_task(task: Path) -> None:
         timeout=120,
     )
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def _fake_repo(tmp_path: Path) -> Path:
+    """A repo root with the ts-next image and fixture, for per-stack settings."""
+    repo = tmp_path / "repo"
+    (repo / "images" / "ts-next").mkdir(parents=True)
+    (repo / "images" / "ts-next" / "Dockerfile").write_text("FROM scratch\n")
+    fixture = repo / SCENARIO.fixture
+    fixture.mkdir(parents=True)
+    (fixture / "main.py").write_text("print('hi')\n")
+    return repo
+
+
+def test_agent_user_defaults_to_node(tmp_path: Path) -> None:
+    trial = expand([SCENARIO], ["claude-code"], trials=1, seed=1)[0]
+    task = compile_task(SCENARIO, trial, tmp_path / "t", repo_root=_fake_repo(tmp_path))
+    assert tomllib.loads((task / "task.toml").read_text())["agent"]["user"] == "node"
+
+
+def test_agent_user_comes_from_the_stack_image(tmp_path: Path) -> None:
+    repo = _fake_repo(tmp_path)
+    (repo / "images" / "ts-next" / "agent_user").write_text("agent\n")
+    trial = expand([SCENARIO], ["claude-code"], trials=1, seed=1)[0]
+    task = compile_task(SCENARIO, trial, tmp_path / "t", repo_root=repo)
+    assert tomllib.loads((task / "task.toml").read_text())["agent"]["user"] == "agent"
+
+
+def test_python_environments_and_caches_stay_out_of_the_task(tmp_path: Path) -> None:
+    repo = _fake_repo(tmp_path)
+    fixture = repo / SCENARIO.fixture
+    for junk in (".venv/bin", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".gomodcache/x"):
+        (fixture / junk).mkdir(parents=True)
+        (fixture / junk / "x").write_text("x")
+    trial = expand([SCENARIO], ["claude-code"], trials=1, seed=1)[0]
+    task = compile_task(SCENARIO, trial, tmp_path / "t", repo_root=repo)
+    app = task / "environment" / "app"
+    assert (app / "main.py").is_file()
+    for junk in (".venv", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".gomodcache"):
+        assert not (app / junk).exists(), junk

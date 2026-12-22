@@ -15,11 +15,23 @@ import json
 import shutil
 from pathlib import Path
 
+from stackpicks.fixture import scenario_fixture
 from stackpicks.plan import PlannedTrial
 from stackpicks.schemas import Scenario
 
-AGENT_USER = "node"
-_IGNORE = shutil.ignore_patterns("node_modules", ".next", ".git", "*.tsbuildinfo", "__pycache__")
+AGENT_USER = "node"  # default; images/<stack>/agent_user overrides it
+_IGNORE = shutil.ignore_patterns(
+    "node_modules",
+    ".next",
+    ".git",
+    "*.tsbuildinfo",
+    "__pycache__",
+    ".venv",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".mypy_cache",
+    ".gomodcache",
+)
 
 
 def _q(value: str) -> str:
@@ -47,7 +59,14 @@ def _allowed_hosts(repo_root: Path, stack: str) -> list[str]:
     ]
 
 
-def render_task_toml(scenario: Scenario, trial: PlannedTrial, hosts: list[str]) -> str:
+def _agent_user(repo_root: Path, stack: str) -> str:
+    f = repo_root / "images" / stack / "agent_user"
+    return f.read_text().strip() if f.is_file() else AGENT_USER
+
+
+def render_task_toml(
+    scenario: Scenario, trial: PlannedTrial, hosts: list[str], user: str = AGENT_USER
+) -> str:
     b, acc = scenario.budget, scenario.acceptance
     return f"""# Compiled by stackpicks from {scenario.id} ({trial.prompt_id}, {trial.persona}).
 schema_version = "1.4"
@@ -66,7 +85,7 @@ network_mode = "no-network"
 
 [agent]
 timeout_sec = {float(b.max_wall_s)}
-user = {_q(AGENT_USER)}
+user = {_q(user)}
 network_mode = "allowlist"
 allowed_hosts = {_qlist(hosts)}
 
@@ -94,9 +113,10 @@ def compile_task(
     env_dir.mkdir(parents=True)
     (task / "instruction.md").write_text(render_instruction(scenario, trial))
     hosts = _allowed_hosts(repo_root, scenario.stack)
-    (task / "task.toml").write_text(render_task_toml(scenario, trial, hosts))
+    user = _agent_user(repo_root, scenario.stack)
+    (task / "task.toml").write_text(render_task_toml(scenario, trial, hosts, user))
     shutil.copy2(repo_root / "images" / scenario.stack / "Dockerfile", env_dir / "Dockerfile")
-    shutil.copytree(repo_root / scenario.fixture, env_dir / "app", ignore=_IGNORE)
+    shutil.copytree(scenario_fixture(scenario, repo_root), env_dir / "app", ignore=_IGNORE)
     shutil.copytree(scenario.root / scenario.acceptance.dir, task / "tests", ignore=_IGNORE)
     if solution:
         (task / "solution").mkdir()

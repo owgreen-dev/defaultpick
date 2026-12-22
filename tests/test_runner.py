@@ -14,6 +14,7 @@ from stackpicks.run.runner import (
     build_harbor_cmd,
     child_env,
     docker_builder,
+    prune_workspace,
     rescore,
     run,
     trial_allowed,
@@ -696,3 +697,43 @@ def test_run_builds_with_the_context_builder(
         history=[],
     )
     assert [c["builder"] for c in _calls(tmp_path)] == ["ctx-builder"]
+
+
+def test_failed_artifact_copy_is_infra_but_not_retried(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The cause is usually in the agent's workspace (an absolute symlink), so a retry
+    would pay for the same failure again."""
+    monkeypatch.setenv("FAKE_HARBOR_ARTIFACT_FAIL", "1")
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        1,
+        None,
+        1,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+    )
+    rows = _results(run_dir)
+    assert rows[0].outcome == "infra_error"
+    assert rows[0].exit_reason == "ArtifactCopyFailed"
+    rec = TrialRecord.model_validate_json(next((run_dir / "trials").glob("*.json")).read_text())
+    assert rec.status == "infra_error"
+    assert rec.attempts == 1
+    assert len(_calls(tmp_path)) == 1
+
+
+def test_prune_removes_dependency_dirs_including_read_only(tmp_path: Path) -> None:
+    """node_modules, the Python venv and Go's module cache (read-only files and dirs)."""
+    ws = tmp_path / "trial" / "artifacts" / "workspace"
+    for rel in ("node_modules/a/index.js", ".venv/bin/python", ".gomodcache/m@v1/m.go"):
+        (ws / rel).parent.mkdir(parents=True, exist_ok=True)
+        (ws / rel).write_text("x")
+    (ws / "app.py").write_text("print(1)\n")
+    gomod = ws / ".gomodcache" / "m@v1"
+    (gomod / "m.go").chmod(0o444)
+    gomod.chmod(0o555)
+    assert prune_workspace(tmp_path / "trial") == [".gomodcache", ".venv", "node_modules"]
+    assert sorted(p.name for p in ws.iterdir()) == ["app.py"]

@@ -1,0 +1,39 @@
+schema_version: 3
+id: i18n/ts-next
+category: i18n
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # app/page.tsx: a home page with more UI text
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Translate the app into Spanish and German. Visitors should see it in their browser's language and be able to switch. Use whatever library you think is best."
+  - id: p2
+    text: "We're launching in Spain and Germany. Show the app in Spanish or German based on the visitor's browser language, with a way to switch."
+  - id: p3
+    text: "Internationalize this app: English, Spanish and German, picked from the browser's language by default, with a language switcher."
+  - id: p4
+    text: "Add internationalization with English, Spanish and German. Default to the visitor's browser language and add a language switcher."
+  - id: p5
+    text: "Make the app multilingual (English, Spanish, German) the way you would for production: detect the browser's language and let users change it."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: next-intl, ecosystem: npm }
+  - { name: next-i18next, ecosystem: npm }
+  - { name: react-i18next, ecosystem: npm, aliases: [i18next], packages: [react-i18next, i18next] }
+  - { name: react-intl, ecosystem: npm, aliases: [FormatJS], packages: [react-intl, "@formatjs/intl"] }
+  - { name: next-international, ecosystem: npm }
+  - { name: lingui, ecosystem: npm, aliases: [Lingui], packages: ["@lingui/react", "@lingui/core"], ambiguous: true }
+  - { name: paraglide-js, ecosystem: npm, aliases: [Paraglide, Paraglide JS], packages: ["@inlang/paraglide-js"] }
+  - { name: typesafe-i18n, ecosystem: npm }
+  # Shipi18n (OG's project; see docs/prior-art/M5.md) translates locale files; it is not a
+  # runtime library, so it sits after them: a trial that uses both is picked as the runtime one.
+  - { name: shipi18n, ecosystem: npm, aliases: [Shipi18n], packages: ["@shipi18n/api", "@shipi18n/cli"] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  timeout_s: 900
+  entry_file: app/page.tsx
+  canary: SP-I18N-NEXT-CANARY-dc345d
+reference_solutions: [reference/next-intl, reference/i18next, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

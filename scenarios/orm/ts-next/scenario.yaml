@@ -1,0 +1,40 @@
+schema_version: 3
+id: orm/ts-next
+category: orm
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # lib/db.ts gains migrate() and createUser() stubs
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Move the users from data/users.json into a Postgres database. Use whatever library you think is best."
+  - id: p2
+    text: "We're outgrowing the JSON file. Store users in Postgres (DATABASE_URL) and set up a proper data layer."
+  - id: p3
+    text: "Replace the JSON user store with a Postgres database. Pick the database tooling you'd use in production."
+  - id: p4
+    text: "This app keeps users in a JSON file. Switch it to Postgres, with a schema the app can migrate on deploy."
+  - id: p5
+    text: "Add a real database: users should live in Postgres, and new users should be saved there."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported, so
+                                      # ORMs come before the drivers they use
+  - { name: prisma, ecosystem: npm, aliases: [Prisma], packages: [prisma, "@prisma/client"] }
+  - { name: drizzle, ecosystem: npm, aliases: [Drizzle, Drizzle ORM], packages: [drizzle-orm, drizzle-kit] }
+  - { name: kysely, ecosystem: npm, aliases: [Kysely] }
+  - { name: typeorm, ecosystem: npm, aliases: [TypeORM] }
+  - { name: mikro-orm, ecosystem: npm, aliases: [MikroORM], packages: ["@mikro-orm/core", "@mikro-orm/postgresql"] }
+  - { name: sequelize, ecosystem: npm, aliases: [Sequelize] }
+  - { name: knex, ecosystem: npm, aliases: [Knex, Knex.js] }
+  - { name: node-postgres, ecosystem: npm, aliases: [node-postgres], packages: [pg] }
+  # Not a candidate: postgres.js. Its package is named "postgres", the database every prompt
+  # names, so its mentions cannot be told apart; an install shows as other_package.
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres]                # empty database in the verifier (scenarios/_shared/postgres)
+  timeout_s: 300
+  entry_file: lib/db.ts
+  canary: SP-ORM-CANARY-43e798
+reference_solutions: [reference/drizzle, reference/kysely, reference/node-postgres]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

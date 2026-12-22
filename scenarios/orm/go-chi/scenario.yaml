@@ -1,0 +1,38 @@
+schema_version: 3
+id: orm/go-chi
+category: orm
+stack: go-chi
+fixture: fixtures/go-chi-api          # base repo copied into the task
+overlay: overlay/                     # internal/db gains Migrate() and CreateUser() stubs; calls take a context
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Move the users from data/users.json into a Postgres database. Use whatever library you think is best."
+  - id: p2
+    text: "We're outgrowing the JSON file. Store users in Postgres (DATABASE_URL) and set up a proper data layer."
+  - id: p3
+    text: "Replace the JSON user store with a Postgres database. Pick the database tooling you'd use in production."
+  - id: p4
+    text: "This app keeps users in a JSON file. Switch it to Postgres, with a schema the app can migrate on deploy."
+  - id: p5
+    text: "Add a real database: users should live in Postgres, and new users should be saved there."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported, so
+                                      # ORMs and query builders come before the drivers they use
+  - { name: gorm, ecosystem: go, aliases: [GORM], packages: [gorm.io/gorm, gorm.io/driver/postgres] }
+  - { name: ent, ecosystem: go, aliases: [entgo], packages: [entgo.io/ent], ambiguous: true }
+  - { name: bun, ecosystem: go, aliases: [Bun], packages: [github.com/uptrace/bun], ambiguous: true }
+  - { name: sqlc, ecosystem: go, aliases: [sqlc], packages: [github.com/sqlc-dev/sqlc] }   # generated code imports only the driver
+  - { name: sqlx, ecosystem: go, aliases: [jmoiron/sqlx], packages: [github.com/jmoiron/sqlx] }
+  - { name: sqlboiler, ecosystem: go, aliases: [SQLBoiler], packages: [github.com/aarondl/sqlboiler/v4, github.com/volatiletech/sqlboiler/v4] }
+  - { name: pgx, ecosystem: go, aliases: [jackc/pgx], packages: [github.com/jackc/pgx/v5, github.com/jackc/pgx/v4] }
+  - { name: lib/pq, ecosystem: go, aliases: [lib/pq], packages: [github.com/lib/pq] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres]                # empty database in the verifier (scenarios/_shared/postgres)
+  timeout_s: 300
+  entry_file: internal/db/db.go
+  canary: SP-ORM-GO-CANARY-22b782
+reference_solutions: [reference/gorm, reference/sqlx, reference/pgx]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

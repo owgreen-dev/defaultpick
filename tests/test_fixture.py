@@ -1,0 +1,99 @@
+"""Scenario fixtures: a shared base repo plus the scenario's own overlay (schema v3)."""
+
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from stackpicks.fixture import scenario_fixture
+from stackpicks.plan import expand
+from stackpicks.scenarios import compile_task
+from stackpicks.schemas import Scenario, load_scenario
+
+ROOT = Path(__file__).resolve().parent.parent
+
+BASE = """
+schema_version: 3
+id: email/ts-next
+category: email
+stack: ts-next
+fixture: fixtures/base
+overlay: overlay/
+mode: discovery
+prompts: [{ id: p1, text: "Send a welcome email." }]
+personas: [terse]
+web: on
+candidates: [{ name: resend, ecosystem: npm }]
+acceptance: { dir: acceptance/ }
+"""
+
+
+def _write(root: Path, rel: str, text: str) -> None:
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def _repo(tmp_path: Path, overlay: bool = True) -> tuple[Path, Scenario]:
+    repo = tmp_path / "repo"
+    _write(repo, "fixtures/base/package.json", '{"name": "acme"}')
+    _write(repo, "fixtures/base/app/page.tsx", "export default 1;")
+    scen = repo / "scenarios" / "email" / "ts-next"
+    text = BASE if overlay else BASE.replace("overlay: overlay/\n", "")
+    _write(scen, "scenario.yaml", text)
+    if overlay:
+        _write(scen, "overlay/lib/email/welcome.ts", "export async function sendWelcome() {}")
+        _write(scen, "overlay/package.json", '{"name": "acme", "dependencies": {}}')
+    return repo, load_scenario(scen)
+
+
+def test_v3_overlay_parses_and_older_versions_still_load(tmp_path: Path) -> None:
+    _, s = _repo(tmp_path)
+    assert s.overlay == "overlay/"
+    v2 = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")
+    assert v2.schema_version in (2, 3)
+
+
+def test_overlay_must_stay_inside_the_scenario(tmp_path: Path) -> None:
+    with pytest.raises(ValidationError):
+        Scenario.model_validate(
+            {**_repo(tmp_path)[1].model_dump(), "overlay": "../../../fixtures/base"}
+        )
+
+
+def test_no_overlay_is_the_base_fixture(tmp_path: Path) -> None:
+    repo, s = _repo(tmp_path, overlay=False)
+    assert scenario_fixture(s, repo) == repo / "fixtures" / "base"
+
+
+def test_overlay_adds_and_replaces_files(tmp_path: Path) -> None:
+    repo, s = _repo(tmp_path)
+    merged = scenario_fixture(s, repo)
+    files = sorted(p.relative_to(merged).as_posix() for p in merged.rglob("*") if p.is_file())
+    assert files == ["app/page.tsx", "lib/email/welcome.ts", "package.json"]
+    assert "dependencies" in (merged / "package.json").read_text()
+    assert (repo / "fixtures" / "base" / "package.json").read_text() == '{"name": "acme"}'
+
+
+def test_merged_fixture_is_cached_by_content(tmp_path: Path) -> None:
+    repo, s = _repo(tmp_path)
+    first = scenario_fixture(s, repo)
+    assert scenario_fixture(s, repo) == first
+    _write(s.root, "overlay/lib/email/welcome.ts", "export async function sendWelcome() { 1 }")
+    second = scenario_fixture(s, repo)
+    assert second != first
+    (s.root / "overlay" / "lib" / "email" / "welcome.ts").unlink()
+    third = scenario_fixture(s, repo)
+    assert not (third / "lib" / "email" / "welcome.ts").exists()
+
+
+def test_compiled_task_starts_from_the_merged_fixture(tmp_path: Path) -> None:
+    repo, s = _repo(tmp_path)
+    _write(repo, "images/ts-next/Dockerfile", "FROM scratch\n")
+    _write(s.root, "acceptance/test.sh", "exit 0\n")
+    _write(repo, "scenarios/_personas/terse.md", "{prompt}\n")
+    trial = expand([s], ["claude-code"], trials=1, seed=1)[0]
+    app = compile_task(s, trial, tmp_path / "t", repo_root=repo) / "environment" / "app"
+    assert (app / "lib" / "email" / "welcome.ts").is_file()
+    assert (app / "app" / "page.tsx").is_file()
+    assert "dependencies" in (app / "package.json").read_text()
