@@ -3,13 +3,15 @@
 import os
 from pathlib import Path
 
+import pytest
 from rich.console import Console
 from typer.testing import CliRunner
 
+from stackpicks import cli
 from stackpicks.cli import app
 from stackpicks.report import render_summary, render_table
 from stackpicks.run.runner import run
-from stackpicks.schemas import TrialResult, load_scenario
+from stackpicks.schemas import RunManifest, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO_DIR = ROOT / "scenarios" / "background-jobs" / "ts-next"
@@ -81,6 +83,7 @@ def test_table_counts() -> None:
         ),
         _row(trial_id="d", outcome="infra_error"),
         _row(trial_id="e", outcome="skipped", usd=0.0),
+        _row(trial_id="f", outcome="budget_exceeded", picked="bullmq", usd=0.0),
     ]
     text = _text(render_table(rows, SCENARIO))
     assert "bullmq" in text
@@ -94,6 +97,7 @@ def test_table_counts() -> None:
     assert "3 valid" in summary
     assert "1 infra error" in summary
     assert "1 skipped" in summary
+    assert "1 cut by budget" in summary
     assert "$1.00" in summary
     assert "AGENTS.md appeared in 1" in summary
 
@@ -113,6 +117,13 @@ def test_cli_plan() -> None:
     assert result.exit_code == 0, result.output
     assert result.output.count("background-jobs-ts-next-claude-code-") == 5
     assert "$10.00" in result.output  # upper bound: 5 x max_usd 2.00
+
+
+def test_cli_plan_points_to_dry_run_for_measured_costs() -> None:
+    result = CliRunner().invoke(app, ["plan", str(SCENARIO_DIR), "--trials", "1"])
+    assert result.exit_code == 0, result.output
+    assert "run --dry-run" in result.output  # M4 put measured estimates there
+    assert "in M4" not in result.output
 
 
 def test_cli_plan_target_halfwidth() -> None:
@@ -149,3 +160,74 @@ def test_cli_rescore(tmp_path: Path, fake_harbor: Path) -> None:
     assert result.exit_code == 0, result.output
     assert "2/2 rows identical" in result.output
     assert "bullmq" in result.output
+
+
+# --- M4: --dry-run, --concurrency, --keep-workspaces --------------------------------------
+
+
+def test_cli_run_dry_run_estimates_from_recorded_costs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Pin the history to the M1 golden runs: traces/golden grows every milestone, and the
+    # numbers below are worked out from the 5 recorded M1 Opus trials only.
+    real_load = cli.load_history
+    golden = ROOT / "traces" / "golden"
+
+    def m1_only(roots: list[Path]) -> list[TrialResult]:
+        return real_load([golden / "m1" if r == golden else r for r in roots])
+
+    monkeypatch.setattr(cli, "load_history", m1_only)
+    args = [
+        "run",
+        str(SCENARIO_DIR),
+        "--agents",
+        "claude-code,codex,opencode",
+        "--trials",
+        "10",
+        "--seed",
+        "1",
+        "--budget-usd",
+        "15",
+        "--dry-run",
+        "--runs-dir",
+        str(tmp_path / "runs"),
+    ]
+    result = CliRunner().invoke(app, args, env={"ANTHROPIC_API_KEY": "", "OPENAI_API_KEY": ""})
+    assert result.exit_code == 0, result.output
+    out = result.output
+    assert "dry run" in out
+    # Claude Code: mean of the 5 recorded M1 Opus trials ($0.948 / 5).
+    assert "claude-code" in out and "$0.19" in out and "measured (n=5)" in out
+    # Codex and OpenCode have no recorded trials on this scenario yet: max_usd bound.
+    assert out.count("max_usd bound") == 2
+    assert "$41.90" in out  # 10 x 0.1896 + 2 x (10 x 2.00), rounded
+    assert "more than the $15.00 budget" in out
+    assert not (tmp_path / "runs").exists()  # nothing ran, nothing written
+
+
+def test_cli_run_concurrency_and_keep_workspaces(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("PATH", f"{fake_harbor.parent}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.setenv("FAKE_HARBOR_NODE_MODULES", "1")
+    args = [
+        "run",
+        str(SCENARIO_DIR),
+        "--agents",
+        "oracle",
+        "--trials",
+        "2",
+        "--seed",
+        "1",
+        "--concurrency",
+        "2",
+        "--keep-workspaces",
+        "--runs-dir",
+        str(tmp_path / "runs"),
+    ]
+    result = CliRunner().invoke(app, args)
+    assert result.exit_code == 0, result.output
+    [run_dir] = list((tmp_path / "runs").iterdir())
+    manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
+    assert manifest.concurrency == 2
+    assert list(run_dir.rglob("node_modules"))  # kept

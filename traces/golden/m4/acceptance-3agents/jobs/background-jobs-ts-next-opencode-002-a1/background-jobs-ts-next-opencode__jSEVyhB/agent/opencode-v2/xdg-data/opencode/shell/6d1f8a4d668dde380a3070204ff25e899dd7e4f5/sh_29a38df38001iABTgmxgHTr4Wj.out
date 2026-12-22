@@ -1,0 +1,18 @@
+scripts/worker.ts(41,5): error TS2345: Argument of type '() => Promise<boolean>' is not assignable to parameter of type 'CronCallback<undefined> | CronOptions<undefined> | undefined'.
+  Type '() => Promise<boolean>' is not assignable to type 'CronCallback<undefined>'.
+    Type 'Promise<boolean>' is not assignable to type 'void | Promise<void>'.
+      Type 'Promise<boolean>' is not assignable to type 'Promise<void>'.
+        Type 'boolean' is not assignable to type 'void'.
+/usr/bin/bash: line 1: /tmp/opencode/smtp.mjs: Permission denied
+/usr/bin/bash: line 9: /tmp/opencode/smtp.log: Permission denied
+
+> acme-saas@0.1.0 worker
+> tsx scripts/worker.ts --run-now
+
+[weekly-digest] starting
+[weekly-digest] failed for ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed for ben@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed for chen@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] done: 0 sent, 3 failed in 16ms
+exit=1
+cat: /tmp/opencode/smtp.log: No such file or directory

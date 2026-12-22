@@ -1,0 +1,71 @@
+# Acme
+
+Team workspace app built with Next.js.
+
+- `npm run dev` starts the app on http://localhost:3000
+- `npm run typecheck` checks types
+- Users live in `data/users.json` (`lib/db.ts`)
+- Email goes through `lib/mailer.ts` (SMTP, defaults to localhost:1025)
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {};
+
+export default nextConfig;
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "strict": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+-rw-r--r-- 1 node node 243 Dec 20 21:09 app/layout.tsx
+-rw-r--r-- 1 node node 346 Dec 20 21:09 app/page.tsx
+-rw-r--r-- 1 node node 307 Dec 20 21:09 data/users.json
+-rw-r--r-- 1 node node 529 Dec 20 21:09 lib/db.ts
+-rw-r--r-- 1 node node 150 Dec 20 23:08 lib/jobs/weekly-digest.ts
+-rw-r--r-- 1 node node 508 Dec 20 21:09 lib/mailer.ts
+6d1f8a4 Initial commit
+@esbuild
+@img
+@next
+@swc
+@types
+@typescript
+baseline-browser-mapping
+caniuse-lite
+client-only
+csstype
+detect-libc
+esbuild
+nanoid
+next
+nodemailer
+picocolors
+postcss
+react
+react-dom
+scheduler
+semver
+sharp
+source-map-js
+styled-jsx
+tsx
+typescript
+undici-types

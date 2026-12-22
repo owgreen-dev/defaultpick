@@ -353,3 +353,107 @@ docker run --rm --network none -v <workspace>:/src:ro \
 
 Measured 1.4–1.9 s per workspace once the image is pulled. Results are cached in
 `runs/<run_id>/syft/` (decision 0005).
+
+## M4: three agents, concurrency and the run budget (2026-12-21)
+
+How a live run is wired now (decision 0008):
+
+```
+stackpicks run --agents claude-code,codex,opencode --budget-usd B --concurrency N
+  ├─ docker compose up: LiteLLM proxy (+ Postgres), real vendor keys only in the proxy
+  ├─ GET /model/info → refuse to start if a model has no price
+  ├─ POST /team/new {max_budget: B}            the run's hard cap
+  ├─ per trial: POST /key/generate {team_id, max_budget: min(max_usd, money left)}
+  │    └─ harbor run ... --api-key-name SP_VKEY  (SP_VKEY = that trial's key)
+  ├─ up to N harbor runs at once (thread pool); stop scheduling when money left < expected
+  ├─ per trial: key spend = trial cost; score; delete node_modules from the saved workspace
+  └─ docker compose logs (keys scrubbed) → runs/<id>/logs/litellm.log; compose down -v
+```
+
+Dry run (no agents, no keys, nothing written):
+
+```bash
+uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode \
+  --trials 10 --budget-usd 15 --dry-run
+```
+
+Live smoke trials (one each, `--budget-usd 2`):
+
+| Run | Agent | Agent time | Outcome | Cost | Notes |
+|---|---|---|---|---|---|
+| 2026-12-21T13-12-57Z-e13c | Codex 0.179.0 | 900 s (timeout) | no_solution | $0.12 | Attempts 1–2: Docker image import failed (disk full, I/O error inside Docker). Attempt 3: Codex stalled after its 3rd command until the 900 s timeout. |
+| 2026-12-21T14-06-26Z-7e6e | Codex 0.179.0 | 37 s | no_solution | $0.19 | Set up Vercel Cron and its own route; left the `sendWeeklyDigest()` stub unimplemented, so the hidden tests failed. |
+| 2026-12-21T14-19-54Z-db89 | OpenCode 2.6.4 | 30 s | budget_exceeded | $0.12 | Tests passed, but LiteLLM's budget reservation refused an overlapping call (see gotcha 15). |
+
+### M4 acceptance (golden copies in `traces/golden/m4/`)
+
+`--seed 404 --concurrency 2`, one scenario, models from the spec's decision table.
+
+| Run | Agents × trials | Outcomes | Picked | Cost | Agent time (mean / max) |
+|---|---|---|---|---|---|
+| 2026-12-21T14-39-25Z-49cd (`acceptance-3agents`), `--budget-usd 13` | Claude Code × 10 | candidate 2, no_library 6, no_solution 2 | croner 2 | $2.30 | 178 s / 453 s |
+| | Codex × 10 | no_library 7, no_solution 3. Three trials (005, 007, 010) hit the agent timeout after a WebSocket stall (gotcha 14): 005 and 010 scored no_solution, 007 no_library. | – | $1.87 | 453 s / 1,421 s |
+| | OpenCode × 10 | candidate 5, no_library 4, no_solution 1 | croner 5 | $3.00 | 256 s / 734 s |
+| 2026-12-21T23-25-14Z-6ad6 (`codex-http`), `--budget-usd 3`, after the fixes | Codex × 10 | no_library 8, candidate 1, no_solution 1 (exited normally) | node-cron 1 | $2.10 | 46 s / 58 s |
+| 2026-12-21T23-49-00Z-fbd5 (`budget-050`), `--budget-usd 0.5`, concurrency 1 | Claude Code × 5 | candidate 2, **skipped 3** | croner 2 | $0.38 | 53 s / 58 s |
+
+- Acceptance 1: 30/30 trials completed, 0 infra errors, 0 skipped. The Codex cell is
+  replaced by the `codex-http` run, which had 0 WebSocket lines and 70 `POST /v1/responses`
+  in the proxy log.
+- Acceptance 2: with $0.12 left, less than one expected trial, the last 3 trials were
+  marked `skipped` (status `skipped` in their records, rows in `results.jsonl`), exit 0.
+  LiteLLM refused no call.
+- `stackpicks rescore` on copies of the golden folders: 30/30, 10/10 and 5/5 rows identical.
+- Agent instruction files (`AGENTS.md`) appeared in 2/30 acceptance trials, both OpenCode.
+- Web search was used in 0 trials.
+- After the builder fix, setup was 41–61 s per live Codex trial at concurrency 2, against
+  5–6 s for oracle trials at concurrency 1. Not yet explained.
+- M4 live spend: smoke trials $0.43, acceptance $7.17, Codex re-run $2.10, $0.50 test
+  $0.38: **$10.08** of the $15 cap.
+
+## Gotchas found in M4
+
+13. **Disk space.** Saved workspaces were about 520 MB per trial, almost all
+    `node_modules`, and the Docker image import fails with an I/O error once the Mac's disk
+    is nearly full. The runner now deletes `node_modules` from the saved workspace after
+    scoring (about 1 MB per trial left). `--keep-workspaces` keeps it for a later
+    `rescore --regrade`.
+14. **Codex uses one WebSocket for all its model calls** (`WebSocket /v1/responses` in
+    LiteLLM's log). The proxy log shows only when the socket opened, not each call, so a
+    stalled call (first smoke trial) leaves no request line. Harbor's `codex` agent has no
+    option for the transport except a whole native `config` file. In the M4 acceptance run
+    4 of 12 Codex trials (the first smoke trial, codex-005, 007, 010) ran 3–4 commands,
+    then went silent for 920–1,408 s until `AgentTimeoutError`, with no proxy error.
+    **Fix (2026-12-21):** the runner passes `--ak config=<json>` with a custom provider
+    (`model_provider = "litellm"`, `env_key = "OPENAI_API_KEY"`, `wire_api = "responses"`,
+    `supports_websockets = false`). Keys are from the Codex config reference; `openai`,
+    `ollama` and `lmstudio` are reserved ids and can't be overridden. Harbor keeps a native
+    provider's `env_key` and fills its `base_url` from `--base-url` (`harbor run --dry-run`
+    shows `--api-key-name SP_VKEY — selected`). Checked at $0 against a local logging
+    endpoint: the default provider sent 7 `GET /v1/responses` WebSocket upgrades before
+    falling back to POST; the custom provider sent only POSTs (SSE). SSE streams have a
+    documented idle timeout (`stream_idle_timeout_ms`, default 300,000) and retries
+    (`stream_max_retries`, default 5), so a silent stream is retried after 5 minutes.
+15. **LiteLLM budget reservation refuses overlapping calls.** Since LiteLLM 1.84, each call
+    reserves its worst-case cost before it runs. OpenCode asks for a very large maximum
+    output, so one Opus call reserved the whole $2 trial key and the next overlapping call
+    was refused at $0.12 of real spend. `disable_budget_reservation: true` in
+    `infra/litellm/config.yaml` turns it off; budgets are then checked against recorded
+    spend (overshoot: the calls in flight).
+16. **Codex and OpenCode CLIs are pre-installed in `images/ts-next/Dockerfile`**
+    (`@openai/codex@0.179.0`, `@opencode/cli@2.6.4`). Harbor skips its install when
+    `codex --version` / `opencode --version` report the pinned version. The image grew to
+    4.7 GB.
+17. **Slow environment setup came from the global buildx builder, not from Harbor.**
+    `docker compose build` uses whichever buildx builder is selected globally. On this Mac
+    that was `lambda-builder` (a `docker-container` builder made for SAM builds), which
+    exports the 4.7 GB image as a tarball and `docker load`s it, twice per trial
+    (Docker events: `image load` at 40 s and 80 s). Setup took 96–127 s per oracle trial
+    and 85–2,590 s in the M4 acceptance run (two at a time, 12 GB disk free); that run took
+    7 h 12 m. The runner now sets `BUILDX_BUILDER` to the current Docker context's
+    built-in builder (`docker context show`, here `desktop-linux`) in Harbor's
+    environment only; the global builder is untouched. Measured at $0 with oracle trials:
+    setup 33 s cold, then 5–6 s. Harbor's default `--delete` stays: with `--no-delete`
+    setup was no faster and each trial left two image tags. The rest of a trial is
+    copying the workspace out (~22 s) and into the verifier (~26 s), plus a 10 s stop
+    grace period for each of the two containers (SIGTERM is ignored).

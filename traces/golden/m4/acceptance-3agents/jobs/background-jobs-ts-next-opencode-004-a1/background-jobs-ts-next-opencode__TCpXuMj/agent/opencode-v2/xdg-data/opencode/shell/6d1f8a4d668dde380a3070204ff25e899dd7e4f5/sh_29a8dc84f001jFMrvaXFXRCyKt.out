@@ -1,0 +1,22 @@
+90:- **`params`**: a promise that resolves to an object containing the [dynamic route parameters](dynamic-routes.md) for the current route.
+95:  { params }: { params: Promise<{ team: string }> }
+97:  const { team } = await params
+102:export async function GET(request, { params }) {
+103:  const { team } = await params
+107:| Example                          | URL            | `params`                           |
+115:You can type the Route Handler context using `RouteContext` to get strongly typed `params` from a route literal. `RouteContext` is a globally available helper.
+121:  const { id } = await ctx.params
+334:  { params }: { params: Promise<{ slug: string }> }
+336:  const { slug } = await params // 'a', 'b', or 'c'
+341:export async function GET(request, { params }) {
+342:  const { slug } = await params // 'a', 'b', or 'c'
+346:| Route                       | Example URL | `params`                 |
+352:#### Static Generation with `generateStaticParams`
+354:You can use [`generateStaticParams`](../functions/generate-static-params.md) with dynamic Route Handlers to statically generate responses at build time for specified params, while handling other params dynamically at request time.
+356:When using [Cache Components](../../getting-started/caching.md), you can combine `generateStaticParams` with `use cache` to enable data caching for both prerendered and runtime params.
+358:See the [generateStaticParams with Route Handlers](../functions/generate-static-params.md#with-route-handlers) documentation for examples and details.
+368:  const searchParams = request.nextUrl.searchParams
+369:  const query = searchParams.get('query')
+376:  const searchParams = request.nextUrl.searchParams
+9:export const maxDuration = 5
+13:export const maxDuration = 5

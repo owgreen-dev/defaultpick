@@ -1,0 +1,2 @@
+# User crontab for a UTC host. Adjust the checkout path and environment.
+0 9 * * 1 cd /app && npm run job -- weekly-digest

@@ -1,0 +1,8 @@
+ M README.md
+ M lib/jobs/weekly-digest.ts
+ M package.json
+ M tsconfig.json
+?? AGENTS.md
+?? app/api/
+?? lib/jobs/index.ts
+?? scripts/

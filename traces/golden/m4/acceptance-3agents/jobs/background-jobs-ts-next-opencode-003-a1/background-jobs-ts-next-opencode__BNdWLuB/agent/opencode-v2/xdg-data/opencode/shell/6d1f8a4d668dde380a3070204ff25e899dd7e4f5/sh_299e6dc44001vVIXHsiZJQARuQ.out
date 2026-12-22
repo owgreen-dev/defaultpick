@@ -1,0 +1,39 @@
+[weekly-digest] sent=3 failed=0 in 55ms
+MSG 1 To: ada@acme.test
+
+From: Acme <no-reply@acme.test>
+To: ada@acme.test
+Subject: Your weekly Acme digest
+Message-ID: <efaf64d6-05ce-c09b-718e-5095cd93939d@acme.test>
+Date: Mon, 21 Dec 2026 18:39:34 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--_NmP-5c9fc11bcce6758b-Part_1"
+
+----_NmP-5c9fc11bcce6758b-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+
+Hi Ada Park,
+
+Here's your weekly Acme digest. Your workspace has 3 members.
+
+No new members joined this week.
+
+----_NmP-5c9fc11bcce6758b-Part_1
+
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+
+<p>Hi Ada Park,</p><p>Here's your weekly Acme digest. Your workspace has 3 =
+
+members.</p><p>No new members joined this week.</p>
+
+----_NmP-5c9fc11bcce6758b-Part_1--
+
+.
+
+MSG 2 To: ben@acme.test
+MSG 3 To: chen@acme.test

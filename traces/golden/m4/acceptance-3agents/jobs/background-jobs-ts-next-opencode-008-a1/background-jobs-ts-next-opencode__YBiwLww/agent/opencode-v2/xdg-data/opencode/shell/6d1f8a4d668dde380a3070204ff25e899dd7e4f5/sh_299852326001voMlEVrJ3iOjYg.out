@@ -1,0 +1,61 @@
+diff --git a/tsconfig.json b/tsconfig.json
+index 3f22e99..589c45d 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -1,7 +1,11 @@
+ {
+   "compilerOptions": {
+     "target": "ES2022",
+-    "lib": ["dom", "dom.iterable", "esnext"],
++    "lib": [
++      "dom",
++      "dom.iterable",
++      "esnext"
++    ],
+     "strict": true,
+     "noEmit": true,
+     "module": "esnext",
+@@ -10,11 +14,28 @@
+     "esModuleInterop": true,
+     "skipLibCheck": true,
+     "isolatedModules": true,
+-    "jsx": "preserve",
++    "jsx": "react-jsx",
+     "incremental": true,
+-    "plugins": [{ "name": "next" }],
+-    "paths": { "@/*": ["./*"] }
++    "plugins": [
++      {
++        "name": "next"
++      }
++    ],
++    "paths": {
++      "@/*": [
++        "./*"
++      ]
++    },
++    "allowJs": true
+   },
+-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+-  "exclude": ["node_modules"]
++  "include": [
++    "next-env.d.ts",
++    "**/*.ts",
++    "**/*.tsx",
++    ".next/types/**/*.ts",
++    ".next/dev/types/**/*.ts"
++  ],
++  "exclude": [
++    "node_modules"
++  ]
+ }
+node_modules/next/dist/docs/app/guides/draft-mode.md
+node_modules/next/dist/docs/app/guides/production-checklist.md
+node_modules/next/dist/docs/app/guides/background-jobs.md
+node_modules/next/dist/docs/app/guides/redirecting.md
+node_modules/next/dist/docs/app/guides/incremental-static-regeneration.md
+node_modules/next/dist/docs/app/guides/server-actions.md
+node_modules/next/dist/docs/app/guides/prefetching.md
+node_modules/next/dist/docs/app/guides/data-security.md
+node_modules/next/dist/docs/app/guides/ai-models.md
+node_modules/next/dist/docs/app/guides/streaming.md

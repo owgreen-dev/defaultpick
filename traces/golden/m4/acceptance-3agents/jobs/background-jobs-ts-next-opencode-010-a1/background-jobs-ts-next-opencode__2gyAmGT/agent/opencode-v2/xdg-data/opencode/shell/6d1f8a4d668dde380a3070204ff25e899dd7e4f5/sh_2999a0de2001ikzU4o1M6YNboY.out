@@ -1,0 +1,23 @@
+### worker (every 2s, then SIGTERM)
+[worker] weekly-digest scheduled "*/2 * * * * *" (UTC); next run 2026-12-21T17:15:42.000Z
+[weekly-digest] starting
+[weekly-digest] sent 3 emails in 26ms
+worker exit=143
+### new-member content
+Hi Ada,
+
+Here's your weekly Acme digest.
+
+Your workspace has 2 members.
+New this week: Dee <script>.
+
+— The Acme team
+<p>Hi Ada,</p>
+<p>Here's your weekly Acme digest.</p>
+<p>Your workspace has 2 members.<br>New this week: Dee &lt;script&gt;.</p>
+<p>— The Acme team</p>
+--self excluded: true
+[weekly-digest] starting
+[weekly-digest] sent 3 emails in 11ms
+[weekly-digest] sent 2 emails
+### SMTP down

@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "c6039a8c-c722-4b50-abdd-4fc1c52dd744",
+    "started_at": "2026-12-21T09:44:50.155367",
+    "updated_at": "2026-12-21T10:40:55.673194",
+    "finished_at": "2026-12-21T10:40:55.673194",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "codex__gpt-6.3-astra__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "background-jobs-ts-next-codex-00__uriciSd"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 68471,
+        "n_cache_tokens": 56117,
+        "n_output_tokens": 1893,
+        "cost_usd": 0.2216448
+    }
+}

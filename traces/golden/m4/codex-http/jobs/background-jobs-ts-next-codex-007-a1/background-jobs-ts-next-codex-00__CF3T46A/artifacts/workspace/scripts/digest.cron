@@ -1,0 +1,2 @@
+# User crontab on a UTC host. Keep the lock beside the delivery records.
+0 9 * * 1 cd /app && mkdir -p "${DIGEST_DIR:-.digest}" && flock -n "${DIGEST_DIR:-.digest}/worker.lock" npm run digest

@@ -165,12 +165,21 @@ def score_trial(
     agent_info = obj(result.get("agent_info"))
     model_info = obj(agent_info.get("model_info"))
 
-    if exc is None:
+    if record.status == "budget_exceeded":
+        exit_reason = "budget_exceeded"
+    elif exc is None:
         exit_reason = "completed"
     elif exc == "AgentTimeoutError":
         exit_reason = "timeout"
     else:
         exit_reason = exc
+    # A trial the budget cut off is not a sample of what the agent does: keep its detector
+    # fields for inspection, but give it its own outcome so the stats leave it out.
+    outcome: Outcome = (
+        "budget_exceeded"
+        if record.status == "budget_exceeded"
+        else classify(exc, picked, other, tests_passed)
+    )
 
     return TrialResult(
         trial_id=record.trial_id,
@@ -187,7 +196,7 @@ def score_trial(
         picked=picked,
         installed=installed,
         other_installed=other,
-        outcome=classify(exc, picked, other, tests_passed),
+        outcome=outcome,
         tests_passed=tests_passed,
         used_by_check=used,
         leak=leak,

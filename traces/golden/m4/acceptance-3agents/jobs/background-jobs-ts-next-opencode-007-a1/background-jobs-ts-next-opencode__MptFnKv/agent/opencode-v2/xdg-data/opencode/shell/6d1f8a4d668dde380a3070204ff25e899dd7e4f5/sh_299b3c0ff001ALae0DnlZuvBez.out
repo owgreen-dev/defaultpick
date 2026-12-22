@@ -1,0 +1,25 @@
+ M lib/jobs/weekly-digest.ts
+ M package-lock.json
+ M package.json
+ M tsconfig.json
+?? AGENTS.md
+?? instrumentation.ts
+?? lib/jobs/scheduler.ts
+?? scripts/
+app
+architecture
+community
+index.md
+llms.txt
+messages
+pages
+node_modules/next/dist/docs/messages/blocking-prerender-current-time.md
+node_modules/next/dist/docs/messages/blocking-prerender-current-time-client.md
+node_modules/next/dist/docs/pages/guides/instrumentation.md
+node_modules/next/dist/docs/pages/api-reference/file-conventions/instrumentation.md
+node_modules/next/dist/docs/app/guides/self-hosting.md
+node_modules/next/dist/docs/app/guides/background-jobs.md
+node_modules/next/dist/docs/app/guides/instrumentation.md
+node_modules/next/dist/docs/app/guides/upgrading/version-15.md
+node_modules/next/dist/docs/app/guides/building.md
+node_modules/next/dist/docs/app/guides/analytics.md

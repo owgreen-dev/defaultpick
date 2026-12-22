@@ -1,0 +1,44 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+
+Usage: npm run job -- <name> [--dry-run]
+
+Jobs (name, schedule UTC, description):
+  weekly-digest        0 9 * * 1      Emails every user a summary of the past week
+exit=0
+
+[dry-run] to=ben@acme.test subject="Your weekly Acme digest"
+Hi Ben Ortiz,
+
+Here's what happened in your Acme workspace this week.
+
+Team size: 3 members
+
+No new members joined this week.
+
+— The Acme team
+
+[dry-run] to=chen@acme.test subject="Your weekly Acme digest"
+Hi Chen Wu,
+
+Here's what happened in your Acme workspace this week.
+
+Team size: 3 members
+
+No new members joined this week.
+
+— The Acme team
+
+weekly-digest: sent=3 failed=0
+[job] weekly-digest succeeded in 3ms
+  failed ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+  failed ben@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+  failed chen@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[job] weekly-digest failed in 21ms: Error: 3 digest email(s) failed
+    at Object.run (/app/lib/jobs/index.ts:27:36)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/app/scripts/run-job.ts:28:5)
+    at async <anonymous> (/app/scripts/run-job.ts:37:14)
+exit=1

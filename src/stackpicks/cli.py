@@ -11,7 +11,7 @@ import typer
 from rich.console import Console
 
 from stackpicks import __version__
-from stackpicks.plan import expand
+from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report import render_summary, render_table
 from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
@@ -87,9 +87,23 @@ def run(
         str | None, typer.Option(help="Reference solution for the oracle agent.")
     ] = None,
     runs_dir: Annotated[Path, typer.Option(help="Where run directories go.")] = Path("runs"),
+    concurrency: Annotated[
+        int,
+        typer.Option(min=1, max=8, help="Trials run at the same time (each takes 2 CPUs, 2 GB)."),
+    ] = 1,
+    keep_workspaces: Annotated[
+        bool,
+        typer.Option(help="Keep node_modules in saved workspaces (needed for rescore --regrade)."),
+    ] = False,
+    dry_run: Annotated[
+        bool, typer.Option(help="Print the expected cost from recorded runs; run nothing.")
+    ] = False,
 ) -> None:
     """Run a scenario matrix through Harbor (live agents require --budget-usd)."""
     agent_list = _agents(agents)
+    if dry_run:
+        _dry_run(scenarios, agent_list, trials, seed or 0, budget_usd, model, runs_dir)
+        return
     if any(AGENTS[a].live for a in agent_list) and budget_usd is None:
         typer.echo("--budget-usd is required when running a live agent.", err=True)
         raise typer.Exit(code=2)
@@ -106,6 +120,8 @@ def run(
             model=model,
             solution=solution,
             echo=lambda m: typer.echo(m, err=True),
+            concurrency=concurrency,
+            keep_workspaces=keep_workspaces,
         )
     except ValueError as e:
         typer.echo(str(e), err=True)
@@ -116,6 +132,45 @@ def run(
     ]
     _print_report(rows, [load_scenario(s) for s in scenarios])
     typer.echo(f"run_id: {run_dir.name}  ({run_dir})")
+
+
+def _dry_run(
+    scenario_dirs: list[Path],
+    agent_list: list[str],
+    trials: int,
+    seed: int,
+    budget_usd: float | None,
+    model: str | None,
+    runs_dir: Path,
+) -> None:
+    scenarios = [load_scenario(s) for s in scenario_dirs]
+    planned = expand(scenarios, agent_list, trials, seed)
+    models = {a: (model or AGENTS[a].model) if AGENTS[a].live else None for a in agent_list}
+    history = load_history([runs_dir, REPO_ROOT / "traces" / "golden"])
+    cells = estimate_cost(planned, {s.id: s for s in scenarios}, history, models)
+    console = Console(file=sys.stdout, width=120, force_terminal=False, no_color=True)
+    console.print("dry run: no agents run, nothing spent")
+    console.print(
+        f"{'scenario':26} {'agent':12} {'model':18} {'trials':>6} "
+        f"{'per trial':>9} {'total':>8}  estimate from"
+    )
+    for c in cells:
+        source = f"{c.source} (n={c.n_measured})" if c.n_measured else c.source
+        console.print(
+            f"{c.scenario_id:26} {c.agent:12} {c.model or '-':18} {c.trials:>6} "
+            f"{'$' + format(c.per_trial, '.2f'):>9} {'$' + format(c.total, '.2f'):>8}  {source}"
+        )
+    total = sum(c.total for c in cells)
+    line = f"estimated total: ${total:.2f}"
+    if budget_usd is not None:
+        if total > budget_usd:
+            line += (
+                f", more than the ${budget_usd:.2f} budget: the run stops scheduling "
+                "when the budget runs low and marks the rest skipped"
+            )
+        else:
+            line += f", within the ${budget_usd:.2f} budget"
+    console.print(line)
 
 
 @app.command()
@@ -156,7 +211,7 @@ def plan(
     bound = sum(by_id[t.scenario_id].budget.max_usd for t in planned if AGENTS[t.agent].live)
     typer.echo(
         f"{len(planned)} trials; worst-case cost ${bound:.2f} (scenario max_usd per trial). "
-        "Measured averages replace this bound in M4."
+        "`stackpicks run --dry-run` estimates from recorded costs."
     )
 
 

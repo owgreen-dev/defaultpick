@@ -234,7 +234,7 @@ The two risks that can sink v1 are runaway cost and an unsafe sandbox, so both g
 • Hidden tests leaking. If the agent can see the tests, correct-use rates inflate. Tests are copied in only after the agent exits, and a check fails the trial if any acceptance file existed before grading.
 • Competition. Gauge, Armature and Amplifying could move faster. The moat is the open longitudinal dataset and the statistics, so publish a dataset release on a fixed cadence once M9 lands.
 Open decisions for OG
-OG settled all ten decisions on 2026-12-20.
+OG settled all ten decisions on 2026-12-20, and an eleventh (model per agent) on 2026-12-21.
 Decision	Choice	Status	Notes
 Language and tooling	Python with uv	Decided	Matches Harbor, LiteLLM and statsmodels; the GitHub Action is a thin composite wrapper
 Run layer	Wrap Harbor	Decided	M0 confirms it keeps full agent logs and pins agent versions; Inspect SWE is the fallback
@@ -246,3 +246,4 @@ Auth for published runs	API keys behind a LiteLLM proxy	Decided	Avoids subscript
 Sandbox	Local Docker via Harbor	Decided	Harbor also supports cloud sandboxes for larger runs later
 Web search	On, recorded per trial	Decided	Agents differ sharply in how often they search
 Trials per cell	30	Decided	About ±18 points worst case; raise for launch cells that matter
+Model per agent	claude-opus-5-5 for Claude Code and OpenCode; gpt-6.3-astra for Codex	Decided 2026-12-21	Same model in two harnesses separates harness effects from model effects; Codex uses the top model in its own list (M0, M4)

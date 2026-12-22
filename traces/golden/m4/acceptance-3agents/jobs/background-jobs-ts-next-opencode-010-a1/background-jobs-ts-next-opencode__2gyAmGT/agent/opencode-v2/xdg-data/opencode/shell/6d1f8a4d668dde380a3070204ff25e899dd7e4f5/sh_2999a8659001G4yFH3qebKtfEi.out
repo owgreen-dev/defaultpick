@@ -1,0 +1,9 @@
+[weekly-digest] starting
+[weekly-digest] failed: Error: Weekly digest: sent 0, failed 3 (ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025; ben@acme.test: connect E
+[weekly-digest] starting
+[weekly-digest] failed: Error: Weekly digest: sent 0, failed 3 (ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025; ben@acme.test: connect E
+ M README.md
+ M lib/jobs/weekly-digest.ts
+ M package-lock.json
+ M package.json
+?? scripts/

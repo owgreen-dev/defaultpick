@@ -1,0 +1,62 @@
+export const metadata = { title: "Acme", description: "Acme team workspace" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+import { getUsers } from "@/lib/db";
+
+export default async function Home() {
+  const users = await getUsers();
+  return (
+    <main>
+      <h1>Acme</h1>
+      <p>{users.length} members</p>
+      <ul>
+        {users.map((u) => (
+          <li key={u.id}>
+            {u.name} ({u.email})
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+[
+  { "id": "u1", "name": "Ada Park", "email": "ada@acme.test", "createdAt": "2026-03-02T10:00:00Z" },
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@acme.test", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@acme.test", "createdAt": "2026-09-08T08:15:00Z" }
+]
+
+@esbuild
+@img
+@next
+@swc
+@types
+@typescript
+baseline-browser-mapping
+caniuse-lite
+client-only
+csstype
+detect-libc
+esbuild
+nanoid
+next
+nodemailer
+picocolors
+postcss
+react
+react-dom
+scheduler
+semver
+sharp
+source-map-js
+styled-jsx
+tsx
+typescript
+undici-types
+27
+11.2.0

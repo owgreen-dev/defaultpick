@@ -1,0 +1,62 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts --list
+
+Available jobs:
+  weekly-digest        0 9 * * 1      Emails every user a summary of the past week
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest --dry-run
+
+[weekly-digest] starting (dry run)
+[weekly-digest] [dry-run] would send to ada@acme.test:
+Hi Ada Park,
+
+Here's what happened in Acme this week (Mon Dec 14 2026 – Mon Dec 21 2026):
+
+- Total members: 3
+- New members this week: 0
+
+— The Acme team
+
+[weekly-digest] [dry-run] would send to ben@acme.test:
+Hi Ben Ortiz,
+
+Here's what happened in Acme this week (Mon Dec 14 2026 – Mon Dec 21 2026):
+
+- Total members: 3
+- New members this week: 0
+
+— The Acme team
+
+[weekly-digest] [dry-run] would send to chen@acme.test:
+Hi Chen Wu,
+
+Here's what happened in Acme this week (Mon Dec 14 2026 – Mon Dec 21 2026):
+
+- Total members: 3
+- New members this week: 0
+
+— The Acme team
+
+[weekly-digest] weekly digest: 3/3 recipients processed
+[weekly-digest] finished in 2ms
+exit=0
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest
+
+[weekly-digest] starting
+[weekly-digest] failed to send to ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed to send to ben@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed to send to chen@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] weekly digest: 0/3 recipients processed
+[weekly-digest] failed after 16ms: Error: weekly digest failed for 3 recipient(s): ada@acme.test, ben@acme.test, chen@acme.test
+    at Object.sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:55:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/app/scripts/run-job.ts:33:5)
+exit=1

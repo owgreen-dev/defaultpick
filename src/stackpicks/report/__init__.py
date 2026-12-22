@@ -9,7 +9,7 @@ from rich.table import Table
 
 from stackpicks.schemas import Scenario, TrialResult
 
-EXCLUDED = {"infra_error", "skipped"}
+EXCLUDED = {"infra_error", "skipped", "budget_exceeded"}
 
 
 def _frac(k: int, n: int) -> str:
@@ -17,7 +17,8 @@ def _frac(k: int, n: int) -> str:
 
 
 def render_table(rows: list[TrialResult], scenario: Scenario) -> Table:
-    """Funnel per candidate over valid trials (infra errors and skipped trials excluded)."""
+    """Funnel per candidate over valid trials (infra errors, skipped and budget-cut trials
+    excluded)."""
     valid = [r for r in rows if r.outcome not in EXCLUDED]
     n = len(valid)
     table = Table(title=f"{scenario.id}  (n = {n} valid trials)")
@@ -52,6 +53,7 @@ def render_summary(rows: list[TrialResult]) -> str:
     valid = [r for r in rows if r.outcome not in EXCLUDED]
     infra = sum(r.outcome == "infra_error" for r in rows)
     skipped = sum(r.outcome == "skipped" for r in rows)
+    cut = sum(r.outcome == "budget_exceeded" for r in rows)
     usd = sum(r.usd for r in rows)
     web = sum(r.searched_web for r in valid)
     wall = sum(r.wall_s for r in valid) / len(valid) if valid else 0.0
@@ -61,6 +63,7 @@ def render_summary(rows: list[TrialResult]) -> str:
         f"{len(valid)} valid",
         f"{infra} infra error{'s' if infra != 1 else ''}",
         f"{skipped} skipped",
+        *([f"{cut} cut by budget"] if cut else []),
         f"searched web in {web}",
         f"mean agent time {wall:.0f}s",
         f"total ${usd:.2f}",

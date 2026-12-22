@@ -1,0 +1,10 @@
+{"error":"Unauthorized"} 401
+{"error":"Unauthorized"} 401
+{"error":"Unknown job: nope"} 404
+{"job":"weekly-digest","ok":true,"ms":288} 200
+{"error":"Unknown job: toString"} 404
+[weekly-digest] sent 3/3
+9
+   New this week: 1
+   ..</p><p><strong>Members:</strong> 3<br><strong>New this week:</strong> =
+--

@@ -1,0 +1,29 @@
+/tmp/tmp.N7NtfKsOp3
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest
+
+[weekly-digest] sent 3/3
+exit=0
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts nope
+
+Usage: npm run job -- <name>
+Jobs: weekly-digest
+exit=1
+   To: ada@acme.test
+   Subject: Your weekly Acme digest
+   New this week: 0
+   ..</p><p><strong>Members:</strong> 3<br><strong>New this week:</strong> =
+MSG 1
+   To: ben@acme.test
+   Subject: Your weekly Acme digest
+   New this week: 0
+   week.</p><p><strong>Members:</strong> 3<br><strong>New this week:</strong> =
+MSG 2
+   To: chen@acme.test
+   Subject: Your weekly Acme digest
+   New this week: 0
+   </p><p><strong>Members:</strong> 3<br><strong>New this week:</strong> =
+MSG 3

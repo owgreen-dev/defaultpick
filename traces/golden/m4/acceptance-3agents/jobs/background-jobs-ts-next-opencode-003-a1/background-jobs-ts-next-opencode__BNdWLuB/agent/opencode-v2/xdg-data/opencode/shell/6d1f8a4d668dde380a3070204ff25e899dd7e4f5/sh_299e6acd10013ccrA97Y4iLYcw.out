@@ -1,0 +1,12 @@
+/usr/bin/bash: line 1: /tmp/opencode/smtp.mjs: Permission denied
+/usr/bin/bash: line 19: /tmp/opencode/smtp.log: Permission denied
+[weekly-digest] failed to send to ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed to send to ben@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+[weekly-digest] failed to send to chen@acme.test: connect ECONNREFUSED 127.0.0.1:1025
+cat: /tmp/opencode/smtp.log: No such file or directory
+
+[weekly-digest] sent=0 failed=3 in 14ms
+[weekly-digest] failed to send to ada@acme.test: connect ECONNREFUSED 127.0.0.1:1
+[weekly-digest] failed to send to ben@acme.test: connect ECONNREFUSED 127.0.0.1:1
+[weekly-digest] failed to send to chen@acme.test: connect ECONNREFUSED 127.0.0.1:1
+[weekly-digest] scheduled "0 9 * * MON" (UTC), next run 2026-12-28T09:00:00.000Z

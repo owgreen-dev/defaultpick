@@ -1,0 +1,2 @@
+CRON_TZ=UTC
+0 9 * * 1 cd /app && flock -n .weekly-digest.lock npm run job -- weekly-digest

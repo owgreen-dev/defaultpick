@@ -1,0 +1,12 @@
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unknown job: nope"} 404
+{"ok":false,"job":"weekly-digest","error":"Error: weekly-digest: 3/3 sends failed"} 500
+ M README.md
+ M lib/jobs/weekly-digest.ts
+ M package.json
+ M tsconfig.json
+?? AGENTS.md
+?? app/api/
+?? lib/jobs/index.ts
+?? scripts/

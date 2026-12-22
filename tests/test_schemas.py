@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from stackpicks.schemas import (
     Candidate,
     RunManifest,
+    TrialRecord,
     TrialResult,
     load_scenario,
 )
@@ -126,7 +127,7 @@ def _row(**over: object) -> dict[str, object]:
 
 def test_result_row_roundtrip() -> None:
     r = TrialResult.model_validate(_row())
-    assert r.schema_version == 2
+    assert r.schema_version == 3
     assert r.agent_files == []
     assert r.leak is False
     again = TrialResult.model_validate_json(r.model_dump_json())
@@ -142,8 +143,53 @@ def test_result_v1_rows_still_load() -> None:
 def test_result_outcome_is_closed_set() -> None:
     with pytest.raises(ValidationError):
         TrialResult.model_validate(_row(outcome="maybe"))
-    for ok in ["candidate", "other_package", "no_library", "no_solution", "infra_error", "skipped"]:
+    for ok in [
+        "candidate",
+        "other_package",
+        "no_library",
+        "no_solution",
+        "infra_error",
+        "skipped",
+        "budget_exceeded",
+    ]:
         TrialResult.model_validate(_row(outcome=ok))
+
+
+def test_result_v2_rows_still_load() -> None:
+    old = TrialResult.model_validate({**_row(), "schema_version": 2})
+    assert old.schema_version == 2
+
+
+def _record(**over: object) -> dict[str, object]:
+    rec: dict[str, object] = {
+        "trial_id": "t1",
+        "run_id": "r1",
+        "scenario_id": "background-jobs/ts-next",
+        "prompt_id": "p1",
+        "persona": "terse",
+        "agent": "codex",
+        "harbor_agent": "codex",
+        "model": "openai/gpt-6.3-astra",
+        "agent_version": "0.179.0",
+        "web": True,
+        "harbor_trial_dir": "jobs/j/t",
+        "usd": 0.1,
+        "attempts": 1,
+        "status": "done",
+    }
+    rec.update(over)
+    return rec
+
+
+def test_trial_record_v2_budget_status_and_pruned() -> None:
+    r = TrialRecord.model_validate(_record(status="budget_exceeded", pruned=["node_modules"]))
+    assert r.schema_version == 2
+    assert r.status == "budget_exceeded"
+    assert r.pruned == ["node_modules"]
+    old = TrialRecord.model_validate({**_record(), "schema_version": 1})
+    assert old.pruned == []
+    with pytest.raises(ValidationError):
+        TrialRecord.model_validate(_record(status="maybe"))
 
 
 def test_manifest_minimal() -> None:
@@ -170,4 +216,5 @@ def test_manifest_minimal() -> None:
             "host": {"os": "darwin"},
         }
     )
-    assert m.schema_version == 1
+    assert m.schema_version == 2
+    assert m.concurrency == 1  # v1 manifests had no concurrency; trials ran one at a time

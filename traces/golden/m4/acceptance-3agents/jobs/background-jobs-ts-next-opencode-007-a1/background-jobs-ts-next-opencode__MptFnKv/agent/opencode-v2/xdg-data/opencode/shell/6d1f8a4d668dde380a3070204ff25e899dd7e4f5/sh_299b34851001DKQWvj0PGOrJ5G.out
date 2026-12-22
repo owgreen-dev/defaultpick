@@ -1,0 +1,6 @@
+      1 [scheduler] weekly-digest next run: 2026-12-21T17:43:15.000Z
+      4 [weekly-digest] failed to email ada@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1
+      4 [weekly-digest] failed to email ben@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1
+      4 [weekly-digest] failed to email chen@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1
+      4 [weekly-digest] run failed: Error: weekly digest failed for 3 of 3 users
+      4 [weekly-digest] sent 0/3

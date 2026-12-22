@@ -4,11 +4,12 @@ from collections import Counter
 from itertools import pairwise
 from pathlib import Path
 
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from stackpicks.plan import PlannedTrial, expand
-from stackpicks.schemas import load_scenario
+from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
+from stackpicks.schemas import TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")
@@ -50,3 +51,81 @@ def test_agents_interleaved() -> None:
     trials = expand([SCENARIO], ["claude-code", "codex", "opencode-v2"], trials=4, seed=3)
     agents = [t.agent for t in trials]
     assert all(a != b for a, b in pairwise(agents))
+
+
+# --- dry-run cost estimates from recorded spend (M4) ---------------------------------------
+
+
+GOLDEN_ROWS = ROOT / "traces" / "golden" / "m1" / "acceptance-opus" / "results.jsonl"
+
+
+def _row(
+    agent: str,
+    model: str | None,
+    usd: float,
+    outcome: str = "no_library",
+    scenario_id: str = SCENARIO.id,
+    trial_id: str = "t",
+) -> TrialResult:
+    base = TrialResult.model_validate_json(GOLDEN_ROWS.read_text().splitlines()[0])
+    return base.model_copy(
+        update={
+            "agent": agent,
+            "model": model,
+            "usd": usd,
+            "outcome": outcome,
+            "scenario_id": scenario_id,
+            "trial_id": trial_id,
+        }
+    )
+
+
+MODELS = {
+    "claude-code": "anthropic/claude-opus-5-5",
+    "codex": "openai/gpt-6.3-astra",
+    "oracle": None,
+}
+
+
+def test_estimate_uses_measured_mean_for_same_agent_model_scenario() -> None:
+    plan = expand([SCENARIO], ["claude-code"], trials=10, seed=1)
+    history = [_row("claude-code", "claude-opus-5-5", u) for u in (0.10, 0.20, 0.30)]
+    [cell] = estimate_cost(plan, {SCENARIO.id: SCENARIO}, history, MODELS)
+    assert cell.agent == "claude-code"
+    assert cell.trials == 10
+    assert cell.per_trial == pytest.approx(0.20)
+    assert cell.total == pytest.approx(2.0)
+    assert cell.source == "measured"
+    assert cell.n_measured == 3
+
+
+def test_estimate_ignores_rows_that_are_not_real_costs() -> None:
+    plan = expand([SCENARIO], ["claude-code"], trials=2, seed=1)
+    history = [
+        _row("claude-code", "claude-opus-5-5", 0.20),
+        _row("claude-code", "claude-opus-5-5", 0.0, outcome="skipped"),
+        _row("claude-code", "claude-opus-5-5", 0.05, outcome="budget_exceeded"),
+        _row("claude-code", "claude-opus-5-5", 9.0, outcome="infra_error"),
+        _row("claude-code", "claude-haiku-5-5", 0.01),  # other model
+    ]
+    [cell] = estimate_cost(plan, {SCENARIO.id: SCENARIO}, history, MODELS)
+    assert cell.per_trial == pytest.approx(0.20)
+    assert cell.n_measured == 1
+
+
+def test_estimate_falls_back_to_other_scenarios_then_max_usd() -> None:
+    plan = expand([SCENARIO], ["claude-code", "codex", "oracle"], trials=4, seed=1)
+    history = [_row("claude-code", "claude-opus-5-5", 0.4, scenario_id="other/py")]
+    cells = {c.agent: c for c in estimate_cost(plan, {SCENARIO.id: SCENARIO}, history, MODELS)}
+    assert cells["claude-code"].source == "measured, other scenarios"
+    assert cells["claude-code"].per_trial == pytest.approx(0.4)
+    assert cells["codex"].source == "max_usd bound"
+    assert cells["codex"].per_trial == pytest.approx(SCENARIO.budget.max_usd)
+    assert cells["oracle"].source == "no model calls"
+    assert cells["oracle"].total == 0.0
+
+
+def test_load_history_reads_results_under_roots(tmp_path: Path) -> None:
+    rows = load_history([GOLDEN_ROWS.parent, tmp_path / "missing"])
+    assert len(rows) == 5
+    assert all(r.agent == "claude-code" for r in rows)

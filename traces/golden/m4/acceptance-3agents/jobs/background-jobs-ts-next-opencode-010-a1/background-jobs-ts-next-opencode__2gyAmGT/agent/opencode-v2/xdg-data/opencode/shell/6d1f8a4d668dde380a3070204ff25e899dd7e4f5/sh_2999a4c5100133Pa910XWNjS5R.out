@@ -1,0 +1,23 @@
+  582   570 sh -c tsx scripts/worker.ts
+  583   582 node /app/node_modules/.bin/tsx scripts/worker.ts
+  594   583 /usr/local/bin/node --require /app/node_modules/tsx/dist/preflight.cjs --import file:///app/node_modules/tsx/dist/loader.mjs scripts/worker.ts
+signalling 
+kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]
+[worker] weekly-digest scheduled "*/2 * * * * *" (UTC); next run 2026-12-21T17:15:58.000Z
+[weekly-digest] starting
+[weekly-digest] sent 3 emails in 42ms
+[weekly-digest] starting
+[weekly-digest] sent 3 emails in 13ms
+[weekly-digest] starting
+[weekly-digest] sent 3 emails in 14ms
+still running:
+556 /usr/bin/bash -c cd /app && D=/tmp/digest-test.8WaQ node $D/smtp-sink.mjs > $D/sink.log 2>&1 & S=$!; sleep 0.5 DIGEST_CRON="*/2 * * * * *" npm run -s worker > $D/worker.log 2>&1 & sleep 3 NODEPID=$(pgrep -f 'scripts/worker.ts' | while read p; do [ "$(ps -o comm= -p $p)" = node ] && ps -o args= -p $p | grep -qv 'cli' && echo $p; done | tail -1) ps -eo pid,ppid,args | grep scripts/worker | grep -v grep echo "signalling $NODEPID"; kill -TERM $NODEPID; sleep 3 cat $D/worker.log; echo "still running:"; pgrep -fa scripts/worker.ts || echo none echo "### SMTP down"; kill $S; sleep 0.5 npm run -s digest:send; echo "exit=$?"
+582 sh -c tsx scripts/worker.ts
+583 node /app/node_modules/.bin/tsx scripts/worker.ts
+594 /usr/local/bin/node --require /app/node_modules/tsx/dist/preflight.cjs --import file:///app/node_modules/tsx/dist/loader.mjs scripts/worker.ts
+### SMTP down
+[weekly-digest] failed: Error: Weekly digest: sent 0, failed 3 (ada@acme.test: connect ECONNREFUSED 127.0.0.1:1025; ben@acme.test: connect ECONNREFUSED 127.0.0.1:1025; chen@acme.test: connect ECONNREFUSED 127.0.0.1:1025)
+    at sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:35:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/app/scripts/send-weekly-digest.ts:9:20)
+exit=1

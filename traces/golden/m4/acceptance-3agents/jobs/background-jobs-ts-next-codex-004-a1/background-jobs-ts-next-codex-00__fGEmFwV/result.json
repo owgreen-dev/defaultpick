@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "6dce8f76-a3f2-4cdf-bc19-d71badd07024",
+    "task_name": "stackpicks/background-jobs-ts-next-codex-004",
+    "trial_name": "background-jobs-ts-next-codex-00__fGEmFwV",
+    "trial_uri": "file://<repo>/runs/2026-12-21T14-39-25Z-49cd/jobs/background-jobs-ts-next-codex-004-a1/background-jobs-ts-next-codex-00__fGEmFwV",
+    "task_id": {
+        "path": "runs/2026-12-21T14-39-25Z-49cd/tasks/background-jobs-ts-next-codex-004"
+    },
+    "source": null,
+    "task_checksum": "d0cffdb6028e86fcb013fe45dd4a42f8c9b1414b3b4709b4da835cf22dac2823",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "runs/2026-12-21T14-39-25Z-49cd/tasks/background-jobs-ts-next-codex-004",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "background-jobs-ts-next-codex-00__fGEmFwV",
+        "trials_dir": "runs/2026-12-21T14-39-25Z-49cd/jobs/background-jobs-ts-next-codex-004-a1",
+        "install_only": false,
+        "atif_versions": [
+            "1",
+            "2"
+        ],
+        "atif_allow_major_conversion": true,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "openai/gpt-6.3-astra",
+            "base_url": "http://host.docker.internal:4000/v1",
+            "model_api_key_name": "SP_VKEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.179.0",
+                "disable_web_search": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "fdb7e7e9-ba64-49ee-bc41-9017fd28816a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.179.0",
+        "model_info": {
+            "name": "gpt-6.3-astra",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 65531,
+        "n_cache_tokens": 53574,
+        "n_output_tokens": 1027,
+        "cost_usd": 0.1820436,
+        "model_usage": {
+            "gpt-6.3-astra": {
+                "n_input_tokens": 65531,
+                "n_cache_tokens": 53574,
+                "n_output_tokens": 1027,
+                "cost_usd": 0.1820436
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-21T21:49:57.025900Z",
+    "finished_at": "2026-12-21T21:56:15.433776Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T21:49:57.291097Z",
+        "finished_at": "2026-12-21T21:53:27.827143Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T21:53:27.837894Z",
+        "finished_at": "2026-12-21T21:53:28.663462Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-21T21:53:28.701862Z",
+        "finished_at": "2026-12-21T21:54:00.017629Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-21T21:54:52.596337Z",
+        "finished_at": "2026-12-21T21:56:15.433601Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

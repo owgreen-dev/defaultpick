@@ -1,0 +1,22 @@
+no-smtp exit=1
+      error: 'connect ECONNREFUSED 127.0.0.1:1025'
+    },
+    {
+      email: 'chen@acme.test',
+      error: 'connect ECONNREFUSED 127.0.0.1:1025'
+    }
+  ]
+}
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest
+
+[job:weekly-digest] started
+[job:weekly-digest] finished in 24ms { sent: 3, failed: [] }
+with-smtp exit=0
+| 
+| 
+| Hi Ada Park,
+| 
+| Here's what happened in your Acme workspace this week.
+| 

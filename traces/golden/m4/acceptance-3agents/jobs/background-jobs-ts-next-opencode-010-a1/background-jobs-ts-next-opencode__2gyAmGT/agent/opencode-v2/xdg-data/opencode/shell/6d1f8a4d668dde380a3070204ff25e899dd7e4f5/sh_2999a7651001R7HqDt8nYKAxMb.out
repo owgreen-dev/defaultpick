@@ -1,0 +1,4 @@
+    at async re.fn (/app/scripts/worker.ts:29:22)
+    at async re._trigger (file:///app/node_modules/croner/dist/croner.js:1:37360)
+[worker] SIGTERM received, stopping scheduler
+worker exited cleanly

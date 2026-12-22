@@ -1,0 +1,6 @@
+/usr/bin/bash: line 1: smtp.mjs: Permission denied
+/usr/bin/bash: line 16: smtp.log: Permission denied
+Error: weekly digest failed for 3 of 3 users
+    at sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:58:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+cat: /tmp/opencode/smtp.log: No such file or directory

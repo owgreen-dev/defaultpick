@@ -1,0 +1,26 @@
+/tmp/digest-test.8WaQ
+
+> acme-saas@0.1.0 digest:send
+> tsx scripts/send-weekly-digest.ts
+
+[weekly-digest] sent 3 emails
+exit=0
+sink listening
+To: ada@acme.test
+Subject: Your weekly Acme digest
+Hi Ada Park,
+Your workspace has 3 members=
+No new members joined this week.
+---- end message
+To: ben@acme.test
+Subject: Your weekly Acme digest
+Hi Ben Ortiz,
+Your workspace has 3 =
+No new members joined this week.
+---- end message
+To: chen@acme.test
+Subject: Your weekly Acme digest
+Hi Chen Wu,
+Your workspace has 3 members.
+No new members joined this week.
+---- end message

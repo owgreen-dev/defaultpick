@@ -1,0 +1,29 @@
+15: * @constructor
+17: * @param {string} timezone - Input timezone, used for '?'-substitution
+22:    timezone?: string;
+47:    constructor(pattern: string, timezone?: string, options?: {
+220:    name?: string;
+236:    catch?: boolean | CatchCallbackFn;
+258:    protect?: boolean | ProtectCallbackFn;
+261:     * is included, except when `interval` is set. Strings are read in the timezone or UTC offset of
+267:     * is not included. Strings are read in the timezone or UTC offset of the job.
+271:     * The timezone for the cron job.
+273:    timezone?: string;
+356: * @param d Input date, if using string representation ISO 8001 (2015-11-24T19:40:00) local timezone is expected
+357: * @param tz String representation of target timezone in Europe/Stockholm format, or a number representing offset in minutes.
+367:     * The fields (and timezone) `instantMs` was cached for. The fields are public and can be changed
+377:     * Current second (0-59), in local time or target timezone specified by `this.tz`
+382:     * Current minute (0-59), in local time or target timezone specified by `this.tz`
+387:     * Current hour (0-23), in local time or target timezone specified by `this.tz`
+392:     * Current day (1-31), in local time or target timezone specified by `this.tz`
+397:     * Current month (0-11), in local time or target timezone specified by `this.tz`
+402:     * Current full year, in local time or target timezone specified by `this.tz`
+405:    constructor(d?: CronDate<T> | Date | string | null, tz?: string | number);
+737: * @constructor
+757:     * Internal helper to get the timezone or UTC offset for date operations.
+758:     * Reduces duplication of `this.options.timezone || this.options.utcOffset` throughout the codebase.
+760:     * @returns The timezone string or UTC offset number
+796:     * reads them, so a string with a `:` is an ISO 8601 date. The timezone is checked too, which
+806:    constructor(pattern: string | Date, fnOrOptions1?: CronOptions<T> | CronCallback<T>, fnOrOptions2?: CronOptions<T> | CronCallback<T>);
+979:     * The exact instant of a reference date. Strings are read in the timezone of the job.
+1037:    constructor(cron: Cron<T>, startAt?: Date | string | null);

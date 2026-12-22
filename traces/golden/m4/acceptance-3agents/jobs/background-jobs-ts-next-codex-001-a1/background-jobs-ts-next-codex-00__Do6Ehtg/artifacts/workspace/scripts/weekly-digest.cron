@@ -1,0 +1,2 @@
+# User crontab on a UTC host. Adjust the checkout path before installing.
+0 9 * * 1 cd /app && flock -n scripts/weekly-digest.ts npm run digest

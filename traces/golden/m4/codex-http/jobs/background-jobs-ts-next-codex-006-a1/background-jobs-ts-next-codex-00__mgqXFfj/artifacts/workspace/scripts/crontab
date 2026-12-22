@@ -1,0 +1,3 @@
+# Install once on a UTC host. Adjust paths and supply the app environment.
+PATH=/usr/local/bin:/usr/bin:/bin
+0 9 * * 1 cd /app && flock -n "$HOME/.acme-weekly-digest.lock" npm run job -- weekly-digest

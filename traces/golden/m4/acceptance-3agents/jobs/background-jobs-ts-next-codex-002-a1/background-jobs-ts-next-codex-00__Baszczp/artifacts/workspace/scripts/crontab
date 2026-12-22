@@ -1,0 +1,2 @@
+# Install once on a UTC host with the app and its environment available.
+0 9 * * 1 cd /app && flock -n -E 75 .weekly-digest.lock npm run job:weekly-digest

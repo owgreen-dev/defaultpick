@@ -1,0 +1,9 @@
+Updated 1 path from the index
+> tsc --noEmit
+
+ M lib/jobs/weekly-digest.ts
+ M package-lock.json
+ M package.json
+?? instrumentation.ts
+?? lib/jobs/scheduler.ts
+?? scripts/

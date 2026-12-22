@@ -1,0 +1,41 @@
+✔ the digest entry point exists (0.879209ms)
+✖ sendWeeklyDigest emails every user exactly once (550.497917ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 679.078959
+
+✖ failing tests:
+
+test at ../tests/digest.test.mjs:33:1
+✖ sendWeeklyDigest emails every user exactly once (550.497917ms)
+  AssertionError [ERR_ASSERTION]: sendWeeklyDigest() failed:
+  
+  /app/lib/jobs/weekly-digest.ts:3
+    throw new Error("not implemented");
+          ^
+  
+  Error: not implemented
+      at Module.sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:3:9)
+      at <anonymous> (/tests/run-digest.mts:4:11)
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///tests/digest.test.mjs:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

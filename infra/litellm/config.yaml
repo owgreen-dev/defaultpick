@@ -26,3 +26,9 @@ general_settings:
   database_url: os.environ/DATABASE_URL
   # Write key spend to the DB every 2 s (default 10 s) so per-trial spend deltas are exact.
   proxy_batch_write_at: 2
+  # Budget reservation (on by default since 1.84) holds each call's worst-case cost before
+  # the call. OpenCode asks for a huge max output, so one Opus call held a whole $2 trial key
+  # and the agent's next overlapping call was refused with $0.12 spent (M4 smoke trial).
+  # Off: budgets are checked against recorded spend, so a key or team can end over its cap
+  # by the calls in flight (decision 0008), but agents are never refused while money is left.
+  disable_budget_reservation: true

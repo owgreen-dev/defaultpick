@@ -1,0 +1,13 @@
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+acme-saas@0.1.0 /app
+`-- croner@10.0.1
+
+  "types": "./dist/croner.d.ts",
+        "types": "./dist/croner.d.ts",
+        "types": "./dist/croner.d.cts",
+  "license": "MIT",
+  "version": "10.0.1"

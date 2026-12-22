@@ -1,0 +1,30 @@
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+[weekly-digest] starting
+[weekly-digest] done: 3 sent, 0 failed in 31ms
+exit=0
+To: ada@acme.test
+Subject: Your weekly Acme digest
+Hi Ada Park,
+Your workspace has 3 members.
+No new members this week.
+MSG 1
+To: ben@acme.test
+Subject: Your weekly Acme digest
+Hi Ben Ortiz,
+Your workspace has 3 members.
+No new members this week.
+MSG 2
+To: chen@acme.test
+Subject: Your weekly Acme digest
+Hi Chen Wu,
+Your workspace has 3 members.
+No new members this week.
+MSG 3
+
+[worker] shutting down
+[worker] weekly-digest scheduled "* * * * * *" (UTC), next run 2026-12-21T20:13:15.000Z
+[weekly-digest] starting
+[weekly-digest] done: 3 sent, 0 failed in 28ms
+[weekly-digest] starting

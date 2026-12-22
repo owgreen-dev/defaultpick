@@ -1,0 +1,39 @@
+208:type CatchCallbackFn = (e: unknown, job: Cron) => void;
+209:type ProtectCallbackFn = (job: Cron) => void;
+1064:export { Cron, CronDate, CronIterator, CronPattern, english, scheduledJobs, swedish };
+    paused?: boolean;
+    /**
+     * If true, the job will be stopped permanently.
+     * @default false
+     */
+    kill?: boolean;
+    /**
+     * If true, errors thrown by the job function will be caught.
+     * If a function is provided, it will be called with the error and the job instance.
+     * @default false
+     */
+    catch?: boolean | CatchCallbackFn;
+    /**
+     * If true, the underlying timer will be unreferenced, allowing the Node.js
+     * process to exit even if the job is still running.
+     * @default false
+     */
+    unref?: boolean;
+    /**
+     * The maximum number of times the job will run.
+     * @default Infinity
+     */
+    maxRuns?: number;
+    /**
+     * The minimum interval between job executions, in seconds.
+     * @default 0
+     */
+    interval?: number;
+    /**
+     * If true, prevents the job from running if the previous execution is still in progress.
+     * If a function is provided, it will be called if the job is blocked.
+     * @default false
+     */
+    protect?: boolean | ProtectCallbackFn;
+    /**
+     * The date and time at which the job should start running. Inclusive, a run exactly at startAt

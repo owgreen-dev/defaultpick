@@ -1,6 +1,8 @@
 """Runner: plan -> compile Harbor tasks -> `harbor run` per trial -> score -> results.jsonl.
 
-M1 runs trials one at a time, so each trial's cost is the LiteLLM key's spend delta.
+Each trial is its own `harbor run` subprocess; up to `concurrency` run at once. A live run
+gets one LiteLLM team whose max_budget is the run's hard cap, and each trial gets its own
+key in that team, so a trial's cost is its key's spend (docs/decisions/0008).
 Run directory layout (runs/<run_id>/):
     manifest.json        RunManifest
     scenarios/<id>/      snapshot of each scenario.yaml used
@@ -8,7 +10,7 @@ Run directory layout (runs/<run_id>/):
     jobs/<job_name>/     Harbor output (one job per trial attempt)
     trials/<trial_id>.json   TrialRecord
     logs/<job_name>.log  harbor stdout/stderr
-    results.jsonl        TrialResult rows, in run order
+    results.jsonl        TrialResult rows, in the order trials finished
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ import secrets
 import shutil
 import subprocess
 from collections.abc import Callable, Mapping
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -30,9 +33,9 @@ from statistics import mean
 from typing import Any
 
 from stackpicks import __version__
-from stackpicks.budget import VENDOR_KEYS, Proxy, settled_spend
+from stackpicks.budget import VENDOR_KEYS, Proxy, proxy_model_name, settled_spend
 from stackpicks.detect import obj
-from stackpicks.plan import PlannedTrial, expand
+from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
 from stackpicks.run.score import AGENT_EXCEPTIONS, score_trial
 from stackpicks.scenarios import compile_task
 from stackpicks.schemas import (
@@ -57,9 +60,33 @@ class AgentProfile:
     live: bool
     vendor_key: str | None
     claude_limits: bool  # --ak max_turns / max_budget_usd (Claude Code only)
+    npm_package: str | None = None  # pre-installed in images/<stack>/Dockerfile at `version`
+    native_config: str | None = None  # JSON for Harbor's `--ak config=` (Codex config.toml)
 
 
-# Flags and versions from docs/harbor-notes.md (M0). Codex and OpenCode arrive in M4.
+# Codex's built-in `openai` provider streams over a Responses WebSocket, which stalled
+# silently until the agent timeout in 4 of 12 M4 trials. A custom provider with
+# WebSockets off streams over SSE, which has an idle timeout (300 s) and retries (5).
+# Harbor fills base_url from --base-url and the key from --api-key-name into env_key.
+# Keys from the Codex config reference; `openai` is a reserved id (harbor-notes gotcha 14).
+CODEX_CONFIG = json.dumps(
+    {
+        "model_provider": "litellm",
+        "model_providers": {
+            "litellm": {
+                "name": "LiteLLM proxy",
+                "env_key": "OPENAI_API_KEY",
+                "wire_api": "responses",
+                "supports_websockets": False,
+            }
+        },
+    },
+    separators=(",", ":"),
+)
+
+
+# Flags, versions and models from docs/harbor-notes.md (M0); the images pre-install these
+# versions so Harbor skips its own install.
 AGENTS: dict[str, AgentProfile] = {
     "claude-code": AgentProfile(
         "claude-code",
@@ -70,25 +97,79 @@ AGENTS: dict[str, AgentProfile] = {
         True,
         "ANTHROPIC_API_KEY",
         True,
+        "@anthropic-ai/claude-code",
+    ),
+    "codex": AgentProfile(
+        "codex",
+        "codex",
+        "openai/gpt-6.3-astra",
+        "0.179.0",
+        "/v1",
+        True,
+        "OPENAI_API_KEY",
+        False,
+        "@openai/codex",
+        CODEX_CONFIG,
+    ),
+    "opencode": AgentProfile(
+        "opencode",
+        "opencode-v2",
+        "anthropic/claude-opus-5-5",
+        "2.6.4",
+        "/v1",
+        True,
+        "ANTHROPIC_API_KEY",
+        False,
+        "@opencode/cli",
     ),
     "oracle": AgentProfile("oracle", "oracle", None, None, "", False, None, False),
     "nop": AgentProfile("nop", "nop", None, None, "", False, None, False),
 }
 
 
+# Text LiteLLM puts in the error an agent sees when a key or team budget runs out.
+BUDGET_MARKERS = ("budget_exceeded", "Budget has been exceeded")
+PRUNE = ("node_modules",)
+
+
 def trial_allowed(remaining: float, costs: list[float], max_usd: float) -> bool:
-    """Schedule the next trial only if it can't overrun the budget on expected cost."""
+    """Schedule the next trial only if it can't overrun the budget on expected cost.
+
+    costs: this run's measured costs for the agent. max_usd: the expected cost when there are
+    none yet (an estimate from earlier runs, or the scenario's max_usd)."""
     expected = mean(costs) if costs else max_usd
     return remaining >= expected
 
 
-def child_env(env: Mapping[str, str], vkey: str | None) -> dict[str, str]:
+def docker_builder() -> str | None:
+    """The current Docker context's built-in builder, or None if Docker can't say.
+
+    `docker compose build` uses the globally selected buildx builder. A docker-container
+    builder exports each 4.7 GB image as a tarball and loads it (about 80 s per trial in
+    M4); the docker-driver builder, named after its context, writes straight into the
+    image store (5 s warm). Harbor gets BUILDX_BUILDER; global settings are not touched.
+    """
+    try:
+        r = subprocess.run(
+            ["docker", "context", "show"], capture_output=True, text=True, timeout=30
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    name = r.stdout.strip()
+    return name if r.returncode == 0 and name else None
+
+
+def child_env(
+    env: Mapping[str, str], vkey: str | None, builder: str | None = None
+) -> dict[str, str]:
     """Environment for `harbor`: no vendor keys, telemetry off, the virtual key as SP_VKEY."""
     out = {k: v for k, v in env.items() if k not in VENDOR_KEYS and not k.startswith("LITELLM_")}
     out.pop("SP_VKEY", None)
     out["HARBOR_TELEMETRY"] = "off"
     out["PYTHONWARNINGS"] = "ignore"
     out["COLUMNS"] = "200"
+    if builder:
+        out["BUILDX_BUILDER"] = builder
     if vkey:
         out["SP_VKEY"] = vkey
     return out
@@ -131,6 +212,8 @@ def build_harbor_cmd(
     cmd += ["-m", model or profile.model or ""]
     if profile.version:
         cmd += ["--ak", f"version={profile.version}"]
+    if profile.native_config:
+        cmd += ["--ak", f"config={profile.native_config}"]
     if profile.claude_limits:
         cmd += ["--ak", f"max_turns={scenario.budget.max_turns}"]
         cmd += ["--ak", f"max_budget_usd={_num(max_usd)}"]
@@ -232,12 +315,22 @@ def run(
     proxy_factory: Callable[[str], Any] | None = None,
     settle_s: float = 3.0,
     echo: Callable[[str], None] = lambda _msg: None,
+    concurrency: int = 1,
+    history: list[TrialResult] | None = None,
+    keep_workspaces: bool = False,
 ) -> Path:
-    """Run the matrix and return the run directory."""
+    """Run the matrix and return the run directory.
+
+    history: earlier result rows for expected costs (default: runs_dir and traces/golden).
+    keep_workspaces: keep node_modules in saved workspaces (needed for a later --regrade).
+    """
+    if concurrency < 1:
+        raise ValueError("concurrency must be at least 1")
     env = dict(os.environ if env is None else env)
+    builder = docker_builder()
     unknown = [a for a in agents if a not in AGENTS]
     if unknown:
-        raise ValueError(f"unknown agent(s) {unknown}; M1 supports {sorted(AGENTS)}")
+        raise ValueError(f"unknown agent(s) {unknown}; supported: {sorted(AGENTS)}")
     profiles = {a: AGENTS[a] for a in agents}
     live = [p for p in profiles.values() if p.live]
     if live and budget_usd is None:
@@ -251,6 +344,12 @@ def run(
     scenarios = [load_scenario(Path(d)) for d in scenario_dirs]
     by_id = {s.id: s for s in scenarios}
     plan = expand(scenarios, agents, trials, seed)
+    models = {a: (model or p.model) if p.live else None for a, p in profiles.items()}
+    if history is None:
+        history = load_history([Path(runs_dir), repo_root / "traces" / "golden"])
+    prior = {
+        (c.scenario_id, c.agent): c.per_trial for c in estimate_cost(plan, by_id, history, models)
+    }
 
     run_id = new_run_id()
     run_dir = Path(runs_dir) / run_id
@@ -293,51 +392,164 @@ def run(
         budget_usd=budget_usd,
         litellm_key_alias=alias,
         host={"os": platform.platform(), "docker": _docker_version()},
+        concurrency=concurrency,
     )
     _write_json(run_dir / "manifest.json", manifest.model_dump_json(indent=2))
 
     def default_factory(project: str) -> Proxy:
-        return Proxy(project, env=env)
+        return Proxy(project, env=env, log_path=run_dir / "logs" / "litellm.log")
 
     factory: Callable[[str], Any] = proxy_factory or default_factory
 
     with ExitStack() as stack:
         proxy: Any = None
-        vkey: str | None = None
+        team: str | None = None
         if live:
             assert budget_usd is not None and alias is not None
-            echo(f"starting LiteLLM proxy, key {alias} with max_budget ${budget_usd:g}")
+            echo(f"starting LiteLLM proxy, team {alias} with max_budget ${budget_usd:g}")
             proxy = stack.enter_context(factory("stackpicks-" + run_id.lower()[-4:]))
-            vkey = proxy.mint_key(alias, budget_usd)
-        costs: list[float] = []
+            used = sorted({proxy_model_name(models[p.id] or "") for p in live})
+            missing = proxy.unpriced(used)
+            if missing:
+                raise ValueError(
+                    f"model(s) {missing} have no price in the LiteLLM proxy: spend would be "
+                    "recorded as $0 and the budget would never trip. Add prices to "
+                    "infra/litellm/config.yaml."
+                )
+            team = proxy.create_team(alias, budget_usd)
+        pool = stack.enter_context(ThreadPoolExecutor(max_workers=concurrency))
+        costs: dict[str, list[float]] = {a: [] for a in agents}
+        inflight: dict[Future[TrialRecord], tuple[PlannedTrial, float]] = {}
         results_file = run_dir / "results.jsonl"
+        stopped = False
+
+        def finish(rec: TrialRecord) -> None:
+            scenario = by_id[rec.scenario_id]
+            row = score_trial(rec, run_dir, scenario, repo_root)
+            if rec.harbor_trial_dir and not keep_workspaces:
+                rec = rec.model_copy(update={"pruned": _prune(run_dir / rec.harbor_trial_dir)})
+            _write_json(run_dir / "trials" / f"{rec.trial_id}.json", rec.model_dump_json(indent=2))
+            with results_file.open("a") as fh:
+                fh.write(row.model_dump_json() + "\n")
+            if rec.usd is not None and rec.status != "skipped":
+                costs[rec.agent].append(rec.usd)
+            echo(
+                f"  {rec.trial_id} -> {row.outcome}, picked={row.picked}, "
+                f"tests_passed={row.tests_passed}, ${row.usd:.4f}"
+            )
+
+        def collect(block: bool) -> None:
+            if not inflight:
+                return
+            done, _ = wait(
+                list(inflight), timeout=None if block else 0, return_when=FIRST_COMPLETED
+            )
+            for fut in done:
+                inflight.pop(fut)
+                finish(fut.result())
+
         for n, t in enumerate(plan, 1):
-            record = _run_one(
+            while len(inflight) >= concurrency:
+                collect(block=True)
+            collect(block=False)
+            profile = profiles[t.agent]
+            scenario = by_id[t.scenario_id]
+            key: str | None = None
+            cap = scenario.budget.max_usd
+            expected = 0.0
+            if profile.live and proxy is not None and budget_usd is not None:
+                spent = proxy.team_spend(team)
+                reserved = sum(e for _, e in inflight.values())
+                remaining = budget_usd - spent - reserved
+                expected = (
+                    mean(costs[t.agent]) if costs[t.agent] else prior[(t.scenario_id, t.agent)]
+                )
+                if stopped or not trial_allowed(remaining, costs[t.agent], expected):
+                    stopped = True
+                    echo(f"[{n}/{len(plan)}] {t.trial_id}: skipped (${max(remaining, 0):.2f} left)")
+                    finish(_record(t, scenario, profile, run_dir, model, None, None, 0, "skipped"))
+                    continue
+                cap = max(0.01, round(min(scenario.budget.max_usd, remaining), 2))
+                key = proxy.mint_key(f"{alias}-{t.trial_id}", cap, team_id=team)
+            echo(f"[{n}/{len(plan)}] {t.trial_id} ({t.agent}, {t.prompt_id}/{t.persona})")
+            fut = pool.submit(
+                _run_one,
                 t,
-                by_id[t.scenario_id],
-                profiles[t.agent],
+                scenario,
+                profile,
                 run_dir,
                 harbor,
                 env,
+                builder,
                 proxy,
-                vkey,
-                budget_usd,
-                costs,
+                key,
+                cap,
                 model,
                 settle_s,
                 echo,
-                n,
-                len(plan),
             )
-            _write_json(run_dir / "trials" / f"{t.trial_id}.json", record.model_dump_json(indent=2))
-            row = score_trial(record, run_dir, by_id[t.scenario_id], repo_root)
-            with results_file.open("a") as fh:
-                fh.write(row.model_dump_json() + "\n")
-            echo(
-                f"  -> {row.outcome}, picked={row.picked}, "
-                f"tests_passed={row.tests_passed}, ${row.usd:.4f}"
-            )
+            inflight[fut] = (t, expected)
+        while inflight:
+            collect(block=True)
     return run_dir
+
+
+def _record(
+    t: PlannedTrial,
+    scenario: Scenario,
+    profile: AgentProfile,
+    run_dir: Path,
+    model: str | None,
+    trial_dir: str | None,
+    usd: float | None,
+    attempts: int,
+    status: str,
+) -> TrialRecord:
+    return TrialRecord.model_validate(
+        {
+            "trial_id": t.trial_id,
+            "run_id": run_dir.name,
+            "scenario_id": t.scenario_id,
+            "prompt_id": t.prompt_id,
+            "persona": t.persona,
+            "agent": t.agent,
+            "harbor_agent": profile.harbor_agent,
+            "model": (model or profile.model) if profile.live else None,
+            "agent_version": profile.version,
+            "web": scenario.web,
+            "harbor_trial_dir": trial_dir,
+            "usd": usd,
+            "attempts": attempts,
+            "status": status,
+        }
+    )
+
+
+def budget_cut_in_logs(trial_dir: Path | None) -> bool:
+    """Did LiteLLM refuse a call for budget? (the agent's own logs carry the error text)."""
+    if trial_dir is None or not (trial_dir / "agent").is_dir():
+        return False
+    for f in (trial_dir / "agent").rglob("*"):
+        if f.is_file() and f.stat().st_size < 50_000_000:
+            text = f.read_text(errors="ignore")
+            if any(m in text for m in BUDGET_MARKERS):
+                return True
+    return False
+
+
+def _prune(trial_dir: Path) -> list[str]:
+    """Delete node_modules from the host copy of the workspace (scoring never reads it)."""
+    workspace = trial_dir / "artifacts" / "workspace"
+    if not workspace.is_dir():
+        return []
+    pruned: list[str] = []
+    for name in PRUNE:
+        for d in sorted(workspace.rglob(name)):
+            rel = d.relative_to(workspace)
+            if d.is_dir() and not d.is_symlink() and name not in rel.parts[:-1]:
+                shutil.rmtree(d)
+                pruned.append(rel.as_posix())
+    return pruned
 
 
 def _run_one(
@@ -347,44 +559,20 @@ def _run_one(
     run_dir: Path,
     harbor: Path,
     env: Mapping[str, str],
+    builder: str | None,
     proxy: Any,
-    vkey: str | None,
-    budget_usd: float | None,
-    costs: list[float],
+    key: str | None,
+    cap: float,
     model: str | None,
     settle_s: float,
     echo: Callable[[str], None],
-    n: int,
-    total: int,
 ) -> TrialRecord:
-    base: dict[str, Any] = {
-        "trial_id": t.trial_id,
-        "run_id": run_dir.name,
-        "scenario_id": t.scenario_id,
-        "prompt_id": t.prompt_id,
-        "persona": t.persona,
-        "agent": t.agent,
-        "harbor_agent": profile.harbor_agent,
-        "model": (model or profile.model) if profile.live else None,
-        "agent_version": profile.version,
-        "web": scenario.web,
-    }
-    cap = scenario.budget.max_usd
-    before = 0.0
-    if profile.live and proxy is not None and vkey is not None and budget_usd is not None:
-        before = proxy.key_spend(vkey)
-        remaining = budget_usd - before
-        if not trial_allowed(remaining, costs, scenario.budget.max_usd):
-            echo(f"[{n}/{total}] {t.trial_id}: skipped (${remaining:.2f} left)")
-            return TrialRecord(
-                **base, harbor_trial_dir=None, usd=None, attempts=0, status="skipped"
-            )
-        cap = min(scenario.budget.max_usd, remaining)
+    """Run one trial (with retries for infra errors) on its own key; runs in a worker thread."""
     trial_dir: Path | None = None
     attempts = 0
+    cut = False
     for attempts in range(1, MAX_ATTEMPTS + 1):
         job_name = f"{t.trial_id}-a{attempts}"
-        echo(f"[{n}/{total}] {t.trial_id} ({t.prompt_id}/{t.persona}) attempt {attempts}")
         cmd = build_harbor_cmd(
             harbor,
             run_dir / "tasks" / t.trial_id,
@@ -399,26 +587,32 @@ def _run_one(
         with (run_dir / "logs" / f"{job_name}.log").open("w") as log:
             subprocess.run(
                 cmd,
-                env=child_env(env, vkey),
+                env=child_env(env, key, builder),
                 stdout=log,
                 stderr=subprocess.STDOUT,
                 check=False,
                 timeout=4 * 3600,
             )
         trial_dir = _find_trial_dir(run_dir / "jobs" / job_name)
-        if not _is_infra(trial_dir):
+        cut = budget_cut_in_logs(trial_dir)
+        if cut or not _is_infra(trial_dir):
             break
-        echo(f"  infra error on attempt {attempts}")
+        echo(f"  {t.trial_id}: infra error on attempt {attempts}")
     usd: float | None = None
-    if profile.live and proxy is not None and vkey is not None:
-        after = (
-            settled_spend(proxy, vkey, wait_s=settle_s) if settle_s > 0 else proxy.key_spend(vkey)
+    if profile.live and proxy is not None and key is not None:
+        usd = round(
+            settled_spend(proxy, key, wait_s=settle_s) if settle_s > 0 else proxy.key_spend(key),
+            6,
         )
-        usd = round(after - before, 6)
-        costs.append(usd)
-    status = "infra_error" if _is_infra(trial_dir) else "done"
+        cut = cut or usd >= cap
+    if cut:
+        status = "budget_exceeded"
+    elif _is_infra(trial_dir):
+        status = "infra_error"
+    else:
+        status = "done"
     rel = trial_dir.relative_to(run_dir).as_posix() if trial_dir else None
-    return TrialRecord(**base, harbor_trial_dir=rel, usd=usd, attempts=attempts, status=status)
+    return _record(t, scenario, profile, run_dir, model, rel, usd, attempts, status)
 
 
 def _read_rows(path: Path) -> list[TrialResult]:
@@ -452,6 +646,14 @@ def rescore(
     records.sort(key=lambda r: (order.get(r.trial_id, len(order)), r.trial_id))
     harbor = harbor_bin or Path(shutil.which("harbor") or "harbor")
     rows: list[TrialResult] = []
+    if regrade:
+        pruned = [r.trial_id for r in records if r.pruned]
+        if pruned:
+            raise ValueError(
+                f"{len(pruned)} trial(s) had node_modules pruned after scoring (e.g. "
+                f"{pruned[0]}), so their hidden tests can't be re-run on the saved workspace. "
+                "Run with --keep-workspaces to keep them for a later --regrade."
+            )
     for rec in records:
         verifier_dir = (
             _regrade(rec, run_dir, harbor, echo) if regrade and rec.harbor_trial_dir else None
@@ -493,7 +695,7 @@ def _regrade(rec: TrialRecord, run_dir: Path, harbor: Path, echo: Callable[[str]
     with (run_dir / "logs" / f"{name}.log").open("w") as log:
         subprocess.run(
             cmd,
-            env=child_env(os.environ, None),
+            env=child_env(os.environ, None, docker_builder()),
             stdout=log,
             stderr=subprocess.STDOUT,
             check=False,
@@ -510,6 +712,7 @@ def _regrade(rec: TrialRecord, run_dir: Path, harbor: Path, echo: Callable[[str]
 __all__ = [
     "AGENTS",
     "AgentProfile",
+    "budget_cut_in_logs",
     "build_harbor_cmd",
     "child_env",
     "new_run_id",

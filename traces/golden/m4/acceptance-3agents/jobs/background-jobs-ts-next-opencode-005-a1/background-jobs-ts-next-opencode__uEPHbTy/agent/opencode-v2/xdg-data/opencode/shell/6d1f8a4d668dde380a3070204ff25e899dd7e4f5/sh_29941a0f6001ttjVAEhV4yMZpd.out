@@ -1,0 +1,6 @@
+[job] weekly-digest started
+weekly-digest: sent=3 failed=0
+[job] weekly-digest succeeded in 28ms
+received 1
+received 2
+received 3

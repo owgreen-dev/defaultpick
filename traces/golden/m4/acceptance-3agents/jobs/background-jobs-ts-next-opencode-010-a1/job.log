@@ -1,0 +1,25 @@
+Inference credentials: 1 mappings across 1 trials
+opencode-v2 / anthropic (1 trials): SP_VKEY → ANTHROPIC_API_KEY; base URL=http://host.docker.internal:4000/v1 (configured/default); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__be7a16c892424a174e2dda0d0e651f5a: docker inspect returned 1
+Running command: [ ! -f ~/.nvm/nvm.sh ] || . ~/.nvm/nvm.sh; if [ -x "$HOME/.harbor/agents/opencode-v2/node_modules/.bin/opencode" ]; then printf '%s\n' "$HOME/.harbor/agents/opencode-v2/node_modules/.bin/opencode"; else command -v opencode2 || command -v opencode; fi
+Command outputs captured
+Running command: mkdir -p /logs/agent/opencode-v2/xdg-config/opencode && printf '%s\n' '{
+  "providers": {
+    "anthropic": {
+      "models": {
+        "claude-opus-5-5": {}
+      },
+      "settings": {
+        "baseURL": "http://host.docker.internal:4000/v1",
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}' > /logs/agent/opencode-v2/xdg-config/opencode/opencode.json
+Command outputs captured
+Running command: chown node /tmp/opencode-v2-instruction-39f3b98be7874a63aece6b459b26d7c6.txt && chmod 600 /tmp/opencode-v2-instruction-39f3b98be7874a63aece6b459b26d7c6.txt
+Command outputs captured
+Running command: set -o pipefail; /usr/local/bin/opencode2 run --standalone --model=anthropic/claude-opus-5-5 --format=json --thinking --auto 2>&1 </tmp/opencode-v2-instruction-39f3b98be7874a63aece6b459b26d7c6.txt | stdbuf -oL tee /logs/agent/opencode-v2.txt
+Command outputs captured
+Collecting main service artifacts
+Skipping image OS validation for hb__90e97cfad1b6eb430e645c136c4838f7: docker inspect returned 1

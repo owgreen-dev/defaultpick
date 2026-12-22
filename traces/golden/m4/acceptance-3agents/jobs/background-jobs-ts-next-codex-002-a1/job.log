@@ -1,0 +1,36 @@
+Inference credentials: 1 mappings across 1 trials
+codex / openai (1 trials): SP_VKEY → OPENAI_API_KEY; base URL=http://host.docker.internal:4000/v1 (configured/default); API format=openai_responses (agent_default)
+Skipping image OS validation for hb__be7a16c892424a174e2dda0d0e651f5a: docker inspect returned 1
+Codex is already available at the requested version
+Running command: printf "\nCODEX_RUNTIME_ID %s %s\n" "$(id -u)" "$(id -g)"
+Command outputs captured
+Running command: mkdir -p /installed-agent/codex-home && chown -R 1000:1000 /installed-agent/codex-home && chmod 700 /installed-agent/codex-home
+Command outputs captured
+Running command: mkdir -p "$CODEX_HOME" /tmp/codex-secrets /logs/agent
+Command outputs captured
+Codex auth: using resolved model provider credentials
+Running command: chown node /installed-agent/codex-home/config.toml && chmod 600 /installed-agent/codex-home/config.toml
+Command outputs captured
+Running command: cat >/tmp/codex-secrets/auth.json <<EOF
+{
+  "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+}
+EOF
+ln -sf /tmp/codex-secrets/auth.json "$CODEX_HOME/auth.json"
+
+Command outputs captured
+Running command: chown node /tmp/codex-instruction-5766056374694e8e90b5015e94b97b28.txt && chmod 600 /tmp/codex-instruction-5766056374694e8e90b5015e94b97b28.txt
+Command outputs captured
+Running command: if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; CODEX_API_KEY= codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --model gpt-6.3-astra --json --enable unified_exec -- - 2>&1 </tmp/codex-instruction-5766056374694e8e90b5015e94b97b28.txt | tee /logs/agent/codex.txt
+Command outputs captured
+Running command: mkdir -p /logs/agent
+if [ -d "$CODEX_HOME/sessions" ]; then
+  rm -rf /logs/agent/sessions
+  cp -R "$CODEX_HOME/sessions" /logs/agent/sessions
+fi
+Command outputs captured
+Running command: rm -rf /tmp/codex-secrets /installed-agent/codex-home
+Command outputs captured
+Wrote Codex trajectory to runs/2026-12-21T14-39-25Z-49cd/jobs/background-jobs-ts-next-codex-002-a1/background-jobs-ts-next-codex-00__Baszczp/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__90e97cfad1b6eb430e645c136c4838f7: docker inspect returned 1

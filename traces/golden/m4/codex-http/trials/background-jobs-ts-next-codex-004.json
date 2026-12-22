@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "trial_id": "background-jobs-ts-next-codex-004",
+  "run_id": "2026-12-21T23-25-14Z-6ad6",
+  "scenario_id": "background-jobs/ts-next",
+  "prompt_id": "p1",
+  "persona": "terse",
+  "agent": "codex",
+  "harbor_agent": "codex",
+  "model": "openai/gpt-6.3-astra",
+  "agent_version": "0.179.0",
+  "web": true,
+  "harbor_trial_dir": "jobs/background-jobs-ts-next-codex-004-a1/background-jobs-ts-next-codex-00__twZEbDx",
+  "usd": 0.187937,
+  "attempts": 1,
+  "status": "done",
+  "pruned": [
+    "node_modules"
+  ]
+}

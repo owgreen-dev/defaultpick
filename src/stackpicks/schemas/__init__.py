@@ -15,12 +15,19 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 SCENARIO_SCHEMA_VERSION = 2  # 2: candidates[].modules, candidates[].ambiguous
-MANIFEST_SCHEMA_VERSION = 1
-RESULT_SCHEMA_VERSION = 2  # v2 adds agent_files (docs/decisions/0004)
+MANIFEST_SCHEMA_VERSION = 2  # v2 adds concurrency (docs/decisions/0008)
+RESULT_SCHEMA_VERSION = 3  # v2 adds agent_files (0004); v3 adds outcome budget_exceeded (0008)
+RECORD_SCHEMA_VERSION = 2  # v2: status budget_exceeded, pruned (0008)
 
 Ecosystem = Literal["npm", "pypi", "go"]
 Outcome = Literal[
-    "candidate", "other_package", "no_library", "no_solution", "infra_error", "skipped"
+    "candidate",
+    "other_package",
+    "no_library",
+    "no_solution",
+    "infra_error",
+    "skipped",
+    "budget_exceeded",
 ]
 
 
@@ -144,7 +151,7 @@ class AgentSpec(_Strict):
 
 
 class RunManifest(_Strict):
-    schema_version: Literal[1] = MANIFEST_SCHEMA_VERSION
+    schema_version: Literal[1, 2] = MANIFEST_SCHEMA_VERSION
     run_id: str
     stackpicks_version: str
     harbor_version: str
@@ -156,7 +163,10 @@ class RunManifest(_Strict):
     images: dict[str, str]
     budget_usd: float | None
     litellm_key_alias: str | None
+    """v1: the run's virtual key alias. v2: the run's LiteLLM team alias (one key per trial)."""
     host: dict[str, str]
+    concurrency: int = 1
+    """Trials run at the same time. v1 manifests ran one at a time."""
 
 
 class TrialRecord(_Strict):
@@ -165,7 +175,7 @@ class TrialRecord(_Strict):
     Everything `rescore` needs besides Harbor's own trial directory.
     """
 
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = RECORD_SCHEMA_VERSION
     trial_id: str
     run_id: str
     scenario_id: str
@@ -182,11 +192,14 @@ class TrialRecord(_Strict):
     usd: float | None
     """LiteLLM key spend for this trial (spend delta); None when unknown."""
     attempts: int
-    status: Literal["done", "skipped", "infra_error"]
+    status: Literal["done", "skipped", "infra_error", "budget_exceeded"]
+    """budget_exceeded: the run's or the trial's LiteLLM budget cut the agent off mid-trial."""
+    pruned: list[str] = []
+    """Workspace paths deleted from the host copy after scoring (e.g. node_modules)."""
 
 
 class TrialResult(_Strict):
-    schema_version: Literal[1, 2] = RESULT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = RESULT_SCHEMA_VERSION
     trial_id: str
     harbor_trial_id: str | None
     run_id: str

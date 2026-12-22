@@ -1,0 +1,2 @@
+# Install on one UTC host with Node and npm on PATH.
+0 9 * * 1 cd /app && flock -n .job-state.lock npm run digest -- --send

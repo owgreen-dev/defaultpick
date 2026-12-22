@@ -1,0 +1,10 @@
+✔ the digest entry point exists (1.144667ms)
+✔ sendWeeklyDigest emails every user exactly once (1877.336251ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1966.450126

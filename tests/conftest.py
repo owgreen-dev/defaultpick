@@ -17,9 +17,15 @@ from pathlib import Path
 args = sys.argv[1:]
 def opt(flag):
     return args[args.index(flag) + 1] if flag in args else None
+import time
 log = Path(os.environ["FAKE_HARBOR_LOG"])
+started = time.time()
+time.sleep(float(os.environ.get("FAKE_HARBOR_SLEEP", "0")))
 with log.open("a") as fh:
-    fh.write(json.dumps({{"argv": args, "env_keys": sorted(os.environ)}}) + "\n")
+    fh.write(json.dumps({{"argv": args, "env_keys": sorted(os.environ),
+                         "vkey": os.environ.get("SP_VKEY"), "start": started,
+                         "builder": os.environ.get("BUILDX_BUILDER"),
+                         "end": time.time()}}) + "\n")
 calls = sum(1 for _ in log.open())
 agent = opt("-a")
 name = "nop-untouched" if agent == "nop" else "oracle-bullmq"
@@ -33,6 +39,15 @@ if calls <= fail_first:
     res["exception_info"] = {{"exception_type": "RuntimeError", "exception_message": "docker",
                              "exception_traceback": "", "occurred_at": "2026-12-20T00:00:00Z"}}
     (dst / "result.json").write_text(json.dumps(res))
+if str(calls) in os.environ.get("FAKE_HARBOR_BUDGET_CUT_CALLS", "").split(","):
+    agent_log = dst / "agent" / "budget-cut.txt"
+    agent_log.parent.mkdir(parents=True, exist_ok=True)
+    agent_log.write_text('API Error: 422 {{"error":{{"message":"Budget has been exceeded! '
+                         'Team=t-1","type":"budget_exceeded"}}}}')
+if os.environ.get("FAKE_HARBOR_NODE_MODULES"):
+    nm = dst / "artifacts" / "workspace" / "node_modules" / "left-pad"
+    nm.mkdir(parents=True, exist_ok=True)
+    (nm / "index.js").write_text("module.exports = 1;")
 (job / "result.json").write_text("{{}}")
 '''
 

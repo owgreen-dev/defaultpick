@@ -5,7 +5,7 @@ import os
 import shutil
 from pathlib import Path
 from types import TracebackType
-from typing import ClassVar
+from typing import Any, ClassVar, cast
 
 import pytest
 
@@ -13,6 +13,7 @@ from stackpicks.run.runner import (
     AGENTS,
     build_harbor_cmd,
     child_env,
+    docker_builder,
     rescore,
     run,
     trial_allowed,
@@ -25,23 +26,27 @@ SCENARIO = load_scenario(SCENARIO_DIR)
 GOLDEN_M1 = ROOT / "traces" / "golden" / "m1"
 
 
-def _calls(tmp_path: Path) -> list[dict[str, list[str]]]:
+def _calls(tmp_path: Path) -> list[dict[str, Any]]:
     return [json.loads(x) for x in (tmp_path / "harbor-calls.jsonl").read_text().splitlines()]
 
 
 class FakeProxy:
-    """Spend goes up by `per_trial` every time a trial finishes (each key_spend after a run)."""
+    """LiteLLM stand-in: one team per run, one key per trial. A key's spend is `per_trial`
+    for every fake harbor run made with it; the team's spend is the sum over its keys."""
 
     instances: ClassVar[list["FakeProxy"]] = []
 
-    def __init__(self, project: str, per_trial: float = 0.5) -> None:
+    def __init__(
+        self, project: str, per_trial: float = 0.5, unpriced_models: tuple[str, ...] = ()
+    ) -> None:
         self.project = project
         self.per_trial = per_trial
-        self.spend = 0.0
-        self.minted: list[tuple[str, float]] = []
+        self.unpriced_models = unpriced_models
+        self.teams: list[tuple[str, float]] = []
+        self.minted: list[tuple[str, float, str | None]] = []
+        self.keys: list[str] = []
         self.entered = False
         self.exited = False
-        self.reads = 0
         FakeProxy.instances.append(self)
 
     base_url = "http://host.docker.internal:4000"
@@ -58,16 +63,27 @@ class FakeProxy:
     ) -> None:
         self.exited = True
 
-    def mint_key(self, alias: str, max_budget: float) -> str:
-        self.minted.append((alias, max_budget))
-        return "sk-virtual-test"
+    def unpriced(self, models: list[str]) -> list[str]:
+        return [m for m in models if m in self.unpriced_models]
+
+    def create_team(self, alias: str, max_budget: float) -> str:
+        self.teams.append((alias, max_budget))
+        return "team-1"
+
+    def mint_key(self, alias: str, max_budget: float, team_id: str | None = None) -> str:
+        self.minted.append((alias, max_budget, team_id))
+        key = f"sk-virtual-{len(self.minted)}"
+        self.keys.append(key)
+        return key
 
     def key_spend(self, key: str) -> float:
-        # spend = per_trial x number of harbor runs so far
-        self.reads += 1
         log = Path(os.environ["FAKE_HARBOR_LOG"])
-        n = len(log.read_text().splitlines()) if log.is_file() else 0
+        lines = log.read_text().splitlines() if log.is_file() else []
+        n = sum(1 for x in lines if json.loads(x).get("vkey") == key)
         return round(self.per_trial * n, 6)
+
+    def team_spend(self, team_id: str) -> float:
+        return round(sum(self.key_spend(k) for k in self.keys), 6)
 
 
 def _results(run_dir: Path) -> list[TrialResult]:
@@ -232,12 +248,18 @@ def test_claude_code_run_with_proxy(tmp_path: Path, fake_harbor: Path) -> None:
         env=env,
         proxy_factory=FakeProxy,
         settle_s=0,
+        history=[],
     )
     proxy = FakeProxy.instances[-1]
     assert proxy.entered and proxy.exited
-    assert proxy.minted and proxy.minted[0][1] == 10.0
+    # The run's hard cap is the team budget; each trial gets its own key in that team.
+    assert [b for _, b in proxy.teams] == [10.0]
+    assert len(proxy.minted) == 3
+    assert all(team == "team-1" for _, _, team in proxy.minted)
+    assert all(cap <= SCENARIO.budget.max_usd for _, cap, _ in proxy.minted)
     calls = _calls(tmp_path)
     assert len(calls) == 3
+    assert len({c["vkey"] for c in calls}) == 3
     for c in calls:
         assert "ANTHROPIC_API_KEY" not in c["env_keys"]
         assert "SP_VKEY" in c["env_keys"]
@@ -249,8 +271,10 @@ def test_claude_code_run_with_proxy(tmp_path: Path, fake_harbor: Path) -> None:
     assert "sk-real-secret" not in json.dumps(manifest)
     for f in run_dir.rglob("*"):
         if f.is_file() and f.stat().st_size < 2_000_000:
-            assert "sk-real-secret" not in f.read_text(errors="ignore"), f
-            assert "sk-virtual-test" not in f.read_text(errors="ignore"), f
+            text = f.read_text(errors="ignore")
+            assert "sk-real-secret" not in text, f
+            for key in proxy.keys:
+                assert key not in text, f
 
 
 def test_budget_stops_scheduling(tmp_path: Path, fake_harbor: Path) -> None:
@@ -270,6 +294,7 @@ def test_budget_stops_scheduling(tmp_path: Path, fake_harbor: Path) -> None:
         env=env,
         proxy_factory=expensive,
         settle_s=0,
+        history=[],
     )
     outcomes = [r.outcome for r in _results(run_dir)]
     assert len(outcomes) == 5
@@ -323,3 +348,351 @@ def test_v2_rescore_changes_only_detector_fields() -> None:
             k: v for k, v in new.items() if k not in changed
         }
     assert {r["trial_id"][-3:]: r["agent_files"] for r in v2}["001"] == ["AGENTS.md"]
+
+
+# --- M4: three agents, concurrency, budget cuts, price guard, pruning ----------------------
+
+LIVE_ENV = {"ANTHROPIC_API_KEY": "sk-real-a", "OPENAI_API_KEY": "sk-real-o"}
+
+
+def _run(tmp_path: Path, fake_harbor: Path, agents: list[str], trials: int, **kw: object) -> Path:
+    args: dict[str, object] = {
+        "harbor_bin": fake_harbor,
+        "env": {**os.environ, **LIVE_ENV},
+        "proxy_factory": FakeProxy,
+        "settle_s": 0,
+        "history": [],
+    }
+    args.update(kw)
+    budget = cast(float, args.pop("budget", 20.0))
+    return run(
+        [SCENARIO_DIR],
+        agents,
+        trials,
+        budget,
+        7,
+        tmp_path / "runs",
+        ROOT,
+        **args,  # type: ignore[arg-type]
+    )
+
+
+def test_codex_and_opencode_profiles(tmp_path: Path) -> None:
+    def cmd(agent: str) -> str:
+        return " ".join(
+            build_harbor_cmd(
+                Path("harbor"),
+                tmp_path,
+                tmp_path,
+                "j",
+                AGENTS[agent],
+                SCENARIO,
+                1.0,
+                "http://host.docker.internal:4000",
+                None,
+            )
+        )
+
+    codex = cmd("codex")
+    assert "-a codex " in codex
+    assert "-m openai/gpt-6.3-astra" in codex
+    assert "--ak version=0.179.0" in codex
+    assert "--base-url http://host.docker.internal:4000/v1" in codex
+    assert "max_turns" not in codex and "max_budget_usd" not in codex
+    opencode = cmd("opencode")
+    assert "-a opencode-v2 " in opencode
+    assert "-m anthropic/claude-opus-5-5" in opencode
+    assert "--ak version=2.6.4" in opencode
+    assert "--base-url http://host.docker.internal:4000/v1" in opencode
+    assert "--atif-version 1" in opencode  # OpenCode emits ATIF v1 only
+
+
+def test_codex_needs_openai_key(tmp_path: Path, fake_harbor: Path) -> None:
+    with pytest.raises(ValueError, match="OPENAI_API_KEY"):
+        run(
+            [SCENARIO_DIR],
+            ["codex"],
+            1,
+            5.0,
+            1,
+            tmp_path / "runs",
+            ROOT,
+            harbor_bin=fake_harbor,
+            env={"ANTHROPIC_API_KEY": "k"},
+            history=[],
+        )
+
+
+def test_three_agents_interleaved_one_key_per_trial(tmp_path: Path, fake_harbor: Path) -> None:
+    FakeProxy.instances.clear()
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code", "codex", "opencode"], 2)
+    calls = _calls(tmp_path)
+    agents = [c["argv"][c["argv"].index("-a") + 1] for c in calls]
+    assert sorted(agents) == [
+        "claude-code",
+        "claude-code",
+        "codex",
+        "codex",
+        "opencode-v2",
+        "opencode-v2",
+    ]
+    assert len(set(agents[:3])) == 3  # interleaved, not grouped
+    assert len({c["vkey"] for c in calls}) == 6
+    rows = _results(run_dir)
+    assert {r.agent for r in rows} == {"claude-code", "codex", "opencode"}
+    assert all(r.usd == 0.5 for r in rows)
+    manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
+    assert {a.id: a.agent_version for a in manifest.agents} == {
+        "claude-code": "2.1.353",
+        "codex": "0.179.0",
+        "opencode": "2.6.4",
+    }
+
+
+def test_concurrency_limit(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_HARBOR_SLEEP", "0.4")
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        5,
+        None,
+        1,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        concurrency=2,
+        history=[],
+    )
+    spans = [(c["start"], c["end"]) for c in _calls(tmp_path)]
+    assert len(spans) == 5
+
+    def overlap_at(t: float) -> int:
+        return sum(1 for s, e in spans if s <= t < e)
+
+    peak = max(overlap_at(s) for s, _ in spans)
+    assert peak == 2
+    assert len(_results(run_dir)) == 5
+    manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
+    assert manifest.concurrency == 2
+
+
+def test_budget_cut_in_agent_log_is_not_retried(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_HARBOR_BUDGET_CUT_CALLS", "2")
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 3)
+    rows = _results(run_dir)
+    assert [r.outcome == "budget_exceeded" for r in rows] == [False, True, False]
+    assert rows[1].exit_reason == "budget_exceeded"
+    assert len(_calls(tmp_path)) == 3  # no retry for the cut trial
+    recs = {
+        r.trial_id: r
+        for r in (
+            TrialRecord.model_validate_json(p.read_text())
+            for p in (run_dir / "trials").glob("*.json")
+        )
+    }
+    assert recs[rows[1].trial_id].status == "budget_exceeded"
+    assert recs[rows[1].trial_id].attempts == 1
+
+
+def test_trial_that_spends_its_whole_key_cap_counts_as_budget_exceeded(
+    tmp_path: Path, fake_harbor: Path
+) -> None:
+    def pricey(project: str) -> FakeProxy:
+        return FakeProxy(project, per_trial=2.5)  # more than the scenario's max_usd (2.0)
+
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 1, proxy_factory=pricey)
+    assert _results(run_dir)[0].outcome == "budget_exceeded"
+
+
+def test_half_dollar_budget_stops_cleanly(tmp_path: Path, fake_harbor: Path) -> None:
+    """M4 acceptance in miniature: $0.50, about $0.19 a trial, the rest skipped."""
+
+    def cheap(project: str) -> FakeProxy:
+        return FakeProxy(project, per_trial=0.19)
+
+    history = [r for r in rescore_rows() if r.agent == "claude-code"]
+    run_dir = _run(
+        tmp_path, fake_harbor, ["claude-code"], 6, proxy_factory=cheap, budget=0.5, history=history
+    )
+    rows = _results(run_dir)
+    assert len(rows) == 6
+    ran = [r for r in rows if r.outcome != "skipped"]
+    assert len(ran) == 2
+    assert all(r.exit_reason == "skipped" for r in rows if r.outcome == "skipped")
+    assert sum(r.usd for r in ran) <= 0.5
+    assert FakeProxy.instances[-1].exited
+
+
+def rescore_rows() -> list[TrialResult]:
+    lines = (GOLDEN_M1 / "acceptance-opus" / "results.jsonl").read_text().splitlines()
+    return [TrialResult.model_validate_json(x) for x in lines]
+
+
+def test_unpriced_model_refuses_to_run(tmp_path: Path, fake_harbor: Path) -> None:
+    def no_price(project: str) -> FakeProxy:
+        return FakeProxy(project, unpriced_models=("gpt-6.3-astra",))
+
+    with pytest.raises(ValueError, match=r"gpt-6\.3-astra.*no price"):
+        _run(tmp_path, fake_harbor, ["claude-code", "codex"], 1, proxy_factory=no_price)
+    assert not (tmp_path / "harbor-calls.jsonl").exists()
+
+
+def test_node_modules_pruned_after_scoring(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_HARBOR_NODE_MODULES", "1")
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        1,
+        None,
+        1,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        history=[],
+    )
+    rec = TrialRecord.model_validate_json(next((run_dir / "trials").glob("*.json")).read_text())
+    assert rec.pruned == ["node_modules"]
+    assert rec.harbor_trial_dir is not None
+    workspace = run_dir / rec.harbor_trial_dir / "artifacts" / "workspace"
+    assert workspace.is_dir()
+    assert not (workspace / "node_modules").exists()
+    assert _results(run_dir)[0].outcome == "candidate"
+    _rows, mismatches = rescore(run_dir, ROOT)
+    assert mismatches == 0
+    with pytest.raises(ValueError, match="pruned"):
+        rescore(run_dir, ROOT, regrade=True, harbor_bin=fake_harbor)
+
+
+def test_keep_workspaces_skips_pruning(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_HARBOR_NODE_MODULES", "1")
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        1,
+        None,
+        1,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        history=[],
+        keep_workspaces=True,
+    )
+    rec = TrialRecord.model_validate_json(next((run_dir / "trials").glob("*.json")).read_text())
+    assert rec.pruned == []
+    assert rec.harbor_trial_dir is not None
+    assert (run_dir / rec.harbor_trial_dir / "artifacts" / "workspace" / "node_modules").is_dir()
+
+
+def test_image_preinstalls_every_live_agent_at_its_pinned_version() -> None:
+    """Harbor skips its own install only when the image already has the pinned version."""
+    dockerfile = (ROOT / "images" / "ts-next" / "Dockerfile").read_text()
+    for profile in AGENTS.values():
+        if profile.live:
+            assert profile.npm_package, profile.id
+            assert f"{profile.npm_package}@{profile.version}" in dockerfile, profile.id
+
+
+def _cmd(tmp_path: Path, agent: str) -> list[str]:
+    return build_harbor_cmd(
+        Path("harbor"),
+        tmp_path,
+        tmp_path,
+        "j",
+        AGENTS[agent],
+        SCENARIO,
+        1.0,
+        "http://host.docker.internal:4000" if AGENTS[agent].live else None,
+        None,
+    )
+
+
+@pytest.mark.parametrize("agent", ["claude-code", "codex", "opencode", "oracle"])
+def test_trials_leave_no_images_behind(tmp_path: Path, agent: str) -> None:
+    # Harbor's default --delete removes each trial's image. With the docker-driver
+    # builder (docker_builder) a cached rebuild takes about 5 s, so keeping images
+    # (--no-delete) saved nothing and left two image tags per trial (measured 2026-12-21).
+    cmd = _cmd(tmp_path, agent)
+    assert "--no-delete" not in cmd
+
+
+def test_codex_streams_over_http_not_websocket(tmp_path: Path) -> None:
+    # Codex's built-in `openai` provider opens a Responses WebSocket first; 4 of 12 M4
+    # Codex trials went silent on it until the agent timeout. A custom provider with
+    # supports_websockets = false uses SSE, which has an idle timeout and retries.
+    cmd = _cmd(tmp_path, "codex")
+    configs = [
+        cmd[i + 1] for i, a in enumerate(cmd) if a == "--ak" and cmd[i + 1].startswith("config=")
+    ]
+    assert len(configs) == 1
+    config = json.loads(configs[0].removeprefix("config="))
+    provider = config["model_providers"][config["model_provider"]]
+    assert config["model_provider"] not in ("openai", "ollama", "lmstudio")  # reserved ids
+    assert provider["supports_websockets"] is False
+    assert provider["wire_api"] == "responses"
+    assert provider["env_key"] == "OPENAI_API_KEY"
+    assert "base_url" not in provider  # Harbor fills it from --base-url
+    for other in ("claude-code", "opencode"):
+        assert not any(a.startswith("config=") for a in _cmd(tmp_path, other))
+
+
+def _fake_docker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, script: str) -> None:
+    bin_dir = tmp_path / "fakebin"
+    bin_dir.mkdir()
+    docker = bin_dir / "docker"
+    docker.write_text("#!/bin/sh\n" + script + "\n")
+    docker.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+
+
+def test_docker_builder_is_the_current_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A docker-driver builder is named after its context; a docker-container builder
+    # (e.g. one made for SAM builds) exports a tarball and `docker load`s it every trial.
+    _fake_docker(tmp_path, monkeypatch, '[ "$1 $2" = "context show" ] && echo desktop-linux')
+    assert docker_builder() == "desktop-linux"
+
+
+def test_docker_builder_none_when_docker_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _fake_docker(tmp_path, monkeypatch, "exit 1")
+    assert docker_builder() is None
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    assert docker_builder() is None
+
+
+def test_child_env_sets_the_builder() -> None:
+    env = child_env({"PATH": "/bin", "BUILDX_BUILDER": "lambda-builder"}, None, "desktop-linux")
+    assert env["BUILDX_BUILDER"] == "desktop-linux"
+    assert "BUILDX_BUILDER" not in child_env({"PATH": "/bin"}, None)
+
+
+def test_run_builds_with_the_context_builder(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("stackpicks.run.runner.docker_builder", lambda: "ctx-builder")
+    run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        1,
+        None,
+        1,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        history=[],
+    )
+    assert [c["builder"] for c in _calls(tmp_path)] == ["ctx-builder"]

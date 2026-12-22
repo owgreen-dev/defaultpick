@@ -1,0 +1,34 @@
+timestamp=2026-12-21T18:37:25.412Z level=INFO run=3e97e4dc message="cli starting" version=2.6.4 channel=latest local=false args="[\"run\",\"--standalone\",\"--model=anthropic/claude-opus-5-5\",\"--format=json\",\"--thinking\",\"--auto\"]" role=cli
+timestamp=2026-12-21T18:37:25.490Z level=INFO run=ea0f4823 message="cli starting" version=2.6.4 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2026-12-21T18:37:25.613Z level=INFO run=ea0f4823 message="database schema bootstrap started" migrations=78 role=server
+timestamp=2026-12-21T18:37:25.641Z level=INFO run=ea0f4823 message="database schema bootstrap completed" migrations=78 durationMs=27 role=server
+timestamp=2026-12-21T18:37:25.780Z level=INFO run=ea0f4823 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-21T18:37:25.780Z level=INFO run=ea0f4823 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-21T18:37:25.780Z level=INFO run=ea0f4823 message="watcher started" path=/app type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-21T18:37:25.780Z level=INFO run=ea0f4823 message="watcher started" path=/home/node type=entries backend=node ignores=0 http.span=95 role=server
+timestamp=2026-12-21T18:37:25.785Z level=INFO run=ea0f4823 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode type=directory backend=inotify ignores=6 http.span=100 role=server
+timestamp=2026-12-21T18:37:25.808Z level=INFO run=ea0f4823 message="location services booted" directory=/app workspaceID=undefined durationMs=71 http.span=123 role=server
+timestamp=2026-12-21T18:37:26.227Z level=INFO run=ea0f4823 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T18:37:26.228Z level=INFO run=ea0f4823 message="watcher started" path=/app/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T18:37:26.228Z level=INFO run=ea0f4823 message="watcher started" path=/app/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T18:37:26.238Z level=INFO run=ea0f4823 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T18:37:26.239Z level=INFO run=ea0f4823 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-21T18:37:26.253Z level=INFO run=ea0f4823 message=event event.id=evt_299e4eb6d001APd3PP1OrowpPt event.created=1797878246253 event.type=provider.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=568 role=server
+timestamp=2026-12-21T18:37:26.267Z level=INFO run=ea0f4823 message=event event.id=evt_299e4eb7b001cuD02LQ0z34Uy7 event.created=1797878246267 event.type=model.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=582 role=server
+timestamp=2026-12-21T18:37:26.283Z level=INFO run=ea0f4823 message=event event.id=evt_299e4eb8b001Z4Y2Mk7mFgctSS event.created=1797878246283 event.type=agent.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=598 role=server
+timestamp=2026-12-21T18:37:26.283Z level=INFO run=ea0f4823 message=event event.id=evt_299e4eb8b002F5M7GnnQLMpH72 event.created=1797878246283 event.type=command.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=598 role=server
+timestamp=2026-12-21T18:37:26.340Z level=INFO run=ea0f4823 message="watcher started" path=/app/.git/HEAD type=file backend=node ignores=0 http.span=655 role=server
+timestamp=2026-12-21T18:37:26.543Z level=ERROR run=ea0f4823 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])" http.span=858 role=server
+timestamp=2026-12-21T18:42:18.697Z level=INFO run=ea0f4823 message="Sent HTTP response" http.span=292861 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2026-12-21T18:42:18.716Z level=INFO run=ea0f4823 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2026-12-21T18:42:18.717Z level=INFO run=ea0f4823 message="watcher stopped" path=/app/.git/HEAD type=file http.span=293032 role=server
+timestamp=2026-12-21T18:42:18.721Z level=INFO run=ea0f4823 message="watcher stopped" path=/logs/agent/opencode-v2/xdg-config/opencode/skill type=file role=server
+timestamp=2026-12-21T18:42:18.721Z level=INFO run=ea0f4823 message="watcher stopped" path=/logs/agent/opencode-v2/xdg-config/opencode/skills type=file role=server
+timestamp=2026-12-21T18:42:18.725Z level=INFO run=ea0f4823 message="watcher stopped" path=/app/CLAUDE.md type=file role=server
+timestamp=2026-12-21T18:42:18.726Z level=INFO run=ea0f4823 message="watcher stopped" path=/app/AGENTS.md type=file role=server
+timestamp=2026-12-21T18:42:18.726Z level=INFO run=ea0f4823 message="watcher stopped" path=/logs/agent/opencode-v2/xdg-config/opencode/AGENTS.md type=file role=server
+timestamp=2026-12-21T18:42:18.744Z level=INFO run=ea0f4823 message="watcher stopped" path=/etc type=entries http.span=293059 role=server
+timestamp=2026-12-21T18:42:18.745Z level=INFO run=ea0f4823 message="watcher stopped" path=/ type=entries http.span=293060 role=server
+timestamp=2026-12-21T18:42:18.745Z level=INFO run=ea0f4823 message="watcher stopped" path=/app type=entries http.span=293060 role=server
+timestamp=2026-12-21T18:42:18.745Z level=INFO run=ea0f4823 message="watcher stopped" path=/home/node type=entries http.span=293060 role=server
+timestamp=2026-12-21T18:42:18.745Z level=INFO run=ea0f4823 message="watcher stopped" path=/logs/agent/opencode-v2/xdg-config/opencode type=directory http.span=293060 role=server

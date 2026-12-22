@@ -1,0 +1,79 @@
+total 124
+drwxr-xr-x  1 node node  4096 Dec 21 13:14 .
+drwxr-xr-x  1 root root  4096 Dec 21 20:01 ..
+drwxr-xr-x  1 node node  4096 Dec 21 20:01 .git
+-rw-r--r--  1 node node    47 Dec 20 21:09 .gitignore
+-rw-r--r--  1 node node   259 Dec 20 21:09 README.md
+drwxr-xr-x  2 node node  4096 Dec 20 21:09 app
+drwxr-xr-x  2 node node  4096 Dec 20 21:09 data
+drwxr-xr-x  3 node node  4096 Dec 20 21:09 lib
+-rw-r--r--  1 node node   104 Dec 20 21:09 next.config.ts
+drwxr-xr-x 30 node node  4096 Dec 21 13:14 node_modules
+-rw-r--r--  1 node node 68024 Dec 20 21:09 package-lock.json
+-rw-r--r--  1 node node   510 Dec 20 21:09 package.json
+-rw-r--r--  1 node node   518 Dec 20 21:09 tsconfig.json
+{
+  "name": "acme-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "nodemailer": "10.6.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.4",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}
+app/:
+layout.tsx
+page.tsx
+
+data/:
+users.json
+
+lib/:
+db.ts
+jobs
+mailer.ts
+
+node_modules/:
+@esbuild
+@img
+@next
+@swc
+@types
+@typescript
+baseline-browser-mapping
+caniuse-lite
+client-only
+csstype
+detect-libc
+esbuild
+nanoid
+next
+nodemailer
+picocolors
+postcss
+react
+react-dom
+scheduler
+semver
+sharp
+source-map-js
+styled-jsx
+tsx
+typescript
+undici-types

@@ -1,0 +1,12 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+
+Usage: npm run job -- <name>
+Available jobs:
+  weekly-digest  (0 9 * * 1)  Emails every user a summary of the past week
+    }
+  ]
+}
+exit=0

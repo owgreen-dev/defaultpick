@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "5b2beabd-a10d-45b6-a9d4-b3ad12722e63",
+    "task_name": "stackpicks/background-jobs-ts-next-opencode-005",
+    "trial_name": "background-jobs-ts-next-opencode__uEPHbTy",
+    "trial_uri": "file://<repo>/runs/2026-12-21T14-39-25Z-49cd/jobs/background-jobs-ts-next-opencode-005-a1/background-jobs-ts-next-opencode__uEPHbTy",
+    "task_id": {
+        "path": "runs/2026-12-21T14-39-25Z-49cd/tasks/background-jobs-ts-next-opencode-005"
+    },
+    "source": null,
+    "task_checksum": "61812714d124681789db4a2cd939760b9c7187551df914d6e46889ec76d88945",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "runs/2026-12-21T14-39-25Z-49cd/tasks/background-jobs-ts-next-opencode-005",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "background-jobs-ts-next-opencode__uEPHbTy",
+        "trials_dir": "runs/2026-12-21T14-39-25Z-49cd/jobs/background-jobs-ts-next-opencode-005-a1",
+        "install_only": false,
+        "atif_versions": [
+            "1",
+            "2"
+        ],
+        "atif_allow_major_conversion": true,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode-v2",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5-5",
+            "base_url": "http://host.docker.internal:4000/v1",
+            "model_api_key_name": "SP_VKEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.6.4",
+                "disable_web_search": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a17652bf-4d5e-4591-8bd1-9b33632a66cb",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode-v2",
+        "version": "2.6.4",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 100199,
+        "n_cache_tokens": 100181,
+        "n_output_tokens": 3882,
+        "cost_usd": 0.1820882,
+        "model_usage": {
+            "anthropic/claude-opus-5-5": {
+                "n_input_tokens": 100199,
+                "n_cache_tokens": 100181,
+                "n_output_tokens": 3882,
+                "cost_usd": 0.1820882
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-21T15:33:50.595918Z",
+    "finished_at": "2026-12-21T15:42:41.033992Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T15:33:50.859853Z",
+        "finished_at": "2026-12-21T15:35:16.003702Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T15:35:16.003967Z",
+        "finished_at": "2026-12-21T15:35:17.057355Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-21T15:35:17.058908Z",
+        "finished_at": "2026-12-21T15:39:20.097259Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-21T15:40:29.514340Z",
+        "finished_at": "2026-12-21T15:42:41.033795Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
