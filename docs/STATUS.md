@@ -28,7 +28,7 @@ Two modes:
 | M2 | Detectors (mention, pick, install) and grader, 20 labelled traces | Done 2026-12-21 | `704c8ff`, `a4bb99e` | $0 |
 | M3 | Stats engine: Wilson, Newcombe, Fisher, BH, cluster bootstrap, trial planner | Done 2026-12-21 | `dfe63a6` | $0 |
 | M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
-| M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23; tier 1 committed, the rest **not yet committed** | `dff9f17` (tier 1) | $0 |
+| M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
 | M6 | Reports and `compare` | Next | | $0 |
 | M7 | GitHub Action, directed mode | Not started | | live |
 | M8 | MCP server, skill, open-data export | Not started | | $0 |
@@ -251,8 +251,6 @@ Acceptance (spec): snapshot tests on reports built from golden results.
 Cost: **$0**. Golden results already exist (`traces/golden/m1`, `m4`, `m5`).
 
 **Open questions for you before M6:**
-- M5 is not fully committed: commit the rest of M5 (tiers 2–3, pgvector fix, acceptance
-  record, walkthrough) to `main` locally, keeping `.claude/` and `docs/SETUP1.md` out?
 - Should the library re-check (runner script plus recorder) move into the repo, with a
   test, so `traces/golden/m5` can be re-recorded with one command? About half a day.
 - The M5 golden rows are oracle runs, so mention rates in them are always 0. Should the
