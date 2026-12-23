@@ -105,7 +105,7 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 945 passed, 33 skipped |
+| Test suite | `uv run pytest` | 958 passed, 33 skipped |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
@@ -114,6 +114,7 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
 | Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md`, `M5.md`) | exit 0 each |
 | Library acceptance (M5), from the recorded run | `uv run pytest tests/test_library_check.py` | 47 passed |
+| Re-check scenarios and update the record, $0 | `uv run stackpicks check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
 | One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
 | The untouched fixture fails, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
 | Free pipeline check | `uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
@@ -131,10 +132,6 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   run only by the oracle and nop agents. Python and Go pick detection works on those oracle
   workspaces (40 of 52 py-fastapi and 16 of 22 go-chi references have a detected pick; the
   rest are no-library or non-candidate references), but not yet on real agent runs.
-- **Re-recording the library check isn't in the repo yet.** The 200-trial run used two
-  scratch scripts (one runs `stackpicks run --agents oracle|nop` per reference, the other
-  turns the run logs into `traces/golden/m5/library-check.jsonl`). It took 3 h 20 min
-  at 2 lanes.
 
 ## Known issues and risks
 
@@ -207,7 +204,8 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   vector-search trial was an infra error until the fix.)
 - **The recorded check can go stale.** `tests/test_library_check.py` fails when a scenario
   or reference is added without a recorded trial, but not when an existing one changes;
-  re-record after changing tests, overlays or stand-ins. The `envfill` docstring changed after
+  re-record with `stackpicks check-library <dirs>` after changing tests, overlays or
+  stand-ins. The `envfill` docstring changed after
   the run (comment only).
 - **Verifier images are large and slow to build the first time** (auth starts five
   emulators; pdf images carry Chromium; file-storage builds Supabase Storage).
@@ -250,9 +248,10 @@ Acceptance (spec): snapshot tests on reports built from golden results.
 
 Cost: **$0**. Golden results already exist (`traces/golden/m1`, `m4`, `m5`).
 
-**Open questions for you before M6:**
-- Should the library re-check (runner script plus recorder) move into the repo, with a
-  test, so `traces/golden/m5` can be re-recorded with one command? About half a day.
-- The M5 golden rows are oracle runs, so mention rates in them are always 0. Should the
-  M6 report snapshots also use the M4 live runs (30 trials, one scenario), which do have
-  mentions?
+Decided with OG (2026-12-23): the report snapshots use the M4 live runs (30 trials, three
+agents, with mentions) as well as the M5 library record (oracle runs, so mention rates
+there are always 0).
+
+`stackpicks check-library` (M5 follow-up, 2026-12-23) re-runs the library check and
+updates `traces/golden/m5/library-check.jsonl`; its rules are shared with the acceptance
+test (`stackpicks.scenarios.library_check.evaluate`).

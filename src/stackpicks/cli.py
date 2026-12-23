@@ -1,4 +1,5 @@
-"""Typer app: run, plan, rescore (M1); compare (M6) and export (M8) are still stubs."""
+"""Typer app: run, plan, rescore (M1), check-library (M5); compare (M6) and export (M8) are
+still stubs."""
 
 from __future__ import annotations
 
@@ -16,6 +17,17 @@ from stackpicks.report import render_summary, render_table
 from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
 from stackpicks.run.runner import run as run_matrix
+from stackpicks.scenarios.library_check import (
+    Check,
+    RunFn,
+    evaluate,
+    merge_rows,
+    plan_checks,
+    read_record,
+    record_rows,
+    run_checks,
+    write_record,
+)
 from stackpicks.schemas import Scenario, TrialResult, load_scenario
 from stackpicks.stats import min_trials
 
@@ -243,6 +255,67 @@ def rescore(
     )
     if mismatches:
         sys.exit(1)
+
+
+LIBRARY_RECORD = REPO_ROOT / "traces" / "golden" / "m5" / "library-check.jsonl"
+LIBRARY_SEED = 5
+
+
+def library_run_fn(runs_dir: Path, seed: int) -> RunFn:
+    """One check through the normal runner (Harbor, Docker; oracle and nop cost $0)."""
+
+    def run_one(check: Check) -> list[TrialResult]:
+        run_dir = run_matrix(
+            [check.scenario_dir],
+            [check.agent],
+            1,
+            None,
+            seed,
+            runs_dir,
+            REPO_ROOT,
+            solution=check.reference,
+        )
+        text = (run_dir / "results.jsonl").read_text()
+        return [TrialResult.model_validate_json(x) for x in text.splitlines() if x.strip()]
+
+    return run_one
+
+
+@app.command("check-library")
+def check_library(
+    scenarios: Annotated[
+        list[Path] | None,
+        typer.Argument(help="Scenario dirs to re-check (default: every scenario)."),
+    ] = None,
+    record: Annotated[
+        Path,
+        typer.Option(help="Golden record to update (rows of re-checked scenarios are replaced)."),
+    ] = LIBRARY_RECORD,
+    runs_dir: Annotated[Path, typer.Option(help="Where run directories go.")] = Path(
+        "runs/library-check"
+    ),
+    lanes: Annotated[
+        int, typer.Option(min=1, max=8, help="Trials run at the same time (2 CPUs, 4 GB each).")
+    ] = 2,
+) -> None:
+    """M5 acceptance: every reference through the oracle and the untouched fixture (nop), $0."""
+    dirs = scenarios or sorted(
+        p.parent for p in (REPO_ROOT / "scenarios").glob("*/*/scenario.yaml")
+    )
+    checks = plan_checks(dirs)
+    typer.echo(f"{len(checks)} trials in {len(dirs)} scenarios, {lanes} at a time", err=True)
+    pairs = run_checks(checks, library_run_fn(runs_dir, LIBRARY_SEED), lanes)
+    rows = merge_rows(read_record(record), record_rows(pairs))
+    write_record(record, rows)
+    failed = 0
+    for d in dirs:
+        sc = load_scenario(d)
+        problems = evaluate(sc, rows)
+        failed += bool(problems)
+        typer.echo(f"{sc.id:32} {'ok' if not problems else 'FAIL: ' + '; '.join(problems)}")
+    typer.echo(f"{len(dirs) - failed} of {len(dirs)} scenarios pass; record: {record}")
+    if failed:
+        raise typer.Exit(code=1)
 
 
 @app.command()
