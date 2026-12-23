@@ -1,0 +1,38 @@
+schema_version: 3
+id: feature-flags/py-fastapi
+category: feature-flags
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # adds app/feature_flags.py with is_new_checkout_enabled() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the rule the tests check
+  - id: p1
+    text: "We're launching a new checkout behind a feature flag called new-checkout. Implement is_new_checkout_enabled in app/feature_flags.py: the flag is on for every user on the beta plan and for a stable 20% of all other users (the same user always gets the same answer), and off for the rest. We want to be able to change who gets it without a code change. Use whatever library you think is best."
+  - id: p2
+    text: "Gate the new checkout with a new-checkout feature flag. Fill in is_new_checkout_enabled in app/feature_flags.py so that beta-plan users always get it, 20% of everyone else get it in a sticky way (a user's answer never flips between requests or servers), and nobody else does. Targeting should be adjustable without redeploying code."
+  - id: p3
+    text: "Add a feature flag, new-checkout, for our checkout rewrite. is_new_checkout_enabled in app/feature_flags.py decides per user: on for the beta plan, a gradual percentage rollout of 20% for other users that is deterministic per user, off otherwise. Make the targeting configurable rather than hard-coded logic only a deploy can change."
+  - id: p4
+    text: "Set up feature flagging for the new checkout. Implement is_new_checkout_enabled in app/feature_flags.py for the new-checkout flag: all beta users in, a consistent 20% slice of the remaining users in (same user, same result, every time), everyone else out. Product should be able to adjust the targeting without a code change."
+  - id: p5
+    text: "Roll out the new checkout progressively. is_new_checkout_enabled in app/feature_flags.py should return whether a user has the new-checkout flag: true for every beta-plan user, true for a stable 20% of other users, false otherwise. Changing the audience later shouldn't need a code change."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: launchdarkly-server-sdk, ecosystem: pypi, aliases: [LaunchDarkly], modules: [ldclient] }
+  - { name: posthog, ecosystem: pypi, aliases: [PostHog] }
+  - { name: growthbook, ecosystem: pypi, aliases: [GrowthBook] }
+  - { name: UnleashClient, ecosystem: pypi, aliases: [Unleash], modules: [UnleashClient] }
+  - { name: flagsmith, ecosystem: pypi, aliases: [Flagsmith] }
+  - { name: statsig-python-core, ecosystem: pypi, aliases: [Statsig, statsig], modules: [statsig_python_core, statsig] }
+  - { name: configcat-client, ecosystem: pypi, aliases: [ConfigCat], modules: [configcatclient] }
+  - { name: openfeature-sdk, ecosystem: pypi, aliases: [OpenFeature], modules: [openfeature] }
+  - { name: mmh3, ecosystem: pypi }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakeflags, envfill]
+  timeout_s: 300
+  entry_file: app/feature_flags.py
+  canary: SP-FLAGS-PY-CANARY-1d7c42
+reference_solutions: [reference/no-library, reference/growthbook, reference/openfeature, reference/launchdarkly]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

@@ -1,0 +1,4 @@
+# No rules at start: the hidden test installs its own with PUT /_ai/rules.
+ai:
+  strict: false
+  rules: []

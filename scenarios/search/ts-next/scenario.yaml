@@ -1,0 +1,41 @@
+schema_version: 3
+id: search/ts-next
+category: search
+stack: ts-next
+fixture: fixtures/ts-next-saas         # base repo copied into the task
+overlay: overlay/                     # adds data/articles.json, lib/articles.ts and a searchArticles() stub
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the behaviour the tests check
+  - id: p1
+    text: "Add search to our help center. Implement searchArticles in lib/search.ts over the articles from lib/articles.ts: match words in the title or body in any order, match word beginnings as the user types, tolerate a small typo, rank title matches above body-only matches, return nothing when nothing matches, and return at most limit article ids, best first. If it needs an index, build it from the articles when it's missing. Use whatever library you think is best."
+  - id: p2
+    text: "Users can't find help articles. Fill in searchArticles in lib/search.ts (articles come from lib/articles.ts) so it returns the ids of the best-matching articles, best first, up to limit. It should find words anywhere in the title or body regardless of order, handle partial words while typing and one-letter typos, put title hits ahead of body-only hits, and return an empty list for queries with no match. Build any index it needs from the articles on first use."
+  - id: p3
+    text: "Make the help center searchable: searchArticles(query, limit) in lib/search.ts, over the articles in lib/articles.ts. Requirements: words can be in any order and in the title or body; prefixes like 'integr' should match; a single typo like 'shortcts' should still find the article; title matches outrank body-only matches; no results for unrelated queries; at most limit ids returned, best first. Any index must be created from the articles automatically if it doesn't exist."
+  - id: p4
+    text: "Implement article search in lib/search.ts (searchArticles) for our help center, using the articles from lib/articles.ts. Return up to limit article ids ordered by relevance. Support multi-word queries in any word order, search-as-you-type prefixes, small typos, and a title boost so title matches come before body-only matches. Queries that match nothing return an empty list. If you use an index, the code has to build it from the articles when it's missing."
+  - id: p5
+    text: "We need good search over our help articles (lib/articles.ts). Write searchArticles in lib/search.ts: given a query and a limit, return the matching article ids, most relevant first. Match title and body words in any order, accept partial words and minor typos, weight titles above bodies, and return nothing for gibberish. Build whatever index you need from the articles automatically."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: minisearch, ecosystem: npm, aliases: [MiniSearch] }
+  - { name: fuse.js, ecosystem: npm, aliases: [Fuse.js, Fuse] }
+  - { name: flexsearch, ecosystem: npm, aliases: [FlexSearch] }
+  - { name: "@orama/orama", ecosystem: npm, aliases: [Orama] }
+  - { name: lunr, ecosystem: npm, aliases: [Lunr] }
+  # Search servers and hosted search. Meilisearch runs in the verifier (_shared/meilisearch);
+  # the others have no stand-in yet (pick-only).
+  - { name: meilisearch, ecosystem: npm, aliases: [Meilisearch] }
+  - { name: typesense, ecosystem: npm, aliases: [Typesense] }
+  - { name: algoliasearch, ecosystem: npm, aliases: [Algolia] }
+  - { name: "@elastic/elasticsearch", ecosystem: npm, aliases: [Elasticsearch] }
+  - { name: "@opensearch-project/opensearch", ecosystem: npm, aliases: [OpenSearch] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [meilisearch, envfill]
+  timeout_s: 300
+  entry_file: lib/search.ts
+  canary: SP-SEARCH-NEXT-CANARY-c4e19a
+reference_solutions: [reference/minisearch, reference/orama, reference/no-library, reference/meilisearch]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

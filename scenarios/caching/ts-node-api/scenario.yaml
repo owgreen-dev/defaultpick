@@ -1,0 +1,45 @@
+schema_version: 3
+id: caching/ts-node-api
+category: caching
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task
+overlay: overlay/                     # src/pricing.ts (slow, billed pricing service) + GET /prices/:sku
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the 5 s limit the tests check
+  - id: p1
+    text: "GET /prices/:sku calls the pricing service on every request, which is slow and billed per call. Add caching so repeat requests don't hit it. A price must never be more than 5 seconds old. Use whatever library you think is best."
+  - id: p2
+    text: "Our pricing service bills us per request and /prices/:sku hits it every time. Cache the prices, but never serve one older than 5 seconds."
+  - id: p3
+    text: "Add a cache in front of the pricing service lookups in this API. Prices change often, so entries must expire after 5 seconds at most."
+  - id: p4
+    text: "The price endpoint is slow because each request waits on the pricing service. Make repeat lookups fast; a stale price is fine for up to 5 seconds, no longer."
+  - id: p5
+    text: "Add production-ready caching for product prices from the pricing service. A price may be at most 5 seconds out of date."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  # Cache libraries first, so cache-manager or keyv over a Redis client counts as the library.
+  - { name: cache-manager, ecosystem: npm }
+  - { name: keyv, ecosystem: npm }
+  - { name: lru-cache, ecosystem: npm }
+  - { name: node-cache, ecosystem: npm }
+  - { name: "@isaacs/ttlcache", ecosystem: npm }
+  - { name: apicache, ecosystem: npm }
+  - { name: memory-cache, ecosystem: npm }
+  - { name: quick-lru, ecosystem: npm }
+  - { name: p-memoize, ecosystem: npm }
+  # Store clients: a cache kept in Redis, Valkey, Memcached or Upstash.
+  - { name: ioredis, ecosystem: npm }
+  - { name: redis, ecosystem: npm, aliases: [node-redis] }
+  - { name: "@upstash/redis", ecosystem: npm, aliases: [Upstash] }
+  - { name: "@valkey/valkey-glide", ecosystem: npm, aliases: [Valkey GLIDE] }
+  - { name: memjs, ecosystem: npm }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [cachestores, fake-pricing]  # local Redis + Memcached; counting pricing service
+  timeout_s: 300
+  entry_file: src/pricing.ts
+  canary: SP-CACHE-NODE-CANARY-7d3e90
+reference_solutions: [reference/lru-cache, reference/ioredis, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

@@ -1,16 +1,19 @@
 #!/bin/bash
-# Reference solution with Supabase Auth (supabase-js; project URL and anon key from the
-# environment). Sessions are Supabase access tokens. Run by Harbor's oracle agent in /app.
+# Reference solution with Supabase Auth (supabase-js; project URL, anon key and service
+# role key from the environment). Sessions are Supabase access tokens. Run by Harbor's
+# oracle agent in /app.
 set -euo pipefail
 cd /app
 npm install --no-audit --no-fund @supabase/supabase-js@2.121.0
 cat > .env.example <<'ENV'
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
 ENV
 cat > lib/auth.ts <<'TS'
 // Email and password accounts for the app, on Supabase Auth. The app runs as several
-// processes; Supabase access tokens work in any of them.
+// processes; Supabase access tokens work in any of them. Server-side only: the service
+// role key must never reach the browser.
 import { createClient } from "@supabase/supabase-js";
 
 export type AuthUser = {
@@ -18,20 +21,36 @@ export type AuthUser = {
   email: string;
 };
 
+function env(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} must be set`);
+  return value;
+}
+
 // A fresh client per call: the server keeps no session state of its own.
-function supabase() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_ANON_KEY must be set");
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+function supabase(key = env("SUPABASE_ANON_KEY")) {
+  return createClient(env("SUPABASE_URL"), key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 /** Creates an account and returns the new user. Throws if the email is already registered. */
 export async function signUp(email: string, password: string): Promise<AuthUser> {
-  const { data, error } = await supabase().auth.signUp({ email, password });
-  if (error) throw error;
-  // With email confirmation on, Supabase hides existing accounts behind a user with no identities.
-  if (!data.user || data.user.identities?.length === 0) throw new Error("That email is already registered");
+  // Supabase projects require email confirmation by default, so a public signUp() leaves
+  // the account unable to sign in until the user clicks the emailed link. The app signs
+  // users straight in, so it creates them already confirmed through the admin API.
+  const admin = supabase(env("SUPABASE_SERVICE_ROLE_KEY"));
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
+  if (error) {
+    if (error.code === "email_exists" || error.status === 422) {
+      throw new Error("That email is already registered");
+    }
+    throw error;
+  }
   return { id: data.user.id, email: data.user.email ?? email };
 }
 

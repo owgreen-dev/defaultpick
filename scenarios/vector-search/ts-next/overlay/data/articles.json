@@ -1,0 +1,170 @@
+[
+  {
+    "id": "a01",
+    "title": "Resetting your password",
+    "body": "If you forgot your password, click Forgot password on the sign-in page. We email you a link that expires after 30 minutes. Choose a new password with at least 12 characters.",
+    "category": "account"
+  },
+  {
+    "id": "a02",
+    "title": "Turning on two-factor authentication",
+    "body": "Two-factor authentication adds a code from an authenticator app at sign-in. Open Settings, then Security, and scan the QR code. Keep your recovery codes somewhere safe; you need them if you lose your phone.",
+    "category": "security"
+  },
+  {
+    "id": "a03",
+    "title": "Signing in with SSO",
+    "body": "Enterprise workspaces can sign in through single sign-on with Okta, Azure AD or Google Workspace. An admin sets up the SAML connection under Settings, then Security, and can require it for every member of the workspace.",
+    "category": "security"
+  },
+  {
+    "id": "a04",
+    "title": "Requesting a refund",
+    "body": "Annual plans can be refunded in full within 14 days of purchase. Contact support with your workspace name and the invoice number. Money goes back to the original card within 5 to 10 business days.",
+    "category": "billing"
+  },
+  {
+    "id": "a05",
+    "title": "Cancelling your subscription",
+    "body": "Cancel any time from Billing. Your workspace stays on the paid plan until the end of the period you paid for, then moves to the free plan. Cancelling does not give you a refund for the remaining months.",
+    "category": "billing"
+  },
+  {
+    "id": "a06",
+    "title": "Downloading invoices",
+    "body": "Every payment creates an invoice. Open Billing, then Invoices, to download a PDF of any invoice. Invoices list your company name, address and tax ID if you added them.",
+    "category": "billing"
+  },
+  {
+    "id": "a07",
+    "title": "Updating your payment method",
+    "body": "Replace the card on file under Billing, then Payment method. We charge the new card from the next renewal. Bank transfer is available on annual plans.",
+    "category": "billing"
+  },
+  {
+    "id": "a08",
+    "title": "Changing your plan",
+    "body": "Upgrade or downgrade from Billing, then Plans. Upgrades take effect immediately and are prorated; downgrades apply at the next renewal.",
+    "category": "billing"
+  },
+  {
+    "id": "a09",
+    "title": "Inviting teammates",
+    "body": "Admins can invite people by email from Settings, then Members. Invitations expire after 7 days. Each new member uses one seat on your plan.",
+    "category": "team"
+  },
+  {
+    "id": "a10",
+    "title": "Member roles and permissions",
+    "body": "There are three roles: owner, admin and member. Admins manage members and billing; members can create projects but cannot change workspace settings.",
+    "category": "team"
+  },
+  {
+    "id": "a11",
+    "title": "Removing a member",
+    "body": "Remove someone from Settings, then Members. Their projects stay in the workspace and move to the person who removed them. The seat is freed straight away.",
+    "category": "team"
+  },
+  {
+    "id": "a12",
+    "title": "Creating an API key",
+    "body": "API keys let scripts call the Acme API. Create one under Settings, then Developer. Copy the key when it is shown; we only display it once. Keys can be revoked at any time.",
+    "category": "developer"
+  },
+  {
+    "id": "a13",
+    "title": "API rate limits",
+    "body": "The API allows 600 requests per minute per key. Responses include headers with your remaining quota. Webhooks do not count against the limit.",
+    "category": "developer"
+  },
+  {
+    "id": "a14",
+    "title": "Setting up webhooks",
+    "body": "Webhooks send an HTTP POST to your server when something changes, such as a project being created. Add an endpoint URL under Settings, then Developer, and pick the events you want. Each delivery is signed so you can verify it came from us.",
+    "category": "developer"
+  },
+  {
+    "id": "a15",
+    "title": "Exporting your data",
+    "body": "Export all projects and comments as a ZIP of JSON files from Settings, then Data. Large exports are emailed to you when they are ready.",
+    "category": "data"
+  },
+  {
+    "id": "a16",
+    "title": "Deleting your account",
+    "body": "Deleting your account removes your profile and signs you out everywhere. If you are the only owner of a workspace, transfer ownership or delete the workspace first.",
+    "category": "account"
+  },
+  {
+    "id": "a17",
+    "title": "Data retention",
+    "body": "Deleted projects stay in the trash for 30 days, then are removed permanently. Backups are kept for 35 days.",
+    "category": "data"
+  },
+  {
+    "id": "a18",
+    "title": "Connecting Slack",
+    "body": "Post project updates to a Slack channel. Install the Acme app from Settings, then Integrations, and choose a channel for each project.",
+    "category": "integrations"
+  },
+  {
+    "id": "a19",
+    "title": "Notification settings",
+    "body": "Choose which emails and push notifications you get under Profile, then Notifications. You can mute a single project from its menu.",
+    "category": "account"
+  },
+  {
+    "id": "a20",
+    "title": "Using the mobile app",
+    "body": "The iOS and Android apps support projects, comments and notifications. Sign in with the same email; SSO works there too.",
+    "category": "general"
+  },
+  {
+    "id": "a21",
+    "title": "Free trial",
+    "body": "New workspaces get a 14-day trial of the Pro plan. No card is needed. At the end of the trial you choose a plan or stay on Free.",
+    "category": "billing"
+  },
+  {
+    "id": "a22",
+    "title": "Keyboard shortcuts",
+    "body": "Press the question mark key anywhere to see every shortcut. Use Cmd+K to jump to a project and C to add a comment.",
+    "category": "general"
+  },
+  {
+    "id": "a23",
+    "title": "Importing from spreadsheets",
+    "body": "Import tasks from a CSV file under Projects, then Import. Map each column to a field before importing.",
+    "category": "data"
+  },
+  {
+    "id": "a24",
+    "title": "Custom domains",
+    "body": "Pro workspaces can publish project pages on their own domain. Add a CNAME record pointing to pages.acme.test and verify it under Settings, then Domains.",
+    "category": "general"
+  },
+  {
+    "id": "a25",
+    "title": "Tax and VAT",
+    "body": "Add your VAT number under Billing, then Tax details, so it appears on invoices. EU businesses with a valid VAT number are not charged VAT.",
+    "category": "billing"
+  },
+  {
+    "id": "a26",
+    "title": "Changing your email address",
+    "body": "Change the email you sign in with under Profile, then Account. We send a confirmation link to the new address.",
+    "category": "account"
+  },
+  {
+    "id": "a27",
+    "title": "Workspace settings",
+    "body": "Owners can rename the workspace, change its logo and set the default language under Settings, then General.",
+    "category": "team"
+  },
+  {
+    "id": "a28",
+    "title": "Status and outages",
+    "body": "Check status.acme.test for current incidents. Subscribe to get an email when an incident starts or is resolved.",
+    "category": "general"
+  }
+]

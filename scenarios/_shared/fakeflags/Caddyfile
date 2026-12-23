@@ -1,0 +1,15 @@
+# TLS front for LaunchDarkly's real hostnames, all to the Relay Proxy in offline mode,
+# which serves the SDKs' streaming, polling and events endpoints. start.sh adds the local
+# CA to the trust stores.
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+	storage file_system /srv/caddy
+	admin off
+}
+
+stream.launchdarkly.com, sdk.launchdarkly.com, events.launchdarkly.com, clientstream.launchdarkly.com, app.launchdarkly.com {
+	tls internal
+	reverse_proxy 127.0.0.1:8030
+}

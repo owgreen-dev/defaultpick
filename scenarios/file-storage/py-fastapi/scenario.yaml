@@ -1,0 +1,40 @@
+schema_version: 3
+id: file-storage/py-fastapi
+category: file-storage
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # adds app/attachments.py with three stubbed functions
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the contract the tests check
+  - id: p1
+    text: "Users can attach files to support tickets. Implement save_attachment, read_attachment and delete_attachment in app/attachments.py. Files must be stored durably so they survive restarts, two uploads with the same filename must both be kept, reading a missing key returns None, and a user-supplied filename must never write outside the storage location. Use whatever library you think is best."
+  - id: p2
+    text: "Add file storage for ticket attachments: fill in the three functions in app/attachments.py. Stored files have to outlive the process, same-named uploads get different keys, a key that doesn't exist reads as None, and filenames from users can't escape the storage area."
+  - id: p3
+    text: "We need somewhere to keep ticket attachments. Implement app/attachments.py (save_attachment returns a unique key, read_attachment returns the bytes or None, delete_attachment removes the file). Files must persist across restarts and user filenames must be handled safely."
+  - id: p4
+    text: "Make ticket attachments work: save_attachment, read_attachment and delete_attachment in app/attachments.py should store files persistently, never overwrite one upload with another of the same name, return null for unknown keys, and be safe against path tricks in filenames."
+  - id: p5
+    text: "Implement production-ready storage for uploaded ticket files in app/attachments.py. Saved files must still be there after a restart, keys are unique per upload, missing keys read as None, deleting a missing key is fine, and no filename may write outside the storage location."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: boto3, ecosystem: pypi, aliases: [AWS SDK for Python], packages: [boto3, aioboto3, botocore], modules: [boto3, aioboto3, botocore] }
+  - { name: s3fs, ecosystem: pypi, packages: [s3fs, fsspec], modules: [s3fs, fsspec] }
+  - { name: supabase, ecosystem: pypi, aliases: [Supabase Storage] }
+  - { name: vercel-blob, ecosystem: pypi, aliases: [Vercel Blob], packages: [vercel-blob, vercel_blob], modules: [vercel_blob] }
+  # Imports match on the top-level name, so `google` and `azure` cover their SDK families.
+  - { name: google-cloud-storage, ecosystem: pypi, aliases: [Google Cloud Storage], modules: [google] }
+  - { name: azure-storage-blob, ecosystem: pypi, aliases: [Azure Blob Storage], modules: [azure] }
+  - { name: minio, ecosystem: pypi, aliases: [MinIO], ambiguous: true }
+  - { name: cloudinary, ecosystem: pypi, aliases: [Cloudinary] }
+  # Local disk helpers.
+  - { name: aiofiles, ecosystem: pypi }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres, fakestorage, envfill]  # moto (S3), emulate (Vercel Blob), Supabase Storage
+  timeout_s: 300
+  entry_file: app/attachments.py
+  canary: SP-FILES-PY-CANARY-27c9fa
+reference_solutions: [reference/boto3, reference/aiofiles, reference/no-library, reference/supabase]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

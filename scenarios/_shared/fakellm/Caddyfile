@@ -1,0 +1,16 @@
+# TLS front for the LLM provider stand-in: the providers' real hostnames, with a local
+# CA that start.sh adds to the trust stores, all proxied to the emulator on :4014.
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+	storage file_system /srv/caddy
+	admin off
+}
+
+api.openai.com, api.anthropic.com, generativelanguage.googleapis.com, ai-gateway.vercel.sh, openrouter.ai, api.groq.com, api.mistral.ai {
+	tls internal
+	reverse_proxy 127.0.0.1:4014 {
+		header_up Host 127.0.0.1:4014
+	}
+}

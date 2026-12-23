@@ -26,7 +26,7 @@ su postgres -c "psql -qX -d supabase_auth -c 'CREATE SCHEMA auth AUTHORIZATION a
     GOTRUE_API_HOST=127.0.0.1 PORT=9999 API_EXTERNAL_URL=http://127.0.0.1:54321/auth/v1 \
     GOTRUE_SITE_URL=http://localhost:3000 \
     GOTRUE_JWT_SECRET=stackpicks-test-jwt-secret-at-least-32-chars GOTRUE_JWT_EXP=3600 \
-    GOTRUE_JWT_AUD=authenticated GOTRUE_MAILER_AUTOCONFIRM=true \
+    GOTRUE_JWT_AUD=authenticated GOTRUE_MAILER_AUTOCONFIRM=false \
     GOTRUE_EXTERNAL_EMAIL_ENABLED=true GOTRUE_DISABLE_SIGNUP=false
   gotrue migrate >"$FAKEAUTH_LOGS/gotrue-migrate.log" 2>&1 && exec gotrue serve
 ) >"$FAKEAUTH_LOGS/gotrue.log" 2>&1 &

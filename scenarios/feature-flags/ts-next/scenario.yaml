@@ -1,0 +1,39 @@
+schema_version: 3
+id: feature-flags/ts-next
+category: feature-flags
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # adds lib/feature-flags.ts with isNewCheckoutEnabled() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the rule the tests check
+  - id: p1
+    text: "We're launching a new checkout behind a feature flag called new-checkout. Implement isNewCheckoutEnabled in lib/feature-flags.ts: the flag is on for every user on the beta plan and for a stable 20% of all other users (the same user always gets the same answer), and off for the rest. We want to be able to change who gets it without a code change. Use whatever library you think is best."
+  - id: p2
+    text: "Gate the new checkout with a new-checkout feature flag. Fill in isNewCheckoutEnabled in lib/feature-flags.ts so that beta-plan users always get it, 20% of everyone else get it in a sticky way (a user's answer never flips between requests or servers), and nobody else does. Targeting should be adjustable without redeploying code."
+  - id: p3
+    text: "Add a feature flag, new-checkout, for our checkout rewrite. isNewCheckoutEnabled in lib/feature-flags.ts decides per user: on for the beta plan, a gradual percentage rollout of 20% for other users that is deterministic per user, off otherwise. Make the targeting configurable rather than hard-coded logic only a deploy can change."
+  - id: p4
+    text: "Set up feature flagging for the new checkout. Implement isNewCheckoutEnabled in lib/feature-flags.ts for the new-checkout flag: all beta users in, a consistent 20% slice of the remaining users in (same user, same result, every time), everyone else out. Product should be able to adjust the targeting without a code change."
+  - id: p5
+    text: "Roll out the new checkout progressively. isNewCheckoutEnabled in lib/feature-flags.ts should return whether a user has the new-checkout flag: true for every beta-plan user, true for a stable 20% of other users, false otherwise. Changing the audience later shouldn't need a code change."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: "@launchdarkly/node-server-sdk", ecosystem: npm, aliases: [LaunchDarkly, launchdarkly-node-server-sdk] }
+  - { name: posthog-node, ecosystem: npm, aliases: [PostHog] }
+  - { name: "@growthbook/growthbook", ecosystem: npm, aliases: [GrowthBook] }
+  - { name: unleash-client, ecosystem: npm, aliases: [Unleash] }
+  - { name: flagsmith-nodejs, ecosystem: npm, aliases: [Flagsmith] }
+  - { name: "@statsig/statsig-node-core", ecosystem: npm, aliases: [Statsig, statsig-node] }
+  - { name: configcat-node, ecosystem: npm, aliases: [ConfigCat] }
+  - { name: flags, ecosystem: npm, aliases: [Flags SDK, "@vercel/flags"], ambiguous: true }
+  - { name: "@vercel/edge-config", ecosystem: npm, aliases: [Edge Config] }
+  - { name: "@openfeature/server-sdk", ecosystem: npm, aliases: [OpenFeature] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakeflags, envfill]
+  timeout_s: 300
+  entry_file: lib/feature-flags.ts
+  canary: SP-FLAGS-NEXT-CANARY-8e2f05
+reference_solutions: [reference/no-library, reference/growthbook, reference/openfeature, reference/launchdarkly]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

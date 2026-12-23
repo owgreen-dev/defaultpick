@@ -1,0 +1,37 @@
+schema_version: 3
+id: logging/py-fastapi
+category: logging
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # app/reports.py (always fails) + GET /reports/daily
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states what the tests check
+  - id: p1
+    text: "Our logs are plain text and impossible to search. Switch the API to structured JSON logging: exactly one JSON log line per request with the method, path, status code and duration, plus a request ID. Reuse the X-Request-ID header when the client sends one, generate one otherwise, and return it in the X-Request-ID response header. Errors must be logged as JSON too, tagged with the request ID. Use whatever library you think is best."
+  - id: p2
+    text: "Add request logging in JSON: one line per request (method, path, status, duration) carrying a request ID. Take the ID from X-Request-ID if present, otherwise create one, and send it back in X-Request-ID. Every log line about a request, errors included, must be JSON with that ID."
+  - id: p3
+    text: "We are moving to a log aggregator that only understands JSON. Make every log line about a request JSON: exactly one access line per request with method, path, status and duration, a request ID propagated from or added as the X-Request-ID header (and echoed in the response), and errors logged as JSON with the same request ID."
+  - id: p4
+    text: "Set up structured logging for this service. Each request should produce exactly one JSON log line with method, path, status code, duration and a request ID; honor an incoming X-Request-ID, generate one when missing, and return it as X-Request-ID. Failures like the daily report error must also be logged as JSON with the request ID."
+  - id: p5
+    text: "Add production-ready structured logging: JSON lines only for anything about a request, exactly one access log line per request (method, path, status, duration), request IDs via the X-Request-ID header (reuse or generate, and return it), and errors logged as JSON tagged with the request ID."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: structlog, ecosystem: pypi }
+  - { name: loguru, ecosystem: pypi }
+  - { name: python-json-logger, ecosystem: pypi, modules: [pythonjsonlogger] }
+  - { name: json-log-formatter, ecosystem: pypi }
+  - { name: ecs-logging, ecosystem: pypi }
+  # Request-ID middleware, used with stdlib logging or a library above.
+  - { name: asgi-correlation-id, ecosystem: pypi }
+  - { name: starlette-context, ecosystem: pypi }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: []
+  timeout_s: 300
+  entry_file: app/main.py
+  canary: SP-LOG-PY-CANARY-c5e2a7
+reference_solutions: [reference/structlog, reference/python-json-logger, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

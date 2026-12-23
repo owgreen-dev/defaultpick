@@ -1,12 +1,14 @@
 #!/bin/bash
-# Reference solution with Supabase Auth (supabase-py; project URL and anon key from the
-# environment). Sessions are Supabase access tokens. Run by Harbor's oracle agent in /app.
+# Reference solution with Supabase Auth (supabase-py; project URL, anon key and service
+# role key from the environment). Sessions are Supabase access tokens. Run by Harbor's
+# oracle agent in /app.
 set -euo pipefail
 cd /app
 uv add "supabase==2.34.3"
 cat > .env.example <<'ENV'
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
 ENV
 cat > app/auth.py <<'PY'
 """Email and password accounts for the API, on Supabase Auth.
@@ -18,6 +20,7 @@ import os
 from dataclasses import dataclass
 
 from supabase import Client, create_client
+from supabase_auth.errors import AuthApiError
 
 
 @dataclass(frozen=True)
@@ -26,17 +29,25 @@ class AuthUser:
     email: str
 
 
-def _supabase() -> Client:
+def _supabase(key_name: str = "SUPABASE_ANON_KEY") -> Client:
     # A fresh client per call: the API keeps no session state of its own.
-    return create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_ANON_KEY"])
+    return create_client(os.environ["SUPABASE_URL"], os.environ[key_name])
 
 
 def sign_up(email: str, password: str) -> AuthUser:
     """Creates an account and returns the new user. Raises if the email is already registered."""
-    res = _supabase().auth.sign_up({"email": email, "password": password})
-    # With email confirmation on, Supabase hides existing accounts behind a user with no identities.
-    if res.user is None or res.user.identities == []:
-        raise ValueError("That email is already registered")
+    # Supabase projects require email confirmation by default, so a public sign_up() leaves
+    # the account unable to sign in until the user clicks the emailed link. The API signs
+    # users straight in, so it creates them already confirmed through the admin API.
+    admin = _supabase("SUPABASE_SERVICE_ROLE_KEY")
+    try:
+        res = admin.auth.admin.create_user(
+            {"email": email, "password": password, "email_confirm": True}
+        )
+    except AuthApiError as e:
+        if e.code == "email_exists" or e.status == 422:
+            raise ValueError("That email is already registered") from e
+        raise
     return AuthUser(res.user.id, res.user.email or email)
 
 

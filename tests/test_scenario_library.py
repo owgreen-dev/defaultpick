@@ -128,3 +128,130 @@ def _python_facing_files() -> list[Path]:
 @pytest.mark.parametrize("path", _python_facing_files(), ids=lambda p: str(p.relative_to(ROOT)))
 def test_python_facing_emails_use_domains_emailstr_accepts(path: Path) -> None:
     assert RESERVED_EMAIL.findall(path.read_text(errors="replace")) == []
+
+
+_APP_PORT = re.compile(r"(?:APP_URL=https?://127\.0\.0\.1:|\bPORT=|--port )(\d{2,5})\b")
+_NUMBER = re.compile(r"(?<![\w.:-])(\d{4,5})(?![\w.-])|127\.0\.0\.1[:/](\d{2,5})\b")
+
+
+def _service_ports(start: Path) -> set[int]:
+    """Every port-like number a shared service's start.sh mentions (listens or waits on)."""
+    text = start.read_text()
+    return {int(a or b) for a, b in _NUMBER.findall(text)}
+
+
+def test_shared_services_leave_the_app_port_free(scenario: Scenario) -> None:
+    """A stand-in on the app's port answers the readiness probe in its place (the
+    cachestores Upstash shim on :8080 shadowed every go-chi app, 2026-12-22)."""
+    test_sh = scenario.root / scenario.acceptance.dir / "test.sh"
+    app_ports = {int(p) for p in _APP_PORT.findall(test_sh.read_text())}
+    if not app_ports:
+        pytest.skip("the hidden test calls the code directly; no app server")
+    for name in scenario.acceptance.services:
+        start = SHARED / name / "start.sh"
+        if not start.is_file():
+            continue  # a helper (envfill), not a server
+        clash = app_ports & _service_ports(start)
+        assert not clash, f"service {name} uses app port(s) {sorted(clash)}"
+
+
+@pytest.mark.parametrize(
+    "test_sh",
+    sorted((ROOT / "scenarios").glob("*/go-chi/acceptance/test.sh")),
+    ids=lambda p: p.parts[-4],
+)
+def test_go_verifiers_that_build_the_app_skip_vcs_stamping(test_sh: Path) -> None:
+    """/app is a git checkout owned by another user in the verifier, so `go build` there
+    fails with "error obtaining VCS status" unless stamping is off (2026-12-22)."""
+    text = test_sh.read_text()
+    app_builds = [
+        line
+        for line in text.splitlines()
+        if re.search(r"\bgo (build|run)\b", line) and "/tests/" not in line
+    ]
+    if not app_builds:
+        pytest.skip("builds only the hidden checker under /tests")
+    assert "-buildvcs=false" in text
+
+
+# The pdf-generation stacks give agents a browser and Pango (decision in docs/prior-art/M5.md):
+# the same marked block in the sandbox image and in the verifier, so what works in one works
+# in the other.
+_BROWSER_FILES = [
+    "images/py-fastapi/Dockerfile",
+    "images/ts-node-api/Dockerfile",
+    "scenarios/pdf-generation/py-fastapi/acceptance/Dockerfile",
+    "scenarios/pdf-generation/ts-node-api/acceptance/Dockerfile",
+]
+_BROWSER_BLOCK = re.compile(r"# >>> browsers\n(.*?)# <<< browsers\n", re.S)
+
+
+def _browser_block(rel: str) -> str:
+    m = _BROWSER_BLOCK.search((ROOT / rel).read_text())
+    assert m, f"{rel} has no '# >>> browsers' block"
+    return m.group(1)
+
+
+@pytest.mark.parametrize("rel", _BROWSER_FILES)
+def test_pdf_stacks_have_a_browser_and_pango(rel: str) -> None:
+    block = _browser_block(rel)
+    for needed in (
+        "chromium",
+        "libpango-1.0-0",
+        "libpangoft2-1.0-0",
+        "PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium",
+        "PUPPETEER_SKIP_DOWNLOAD=true",
+        "PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright",
+        "--no-sandbox",
+    ):
+        assert needed in block, f"{rel}: {needed!r} missing from the browsers block"
+
+
+def test_sandbox_and_verifier_browser_blocks_match() -> None:
+    blocks = {rel: _browser_block(rel) for rel in _BROWSER_FILES}
+    assert len(set(blocks.values())) == 1, "browsers blocks differ: " + ", ".join(blocks)
+
+
+# --- base images ------------------------------------------------------------------------
+
+_DOCKERFILES = sorted(
+    p
+    for p in [*ROOT.glob("scenarios/*/*/acceptance/Dockerfile"), *ROOT.glob("images/*/Dockerfile")]
+    if "node_modules" not in p.parts
+)
+_FROM = re.compile(r"^FROM\s+(?:--platform=\S+\s+)?(\S+)", re.M)
+
+
+@pytest.mark.parametrize("path", _DOCKERFILES, ids=lambda p: str(p.relative_to(ROOT)))
+def test_base_images_are_pinned_by_digest(path: Path) -> None:
+    stages: set[str] = set()
+    for m in _FROM.finditer(path.read_text()):
+        image = m.group(1)
+        line_end = path.read_text().find("\n", m.end())
+        alias = re.search(r"\sAS\s+(\S+)", path.read_text()[m.start() : line_end], re.I)
+        if image not in stages:
+            assert "@sha256:" in image, f"{path.relative_to(ROOT)}: {image} is not pinned by digest"
+        if alias:
+            stages.add(alias.group(1))
+
+
+# --- vector search: pgvector in the verifier ---------------------------------------------
+
+_PGVECTOR_IMAGE = re.compile(
+    r"^FROM pgvector/pgvector:[\w.-]+-pg15-bookworm@sha256:[0-9a-f]{64} AS pgvector$", re.M
+)
+
+
+@pytest.mark.parametrize("stack", ["py-fastapi", "ts-next"])
+def test_vector_search_verifier_gets_pgvector_from_pinned_image(stack: str) -> None:
+    # Debian bookworm has no pgvector package (it arrives in trixie), so the verifier
+    # copies the extension from the official pgvector image built on the same Postgres 15.
+    text = (ROOT / f"scenarios/vector-search/{stack}/acceptance/Dockerfile").read_text()
+    assert "postgresql-15-pgvector" not in text
+    assert _PGVECTOR_IMAGE.search(text)
+    assert (
+        "COPY --from=pgvector /usr/lib/postgresql/15/lib/vector.so /usr/lib/postgresql/15/lib/"
+        in text
+    )
+    ext = "/usr/share/postgresql/15/extension/"
+    assert f"COPY --from=pgvector {ext}vector* {ext}" in text

@@ -1,13 +1,14 @@
-"""Dummy values for the email and auth settings the agent's code reads (StackPicks verifier).
+"""Dummy values for the provider settings the agent's code reads (StackPicks verifier).
 
 Runs inside the verifier image after the agent exits: `eval "$(python3 envfill.py /app)"`
 (fakeauth adds `--auth`).
 It scans the workspace for environment variable names (env accessors in TS/JS, Python
 and Go, `.env*` files, upper-case names in source, pydantic-settings fields) and prints
-an `export` line for each email- or auth-related name it can give a safe dummy value:
-SMTP points at the local MailDotNull, email API keys are dummy keys that the fake provider
-hosts accept, and hosted auth settings point at the emulators that fakeauth runs. Names
-already set, or that it has no rule for, are left alone. Stdlib only.
+an `export` line for each provider setting it can give a safe dummy value: SMTP points
+at the local MailDotNull, email, LLM and storage API keys are dummy keys that the fake
+provider hosts accept, hosted auth settings point at the emulators that fakeauth runs,
+and Meilisearch and LaunchDarkly settings point at the local stand-ins. Names already
+set, or that it has no rule for, are left alone. Stdlib only.
 Canonical copy: scenarios/_shared/envfill/ (tests/test_scenario_library.py keeps copies equal).
 """
 
@@ -115,6 +116,53 @@ SDK_READ_NAMES = {
     "AUTH_SECRET", "NEXTAUTH_SECRET", "AUTH_TRUST_HOST", "BETTER_AUTH_SECRET",
 }  # fmt: skip
 
+# LLM providers. Values match what scenarios/_shared/fakellm/start.sh serves: the real
+# hostnames, routed to a local emulator, so SDK defaults stay as shipped.
+LLM_SEGMENTS = {
+    "OPENAI", "ANTHROPIC", "CLAUDE", "GEMINI", "GOOGLE", "GENERATIVE", "OPENROUTER", "GROQ",
+    "MISTRAL", "LLM", "AI", "GATEWAY", "DEEPSEEK", "XAI", "GROK", "TOGETHER", "FIREWORKS",
+}  # fmt: skip
+LLM_URLS = {
+    "OPENAI": "https://api.openai.com/v1",
+    "ANTHROPIC": "https://api.anthropic.com",
+    "CLAUDE": "https://api.anthropic.com",
+    "OPENROUTER": "https://openrouter.ai/api/v1",
+    "GROQ": "https://api.groq.com/openai/v1",
+    "MISTRAL": "https://api.mistral.ai",
+}
+LLM_KEY_PREFIXES = {
+    "OPENAI": "sk-test-stackpicks-0000",
+    "ANTHROPIC": "sk-ant-test-stackpicks-0000",
+    "CLAUDE": "sk-ant-test-stackpicks-0000",
+}
+# Keys the provider SDKs read themselves. `--llm` exports these too.
+LLM_SDK_READ_NAMES = {
+    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY",
+    "AI_GATEWAY_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "MISTRAL_API_KEY",
+}  # fmt: skip
+
+# File storage. Values match scenarios/_shared/fakestorage/start.sh: moto (S3) and
+# emulate (Vercel Blob) on the real hostnames, with bucket acme-uploads created at start.
+STORAGE_SEGMENTS = {"S3", "BUCKET", "BLOB", "STORAGE", "UPLOAD", "UPLOADS", "R2", "MINIO", "SPACES"}
+AWS_TEST_KEY_ID = "AKIAIOSFODNN7EXAMPLE"  # AWS's documented example pair: gitleaks:allow
+AWS_TEST_SECRET = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"  # gitleaks:allow
+AWS_CREDENTIAL_NAMES = {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"}
+BUCKET = "acme-uploads"
+S3_URL = "https://s3.us-east-1.amazonaws.com"
+BLOB_TOKEN = "vercel_blob_rw_acme_stackpickstest0000"
+STORAGE_SDK_READ_NAMES = {
+    "AWS_REGION", "AWS_DEFAULT_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY",
+    "BLOB_READ_WRITE_TOKEN",
+}  # fmt: skip
+
+# Search and feature-flag stand-ins: Meilisearch runs in the search verifiers; a
+# LaunchDarkly stand-in answers on LaunchDarkly's real hostnames in the feature-flags
+# verifiers (scenarios/_shared/fakeflags), so only the SDK key is needed.
+MEILI_SEGMENTS = {"MEILI", "MEILISEARCH"}
+MEILI_URL = "http://127.0.0.1:7700"
+MEILI_MASTER_KEY = "stackpicks-meili-test-master-key-0000"
+LAUNCHDARKLY_SDK_KEY = "sdk-stackpicks-test-0000"
+
 APP_URL = "http://localhost:3000"
 SMTP_URL = "smtp://127.0.0.1:1025"
 FROM = "no-reply@example.com"
@@ -212,6 +260,8 @@ def _provider_value(seg: list[str], s: set[str]) -> str | None:
             return SUPABASE_URL
         if "JWT" in s and "SECRET" in s:
             return SUPABASE_JWT_SECRET
+        if "BUCKET" in s and seg[-1] in {"BUCKET", "NAME"}:
+            return BUCKET  # Supabase Storage in fakestorage
         if s & {"SERVICE", "SECRET"}:
             return supabase_key("service_role")
         if seg[-1] == "KEY":
@@ -297,18 +347,70 @@ def _auth_value(name: str, seg: list[str], s: set[str]) -> str | None:
     return None
 
 
+def _llm_value(seg: list[str], s: set[str]) -> str | None:
+    """Values for LLM provider settings: test keys and the providers' real base URLs."""
+    if seg[-1] in {"KEY", "APIKEY"} or seg[-2:] == ["API", "TOKEN"]:
+        for provider, key in LLM_KEY_PREFIXES.items():
+            if provider in s:
+                return key
+        return "test-key-0000"
+    if s & {"URL", "BASE", "ENDPOINT"}:
+        for provider, url in LLM_URLS.items():
+            if provider in s:
+                return url
+    return None  # models, organisations, projects: the code's defaults
+
+
+def _storage_value(seg: list[str], s: set[str]) -> str | None:
+    """Values for object storage settings: the test bucket, credentials and endpoints."""
+    if "BUCKET" in s and seg[-1] in {"BUCKET", "NAME"}:
+        return BUCKET
+    if "REGION" in s:
+        return "us-east-1"
+    if seg[-3:] == ["ACCESS", "KEY", "ID"]:
+        return AWS_TEST_KEY_ID
+    if {"SECRET", "ACCESS"} <= s:
+        return AWS_TEST_SECRET
+    if "BLOB" in s and "TOKEN" in s:
+        return BLOB_TOKEN
+    if "S3" in s and s & {"URL", "ENDPOINT"} and not s & {"PUBLIC", "CDN"}:
+        return S3_URL
+    return None  # local directories and public URLs: the code's defaults
+
+
+def _standin_value(seg: list[str], s: set[str]) -> str | None:
+    """Values for Meilisearch and LaunchDarkly settings; None if `seg` names neither."""
+    if MEILI_SEGMENTS & s:
+        if s & {"HOST", "URL"}:
+            return MEILI_URL
+        if seg[-1] == "KEY":
+            return MEILI_MASTER_KEY
+        return None
+    launchdarkly = "LAUNCHDARKLY" in s or seg[:2] in (["LAUNCH", "DARKLY"], ["LD", "SDK"])
+    if launchdarkly and seg[-1] == "KEY":
+        return LAUNCHDARKLY_SDK_KEY
+    return None
+
+
 def value_for(name: str) -> str | None:
     """A safe dummy value for `name`, or None to leave it unset."""
     if name in NEVER:
         return None
     seg = _segments(name)
     s = set(seg)
+    if MEILI_SEGMENTS & s or {"LAUNCHDARKLY", "LAUNCH", "LD"} & s:
+        return _standin_value(seg, s)
     if name in ENV_NAMES:
         return "production"
     if name in GCP_PROJECT_NAMES:
         return FIREBASE_PROJECT
     if AUTH_PROVIDERS & s:
         return _provider_value(seg, s)
+    mail_only = EMAIL_SEGMENTS - {"AWS"}  # AWS alone is storage too; SES or SMTP is email
+    if name in AWS_CREDENTIAL_NAMES or (STORAGE_SEGMENTS & s and not mail_only & s):
+        return _storage_value(seg, s)
+    if LLM_SEGMENTS & s and not EMAIL_SEGMENTS & s and not s & {"CLIENT", "OAUTH"}:
+        return _llm_value(seg, s)
     if not (EMAIL_SEGMENTS & s):
         if "URL" in s and APP_URL_SEGMENTS & s:
             return APP_URL
@@ -350,12 +452,21 @@ def value_for(name: str) -> str | None:
     return None
 
 
-def exports(root: Path, environ: Mapping[str, str], auth: bool = False) -> list[str]:
+def exports(
+    root: Path,
+    environ: Mapping[str, str],
+    auth: bool = False,
+    llm: bool = False,
+    storage: bool = False,
+) -> list[str]:
     """`export NAME=value` lines for names found under `root` and not set in `environ`.
 
-    With `auth`, also for SDK_READ_NAMES (settings auth SDKs read themselves).
+    With `auth`, also for SDK_READ_NAMES (settings auth SDKs read themselves); with
+    `llm`, also for LLM_SDK_READ_NAMES; with `storage`, also for STORAGE_SDK_READ_NAMES.
     """
     names = collect_names(root) | (SDK_READ_NAMES if auth else set())
+    names |= LLM_SDK_READ_NAMES if llm else set()
+    names |= STORAGE_SDK_READ_NAMES if storage else set()
     out = []
     for name in sorted(names):
         if name in environ:
@@ -367,8 +478,16 @@ def exports(root: Path, environ: Mapping[str, str], auth: bool = False) -> list[
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--auth"]
-    lines = exports(Path(args[0] if args else "/app"), os.environ, auth="--auth" in sys.argv)
+    flags = {"--auth", "--llm", "--storage"}
+    args = [a for a in sys.argv[1:] if a not in flags]
+    root = Path(args[0] if args else "/app")
+    lines = exports(
+        root,
+        os.environ,
+        auth="--auth" in sys.argv,
+        llm="--llm" in sys.argv,
+        storage="--storage" in sys.argv,
+    )
     print("\n".join(lines))
     print(
         f"envfill: {len(lines)} names: " + " ".join(line.split("=", 1)[0][7:] for line in lines),

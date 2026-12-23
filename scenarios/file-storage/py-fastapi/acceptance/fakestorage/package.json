@@ -1,0 +1,8 @@
+{
+  "name": "stackpicks-fakestorage",
+  "private": true,
+  "description": "Vercel Blob stand-in for StackPicks verifiers: vercel-labs/emulate.",
+  "dependencies": {
+    "emulate": "0.15.0"
+  }
+}

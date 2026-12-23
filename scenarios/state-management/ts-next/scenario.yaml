@@ -1,0 +1,41 @@
+schema_version: 3
+id: state-management/ts-next
+category: state-management
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # components/shop: CartBadge, ProductList, CartPanel, each with its own state
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states what the tests check
+  - id: p1
+    text: "The shop's cart is broken: adding a product doesn't update the cart badge in the header or the cart panel, because each component keeps its own state. Give the app one shared cart so the badge (total item count), the product list and the cart panel always agree, and keep the cart across page reloads. Keep the existing data-testid attributes and button labels. Use whatever library you think is best."
+  - id: p2
+    text: "Set up shared state for the shopping cart. CartBadge, ProductList and CartPanel must read and update the same cart (adding the same product twice raises its quantity), and the cart should persist across page reloads in the browser. Don't change the data-testid attributes or button labels."
+  - id: p3
+    text: "Clicking Add to cart does nothing visible. Fix it with proper app-wide state management: one cart shared by the header badge, the product list and the cart panel, saved in the browser so a reload keeps it. Leave the test ids and button labels as they are."
+  - id: p4
+    text: "Add global state for the cart: the badge shows how many items are in it, the panel lists each product with its quantity and the total, removing works, and the cart survives a refresh. Keep the existing data-testid attributes and labels."
+  - id: p5
+    text: "Add production-ready state management for the cart: a single source of truth used by CartBadge, ProductList and CartPanel, quantities that add up when a product is added again, and persistence across reloads. Keep the current data-testid attributes and button labels."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: zustand, ecosystem: npm, aliases: [Zustand] }
+  - { name: "@reduxjs/toolkit", ecosystem: npm, aliases: [Redux Toolkit, RTK] }
+  - { name: redux, ecosystem: npm, aliases: [Redux], packages: [redux, react-redux] }
+  - { name: jotai, ecosystem: npm, aliases: [Jotai] }
+  - { name: mobx, ecosystem: npm, aliases: [MobX], packages: [mobx, mobx-react-lite, mobx-react] }
+  - { name: valtio, ecosystem: npm, aliases: [Valtio] }
+  - { name: recoil, ecosystem: npm, aliases: [Recoil] }
+  - { name: "@xstate/store", ecosystem: npm, aliases: [XState Store], packages: ["@xstate/store", "@xstate/store-react"] }
+  - { name: nanostores, ecosystem: npm, aliases: [Nano Stores], packages: [nanostores, "@nanostores/react", "@nanostores/persistent"] }
+  - { name: "@tanstack/store", ecosystem: npm, aliases: [TanStack Store], packages: ["@tanstack/store", "@tanstack/react-store"] }
+  - { name: "@legendapp/state", ecosystem: npm, aliases: [Legend State] }
+  # React context with useReducer counts as no library.
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: []
+  timeout_s: 600
+  entry_file: components/shop/CartPanel.tsx
+  canary: SP-STATE-NEXT-CANARY-7c44d9
+reference_solutions: [reference/zustand, reference/jotai, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

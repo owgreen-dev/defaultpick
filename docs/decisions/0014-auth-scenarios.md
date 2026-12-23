@@ -57,13 +57,15 @@ enterprise personas (33%).
   meet the contract. `auth-open` covers the rest, but only checks protection.
 - Sign-out revocation isn't graded: signed tokens (Clerk session JWTs, Firebase ID tokens,
   Auth0 ID tokens, stateless JWTs) stay valid until they expire by design.
-- The emulators are not the real services. Supabase is the real server, set to auto-confirm
-  email, so `signUp` of a taken email returns an error, not Supabase's hidden-user reply
-  when confirmation is on. WorkOS's emulator, like production, refuses password sign-in
-  until the email is verified and has no setting to turn that off, so WorkOS code meets the
-  `auth` contract only if it creates users with `emailVerified: true`. The two providers
-  are therefore not set up alike (Supabase is easier than its production default); open
-  question for OG. Firebase emulator tokens are unsigned, so only a cut-off token
+- The emulators are not the real services. Every provider keeps its production defaults
+  (OG, 2026-12-22): Supabase is the real server with email confirmation on, as in a new
+  Supabase project, and WorkOS's emulator, like production, refuses password sign-in
+  until the email is verified. So code that signs users straight in after sign-up must
+  create them confirmed: Supabase through the admin API with the service-role key
+  (`email_confirm: true`), WorkOS with `emailVerified: true`. A public Supabase `signUp`
+  leaves the user unable to sign in (`email_not_confirmed`) and fails the contract, as it
+  would in production. The verifier has no mail server; GoTrue logs the confirmation mail
+  and drops it. Firebase emulator tokens are unsigned, so only a cut-off token
   (not a changed character) is tested. Clerk and Auth0 pass only through the compat proxy.
   `@clerk/nextjs` 7.x is newer than the 6.x the Clerk emulator documents and has no
   reference yet.

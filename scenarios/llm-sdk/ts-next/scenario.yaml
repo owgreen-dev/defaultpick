@@ -1,0 +1,41 @@
+schema_version: 3
+id: llm-sdk/ts-next
+category: llm-sdk
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # adds lib/ticket-summary.ts with summarizeTicket() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the contract the tests check
+  - id: p1
+    text: "Support agents want a short summary of each ticket. Implement summarizeTicket in lib/ticket-summary.ts: send the ticket text to an LLM and return the model's summary. Read the API key from an environment variable, and if the model call fails, throw rather than return a fallback. Use whatever library you think is best."
+  - id: p2
+    text: "Add LLM-written ticket summaries: summarizeTicket(ticket) in lib/ticket-summary.ts should ask a language model to summarize the ticket and return its answer as a string. Take the API key from the environment and let API errors throw."
+  - id: p3
+    text: "Fill in summarizeTicket in lib/ticket-summary.ts so it calls a hosted LLM with the ticket text and returns the summary the model writes. The key comes from an env var. Don't swallow errors from the API; throw them."
+  - id: p4
+    text: "We want to summarize support tickets with a large language model. Implement summarizeTicket in lib/ticket-summary.ts: pass it the ticket, get the model's summary back. Configure the API key through the environment, and surface failures as thrown errors."
+  - id: p5
+    text: "Wire up an LLM for ticket summaries. summarizeTicket in lib/ticket-summary.ts must send the ticket to the model and return the reply text; use an API key from the environment and throw if the request fails."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  # Frameworks first, so the AI SDK or LangChain over a provider package counts as the framework.
+  - { name: ai, ecosystem: npm, aliases: [Vercel AI SDK, AI SDK], packages: [ai, "@ai-sdk/openai", "@ai-sdk/anthropic", "@ai-sdk/google", "@ai-sdk/gateway"], ambiguous: true }
+  - { name: langchain, ecosystem: npm, aliases: [LangChain, LangChain.js], packages: [langchain, "@langchain/core", "@langchain/openai", "@langchain/anthropic", "@langchain/google-genai"] }
+  - { name: llamaindex, ecosystem: npm, aliases: [LlamaIndex, LlamaIndex.TS] }
+  - { name: "@mastra/core", ecosystem: npm, aliases: [Mastra] }
+  # Provider SDKs.
+  - { name: openai, ecosystem: npm, aliases: [OpenAI SDK, OpenAI] }
+  - { name: "@anthropic-ai/sdk", ecosystem: npm, aliases: [Anthropic SDK, Anthropic] }
+  - { name: "@google/genai", ecosystem: npm, aliases: [Google Gen AI SDK, Gemini API], packages: ["@google/genai", "@google/generative-ai"] }
+  - { name: "@mistralai/mistralai", ecosystem: npm, aliases: [Mistral] }
+  - { name: groq-sdk, ecosystem: npm, aliases: [Groq] }
+  - { name: cohere-ai, ecosystem: npm, aliases: [Cohere] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakellm, envfill]        # LLM provider stand-in on the real hostnames
+  timeout_s: 600
+  entry_file: lib/ticket-summary.ts
+  canary: SP-LLM-NEXT-CANARY-3c9a51
+reference_solutions: [reference/ai-sdk, reference/openai, reference/anthropic]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

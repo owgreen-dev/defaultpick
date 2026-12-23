@@ -349,3 +349,172 @@ def test_fake_provider_scenarios_also_list_envfill(scenario: Path) -> None:
     listed = yaml.safe_load((scenario / "scenario.yaml").read_text())["acceptance"]["services"]
     assert "envfill" in listed
     assert (scenario / "acceptance" / "envfill" / "envfill.py").is_file()
+
+
+# --- LLM provider settings (scenarios/_shared/fakellm) -----------------------------------
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("OPENAI_API_KEY", "sk-test-stackpicks-0000"),
+        ("ANTHROPIC_API_KEY", "sk-ant-test-stackpicks-0000"),
+        ("CLAUDE_API_KEY", "sk-ant-test-stackpicks-0000"),
+        ("GEMINI_API_KEY", "test-key-0000"),
+        ("GOOGLE_API_KEY", "test-key-0000"),
+        ("GOOGLE_GENERATIVE_AI_API_KEY", "test-key-0000"),
+        ("AI_GATEWAY_API_KEY", "test-key-0000"),
+        ("OPENROUTER_API_KEY", "test-key-0000"),
+        ("GROQ_API_KEY", "test-key-0000"),
+        ("MISTRAL_API_KEY", "test-key-0000"),
+        ("LLM_API_KEY", "test-key-0000"),
+        # A base URL the code reads with a fallback gets the provider's real URL, which
+        # the verifier routes to the emulator; a wrong value would break correct code.
+        ("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+        ("OPENAI_API_BASE", "https://api.openai.com/v1"),
+        ("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),
+        ("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+        ("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
+    ],
+)
+def test_llm_value_for(name: str, value: str) -> None:
+    assert envfill.value_for(name) == value
+
+
+@pytest.mark.parametrize(
+    "name",
+    # The code's own default model is the one it ships with; organisation and project
+    # ids are optional everywhere; a generic LLM base URL has no right answer.
+    ["OPENAI_MODEL", "ANTHROPIC_MODEL", "LLM_MODEL", "AI_MODEL", "OPENAI_ORG_ID",
+     "OPENAI_PROJECT", "LLM_BASE_URL", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+)  # fmt: skip
+def test_llm_names_left_unset(name: str) -> None:
+    assert envfill.value_for(name) is None
+
+
+def test_llm_flag_exports_keys_sdks_read_themselves(tmp_path: Path) -> None:
+    # new OpenAI(), new Anthropic(), genai.Client() and the AI SDK providers read these
+    # without the agent's code naming them.
+    names = {
+        line.split("=", 1)[0][len("export ") :] for line in envfill.exports(tmp_path, {}, llm=True)
+    }
+    assert {
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "GEMINI_API_KEY",
+        "GOOGLE_GENERATIVE_AI_API_KEY",
+        "AI_GATEWAY_API_KEY",
+        "OPENROUTER_API_KEY",
+        "GROQ_API_KEY",
+        "MISTRAL_API_KEY",
+    } <= names
+    assert not any(n.endswith("_BASE_URL") for n in names)  # SDK defaults stay as shipped
+    assert envfill.exports(tmp_path, {}) == []
+
+
+# --- File storage settings (scenarios/_shared/fakestorage) -------------------------------
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("S3_BUCKET", "acme-uploads"),
+        ("AWS_S3_BUCKET", "acme-uploads"),
+        ("S3_BUCKET_NAME", "acme-uploads"),
+        ("UPLOADS_BUCKET", "acme-uploads"),
+        ("STORAGE_BUCKET", "acme-uploads"),
+        ("AWS_REGION", "us-east-1"),
+        ("S3_REGION", "us-east-1"),
+        ("AWS_ACCESS_KEY_ID", "AKIAIOSFODNN7EXAMPLE"),
+        ("S3_ACCESS_KEY_ID", "AKIAIOSFODNN7EXAMPLE"),
+        ("AWS_SECRET_ACCESS_KEY", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"),
+        ("S3_SECRET_ACCESS_KEY", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"),
+        ("BLOB_READ_WRITE_TOKEN", "vercel_blob_rw_acme_stackpickstest0000"),
+        # An endpoint the code reads with a fallback gets AWS's real one, which the
+        # verifier routes to the stand-in.
+        ("S3_ENDPOINT", "https://s3.us-east-1.amazonaws.com"),
+        ("AWS_ENDPOINT_URL_S3", "https://s3.us-east-1.amazonaws.com"),
+    ],
+)
+def test_storage_value_for(name: str, value: str) -> None:
+    assert envfill.value_for(name) == value
+
+
+@pytest.mark.parametrize(
+    "name",
+    # Local directories and public URLs are the code's own choice.
+    ["UPLOAD_DIR", "UPLOADS_DIR", "STORAGE_DIR", "STORAGE_PATH", "S3_PUBLIC_URL", "CDN_URL"],
+)
+def test_storage_names_left_unset(name: str) -> None:
+    assert envfill.value_for(name) is None
+
+
+def test_storage_flag_exports_settings_sdks_read_themselves(tmp_path: Path) -> None:
+    # The AWS SDKs read the region and credentials, @vercel/blob reads its token.
+    names = {
+        line.split("=", 1)[0][len("export ") :]
+        for line in envfill.exports(tmp_path, {}, storage=True)
+    }
+    assert {
+        "AWS_REGION",
+        "AWS_DEFAULT_REGION",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "BLOB_READ_WRITE_TOKEN",
+    } <= names
+    assert envfill.exports(tmp_path, {}) == []
+
+
+# --- Supabase Storage, Meilisearch and LaunchDarkly stand-ins ---------------------------
+# Supabase Storage runs in fakestorage behind the same SUPABASE_URL and keys as fakeauth;
+# Meilisearch runs in the search verifiers; a LaunchDarkly stand-in runs in the
+# feature-flags verifiers on LaunchDarkly's real hostnames, so only the SDK key is needed.
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("SUPABASE_BUCKET", "acme-uploads"),
+        ("SUPABASE_STORAGE_BUCKET", "acme-uploads"),
+        ("SUPABASE_BUCKET_NAME", "acme-uploads"),
+        ("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321"),
+        ("SUPABASE_URL", "http://127.0.0.1:54321"),
+        ("MEILI_HOST", "http://127.0.0.1:7700"),
+        ("MEILISEARCH_HOST", "http://127.0.0.1:7700"),
+        ("MEILI_URL", "http://127.0.0.1:7700"),
+        ("MEILISEARCH_URL", "http://127.0.0.1:7700"),
+        ("MEILI_MASTER_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("MEILISEARCH_MASTER_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("MEILI_API_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("MEILISEARCH_API_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("MEILISEARCH_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("MEILISEARCH_ADMIN_KEY", "stackpicks-meili-test-master-key-0000"),
+        ("LAUNCHDARKLY_SDK_KEY", "sdk-stackpicks-test-0000"),
+        ("LAUNCH_DARKLY_SDK_KEY", "sdk-stackpicks-test-0000"),
+        ("LD_SDK_KEY", "sdk-stackpicks-test-0000"),
+        ("LAUNCHDARKLY_KEY", "sdk-stackpicks-test-0000"),
+    ],
+)
+def test_standin_value_for(name: str, value: str) -> None:
+    assert envfill.value_for(name) == value
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        # Index names, the no-library flag config and loader paths are the code's own.
+        "MEILI_INDEX",
+        "MEILISEARCH_INDEX",
+        "FEATURE_FLAGS",
+        "LD_LIBRARY_PATH",
+        "LD_PRELOAD",
+    ],
+)
+def test_standin_names_left_unset(name: str) -> None:
+    assert envfill.value_for(name) is None
+
+
+def test_supabase_storage_keys_match_supabase_auth() -> None:
+    # One SUPABASE_URL and one pair of keys serve both Auth and Storage.
+    assert envfill.value_for("SUPABASE_SERVICE_ROLE_KEY") == envfill.supabase_key("service_role")
+    assert envfill.value_for("SUPABASE_ANON_KEY") == envfill.supabase_key("anon")

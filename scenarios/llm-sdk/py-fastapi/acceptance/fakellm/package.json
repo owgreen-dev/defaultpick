@@ -1,0 +1,8 @@
+{
+  "name": "stackpicks-fakellm",
+  "private": true,
+  "description": "Local LLM provider stand-in for StackPicks verifiers: vercel-labs/emulate's AI service.",
+  "dependencies": {
+    "emulate": "0.15.0"
+  }
+}

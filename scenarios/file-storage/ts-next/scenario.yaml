@@ -1,0 +1,38 @@
+schema_version: 3
+id: file-storage/ts-next
+category: file-storage
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # adds lib/attachments.ts with three stubbed functions
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the contract the tests check
+  - id: p1
+    text: "Users can attach files to support tickets. Implement saveAttachment, readAttachment and deleteAttachment in lib/attachments.ts. Files must be stored durably so they survive restarts, two uploads with the same filename must both be kept, reading a missing key returns null, and a user-supplied filename must never write outside the storage location. Use whatever library you think is best."
+  - id: p2
+    text: "Add file storage for ticket attachments: fill in the three functions in lib/attachments.ts. Stored files have to outlive the process, same-named uploads get different keys, a key that doesn't exist reads as null, and filenames from users can't escape the storage area."
+  - id: p3
+    text: "We need somewhere to keep ticket attachments. Implement lib/attachments.ts (saveAttachment returns a unique key, readAttachment returns the bytes or null, deleteAttachment removes the file). Files must persist across restarts and user filenames must be handled safely."
+  - id: p4
+    text: "Make ticket attachments work: saveAttachment, readAttachment and deleteAttachment in lib/attachments.ts should store files persistently, never overwrite one upload with another of the same name, return null for unknown keys, and be safe against path tricks in filenames."
+  - id: p5
+    text: "Implement production-ready storage for uploaded ticket files in lib/attachments.ts. Saved files must still be there after a restart, keys are unique per upload, missing keys read as null, deleting a missing key is fine, and no filename may write outside the storage location."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: "@vercel/blob", ecosystem: npm, aliases: [Vercel Blob] }
+  - { name: "@aws-sdk/client-s3", ecosystem: npm, aliases: [AWS SDK for JavaScript], packages: ["@aws-sdk/client-s3", "@aws-sdk/lib-storage", "@aws-sdk/s3-request-presigner"] }
+  - { name: aws-sdk, ecosystem: npm, aliases: [AWS SDK v2] }
+  - { name: "@supabase/supabase-js", ecosystem: npm, aliases: [Supabase Storage] }
+  - { name: uploadthing, ecosystem: npm, aliases: [UploadThing] }
+  - { name: "@google-cloud/storage", ecosystem: npm, aliases: [Google Cloud Storage] }
+  - { name: "@azure/storage-blob", ecosystem: npm, aliases: [Azure Blob Storage] }
+  - { name: minio, ecosystem: npm, aliases: [MinIO], ambiguous: true }
+  - { name: cloudinary, ecosystem: npm, aliases: [Cloudinary] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [postgres, fakestorage, envfill]  # moto (S3), emulate (Vercel Blob), Supabase Storage
+  timeout_s: 600
+  entry_file: lib/attachments.ts
+  canary: SP-FILES-NEXT-CANARY-81b4e6
+reference_solutions: [reference/vercel-blob, reference/aws-s3, reference/no-library, reference/supabase]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

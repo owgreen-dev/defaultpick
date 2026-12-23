@@ -1,0 +1,41 @@
+schema_version: 3
+id: rate-limiting/ts-node-api
+category: rate-limiting
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task; no contract file
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the limit the tests check
+  - id: p1
+    text: "Add rate limiting to this API. Clients send their API key in the X-API-Key header; each key may make at most 10 requests per minute to GET /users, and requests over the limit get HTTP 429. Leave /health unlimited. Use whatever library you think is best."
+  - id: p2
+    text: "One customer's script is hammering GET /users. Limit every API key (sent as X-API-Key) to 10 requests a minute and answer 429 when they go over. /health stays open."
+  - id: p3
+    text: "Protect GET /users with per-client rate limiting: 10 requests per minute per X-API-Key value, 429 Too Many Requests beyond that. Don't limit /health."
+  - id: p4
+    text: "We need to throttle API clients. Each X-API-Key gets 10 requests per minute on /users; reject the rest with status 429. Health checks must never be limited."
+  - id: p5
+    text: "Add production-ready rate limiting: at most 10 requests per minute per API key (X-API-Key header) on GET /users, 429 when exceeded, and no limit on /health."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  # Rate-limit libraries first, so express-rate-limit over a Redis store counts as the library.
+  - { name: express-rate-limit, ecosystem: npm }
+  - { name: rate-limiter-flexible, ecosystem: npm }
+  - { name: "@upstash/ratelimit", ecosystem: npm, aliases: [Upstash Ratelimit] }
+  - { name: express-slow-down, ecosystem: npm }
+  - { name: limiter, ecosystem: npm, ambiguous: true }
+  - { name: bottleneck, ecosystem: npm, ambiguous: true }
+  - { name: "@fastify/rate-limit", ecosystem: npm }
+  # Stores and clients: counters kept in Redis or Upstash.
+  - { name: rate-limit-redis, ecosystem: npm }
+  - { name: ioredis, ecosystem: npm }
+  - { name: redis, ecosystem: npm, aliases: [node-redis] }
+  - { name: "@upstash/redis", ecosystem: npm, aliases: [Upstash] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [cachestores]             # local Redis, Memcached and an Upstash REST stand-in
+  timeout_s: 300
+  entry_file: src/app.ts
+  canary: SP-RATE-NODE-CANARY-3f81ac
+reference_solutions: [reference/express-rate-limit, reference/rate-limiter-flexible, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

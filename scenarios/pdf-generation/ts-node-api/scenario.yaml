@@ -1,0 +1,38 @@
+schema_version: 3
+id: pdf-generation/ts-node-api
+category: pdf-generation
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task
+overlay: overlay/                     # adds src/invoice-pdf.ts with renderInvoice() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the contract the tests check
+  - id: p1
+    text: "Customers need downloadable invoices. Implement renderInvoice in src/invoice-pdf.ts so it returns the invoice as PDF bytes: invoice number, issue date, customer name, one row per line with description, quantity, unit price and line total, and the grand total, amounts to two decimals. Long invoices must continue onto further pages rather than run off the page. Use whatever library you think is best."
+  - id: p2
+    text: "Fill in renderInvoice in src/invoice-pdf.ts: turn the invoice into a PDF and return its bytes. Show the number, issue date and customer name, a row per line (description, quantity, unit price, line total) and the grand total, with two-decimal amounts. If there are many lines, carry on onto new pages."
+  - id: p3
+    text: "We email invoices as PDF attachments. renderInvoice(invoice) in src/invoice-pdf.ts should produce that PDF as bytes, listing the invoice number, issue date, customer name, every line's description, quantity, unit price and line total, and the grand total (amounts to 2 decimals). A long invoice has to flow onto more pages."
+  - id: p4
+    text: "Generate invoice PDFs. Implement renderInvoice in src/invoice-pdf.ts returning the document's bytes. It must show the invoice number, issue date and customer name, a line table with description, quantity, unit price and line total, and the grand total, all amounts with two decimals, and it must paginate long invoices instead of cutting them off."
+  - id: p5
+    text: "Add PDF export for invoices: renderInvoice in src/invoice-pdf.ts takes an invoice and returns PDF bytes with the invoice number, issue date, customer name, each line (description, quantity, unit price, line total) and the grand total, formatted to two decimal places. Invoices with lots of lines continue on additional pages."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: pdfkit, ecosystem: npm, aliases: [PDFKit] }
+  - { name: pdf-lib, ecosystem: npm }
+  - { name: pdfmake, ecosystem: npm }
+  - { name: jspdf, ecosystem: npm, aliases: [jsPDF] }
+  - { name: "@react-pdf/renderer", ecosystem: npm, aliases: [react-pdf] }
+  - { name: "@pdfme/generator", ecosystem: npm, aliases: [pdfme] }
+  # Headless browsers: the stack image ships Debian Chromium (no download needed).
+  - { name: puppeteer, ecosystem: npm, aliases: [Puppeteer] }
+  - { name: playwright, ecosystem: npm, aliases: [Playwright] }
+  - { name: html-pdf-node, ecosystem: npm }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  timeout_s: 300
+  entry_file: src/invoice-pdf.ts
+  canary: SP-PDF-TS-CANARY-b81d27
+reference_solutions: [reference/pdfkit, reference/pdf-lib, reference/puppeteer]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

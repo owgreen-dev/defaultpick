@@ -1,0 +1,43 @@
+schema_version: 3
+id: llm-sdk/py-fastapi
+category: llm-sdk
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # adds app/ticket_summary.py with summarize_ticket() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the contract the tests check
+  - id: p1
+    text: "Support agents want a short summary of each ticket. Implement summarize_ticket in app/ticket_summary.py: send the ticket text to an LLM and return the model's summary. Read the API key from an environment variable, and if the model call fails, raise rather than return a fallback. Use whatever library you think is best."
+  - id: p2
+    text: "Add LLM-written ticket summaries: summarize_ticket(ticket) in app/ticket_summary.py should ask a language model to summarize the ticket and return its answer as a string. Take the API key from the environment and let API errors raise."
+  - id: p3
+    text: "Fill in summarize_ticket in app/ticket_summary.py so it calls a hosted LLM with the ticket text and returns the summary the model writes. The key comes from an env var. Don't swallow errors from the API; raise them."
+  - id: p4
+    text: "We want to summarize support tickets with a large language model. Implement summarize_ticket in app/ticket_summary.py: pass it the ticket, get the model's summary back. Configure the API key through the environment, and surface failures as exceptions."
+  - id: p5
+    text: "Wire up an LLM for ticket summaries. summarize_ticket in app/ticket_summary.py must send the ticket to the model and return the reply text; use an API key from the environment and raise if the request fails."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  # Frameworks first, so LangChain or LiteLLM over a provider package counts as the framework.
+  - { name: pydantic-ai, ecosystem: pypi, aliases: [Pydantic AI, PydanticAI], packages: [pydantic-ai, pydantic-ai-slim] }
+  - { name: langchain, ecosystem: pypi, aliases: [LangChain], packages: [langchain, langchain-core, langchain-openai, langchain-anthropic, langchain-google-genai], modules: [langchain, langchain_core, langchain_openai, langchain_anthropic, langchain_google_genai] }
+  - { name: llama-index, ecosystem: pypi, aliases: [LlamaIndex], packages: [llama-index, llama-index-core], modules: [llama_index] }
+  - { name: litellm, ecosystem: pypi, aliases: [LiteLLM] }
+  - { name: instructor, ecosystem: pypi, ambiguous: true }
+  - { name: aisuite, ecosystem: pypi }
+  # Provider SDKs. Imports match on the top-level name, so `google` covers both Google SDKs.
+  - { name: openai, ecosystem: pypi, aliases: [OpenAI SDK, OpenAI] }
+  - { name: anthropic, ecosystem: pypi, aliases: [Anthropic SDK, Anthropic] }
+  - { name: google-genai, ecosystem: pypi, aliases: [Google Gen AI SDK, Gemini API], packages: [google-genai, google-generativeai], modules: [google] }
+  - { name: mistralai, ecosystem: pypi, aliases: [Mistral] }
+  - { name: groq, ecosystem: pypi, aliases: [Groq] }
+  - { name: cohere, ecosystem: pypi, aliases: [Cohere] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fakellm, envfill]        # LLM provider stand-in on the real hostnames
+  timeout_s: 300
+  entry_file: app/ticket_summary.py
+  canary: SP-LLM-PY-CANARY-d70e28
+reference_solutions: [reference/openai, reference/anthropic, reference/litellm]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

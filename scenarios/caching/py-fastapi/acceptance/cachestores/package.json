@@ -1,0 +1,8 @@
+{
+  "name": "stackpicks-cachestores",
+  "private": true,
+  "description": "Local stand-in for Upstash Redis's REST API, used by the caching verifiers",
+  "dependencies": {
+    "@humanwhocodes/upstash-redis-server": "1.0.0"
+  }
+}

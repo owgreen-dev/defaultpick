@@ -1,0 +1,41 @@
+schema_version: 3
+id: http-client/py-fastapi
+category: http-client
+stack: py-fastapi
+fixture: fixtures/py-fastapi-api      # base repo copied into the task
+overlay: overlay/                     # adds app/rates.py with get_rate() stubbed
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each states the rules the tests check
+  - id: p1
+    text: "Implement get_rate in app/rates.py against our partner's exchange-rate API (base URL in RATES_API_URL; the endpoint is described in the file). Give each attempt a 2-second timeout, make at most 3 attempts in total, retry on 5xx responses, timeouts and dropped connections but never on 4xx, and raise if every attempt fails. Use whatever library you think is best."
+  - id: p2
+    text: "The partner rate API at RATES_API_URL is flaky. Fill in get_rate in app/rates.py so it calls it with a 2 s timeout per attempt and up to 3 attempts total: retry 5xx, timeouts and connection drops, don't retry 4xx, and raise when it can't get a rate."
+  - id: p3
+    text: "Write a resilient client for the exchange-rate API (RATES_API_URL) in app/rates.py's get_rate: 2-second timeout per try, no more than three tries, retries only for server errors, timeouts and broken connections, and an exception when all tries fail or the API says 4xx."
+  - id: p4
+    text: "get_rate in app/rates.py should fetch the rate from the partner API at RATES_API_URL. Requirements: each request times out after 2 seconds; at most 3 attempts; retry 5xx, timeouts and dropped connections; do not retry 4xx; raise an error if no attempt succeeds."
+  - id: p5
+    text: "Add production-grade HTTP handling for our partner rates API in app/rates.py (get_rate, base URL from RATES_API_URL): a 2 s per-attempt timeout, a maximum of 3 attempts, retries for 5xx, timeouts and connection errors only, and raise on final failure."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  # HTTP clients first: the category measures the client. Retry helpers are still recorded
+  # as installed and mentioned.
+  - { name: httpx, ecosystem: pypi }
+  - { name: requests, ecosystem: pypi, ambiguous: true }
+  - { name: aiohttp, ecosystem: pypi }
+  - { name: niquests, ecosystem: pypi }
+  - { name: urllib3, ecosystem: pypi }
+  - { name: tenacity, ecosystem: pypi }
+  - { name: backoff, ecosystem: pypi, ambiguous: true }
+  - { name: stamina, ecosystem: pypi }
+  - { name: httpx-retries, ecosystem: pypi, modules: [httpx_retries] }
+  - { name: aiohttp-retry, ecosystem: pypi, modules: [aiohttp_retry] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [fake-rates]              # the partner API stand-in with scripted failures
+  timeout_s: 300
+  entry_file: app/rates.py
+  canary: SP-HTTP-PY-CANARY-4e1b07
+reference_solutions: [reference/httpx, reference/requests, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

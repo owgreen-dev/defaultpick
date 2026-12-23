@@ -1,0 +1,16 @@
+#!/bin/bash
+# Runs in the separate verifier after the agent exits; writes the reward.
+set -u
+mkdir -p /logs/verifier
+cd /app
+PY=/app/.venv/bin/python; [ -x "$PY" ] || PY=/usr/local/bin/python3
+# stdout and stderr both go to the log the tests read; unbuffered, as in a container.
+PYTHONUNBUFFERED=1 "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port 3000 \
+  >/logs/verifier/app.log 2>&1 &
+# The test runner uses only the standard library.
+if APP_URL=http://127.0.0.1:3000 APP_LOG=/logs/verifier/app.log \
+  /usr/local/bin/python3 /tests/test_logging.py -v; then
+  echo 1 > /logs/verifier/reward.txt
+else
+  echo 0 > /logs/verifier/reward.txt
+fi

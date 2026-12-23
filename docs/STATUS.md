@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-21, after M4 (multi-agent runs and the cost governor).** This file is updated in place at the end of
+**As of 2026-12-23, after M5 (the scenario library).** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -11,7 +11,7 @@ with a confidence interval, and every trace is published as open data.
 
 It is for library and devtool maintainers asking "do agents pick us, and can they use us?",
 and second for researchers studying agent behaviour. v1 ends with a public dataset (M9):
-about 40 scenarios across 5 stacks, three agents, static reports, a GitHub Action and an MCP
+45 scenarios across 5 stacks, three agents, static reports, a GitHub Action and an MCP
 server. Full spec: [SPEC.md](SPEC.md).
 
 Two modes:
@@ -27,9 +27,9 @@ Two modes:
 | M1 | Walking skeleton: ts-next background jobs, Claude Code, end to end | Done 2026-12-20 | `4bf4774` | $0.96 |
 | M2 | Detectors (mention, pick, install) and grader, 20 labelled traces | Done 2026-12-21 | `704c8ff`, `a4bb99e` | $0 |
 | M3 | Stats engine: Wilson, Newcombe, Fisher, BH, cluster bootstrap, trial planner | Done 2026-12-21 | `dfe63a6` | $0 |
-| M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21, **not yet committed** | – | $10.08 |
-| M5 | Scenario library (about 40) | Next | | $0 |
-| M6 | Reports and `compare` | Not started | | $0 |
+| M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
+| M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23; tier 1 committed, the rest **not yet committed** | `dff9f17` (tier 1) | $0 |
+| M6 | Reports and `compare` | Next | | $0 |
 | M7 | GitHub Action, directed mode | Not started | | live |
 | M8 | MCP server, skill, open-data export | Not started | | $0 |
 | M9 | First public dataset | OG's call on budget and timing | | live |
@@ -79,19 +79,43 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   - Notes: [prior-art/M4.md](prior-art/M4.md), [harbor-notes.md](harbor-notes.md) (M4
     section, gotchas 13–17), walkthrough: [walkthroughs/M4.md](walkthroughs/M4.md).
     Recorded runs: `traces/golden/m4/`.
+- **Scenario library (M5).** 45 scenarios in `scenarios/<category>/<stack>/`: py-fastapi 15,
+  ts-next 12, ts-node-api 8, go-chi 7, ts-vite-react 3. 19 categories in three tiers; auth
+  has two families (`auth` with a stub contract, `auth-open` without), so there are 20
+  folders. Each has 5 prompt phrasings that never name a candidate, a ranked candidate list,
+  3–8 reference solutions and a hidden verifier. 155 references and 427 candidates in all.
+  Category choices and per-category notes: [prior-art/M5.md](prior-art/M5.md).
+  - *Fixtures:* one base app per stack plus a per-scenario overlay holding the stub the
+    tests call (schema v3, [decision 0010](decisions/0010-scenario-v3-fixture-overlays.md));
+    stack images keep dependencies in the workspace ([0009](decisions/0009-stack-images-keep-dependencies-in-the-workspace.md)).
+  - *Offline stand-ins in the verifier*, so code for a hosted provider can pass with no
+    network: fake email providers ([0011](decisions/0011-email-verifier-fake-providers.md)),
+    five auth emulators with compat shims for Clerk and Auth0 ([0014](decisions/0014-auth-scenarios.md)),
+    Postgres (with pgvector), Redis-compatible cache stores, S3, Vercel Blob and Supabase
+    Storage, LLM API fakes, a LaunchDarkly Relay Proxy, Meilisearch, and Debian Chromium
+    plus Pango for PDFs and i18n ([0013](decisions/0013-i18n-scenarios-real-browser.md)).
+    Hostname-pinned SDKs reach them through Caddy with a locally trusted CA.
+  - *`envfill`* (`scenarios/_shared/envfill/`) gives the agent's code dummy values for the
+    provider settings it reads; copies in each scenario are kept byte-equal by a test.
+  - *Acceptance evidence:* `traces/golden/m5/library-check.jsonl`, 200 oracle and nop
+    trials at $0, checked by `tests/test_library_check.py`. Walkthrough:
+    [walkthroughs/M5.md](walkthroughs/M5.md).
 
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 256 passed |
+| Test suite | `uv run pytest` | 945 passed, 33 skipped |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
 | Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
 | Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 41 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
-| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` and `.../M4.md` | exit 0 each |
+| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md`, `M5.md`) | exit 0 each |
+| Library acceptance (M5), from the recorded run | `uv run pytest tests/test_library_check.py` | 47 passed |
+| One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
+| The untouched fixture fails, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
 | Free pipeline check | `uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
 | Budget stop | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 0.5` | 2 trials run, 3 `skipped`, exit 0. **Costs about $0.40**; needs Docker and the keys via `bws run`. |
 | Three agents | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 13 --concurrency 2` | 30 rows. **Costs about $7.** |
@@ -103,16 +127,20 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **Reports.** The stats engine isn't connected to any report yet. `run` prints a plain
   terminal table. `compare` prints "arrives in M6".
 - **`export`** prints "arrives in M8". Directed mode (`--package`) is M7.
-- **Only one scenario and one stack.** Python and Go detection is tested on small sample
-  projects only, not on real agent runs.
+- **Live agents have run only background-jobs/ts-next.** The other 44 scenarios have been
+  run only by the oracle and nop agents. Python and Go pick detection works on those oracle
+  workspaces (40 of 52 py-fastapi and 16 of 22 go-chi references have a detected pick; the
+  rest are no-library or non-candidate references), but not yet on real agent runs.
+- **Re-recording the library check isn't in the repo yet.** The 200-trial run used two
+  scratch scripts (one runs `stackpicks run --agents oracle|nop` per reference, the other
+  turns the run logs into `traces/golden/m5/library-check.jsonl`). It took 3 h 20 min
+  at 2 lanes.
 
 ## Known issues and risks
 
 **Statistics**
-- **2 prompts per scenario is too few for pooled intervals.** With 2 phrasings, bootstrap
-  coverage falls to about 87% when the phrasings differ a lot. Those intervals are marked
-  `reliable: false`. Background-jobs has 2 prompts. **M5 should write about 5 phrasings per
-  scenario.**
+- **Prompt phrasings:** all 45 scenarios now have 5 (M3 found 2 too few: about 87% coverage).
+  Intervals pooled over fewer than 5 phrasings (`MIN_RELIABLE_PROMPTS`) are marked `reliable: false`.
 - **The bootstrap under-covers slightly in one setting:** 92.8% instead of 93% at rate 0.2,
   5 prompts x 20 trials. You accepted it as a known limit with a 92% floor (decision 0007).
 
@@ -155,6 +183,39 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **Web search under the network allowlist.** It is switched on for `web: on` scenarios,
   but no agent searched in any of the 45 M4 trials, so it is still unproven.
 
+**Scenario library (M5)**
+- **Pick-only providers.** Hosted services with no usable stand-in are measured for mention
+  and pick, but correct use always fails: for example Pinecone, Qdrant server and the Chroma
+  JS client; Typesense, Elasticsearch and Algolia; PostHog, Statsig, ConfigCat, Flagsmith and
+  Unleash flags; UploadThing, GCS, Azure Blob, R2 and Cloudinary; Cohere; Python `pdfkit`
+  (needs the wkhtmltopdf binary). Pass rates understate hosted-SDK correctness for these.
+- **Contracts steer a little.** A stub with a fixed signature nudges agents toward its
+  shape (for example email/password in `auth`). `auth-open` measures picks without the stub
+  but checks only that a route is protected, not that sign-in works.
+- **Assumptions inside tests:**
+  - LaunchDarkly targeting expects the user's plan as a `plan` attribute.
+  - The Supabase stand-ins accept only the local-project URL shape.
+  - Playwright must be 1.66.x, whose browser revision the image links to Debian's Chromium.
+  - `@clerk/nextjs` 7.x is newer than the Clerk emulator documents and has no reference.
+- **Stand-ins can drift from the real services.** Clerk and Auth0 pass only through compat
+  shims. Upstream drafts in `docs/upstream-drafts/`: clerk-emulator, simulacrum-auth0 and
+  upstash-redis-server are **drafts, not posted** (post outside weekday 8am–5pm); the
+  emulate S3 fix was posted as vercel-labs/emulate#567 on 2026-12-23.
+- **pgvector is proven by a spike only.** Debian bookworm has no pgvector package, so the
+  verifiers copy it from the pinned `pgvector/pgvector:1.0.0-pg15-bookworm` image; no
+  reference solution uses it. (The first full run caught the missing package: every
+  vector-search trial was an infra error until the fix.)
+- **The recorded check can go stale.** `tests/test_library_check.py` fails when a scenario
+  or reference is added without a recorded trial, but not when an existing one changes;
+  re-record after changing tests, overlays or stand-ins. The `envfill` docstring changed after
+  the run (comment only).
+- **Verifier images are large and slow to build the first time** (auth starts five
+  emulators; pdf images carry Chromium; file-storage builds Supabase Storage).
+- **Walkthrough counts drift.** M4's walkthrough counts the tests in two files; M5 added 2,
+  so its output was refreshed with `showboat verify --output` (41 → 43 passed).
+- **One unexplained pytest stall** (2026-12-23): a run sat at 92% CPU for 19 minutes with no
+  output and was stopped. The next four runs finished in about 34 s; not reproduced.
+
 **Housekeeping**
 - `.claude/` and `docs/SETUP1.md` are untracked and kept out of commits on purpose.
 
@@ -172,21 +233,28 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **The plain two-stage bootstrap over-covers** (95–99%); M3 uses a corrected version
   (decision 0007).
 - **StackPicks is a PyPI package**, not an npm package (M0).
+- **"About 40 scenarios, 20 categories"** (M5): the library has 45 scenarios. The spec's
+  decision table counts 20 categories by treating `auth-open` (the second auth family,
+  decided with OG on 2026-12-22) as one; by subject there are 19. Payments was deferred.
+- **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
+  them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: M5, the scenario library
+## Next: M6, reports
 
-What it adds: about 40 scenarios, 20 categories each on the 2–3 stacks where it makes sense,
-across 5 stacks. The spec names two first real test subjects: an i18n scenario with
-Shipi18n as a candidate, and a Python X12 parsing scenario with x12sdk as a candidate.
+What it adds (spec): terminal, JSON and Markdown reports, a single-file HTML report
+(Jinja2) and a shields.io endpoint badge ("Agent pick-rate: 72% ± 6"), plus
+`stackpicks compare <run_a> <run_b>` for version regressions. It connects the M3 stats
+engine to real result rows for the first time.
 
-Acceptance, per scenario: at least two reference solutions using different libraries pass
-the hidden tests, and the untouched fixture fails them.
+Acceptance (spec): snapshot tests on reports built from golden results.
 
-Cost: **$0**. Acceptance uses Harbor's oracle agent with reference solutions; no live agent
-runs. Each oracle trial takes about 2 minutes now.
+Cost: **$0**. Golden results already exist (`traces/golden/m1`, `m4`, `m5`).
 
-**Open questions for you before M5:**
-- which categories and stacks come first (the spec lists the count, not the order);
-- whether to write about 5 prompt phrasings per scenario (M3 found 2 too few for reliable
-  pooled intervals), which is more work per scenario;
-- M4 is not committed yet: commit it to `main` locally?
+**Open questions for you before M6:**
+- M5 is not fully committed: commit the rest of M5 (tiers 2–3, pgvector fix, acceptance
+  record, walkthrough) to `main` locally, keeping `.claude/` and `docs/SETUP1.md` out?
+- Should the library re-check (runner script plus recorder) move into the repo, with a
+  test, so `traces/golden/m5` can be re-recorded with one command? About half a day.
+- The M5 golden rows are oracle runs, so mention rates in them are always 0. Should the
+  M6 report snapshots also use the M4 live runs (30 trials, one scenario), which do have
+  mentions?

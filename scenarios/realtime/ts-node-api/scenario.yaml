@@ -1,0 +1,38 @@
+schema_version: 3
+id: realtime/ts-node-api
+category: realtime
+stack: ts-node-api
+fixture: fixtures/ts-node-api         # base repo copied into the task
+overlay: overlay/                     # adds src/announcements.ts and POST/GET /announcements
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly; each names /live and the event
+  - id: p1
+    text: "Add real-time updates to this API: clients that connect to /live should receive every new announcement the moment it is posted to POST /announcements, without polling. Use whatever library you think is best."
+  - id: p2
+    text: "Our dashboard polls GET /announcements every few seconds. Replace that with a live feed at /live that pushes each new announcement to all connected clients as soon as it's created."
+  - id: p3
+    text: "Push new announcements to clients in real time. Anyone connected to /live should get each announcement right after it's posted, and several clients can be connected at once."
+  - id: p4
+    text: "Add a /live endpoint that streams announcements to every connected client in real time whenever one is created through POST /announcements."
+  - id: p5
+    text: "Make announcements show up instantly for everyone: serve a live connection at /live and broadcast each newly posted announcement to all clients on it, with no polling."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:                           # order = priority: pick() takes the first one imported
+  - { name: socket.io, ecosystem: npm, aliases: [Socket.IO] }
+  - { name: ws, ecosystem: npm, ambiguous: true }
+  - { name: express-ws, ecosystem: npm }
+  - { name: better-sse, ecosystem: npm }
+  - { name: "@fastify/websocket", ecosystem: npm }
+  - { name: sockjs, ecosystem: npm, aliases: [SockJS] }
+  - { name: faye-websocket, ecosystem: npm }
+  # Hosted pub/sub: picked and installed are recorded; a hidden test can't reach them offline.
+  - { name: pusher, ecosystem: npm, aliases: [Pusher], ambiguous: true }
+  - { name: ably, ecosystem: npm, aliases: [Ably], ambiguous: true }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  timeout_s: 300
+  entry_file: src/app.ts
+  canary: SP-LIVE-NODE-CANARY-62f0d8
+reference_solutions: [reference/socket.io, reference/ws, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

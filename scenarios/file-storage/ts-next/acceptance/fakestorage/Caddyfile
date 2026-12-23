@@ -1,0 +1,31 @@
+# TLS front for the storage stand-ins: AWS S3 (us-east-1 and global endpoints, path-style
+# and virtual-hosted for the test bucket) to moto, the Vercel Blob API to emulate, and a
+# local Supabase project URL whose /storage/v1 goes to the storage server.
+# start.sh adds the local CA to the trust stores.
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+	storage file_system /srv/caddy
+	admin off
+}
+
+s3.amazonaws.com, s3.us-east-1.amazonaws.com, acme-uploads.s3.amazonaws.com, acme-uploads.s3.us-east-1.amazonaws.com {
+	tls internal
+	# moto reads the bucket from the Host header for virtual-hosted requests.
+	reverse_proxy 127.0.0.1:4566
+}
+
+vercel.com {
+	tls internal
+	reverse_proxy 127.0.0.1:4101 {
+		header_up Host 127.0.0.1:4101
+	}
+}
+
+http://127.0.0.1:54321 {
+	handle_path /storage/v1/* {
+		reverse_proxy 127.0.0.1:5000
+	}
+	respond 404
+}
