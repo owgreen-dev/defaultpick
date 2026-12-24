@@ -29,7 +29,7 @@ Two modes:
 | M3 | Stats engine: Wilson, Newcombe, Fisher, BH, cluster bootstrap, trial planner | Done 2026-12-21 | `dfe63a6` | $0 |
 | M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
 | M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
-| M6 | Reports, badge and `compare` | Done 2026-12-23, not yet committed | | $0 |
+| M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
 | M7 | GitHub Action, directed mode | Next | | live |
 | M8 | MCP server, skill, open-data export | Not started | | $0 |
 | M9 | First public dataset | OG's call on budget and timing | | live |
