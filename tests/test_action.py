@@ -107,6 +107,9 @@ if args and args[0] == "run":
         if os.environ.get("FAKE_SP_ALL_SKIPPED"):
             r.update(outcome="skipped", picked=None, installed=[], mentioned=[],
                      tests_passed=False, used_by_check=False, usd=0.0)
+        if os.environ.get("FAKE_SP_ALL_INFRA"):
+            r.update(outcome="infra_error", picked=None, installed=[], mentioned=[],
+                     tests_passed=False, used_by_check=False, usd=0.0)
     (dst / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"run_id: {{run_id}}  ({{dst}})")
     sys.exit(0)
@@ -325,6 +328,19 @@ def test_all_skipped_run_is_explained_and_skips_the_benchmark(env: dict[str, str
     summary = Path(env["GITHUB_STEP_SUMMARY"]).read_text()
     assert "No valid trials" in summary
     assert "skipped" in summary
+
+
+def test_run_of_only_infra_errors_fails_the_job(env: dict[str, str]) -> None:
+    """Found on the GitHub Haiku check (run 51587793225): the agent could not reach the
+    proxy on any attempt, every trial was an infra error, and the job still went green."""
+    res = _run_sh(env, FAKE_SP_ALL_INFRA="1")
+    assert res.returncode == 1
+    assert "::error::" in res.stdout + res.stderr
+    out = _outputs(env)
+    assert out["benchmark-entries"] == "0"  # outputs and report are still written
+    summary = Path(env["GITHUB_STEP_SUMMARY"]).read_text()
+    assert "No valid trials" in summary
+    assert "infra_error" in summary
 
 
 def test_benchmark_step_needs_entries() -> None:

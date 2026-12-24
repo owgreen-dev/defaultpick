@@ -1,0 +1,9 @@
+# Linux only (stackpicks adds it with -f when platform.system() == "Linux").
+# Docker on Linux has no host.docker.internal, and containers cannot reach a port published
+# on the host's 127.0.0.1. So the proxy is also published on the default bridge's gateway IP,
+# which only the host and its containers can reach (not other interfaces), and agents get
+# http://<gateway>:4000 as their base URL. Found on the GitHub runner, 2026-12-24.
+services:
+  litellm:
+    ports:
+      - "${SP_PROXY_GATEWAY_IP:?}:4000:4000"

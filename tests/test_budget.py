@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from stackpicks.budget import Proxy, proxy_model_name, scrub_secrets
+from stackpicks.budget import LINUX_OVERLAY, Proxy, proxy_model_name, scrub_secrets
 
 
 class Recorder(Proxy):
@@ -122,3 +122,55 @@ def test_litellm_config_turns_budget_reservation_off() -> None:
 
     cfg = yaml.safe_load((Path(__file__).parent.parent / "infra/litellm/config.yaml").read_text())
     assert cfg["general_settings"]["disable_budget_reservation"] is True
+
+
+# --- Linux: agents reach the proxy on Docker's bridge gateway ------------------------------
+# Found on the GitHub runner (run 51587793225): host.docker.internal does not resolve on
+# Linux, and a port published on 127.0.0.1 is unreachable from containers there.
+
+
+def _fake_docker(calls: list[list[str]], envs: list[dict[str, str]], gateway: str):
+    def fake_run(cmd: list[str], **kw: Any) -> subprocess.CompletedProcess[str]:
+        calls.append(cmd)
+        envs.append(kw.get("env") or {})
+        out = gateway + "\n" if cmd[:3] == ["docker", "network", "inspect"] else ""
+        return subprocess.CompletedProcess(cmd, 0, stdout=out, stderr="")
+
+    return fake_run
+
+
+def test_proxy_on_linux_uses_the_bridge_gateway(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[list[str]] = []
+    envs: list[dict[str, str]] = []
+    monkeypatch.setattr(subprocess, "run", _fake_docker(calls, envs, "172.17.0.1"))
+    with Proxy("proj", env={}, system="Linux") as p:
+        assert p.base_url == "http://172.17.0.1:4000"
+    up = next(i for i, c in enumerate(calls) if "up" in c)
+    assert str(LINUX_OVERLAY) in calls[up]
+    assert envs[up]["SP_PROXY_GATEWAY_IP"] == "172.17.0.1"
+
+
+def test_proxy_on_macos_keeps_host_docker_internal(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[list[str]] = []
+    envs: list[dict[str, str]] = []
+    monkeypatch.setattr(subprocess, "run", _fake_docker(calls, envs, "unused"))
+    with Proxy("proj", env={}, system="Darwin") as p:
+        assert p.base_url == "http://host.docker.internal:4000"
+    assert not [c for c in calls if "inspect" in c]
+    assert all(str(LINUX_OVERLAY) not in c for c in calls)
+
+
+def test_proxy_refuses_a_bad_gateway(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[list[str]] = []
+    envs: list[dict[str, str]] = []
+    monkeypatch.setattr(subprocess, "run", _fake_docker(calls, envs, "<no value>"))
+    with pytest.raises(RuntimeError, match="bridge gateway"):
+        Proxy("proj", env={}, system="Linux").__enter__()
+    assert not [c for c in calls if "up" in c]
+
+
+def test_linux_overlay_publishes_only_on_the_gateway_ip() -> None:
+    import yaml
+
+    cfg = yaml.safe_load(LINUX_OVERLAY.read_text())
+    assert cfg["services"]["litellm"]["ports"] == ["${SP_PROXY_GATEWAY_IP:?}:4000:4000"]

@@ -7,8 +7,10 @@ database password are random per run and live only in this process.
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import os
+import platform
 import re
 import secrets
 import subprocess
@@ -21,6 +23,7 @@ from typing import Any, cast
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 COMPOSE_FILE = REPO_ROOT / "infra" / "litellm" / "compose.yaml"
+LINUX_OVERLAY = REPO_ROOT / "infra" / "litellm" / "compose.linux.yaml"
 VENDOR_KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY")
 HOST_URL = "http://127.0.0.1:4000"
 CONTAINER_URL = "http://host.docker.internal:4000"
@@ -37,8 +40,11 @@ class Proxy:
         env: Mapping[str, str] | None = None,
         compose_file: Path = COMPOSE_FILE,
         log_path: Path | None = None,
+        system: str | None = None,
     ) -> None:
         self.project = project
+        self._linux = (system or platform.system()) == "Linux"
+        self._gateway: str | None = None
         self._log_path = log_path
         self._compose_file = compose_file
         source = os.environ if env is None else env
@@ -52,10 +58,33 @@ class Proxy:
         env.update(self._vendor)
         env["LITELLM_MASTER_KEY"] = self._master
         env["LITELLM_DB_PASSWORD"] = self._db_password
+        if self._gateway:
+            env["SP_PROXY_GATEWAY_IP"] = self._gateway
         return env
 
+    def _bridge_gateway(self) -> str:
+        """IP of Docker's default bridge on this host (Linux: how containers reach the host)."""
+        out = subprocess.run(
+            ["docker", "network", "inspect", "bridge", "-f", "{{(index .IPAM.Config 0).Gateway}}"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        ).stdout.strip()
+        try:
+            return str(ipaddress.ip_address(out))
+        except ValueError:
+            raise RuntimeError(
+                f"could not read Docker's bridge gateway IP (got {out[:80]!r}); agents on Linux "
+                "reach the proxy through it"
+            ) from None
+
     def __enter__(self) -> Proxy:
-        cmd = ["docker", "compose", "-f", str(self._compose_file), "-p", self.project]
+        cmd = ["docker", "compose", "-f", str(self._compose_file)]
+        if self._linux:
+            self._gateway = self._bridge_gateway()
+            self.base_url = f"http://{self._gateway}:4000"
+            cmd += ["-f", str(LINUX_OVERLAY)]
+        cmd += ["-p", self.project]
         subprocess.run(
             [*cmd, "up", "-d", "--wait"],
             env=self._compose_env(),

@@ -473,3 +473,21 @@ Live smoke trials (one each, `--budget-usd 2`):
     log line as an infrastructure error (`ArtifactCopyFailed`). The runner does not retry it,
     since the cause is usually in the workspace. An agent that recreates the venv with links
     would still hit this; it shows up as `infra_error`, never as the agent's failure.
+
+## Gotchas found in M7: Linux hosts (GitHub runner, 2026-12-24)
+
+- **`host.docker.internal` only exists on Docker Desktop.** On the GitHub runner (run
+  51587793225) Claude Code failed every attempt with `API Error: Can't reach the API server
+  (ENOTFOUND)`: 3 infra errors, $0 spent. A second problem was hiding behind it: the proxy
+  is published on `127.0.0.1:4000`, which containers on Linux cannot reach even with
+  `--add-host host.docker.internal:host-gateway`. Both reproduced on a real Linux daemon
+  (Docker-in-Docker, $0).
+- **Fix (`stackpicks.budget.Proxy`, Linux only):** read the default bridge's gateway IP
+  (`docker network inspect bridge`), also publish the proxy there
+  ([infra/litellm/compose.linux.yaml](../infra/litellm/compose.linux.yaml)), and give agents
+  `http://<gateway>:4000` as `--base-url`. A plain IP needs no name lookup, so it works both
+  with Harbor's egress sidecar (whose network the agent shares, and where `extra_hosts`
+  cannot go on `main`) and without it. Harbor auto-allowlists the `--base-url` host, and
+  the sidecar accepts IPs. The gateway IP is reachable from the host and its containers,
+  not from the machine's other interfaces (checked in the same Docker-in-Docker test).
+- macOS keeps `host.docker.internal`; nothing changes there.

@@ -79,10 +79,17 @@ rows = [json.loads(x) for x in open(sys.argv[1]) if x.strip()]
 bad = {"skipped", "budget_exceeded", "infra_error"}
 if rows and all(r["outcome"] in bad for r in rows):
     counts = ", ".join(f"{n} {o}" for o, n in sorted(collections.Counter(r["outcome"] for r in rows).items()))
-    print(f"\n**No valid trials** ({counts}). Skipped trials mean the budget was below the "
-          "expected cost per trial; with no recorded cost for this agent and model, that is "
-          "the scenario's max_usd. Raise budget-usd (it stays a hard cap).")
+    print(f"\n**No valid trials** ({counts}).")
+    outcomes = {r["outcome"] for r in rows}
+    if "skipped" in outcomes:
+        print("Skipped trials mean the budget was below the expected cost per trial; with no "
+              "recorded cost for this agent and model, that is the scenario's max_usd. Raise "
+              "budget-usd (it stays a hard cap).")
+    if "infra_error" in outcomes:
+        print("Infra errors mean a trial could not run at all (container, network or agent "
+              "start-up); the job logs are in the uploaded artifact under stackpicks-runs.")
 PY
+all_infra="$(python3 -c 'import json,sys; o=[json.loads(x)["outcome"] for x in open(sys.argv[1]) if x.strip()]; print(int(bool(o) and set(o)=={"infra_error"}))' "$run_dir/results.jsonl")"
 
 regressions=0
 if [ -f "$HISTORY/last/results.jsonl" ]; then
@@ -117,6 +124,12 @@ print(f"badge-label={b['label']}")
 print(f"badge-message={b['message']}")
 print(f"badge-color={b['color']}")
 PY
+fi
+
+if [ "$all_infra" = "1" ]; then
+  # Nothing ran, so this is a broken setup, not a result: fail, and keep the old baseline.
+  echo "::error::every trial was an infra error, so nothing was measured (see the job summary)"
+  die 1 "every trial was an infra error"
 fi
 
 # This run becomes the baseline for the next one.
