@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-23, after M5 (the scenario library).** This file is updated in place at the end of
+**As of 2026-12-23, after M6 (reports and `compare`).** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -29,8 +29,8 @@ Two modes:
 | M3 | Stats engine: Wilson, Newcombe, Fisher, BH, cluster bootstrap, trial planner | Done 2026-12-21 | `dfe63a6` | $0 |
 | M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
 | M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
-| M6 | Reports and `compare` | Next | | $0 |
-| M7 | GitHub Action, directed mode | Not started | | live |
+| M6 | Reports, badge and `compare` | Done 2026-12-23, not yet committed | | $0 |
+| M7 | GitHub Action, directed mode | Next | | live |
 | M8 | MCP server, skill, open-data export | Not started | | $0 |
 | M9 | First public dataset | OG's call on budget and timing | | live |
 
@@ -100,19 +100,45 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   - *Acceptance evidence:* `traces/golden/m5/library-check.jsonl`, 200 oracle and nop
     trials at $0, checked by `tests/test_library_check.py`. Walkthrough:
     [walkthroughs/M5.md](walkthroughs/M5.md).
+- **Reports (M6).** `stackpicks.report` turns result rows into a `Report` (schema in
+  `stackpicks.schemas`, `REPORT_SCHEMA_VERSION = 1`, [decision 0015](decisions/0015-report-schema-and-badge.md)).
+  - *Cells:* one per (scenario, agent), plus an "all agents" cell when a scenario has more
+    than one agent. Stacks are never pooled. `infra_error`, `skipped` and `budget_exceeded`
+    trials are counted but not rated.
+  - *Package rows:* each candidate with any mention, pick or install gets mentioned, picked,
+    installed and correct use (Wilson intervals), the three conditional stages, and pick and
+    correct-use rates pooled over prompts (the M3 cluster bootstrap, seed 0). Other-package,
+    no-library and no-solution buckets make the picks add up to the valid trials.
+  - *Renderers:* terminal (rich), JSON, Markdown and one self-contained HTML file (Jinja2,
+    inline CSS, no scripts or external assets). `stackpicks report <run> --format ...`.
+  - *Badge:* a shields.io endpoint JSON for one package in one scenario, pooled over the
+    run's agents and prompts (decided with OG on 2026-12-23); grey when fewer than 5
+    prompts.
+  - *Compare:* `stackpicks compare <run_a> <run_b>` matches cells by (scenario, agent) and
+    compares tests passed, plus picks and correct use per package: Newcombe interval, Fisher
+    or score test, Benjamini–Hochberg at q = 0.10. A regression is a drop of at least
+    `--min-drop` (10 points) whose interval is below zero and which BH keeps.
+    `--fail-on-regression` exits 1.
+  - *Acceptance:* 10 syrupy snapshots in `tests/__snapshots__/test_report_render/`, built
+    from `traces/golden/m4` (live, with mentions) and the M5 library record. Library choices:
+    [prior-art/M6.md](prior-art/M6.md). Walkthrough: [walkthroughs/M6.md](walkthroughs/M6.md).
 
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 958 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1009 passed, 33 skipped |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
 | Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
 | Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 41 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
-| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md`, `M5.md`) | exit 0 each |
+| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md`, `M5.md`, `M6.md`) | exit 0 each |
+| Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 51 passed |
+| Report on the M4 run, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format markdown` | a section per scenario with a table per agent and one for all agents (also `terminal`, `json`, `html`) |
+| Badge JSON, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format badge --scenario background-jobs/ts-next --package croner` | message `23% ± 41`, colour `lightgrey` (only 2 prompts in that run) |
+| Compare two runs, $0 | `uv run stackpicks compare traces/golden/m4/acceptance-3agents traces/golden/m4/codex-http` | Codex rows only; claude-code and opencode listed as only in A; `Regressions: 0` |
 | Library acceptance (M5), from the recorded run | `uv run pytest tests/test_library_check.py` | 47 passed |
 | Re-check scenarios and update the record, $0 | `uv run stackpicks check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
 | One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
@@ -125,8 +151,8 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 
 - **`plan` still prints only the `max_usd` upper bound;** measured estimates are in
   `run --dry-run`.
-- **Reports.** The stats engine isn't connected to any report yet. `run` prints a plain
-  terminal table. `compare` prints "arrives in M6".
+- **`run` still prints its short M1 table.** Use `stackpicks report <run>` for the full
+  report.
 - **`export`** prints "arrives in M8". Directed mode (`--package`) is M7.
 - **Live agents have run only background-jobs/ts-next.** The other 44 scenarios have been
   run only by the oracle and nop agents. Python and Go pick detection works on those oracle
@@ -210,9 +236,21 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **Verifier images are large and slow to build the first time** (auth starts five
   emulators; pdf images carry Chromium; file-storage builds Supabase Storage).
 - **Walkthrough counts drift.** M4's walkthrough counts the tests in two files; M5 added 2,
-  so its output was refreshed with `showboat verify --output` (41 → 43 passed).
+  so its output was refreshed with `showboat verify --output` (41 → 43 passed). M5's
+  walkthrough counts the whole suite, so M6 refreshed it the same way (958 → 1009 passed).
 - **One unexplained pytest stall** (2026-12-23): a run sat at 92% CPU for 19 minutes with no
   output and was stopped. The next four runs finished in about 34 s; not reproduced.
+
+**Reports (M6)**
+- **Golden runs are thin for pooled rates.** The M4 runs used 2 prompt phrasings, so every
+  pooled interval in them is marked unreliable and very wide (the croner badge is
+  `23% ± 41`). Real badges need runs with all 5 phrasings.
+- **The M5 snapshot tests shape, not covariates.** The library record keeps only stable
+  fields; the report fills the rest with neutral values (no mentions, 0 tokens).
+- **`compare` doesn't compare mentions, installs or cost**, only tests passed, picks and
+  correct use. Cells that exist in only one run are listed, not compared.
+- **An existing test changed:** `tests/test_smoke.py` checked that `compare` printed
+  "arrives in M6"; it now checks the same stub message on `export` ("M8").
 
 **Housekeeping**
 - `.claude/` and `docs/SETUP1.md` are untracked and kept out of commits on purpose.
@@ -234,24 +272,34 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **"About 40 scenarios, 20 categories"** (M5): the library has 45 scenarios. The spec's
   decision table counts 20 categories by treating `auth-open` (the second auth family,
   decided with OG on 2026-12-22) as one; by subject there are 19. Payments was deferred.
+- **The badge was undefined** (M6): the spec shows "Agent pick-rate: 72% ± 6" but not what
+  is counted. Decided with OG: one package in one scenario, pooled over agents and prompts
+  (decision 0015, spec decision table).
+- **The CLI list has no `report` command** (M6): reports needed their own command, since
+  `run` prints a short table as it finishes. Added in M6.
 - **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
   them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: M6, reports
+## Next: M7, GitHub Action and directed mode
 
-What it adds (spec): terminal, JSON and Markdown reports, a single-file HTML report
-(Jinja2) and a shields.io endpoint badge ("Agent pick-rate: 72% ± 6"), plus
-`stackpicks compare <run_a> <run_b>` for version regressions. It connects the M3 stats
-engine to real result rows for the first time.
+What it adds (spec): `--package` directed mode, where the prompt names the library and the
+run measures correct use; a composite GitHub Action that installs StackPicks with uv, runs a
+small configured matrix, writes the job summary, updates the badge JSON and feeds
+github-action-benchmark for history charts and regression alerts.
 
-Acceptance (spec): snapshot tests on reports built from golden results.
+Acceptance (spec): the Action runs on `workflow_dispatch` in a sample repo with a $5
+budget and posts a summary.
 
-Cost: **$0**. Golden results already exist (`traces/golden/m1`, `m4`, `m5`).
+Cost: **live**, up to $5 for the acceptance run plus smoke trials. It also involves a
+public GitHub repo and Action run, so creating and pushing it must happen outside weekday
+8am–5pm.
 
-Decided with OG (2026-12-23): the report snapshots use the M4 live runs (30 trials, three
-agents, with mentions) as well as the M5 library record (oracle runs, so mention rates
-there are always 0).
-
-`stackpicks check-library` (M5 follow-up, 2026-12-23) re-runs the library check and
-updates `traces/golden/m5/library-check.jsonl`; its rules are shared with the acceptance
-test (`stackpicks.scenarios.library_check.evaluate`).
+Open questions for OG:
+- Which sample repo: a new public repo under your account, or a private one (job summaries
+  work in both)?
+- How the Action gets model keys: a repo secret holding a LiteLLM key with its own cap, or
+  provider keys plus a LiteLLM proxy inside the job?
+- Which matrix for the acceptance run (for example one scenario, one agent, a few trials
+  on a cheap model) to stay under $5.
+- Directed-mode prompts: one fixed template per category that names the package, or a
+  directed variant of each of the 5 phrasings?

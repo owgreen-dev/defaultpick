@@ -1,5 +1,5 @@
-"""Typer app: run, plan, rescore (M1), check-library (M5); compare (M6) and export (M8) are
-still stubs."""
+"""Typer app: run, plan, rescore (M1), check-library (M5), report and compare (M6); export
+(M8) is still a stub."""
 
 from __future__ import annotations
 
@@ -14,6 +14,18 @@ from rich.console import Console
 from stackpicks import __version__
 from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report import render_summary, render_table
+from stackpicks.report.compare import compare_runs
+from stackpicks.report.model import badge, build_report
+from stackpicks.report.render import (
+    badge_to_json,
+    compare_to_json,
+    compare_to_markdown,
+    compare_to_terminal,
+    to_html,
+    to_json,
+    to_markdown,
+    to_terminal,
+)
 from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
 from stackpicks.run.runner import run as run_matrix
@@ -318,10 +330,112 @@ def check_library(
         raise typer.Exit(code=1)
 
 
+def _load_run(run: str, runs_dir: Path) -> list[TrialResult]:
+    """Rows of a run given as a directory with results.jsonl, or a run id under runs_dir."""
+    for d in (Path(run), runs_dir / run):
+        f = d / "results.jsonl"
+        if f.is_file():
+            return [
+                TrialResult.model_validate_json(x) for x in f.read_text().splitlines() if x.strip()
+            ]
+    typer.echo(f"no results.jsonl in {run} or {runs_dir / run}", err=True)
+    raise typer.Exit(code=2)
+
+
+def _scenarios_for(rows: list[TrialResult]) -> dict[str, Scenario]:
+    ids = sorted({r.scenario_id for r in rows})
+    return {i: load_scenario(REPO_ROOT / "scenarios" / i) for i in ids}
+
+
+def _emit(text: str, out: Path | None) -> None:
+    if out is None:
+        typer.echo(text, nl=False)
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text)
+    typer.echo(f"wrote {out}", err=True)
+
+
+RunArg = Annotated[str, typer.Argument(help="Run id under --runs-dir, or a run directory.")]
+RunsDirOpt = Annotated[Path, typer.Option(help="Where run directories are.")]
+OutOpt = Annotated[Path | None, typer.Option(help="Write to this file instead of stdout.")]
+
+
 @app.command()
-def compare() -> None:
-    """Compare two runs for version regressions."""
-    _not_yet("M6")
+def report(
+    run: RunArg,
+    format: Annotated[
+        str,
+        typer.Option(help="terminal, json, markdown, html or badge (shields.io endpoint JSON)."),
+    ] = "terminal",
+    scenario: Annotated[
+        str | None, typer.Option(help="Badge: scenario id, e.g. email/ts-next.")
+    ] = None,
+    package: Annotated[str | None, typer.Option(help="Badge: the package to report.")] = None,
+    runs_dir: RunsDirOpt = Path("runs"),
+    out: OutOpt = None,
+    width: Annotated[int, typer.Option(help="Terminal width.")] = 160,
+) -> None:
+    """Report a run: rates with intervals per scenario and agent (decision 0015)."""
+    renderers = {"terminal", "json", "markdown", "html", "badge"}
+    if format not in renderers:
+        typer.echo(f"--format must be one of {', '.join(sorted(renderers))}", err=True)
+        raise typer.Exit(code=2)
+    if format == "badge" and (scenario is None or package is None):
+        typer.echo("--format badge needs --scenario and --package", err=True)
+        raise typer.Exit(code=2)
+    rows = _load_run(run, runs_dir)
+    rep = build_report(rows, _scenarios_for(rows))
+    if format == "badge":
+        try:
+            text = badge_to_json(badge(rep, scenario or "", package or ""))
+        except ValueError as e:
+            typer.echo(str(e), err=True)
+            raise typer.Exit(code=2) from e
+    elif format == "json":
+        text = to_json(rep)
+    elif format == "markdown":
+        text = to_markdown(rep)
+    elif format == "html":
+        text = to_html(rep)
+    else:
+        text = to_terminal(rep, width=width)
+    _emit(text, out)
+
+
+@app.command()
+def compare(
+    run_a: Annotated[str, typer.Argument(help="Before: run id or run directory.")],
+    run_b: Annotated[str, typer.Argument(help="After: run id or run directory.")],
+    format: Annotated[str, typer.Option(help="terminal, json or markdown.")] = "terminal",
+    min_drop: Annotated[
+        float, typer.Option(min=0.0, max=1.0, help="Smallest drop that counts (0.10 = 10 points).")
+    ] = 0.10,
+    q: Annotated[
+        float, typer.Option(min=0.0, max=1.0, help="Benjamini-Hochberg false discovery rate.")
+    ] = 0.10,
+    fail_on_regression: Annotated[
+        bool, typer.Option(help="Exit 1 when any regression is flagged (for CI).")
+    ] = False,
+    runs_dir: RunsDirOpt = Path("runs"),
+    out: OutOpt = None,
+    width: Annotated[int, typer.Option(help="Terminal width.")] = 160,
+) -> None:
+    """Compare two runs for version regressions (Newcombe, Fisher, Benjamini-Hochberg)."""
+    if format not in {"terminal", "json", "markdown"}:
+        typer.echo("--format must be one of json, markdown, terminal", err=True)
+        raise typer.Exit(code=2)
+    rows_a, rows_b = _load_run(run_a, runs_dir), _load_run(run_b, runs_dir)
+    rep = compare_runs(rows_a, rows_b, _scenarios_for(rows_a + rows_b), min_drop=min_drop, q=q)
+    if format == "json":
+        text = compare_to_json(rep)
+    elif format == "markdown":
+        text = compare_to_markdown(rep)
+    else:
+        text = compare_to_terminal(rep, width=width)
+    _emit(text, out)
+    if fail_on_regression and any(r.regression for r in rep.rows):
+        raise typer.Exit(code=1)
 
 
 @app.command()

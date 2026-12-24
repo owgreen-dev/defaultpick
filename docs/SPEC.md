@@ -234,7 +234,7 @@ The two risks that can sink v1 are runaway cost and an unsafe sandbox, so both g
 • Hidden tests leaking. If the agent can see the tests, correct-use rates inflate. Tests are copied in only after the agent exits, and a check fails the trial if any acceptance file existed before grading.
 • Competition. Gauge, Armature and Amplifying could move faster. The moat is the open longitudinal dataset and the statistics, so publish a dataset release on a fixed cadence once M9 lands.
 Open decisions for OG
-OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, and six more for M5 on 2026-12-22.
+OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, six more for M5 on 2026-12-22, and two for M6 on 2026-12-23.
 Decision	Choice	Status	Notes
 Language and tooling	Python with uv	Decided	Matches Harbor, LiteLLM and statsmodels; the GitHub Action is a thin composite wrapper
 Run layer	Wrap Harbor	Decided	M0 confirms it keeps full agent logs and pins agent versions; Inspect SWE is the fallback
@@ -253,3 +253,5 @@ Prompt phrasings	5 per scenario	Decided 2026-12-22	Two phrasings gave unreliable
 Hosted providers in hidden tests	Fake provider servers in the verifier	Decided 2026-12-22	So code that correctly calls a hosted API (Resend, Clerk, ...) can pass offline; mention and pick only for hosted SDKs was the alternative
 Auth scenarios	Two families on ts-next, py-fastapi and ts-node-api: auth (email/password stub contract, fully graded) and auth-open (no stub; the members list must be behind sign-in); the library grows from 42 to 45 scenarios	Decided 2026-12-22	No published study checks that agent-written auth works; a stub alone would steer away from redirect-only providers. See docs/decisions/0014-auth-scenarios.md
 Auth emulators	All five hosted providers emulated (Supabase GoTrue, WorkOS, Clerk, Auth0, Firebase); Clerk and Auth0 through a tested compat proxy, upstream issues drafted	Decided 2026-12-22	Each passed a Node and a Python SDK spike offline; the alternative was mention and pick only for Clerk and Auth0
+Badge	One package in one scenario (category and stack), pooled over the run's agents and prompts with the cluster bootstrap: "agent pick-rate · email · ts-next: 31% ± 9"	Decided 2026-12-23	± is half the interval width; grey when fewer than 5 prompts back it; one badge per stack (decision 0015)
+Report snapshot data	M4 live runs (3 agents, with mentions) plus the M5 library record (45 scenarios, oracle and nop)	Decided 2026-12-23	Golden data covers both mentions and breadth; no new live runs for M6

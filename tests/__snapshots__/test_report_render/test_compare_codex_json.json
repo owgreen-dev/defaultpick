@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_ids_a": [
+    "2026-12-21T14-39-25Z-49cd"
+  ],
+  "run_ids_b": [
+    "2026-12-21T23-25-14Z-6ad6"
+  ],
+  "min_drop": 0.1,
+  "q": 0.1,
+  "cells": [
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "codex",
+      "versions_a": [
+        "0.179.0"
+      ],
+      "versions_b": [
+        "0.179.0"
+      ],
+      "models_a": [
+        "gpt-6.3-astra"
+      ],
+      "models_b": [
+        "gpt-6.3-astra"
+      ],
+      "n_a": 10,
+      "n_b": 10
+    }
+  ],
+  "rows": [
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "codex",
+      "metric": "tests_passed",
+      "package": null,
+      "a": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7,
+        "lo": 0.3968,
+        "hi": 0.8922
+      },
+      "b": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "lo": 0.5958,
+        "hi": 0.9821
+      },
+      "diff": 0.2,
+      "diff_lo": -0.1598,
+      "diff_hi": 0.5141,
+      "p_value": 0.582,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "codex",
+      "metric": "picked",
+      "package": "node-cron",
+      "a": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.2775
+      },
+      "b": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "lo": 0.0179,
+        "hi": 0.4042
+      },
+      "diff": 0.1,
+      "diff_lo": -0.1894,
+      "diff_hi": 0.4042,
+      "p_value": 1.0,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "codex",
+      "metric": "correct",
+      "package": "node-cron",
+      "a": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.2775
+      },
+      "b": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "lo": 0.0179,
+        "hi": 0.4042
+      },
+      "diff": 0.1,
+      "diff_lo": -0.1894,
+      "diff_hi": 0.4042,
+      "p_value": 1.0,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    }
+  ],
+  "only_in_a": [],
+  "only_in_b": []
+}

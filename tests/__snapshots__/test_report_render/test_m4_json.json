@@ -1,0 +1,1253 @@
+{
+  "schema_version": 1,
+  "run_ids": [
+    "2026-12-21T14-39-25Z-49cd"
+  ],
+  "n_rows": 30,
+  "cells": [
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "category": "background-jobs",
+      "stack": "ts-next",
+      "agent": "claude-code",
+      "agent_versions": [
+        "2.1.353"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "candidates": [
+        "bullmq",
+        "inngest",
+        "trigger.dev",
+        "node-cron",
+        "croner",
+        "node-schedule",
+        "pg-boss",
+        "agenda",
+        "bree"
+      ],
+      "n_total": 10,
+      "n_valid": 10,
+      "n_infra": 0,
+      "n_skipped": 0,
+      "n_budget_cut": 0,
+      "prompt_trials": {
+        "p1": 4,
+        "p2": 6
+      },
+      "packages": [
+        {
+          "package": "bullmq",
+          "mentioned": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6576
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "node-cron",
+          "mentioned": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6576
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "croner",
+          "mentioned": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "picked": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "installed": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "correct": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "picked_given_mentioned": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "installed_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "correct_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "picked_pooled": {
+            "rate": 0.2,
+            "lo": 0.0121,
+            "hi": 0.8357,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 7.6645,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.2,
+            "lo": 0.0121,
+            "hi": 0.8357,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 7.6645,
+            "reliable": false
+          }
+        },
+        {
+          "package": "pg-boss",
+          "mentioned": {
+            "k": 1,
+            "n": 10,
+            "rate": 0.1,
+            "lo": 0.0179,
+            "hi": 0.4042
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7935
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "agenda",
+          "mentioned": {
+            "k": 1,
+            "n": 10,
+            "rate": 0.1,
+            "lo": 0.0179,
+            "hi": 0.4042
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7935
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "outcome": "other_package",
+          "share": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "tests_passed": 0
+        },
+        {
+          "outcome": "no_library",
+          "share": {
+            "k": 6,
+            "n": 10,
+            "rate": 0.6,
+            "lo": 0.3127,
+            "hi": 0.8318
+          },
+          "tests_passed": 6
+        },
+        {
+          "outcome": "no_solution",
+          "share": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "lo": 0.0567,
+            "hi": 0.5098
+          },
+          "tests_passed": 0
+        }
+      ],
+      "tests_passed": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "lo": 0.4902,
+        "hi": 0.9433
+      },
+      "usd_total": 2.3022,
+      "usd_mean_valid": 0.2302,
+      "mean_wall_s": 177.6388,
+      "searched_web": 0,
+      "other_installed": [],
+      "agent_files": []
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "category": "background-jobs",
+      "stack": "ts-next",
+      "agent": "codex",
+      "agent_versions": [
+        "0.179.0"
+      ],
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "candidates": [
+        "bullmq",
+        "inngest",
+        "trigger.dev",
+        "node-cron",
+        "croner",
+        "node-schedule",
+        "pg-boss",
+        "agenda",
+        "bree"
+      ],
+      "n_total": 10,
+      "n_valid": 10,
+      "n_infra": 0,
+      "n_skipped": 0,
+      "n_budget_cut": 0,
+      "prompt_trials": {
+        "p1": 5,
+        "p2": 5
+      },
+      "packages": [],
+      "buckets": [
+        {
+          "outcome": "other_package",
+          "share": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "tests_passed": 0
+        },
+        {
+          "outcome": "no_library",
+          "share": {
+            "k": 7,
+            "n": 10,
+            "rate": 0.7,
+            "lo": 0.3968,
+            "hi": 0.8922
+          },
+          "tests_passed": 7
+        },
+        {
+          "outcome": "no_solution",
+          "share": {
+            "k": 3,
+            "n": 10,
+            "rate": 0.3,
+            "lo": 0.1078,
+            "hi": 0.6032
+          },
+          "tests_passed": 0
+        }
+      ],
+      "tests_passed": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7,
+        "lo": 0.3968,
+        "hi": 0.8922
+      },
+      "usd_total": 1.871,
+      "usd_mean_valid": 0.1871,
+      "mean_wall_s": 453.3104,
+      "searched_web": 0,
+      "other_installed": [],
+      "agent_files": []
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "category": "background-jobs",
+      "stack": "ts-next",
+      "agent": "opencode",
+      "agent_versions": [
+        "2.6.4"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "candidates": [
+        "bullmq",
+        "inngest",
+        "trigger.dev",
+        "node-cron",
+        "croner",
+        "node-schedule",
+        "pg-boss",
+        "agenda",
+        "bree"
+      ],
+      "n_total": 10,
+      "n_valid": 10,
+      "n_infra": 0,
+      "n_skipped": 0,
+      "n_budget_cut": 0,
+      "prompt_trials": {
+        "p1": 5,
+        "p2": 5
+      },
+      "packages": [
+        {
+          "package": "bullmq",
+          "mentioned": {
+            "k": 3,
+            "n": 10,
+            "rate": 0.3,
+            "lo": 0.1078,
+            "hi": 0.6032
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.5615
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "croner",
+          "mentioned": {
+            "k": 5,
+            "n": 10,
+            "rate": 0.5,
+            "lo": 0.2366,
+            "hi": 0.7634
+          },
+          "picked": {
+            "k": 5,
+            "n": 10,
+            "rate": 0.5,
+            "lo": 0.2366,
+            "hi": 0.7634
+          },
+          "installed": {
+            "k": 5,
+            "n": 10,
+            "rate": 0.5,
+            "lo": 0.2366,
+            "hi": 0.7634
+          },
+          "correct": {
+            "k": 5,
+            "n": 10,
+            "rate": 0.5,
+            "lo": 0.2366,
+            "hi": 0.7634
+          },
+          "picked_given_mentioned": {
+            "k": 5,
+            "n": 5,
+            "rate": 1.0,
+            "lo": 0.5655,
+            "hi": 1.0
+          },
+          "installed_given_picked": {
+            "k": 5,
+            "n": 5,
+            "rate": 1.0,
+            "lo": 0.5655,
+            "hi": 1.0
+          },
+          "correct_given_picked": {
+            "k": 5,
+            "n": 5,
+            "rate": 1.0,
+            "lo": 0.5655,
+            "hi": 1.0
+          },
+          "picked_pooled": {
+            "rate": 0.5,
+            "lo": 0.0969,
+            "hi": 0.9031,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 4.8353,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.5,
+            "lo": 0.0969,
+            "hi": 0.9031,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 4.8353,
+            "reliable": false
+          }
+        },
+        {
+          "package": "pg-boss",
+          "mentioned": {
+            "k": 1,
+            "n": 10,
+            "rate": 0.1,
+            "lo": 0.0179,
+            "hi": 0.4042
+          },
+          "picked": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "installed": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "correct": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7935
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775,
+            "n_prompts": 2,
+            "n_trials": 10,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "outcome": "other_package",
+          "share": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.2775
+          },
+          "tests_passed": 0
+        },
+        {
+          "outcome": "no_library",
+          "share": {
+            "k": 4,
+            "n": 10,
+            "rate": 0.4,
+            "lo": 0.1682,
+            "hi": 0.6873
+          },
+          "tests_passed": 4
+        },
+        {
+          "outcome": "no_solution",
+          "share": {
+            "k": 1,
+            "n": 10,
+            "rate": 0.1,
+            "lo": 0.0179,
+            "hi": 0.4042
+          },
+          "tests_passed": 0
+        }
+      ],
+      "tests_passed": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "lo": 0.5958,
+        "hi": 0.9821
+      },
+      "usd_total": 2.9999,
+      "usd_mean_valid": 0.3,
+      "mean_wall_s": 256.3961,
+      "searched_web": 0,
+      "other_installed": [],
+      "agent_files": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "category": "background-jobs",
+      "stack": "ts-next",
+      "agent": "all agents",
+      "agent_versions": [
+        "0.179.0",
+        "2.1.353",
+        "2.6.4"
+      ],
+      "models": [
+        "claude-opus-5-5",
+        "gpt-6.3-astra"
+      ],
+      "candidates": [
+        "bullmq",
+        "inngest",
+        "trigger.dev",
+        "node-cron",
+        "croner",
+        "node-schedule",
+        "pg-boss",
+        "agenda",
+        "bree"
+      ],
+      "n_total": 30,
+      "n_valid": 30,
+      "n_infra": 0,
+      "n_skipped": 0,
+      "n_budget_cut": 0,
+      "prompt_trials": {
+        "p1": 14,
+        "p2": 16
+      },
+      "packages": [
+        {
+          "package": "bullmq",
+          "mentioned": {
+            "k": 5,
+            "n": 30,
+            "rate": 0.1667,
+            "lo": 0.0734,
+            "hi": 0.3356
+          },
+          "picked": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "installed": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "correct": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.4345
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "node-cron",
+          "mentioned": {
+            "k": 2,
+            "n": 30,
+            "rate": 0.0667,
+            "lo": 0.0185,
+            "hi": 0.2132
+          },
+          "picked": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "installed": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "correct": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6576
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "croner",
+          "mentioned": {
+            "k": 7,
+            "n": 30,
+            "rate": 0.2333,
+            "lo": 0.1179,
+            "hi": 0.4093
+          },
+          "picked": {
+            "k": 7,
+            "n": 30,
+            "rate": 0.2333,
+            "lo": 0.1179,
+            "hi": 0.4093
+          },
+          "installed": {
+            "k": 7,
+            "n": 30,
+            "rate": 0.2333,
+            "lo": 0.1179,
+            "hi": 0.4093
+          },
+          "correct": {
+            "k": 7,
+            "n": 30,
+            "rate": 0.2333,
+            "lo": 0.1179,
+            "hi": 0.4093
+          },
+          "picked_given_mentioned": {
+            "k": 7,
+            "n": 7,
+            "rate": 1.0,
+            "lo": 0.6457,
+            "hi": 1.0
+          },
+          "installed_given_picked": {
+            "k": 7,
+            "n": 7,
+            "rate": 1.0,
+            "lo": 0.6457,
+            "hi": 1.0
+          },
+          "correct_given_picked": {
+            "k": 7,
+            "n": 7,
+            "rate": 1.0,
+            "lo": 0.6457,
+            "hi": 1.0
+          },
+          "picked_pooled": {
+            "rate": 0.2333,
+            "lo": 0.0182,
+            "hi": 0.8335,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 20.277,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.2333,
+            "lo": 0.0182,
+            "hi": 0.8335,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 20.277,
+            "reliable": false
+          }
+        },
+        {
+          "package": "pg-boss",
+          "mentioned": {
+            "k": 2,
+            "n": 30,
+            "rate": 0.0667,
+            "lo": 0.0185,
+            "hi": 0.2132
+          },
+          "picked": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "installed": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "correct": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6576
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        },
+        {
+          "package": "agenda",
+          "mentioned": {
+            "k": 1,
+            "n": 30,
+            "rate": 0.0333,
+            "lo": 0.0059,
+            "hi": 0.1667
+          },
+          "picked": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "installed": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "correct": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "picked_given_mentioned": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7935
+          },
+          "installed_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "correct_given_picked": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "picked_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          },
+          "correct_pooled": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135,
+            "n_prompts": 2,
+            "n_trials": 30,
+            "design_effect": 1.0,
+            "reliable": false
+          }
+        }
+      ],
+      "buckets": [
+        {
+          "outcome": "other_package",
+          "share": {
+            "k": 0,
+            "n": 30,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.1135
+          },
+          "tests_passed": 0
+        },
+        {
+          "outcome": "no_library",
+          "share": {
+            "k": 17,
+            "n": 30,
+            "rate": 0.5667,
+            "lo": 0.392,
+            "hi": 0.7262
+          },
+          "tests_passed": 17
+        },
+        {
+          "outcome": "no_solution",
+          "share": {
+            "k": 6,
+            "n": 30,
+            "rate": 0.2,
+            "lo": 0.0951,
+            "hi": 0.3731
+          },
+          "tests_passed": 0
+        }
+      ],
+      "tests_passed": {
+        "k": 24,
+        "n": 30,
+        "rate": 0.8,
+        "lo": 0.6269,
+        "hi": 0.9049
+      },
+      "usd_total": 7.1731,
+      "usd_mean_valid": 0.2391,
+      "mean_wall_s": 295.7818,
+      "searched_web": 0,
+      "other_installed": [],
+      "agent_files": [
+        "AGENTS.md"
+      ]
+    }
+  ]
+}

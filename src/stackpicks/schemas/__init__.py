@@ -18,6 +18,7 @@ SCENARIO_SCHEMA_VERSION = 3  # 2: candidates[].modules, candidates[].ambiguous; 
 MANIFEST_SCHEMA_VERSION = 2  # v2 adds concurrency (docs/decisions/0008)
 RESULT_SCHEMA_VERSION = 3  # v2 adds agent_files (0004); v3 adds outcome budget_exceeded (0008)
 RECORD_SCHEMA_VERSION = 2  # v2: status budget_exceeded, pruned (0008)
+REPORT_SCHEMA_VERSION = 1  # report and compare JSON (0015)
 
 Ecosystem = Literal["npm", "pypi", "go"]
 Outcome = Literal[
@@ -238,12 +239,141 @@ class TrialResult(_Strict):
     grader_version: str
 
 
+# --- reports (M6, decision 0015) ----------------------------------------------------------
+
+
+class Rate(_Strict):
+    """k of n with a Wilson 95% interval; rate, lo and hi are None when n is 0."""
+
+    k: int
+    n: int
+    rate: float | None
+    lo: float | None
+    hi: float | None
+
+
+class PooledRate(_Strict):
+    """Rate pooled over prompts with the cluster-bootstrap interval (decision 0007)."""
+
+    rate: float
+    lo: float
+    hi: float
+    n_prompts: int
+    n_trials: int
+    design_effect: float
+    reliable: bool
+
+
+class PackageRow(_Strict):
+    package: str
+    mentioned: Rate
+    picked: Rate
+    installed: Rate
+    correct: Rate
+    picked_given_mentioned: Rate
+    installed_given_picked: Rate
+    correct_given_picked: Rate
+    picked_pooled: PooledRate
+    correct_pooled: PooledRate
+
+
+class Bucket(_Strict):
+    outcome: Literal["other_package", "no_library", "no_solution"]
+    share: Rate
+    tests_passed: int
+
+
+class Cell(_Strict):
+    scenario_id: str
+    category: str
+    stack: str
+    agent: str
+    """An agent name, or "all agents" for the pooled cell."""
+    agent_versions: list[str]
+    models: list[str]
+    candidates: list[str]
+    n_total: int
+    n_valid: int
+    n_infra: int
+    n_skipped: int
+    n_budget_cut: int
+    prompt_trials: dict[str, int]
+    """Valid trials per prompt id (for pooled rates of packages nobody picked)."""
+    packages: list[PackageRow]
+    buckets: list[Bucket]
+    tests_passed: Rate
+    usd_total: float
+    usd_mean_valid: float
+    mean_wall_s: float
+    searched_web: int
+    other_installed: list[str]
+    agent_files: list[str]
+
+
+class Report(_Strict):
+    schema_version: Literal[1] = REPORT_SCHEMA_VERSION
+    run_ids: list[str]
+    n_rows: int
+    cells: list[Cell]
+
+
+class CompareRow(_Strict):
+    scenario_id: str
+    agent: str
+    metric: Literal["picked", "correct", "tests_passed"]
+    package: str | None
+    a: Rate
+    b: Rate
+    diff: float
+    diff_lo: float
+    diff_hi: float
+    p_value: float
+    test: str
+    drop_flag: bool
+    """Interval below zero and drop >= min_drop, before Benjamini-Hochberg."""
+    regression: bool
+    """drop_flag and kept by Benjamini-Hochberg across every row."""
+
+
+class CompareCell(_Strict):
+    scenario_id: str
+    agent: str
+    versions_a: list[str]
+    versions_b: list[str]
+    models_a: list[str]
+    models_b: list[str]
+    n_a: int
+    n_b: int
+
+
+class CompareReport(_Strict):
+    schema_version: Literal[1] = REPORT_SCHEMA_VERSION
+    run_ids_a: list[str]
+    run_ids_b: list[str]
+    min_drop: float
+    q: float
+    cells: list[CompareCell]
+    rows: list[CompareRow]
+    only_in_a: list[str]
+    only_in_b: list[str]
+
+
 __all__ = [
+    "REPORT_SCHEMA_VERSION",
     "Acceptance",
     "AgentSpec",
+    "Bucket",
     "Candidate",
+    "Cell",
+    "CompareCell",
+    "CompareReport",
+    "CompareRow",
     "Outcome",
+    "PackageRow",
+    "PooledRate",
     "Prompt",
+    "Rate",
+    "Report",
     "RunManifest",
     "Scenario",
     "ScenarioBudget",
