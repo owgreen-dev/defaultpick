@@ -135,3 +135,12 @@ def test_compare_matches_directed_runs_on_target() -> None:
     assert {r.target for r in rep.rows} == {"croner"}
     [row] = [r for r in rep.rows if r.metric == "correct" and r.package == "croner"]
     assert (row.a.k, row.b.k) == (4, 0)
+
+
+def test_badge_refuses_a_package_the_run_was_not_directed_at() -> None:
+    """Found by verifying (2026-12-24): a croner-directed run gave bullmq a badge."""
+    import pytest
+
+    rep = build_report(DIRECTED, SCENARIOS)
+    with pytest.raises(ValueError, match="directed at croner"):
+        badge(rep, JOBS.id, "bullmq")

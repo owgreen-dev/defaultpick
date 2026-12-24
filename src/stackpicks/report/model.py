@@ -216,7 +216,13 @@ def badge(report: Report, scenario_id: str, package: str) -> BadgeJSON:
         raise ValueError(f"{scenario_id} is not in this report")
     discovery = [c for c in in_sid if c.target is None]
     directed = [c for c in in_sid if c.target == package]
-    cells = discovery or directed or in_sid
+    if not discovery and not directed:
+        targets = ", ".join(sorted({c.target or "" for c in in_sid}))
+        raise ValueError(
+            f"this run of {scenario_id} was directed at {targets}, not {package}: "
+            "its cells say nothing about other packages"
+        )
+    cells = discovery or directed
     cell = next((c for c in cells if c.agent == ALL_AGENTS), cells[0])
     if package not in cell.candidates:
         raise ValueError(f"{package} is not a candidate in {scenario_id}")

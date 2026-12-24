@@ -279,3 +279,17 @@ def test_cli_dry_run_says_directed() -> None:
     )
     assert res.exit_code == 0, res.output
     assert "directed: croner" in res.output
+
+
+def test_cli_dry_run_names_the_candidate_for_a_package_name() -> None:
+    """Found by verifying (2026-12-24): --package @trigger.dev/sdk echoed the raw name."""
+    from typer.testing import CliRunner
+
+    from stackpicks import cli
+
+    res = CliRunner().invoke(
+        cli.app,
+        ["run", str(BG), "--agents", "oracle", "--package", "@trigger.dev/sdk", "--dry-run"],
+    )
+    assert res.exit_code == 0, res.output
+    assert "directed: trigger.dev (every prompt names it)" in res.output

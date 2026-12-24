@@ -140,11 +140,14 @@ def run(
     agent_list = _agents(agents)
     if package is not None:
         try:
-            for s in scenarios:
-                resolve_target(load_scenario(s), package)
+            names = {resolve_target(load_scenario(s), package).name for s in scenarios}
         except ValueError as e:
             typer.echo(str(e), err=True)
             raise typer.Exit(code=2) from e
+        if len(names) != 1:
+            typer.echo(f"{package!r} names different candidates: {sorted(names)}", err=True)
+            raise typer.Exit(code=2)
+        package = names.pop()
     if dry_run:
         _dry_run(scenarios, agent_list, trials, seed or 0, budget_usd, model, runs_dir, package)
         return
