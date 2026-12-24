@@ -1,8 +1,9 @@
 """stackpicks compare (M6, decision 0015): version regressions between two runs.
 
-Cells are matched by scenario and agent. In each matched cell the share of trials whose
-hidden tests passed is compared, and so is each package's picked and correct-use rate (every
-candidate with any mention, pick or install in either run). Each comparison is
+Cells are matched by scenario, agent and target (directed runs, decision 0016). In each
+matched cell the share of trials whose hidden tests passed is compared, and so is each
+package's picked and correct-use rate (every candidate with any mention, pick or install
+in either run). Each comparison is
 stackpicks.stats.compare (Newcombe interval for b - a; Fisher's exact test when a 2x2 cell
 is under 5, else the score test). A drop is flagged when the interval is below zero and the
 drop is at least min_drop; it is a regression only if Benjamini-Hochberg at q, across every
@@ -29,12 +30,21 @@ def _valid(rows: Sequence[TrialResult]) -> list[TrialResult]:
     return [r for r in rows if r.outcome not in EXCLUDED]
 
 
-def _key(r: TrialResult) -> tuple[str, str]:
-    return (r.scenario_id, r.agent)
+Key = tuple[str, str, str | None]
+"""(scenario, agent, target): directed and discovery cells never match (decision 0016)."""
 
 
-def _label(key: tuple[str, str]) -> str:
-    return f"{key[0]} · {key[1]}"
+def _key(r: TrialResult) -> Key:
+    return (r.scenario_id, r.agent, r.target)
+
+
+def _label(key: Key) -> str:
+    label = f"{key[0]} · {key[1]}"
+    return label if key[2] is None else f"{label} · directed: {key[2]}"
+
+
+def _sort(key: Key) -> tuple[str, str, bool, str]:
+    return (key[0], key[1], key[2] is not None, key[2] or "")
 
 
 def _active(rows: Sequence[TrialResult], candidates: Sequence[str]) -> list[str]:
@@ -46,7 +56,7 @@ def _active(rows: Sequence[TrialResult], candidates: Sequence[str]) -> list[str]
 
 
 def _one(
-    key: tuple[str, str],
+    key: Key,
     metric: str,
     package: str | None,
     a: Sequence[TrialResult],
@@ -58,6 +68,7 @@ def _one(
     head: dict[str, object] = {
         "scenario_id": key[0],
         "agent": key[1],
+        "target": key[2],
         "metric": metric,
         "package": package,
         "a": rate(ka, len(a)),
@@ -66,10 +77,11 @@ def _one(
     return head, compare(ka, len(a), kb, len(b), min_drop=min_drop)
 
 
-def _cell(key: tuple[str, str], a: Sequence[TrialResult], b: Sequence[TrialResult]) -> CompareCell:
+def _cell(key: Key, a: Sequence[TrialResult], b: Sequence[TrialResult]) -> CompareCell:
     return CompareCell(
         scenario_id=key[0],
         agent=key[1],
+        target=key[2],
         versions_a=sorted({r.agent_version for r in a if r.agent_version}),
         versions_b=sorted({r.agent_version for r in b if r.agent_version}),
         models_a=sorted({r.model for r in a if r.model}),
@@ -88,7 +100,7 @@ def compare_runs(
 ) -> CompareReport:
     va, vb = _valid(rows_a), _valid(rows_b)
     keys_a, keys_b = {_key(r) for r in va}, {_key(r) for r in vb}
-    matched = sorted(keys_a & keys_b)
+    matched = sorted(keys_a & keys_b, key=_sort)
     unknown = sorted({k[0] for k in matched} - set(scenarios))
     if unknown:
         raise ValueError(f"rows for scenarios with no scenario.yaml: {', '.join(unknown)}")
@@ -135,8 +147,8 @@ def compare_runs(
         q=q,
         cells=cells,
         rows=rows,
-        only_in_a=[_label(k) for k in sorted(keys_a - keys_b)],
-        only_in_b=[_label(k) for k in sorted(keys_b - keys_a)],
+        only_in_a=[_label(k) for k in sorted(keys_a - keys_b, key=_sort)],
+        only_in_b=[_label(k) for k in sorted(keys_b - keys_a, key=_sort)],
     )
 
 

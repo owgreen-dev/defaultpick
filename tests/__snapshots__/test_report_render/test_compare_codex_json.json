@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "run_ids_a": [
     "2026-12-21T14-39-25Z-49cd"
   ],
@@ -12,6 +12,7 @@
     {
       "scenario_id": "background-jobs/ts-next",
       "agent": "codex",
+      "target": null,
       "versions_a": [
         "0.179.0"
       ],
@@ -32,6 +33,7 @@
     {
       "scenario_id": "background-jobs/ts-next",
       "agent": "codex",
+      "target": null,
       "metric": "tests_passed",
       "package": null,
       "a": {
@@ -59,6 +61,7 @@
     {
       "scenario_id": "background-jobs/ts-next",
       "agent": "codex",
+      "target": null,
       "metric": "picked",
       "package": "node-cron",
       "a": {
@@ -86,6 +89,7 @@
     {
       "scenario_id": "background-jobs/ts-next",
       "agent": "codex",
+      "target": null,
       "metric": "correct",
       "package": "node-cron",
       "a": {

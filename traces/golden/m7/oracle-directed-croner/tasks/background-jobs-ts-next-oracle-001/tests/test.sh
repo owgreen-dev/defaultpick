@@ -1,0 +1,15 @@
+#!/bin/bash
+# Runs in the separate verifier after the agent exits; writes the reward.
+set -u
+mkdir -p /logs/verifier
+redis-server --daemonize yes --save '' --appendonly no >/dev/null
+mailpit --smtp 127.0.0.1:1025 --listen 127.0.0.1:8025 >/tmp/mailpit.log 2>&1 &
+export SMTP_HOST=127.0.0.1 SMTP_PORT=1025 USERS_FILE=/tests/users.json \
+  REDIS_URL=redis://127.0.0.1:6379 REDIS_HOST=127.0.0.1 REDIS_PORT=6379 \
+  MAILPIT_API=http://127.0.0.1:8025 NODE_ENV=test
+cd /app
+if node --test --test-reporter=spec /tests/digest.test.mjs; then
+  echo 1 > /logs/verifier/reward.txt
+else
+  echo 0 > /logs/verifier/reward.txt
+fi

@@ -45,6 +45,10 @@ def _qlist(values: list[str]) -> str:
 
 def render_instruction(scenario: Scenario, trial: PlannedTrial) -> str:
     prompt = next(p.text for p in scenario.prompts if p.id == trial.prompt_id)
+    if trial.target is not None:
+        from stackpicks.scenarios.directed import directed_prompt, resolve_target
+
+        prompt = directed_prompt(prompt, resolve_target(scenario, trial.target))
     template_file = scenario.root.parent.parent / "_personas" / f"{trial.persona}.md"
     template = template_file.read_text()
     return template.replace("{prompt}", prompt).strip() + "\n"

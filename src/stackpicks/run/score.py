@@ -114,6 +114,7 @@ def _empty(record: TrialRecord, outcome: Outcome, exit_reason: str) -> TrialResu
         exit_reason=exit_reason,
         detector_version=DETECTOR_VERSION,
         grader_version=GRADER_VERSION,
+        target=record.target,
     )
 
 
@@ -233,6 +234,7 @@ def score_trial(
         exit_reason=exit_reason,
         detector_version=DETECTOR_VERSION,
         grader_version=GRADER_VERSION,
+        target=record.target,
     )
 
 

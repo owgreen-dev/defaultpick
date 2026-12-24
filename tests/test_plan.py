@@ -47,6 +47,21 @@ def test_prompt_persona_combos_balanced(n: int, seed: int) -> None:
     assert max(counts.values()) - min(counts.values()) <= 1
 
 
+@settings(max_examples=40, deadline=None)
+@given(n=st.integers(min_value=1, max_value=40), seed=st.integers(0, 10_000))
+def test_prompts_cycle_before_repeating(n: int, seed: int) -> None:
+    """Small CI runs (M7) need every phrasing: prompt counts differ by at most one."""
+    trials = expand([SCENARIO], ["claude-code"], trials=n, seed=seed)
+    prompts = Counter(t.prompt_id for t in trials)
+    personas = Counter(t.persona for t in trials)
+    if n >= len(SCENARIO.prompts):
+        assert len(prompts) == len(SCENARIO.prompts)
+    assert max(prompts.values()) - min(prompts.values()) <= 1
+    if n >= len(SCENARIO.personas):
+        assert len(personas) == len(SCENARIO.personas)
+    assert max(personas.values()) - min(personas.values()) <= 1
+
+
 def test_agents_interleaved() -> None:
     trials = expand([SCENARIO], ["claude-code", "codex", "opencode-v2"], trials=4, seed=3)
     agents = [t.agent for t in trials]

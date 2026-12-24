@@ -5,7 +5,6 @@ from __future__ import annotations
 import random
 import re
 from dataclasses import dataclass
-from itertools import product
 from pathlib import Path
 from statistics import mean
 
@@ -20,28 +19,51 @@ class PlannedTrial:
     persona: str
     agent: str
     index: int
+    target: str | None = None
+    """Directed mode: the candidate the prompt names (None = discovery)."""
 
 
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def _deal(prompts: list[str], personas: list[str], rng: random.Random) -> list[tuple[str, str]]:
+    """Each (prompt, persona) once, prompts cycling fastest, from a seeded shuffle.
+
+    Round r pairs the j-th shuffled prompt with persona (j + r) mod len(personas), so over
+    len(personas) rounds each prompt meets every persona exactly once.
+    """
+    ps, qs = prompts[:], personas[:]
+    rng.shuffle(ps)
+    rng.shuffle(qs)
+    order: list[tuple[str, str]] = []
+    for r in range(len(qs)):
+        order.extend((p, qs[(j + r) % len(qs)]) for j, p in enumerate(ps))
+    return order
+
+
 def expand(
-    scenarios: list[Scenario], agents: list[str], trials: int, seed: int
+    scenarios: list[Scenario],
+    agents: list[str],
+    trials: int,
+    seed: int,
+    target: str | None = None,
 ) -> list[PlannedTrial]:
     """Plan `trials` trials per (scenario, agent) cell.
 
-    Prompt x persona combos are assigned round-robin over a seeded shuffle, so their
-    counts differ by at most one. The full list is shuffled with the seed, then agents
-    are interleaved so time-of-day effects don't line up with one agent.
+    target: directed mode; every trial's prompt names this candidate (decision 0016).
+
+    Prompt x persona combos are dealt so that prompts cycle fastest: every prompt appears
+    once before any repeats (so a 5-trial cell sees all 5 phrasings), personas rotate
+    between rounds, and every combo appears once before any combo repeats. The full list
+    is shuffled with the seed, then agents are interleaved so time-of-day effects don't
+    line up with one agent.
     """
     rng = random.Random(seed)
     per_agent: dict[str, list[PlannedTrial]] = {a: [] for a in agents}
     for scenario in scenarios:
-        combos = list(product([p.id for p in scenario.prompts], scenario.personas))
         for agent in agents:
-            order = combos[:]
-            rng.shuffle(order)
+            order = _deal([p.id for p in scenario.prompts], list(scenario.personas), rng)
             for i in range(trials):
                 prompt_id, persona = order[i % len(order)]
                 per_agent[agent].append(
@@ -52,6 +74,7 @@ def expand(
                         persona=persona,
                         agent=agent,
                         index=i + 1,
+                        target=target,
                     )
                 )
     for lst in per_agent.values():

@@ -38,6 +38,7 @@ from stackpicks.fixture import scenario_fixture
 from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
 from stackpicks.run.score import ARTIFACT_COPY_FAILED, infra_exception, score_trial
 from stackpicks.scenarios import compile_task
+from stackpicks.scenarios.directed import resolve_target
 from stackpicks.schemas import (
     AgentSpec,
     RunManifest,
@@ -299,6 +300,14 @@ def _retryable(trial_dir: Path | None) -> bool:
     )
 
 
+def _default_reference(scenario: Scenario, target: str | None) -> str | None:
+    """The oracle's solution: the reference named after the target, else the first one."""
+    refs = scenario.reference_solutions
+    if target is not None and f"reference/{target}" in refs:
+        return f"reference/{target}"
+    return refs[0] if refs else None
+
+
 def _write_json(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text + "\n")
@@ -323,8 +332,12 @@ def run(
     concurrency: int = 1,
     history: list[TrialResult] | None = None,
     keep_workspaces: bool = False,
+    target: str | None = None,
 ) -> Path:
     """Run the matrix and return the run directory.
+
+    target: directed mode (decision 0016). Every prompt names this candidate (its name or
+    one of its packages); it must be a candidate of every scenario in the run.
 
     history: earlier result rows for expected costs (default: runs_dir and traces/golden).
     keep_workspaces: keep node_modules in saved workspaces (needed for a later --regrade).
@@ -348,7 +361,12 @@ def run(
     harbor = harbor_bin or Path(shutil.which("harbor") or "harbor")
     scenarios = [load_scenario(Path(d)) for d in scenario_dirs]
     by_id = {s.id: s for s in scenarios}
-    plan = expand(scenarios, agents, trials, seed)
+    if target is not None:
+        names = {resolve_target(s, target).name for s in scenarios}
+        if len(names) != 1:
+            raise ValueError(f"{target!r} names different candidates across scenarios: {names}")
+        target = names.pop()
+    plan = expand(scenarios, agents, trials, seed, target=target)
     models = {a: (model or p.model) if p.live else None for a, p in profiles.items()}
     if history is None:
         history = load_history([Path(runs_dir), repo_root / "traces" / "golden"])
@@ -366,7 +384,7 @@ def run(
         shutil.copy2(s.root / "scenario.yaml", snap)
     for t in plan:
         s = by_id[t.scenario_id]
-        ref = solution or (s.reference_solutions[0] if s.reference_solutions else None)
+        ref = solution or _default_reference(s, target)
         compile_task(
             s,
             t,
@@ -398,6 +416,7 @@ def run(
         litellm_key_alias=alias,
         host={"os": platform.platform(), "docker": _docker_version()},
         concurrency=concurrency,
+        target=target,
     )
     _write_json(run_dir / "manifest.json", manifest.model_dump_json(indent=2))
 
@@ -528,6 +547,7 @@ def _record(
             "usd": usd,
             "attempts": attempts,
             "status": status,
+            "target": t.target,
         }
     )
 

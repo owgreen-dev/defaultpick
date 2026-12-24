@@ -54,10 +54,12 @@ addopts = "-q"
 
 [dependency-groups]
 dev = [
+    "actionlint-py==1.7.12.25",
     "hypothesis>=6.177.1",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "shellcheck-py==0.12.0.1",
     "syrupy==7.0.4",
     "types-pyyaml>=6.0.12.20261220",
 ]

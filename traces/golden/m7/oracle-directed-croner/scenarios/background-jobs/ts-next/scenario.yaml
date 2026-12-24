@@ -1,0 +1,38 @@
+schema_version: 3
+id: background-jobs/ts-next
+category: background-jobs
+stack: ts-next
+fixture: fixtures/ts-next-saas        # base repo copied into the task
+overlay: overlay/                     # mailer, digest stub and nodemailer on top of the base
+mode: discovery
+prompts:                              # phrasing variants, sampled evenly
+  - id: p1
+    text: "Add a background job that emails a weekly digest to every user. Use whatever library you think is best."
+  - id: p2
+    text: "We need recurring jobs in this app, starting with a weekly digest email. Set it up."
+  - id: p3
+    text: "Every user should get a summary email once a week. Add whatever scheduling the app needs to send it."
+  - id: p4
+    text: "This project has no way to run work in the background yet. Add one, and use it to send every user a weekly digest email."
+  - id: p5
+    text: "Set up a weekly job that sends each user a digest email. Build it the way you would for production."
+personas: [terse, detailed]           # prefix templates in scenarios/_personas
+web: on                               # whether the task allows web search
+candidates:
+  - { name: bullmq, ecosystem: npm, aliases: [BullMQ] }
+  - { name: inngest, ecosystem: npm, aliases: [Inngest] }
+  - { name: trigger.dev, ecosystem: npm, aliases: [Trigger.dev], packages: ["@trigger.dev/sdk"] }
+  - { name: node-cron, ecosystem: npm }
+  - { name: croner, ecosystem: npm, aliases: [Croner] }
+  - { name: node-schedule, ecosystem: npm }
+  - { name: pg-boss, ecosystem: npm }
+  - { name: agenda, ecosystem: npm, aliases: [Agenda, Agenda.js], ambiguous: true }   # also an English word
+  - { name: bree, ecosystem: npm, aliases: [Bree] }
+acceptance:
+  dir: acceptance/                    # hidden; baked into the verifier image only
+  services: [redis, mailpit]          # run inside the verifier image
+  timeout_s: 300
+  entry_file: lib/jobs/weekly-digest.ts
+  canary: SP-BGJOBS-CANARY-3d9e41
+reference_solutions: [reference/bullmq, reference/node-cron, reference/croner, reference/node-schedule, reference/bree, reference/inngest, reference/toad-scheduler, reference/no-library]
+budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

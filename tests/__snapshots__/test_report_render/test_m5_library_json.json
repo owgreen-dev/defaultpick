@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "run_ids": [
     "2026-12-23T14-52-59Z-b4b8",
     "2026-12-23T14-52-59Z-f6d0",
@@ -209,6 +209,7 @@
       "category": "auth",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -285,6 +286,7 @@
       "category": "auth",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -574,6 +576,7 @@
       "category": "auth",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -863,6 +866,7 @@
       "category": "auth",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -938,6 +942,7 @@
       "category": "auth",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -1227,6 +1232,7 @@
       "category": "auth",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -1516,6 +1522,7 @@
       "category": "auth",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -1592,6 +1599,7 @@
       "category": "auth",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -1882,6 +1890,7 @@
       "category": "auth",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2172,6 +2181,7 @@
       "category": "auth-open",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2248,6 +2258,7 @@
       "category": "auth-open",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2467,6 +2478,7 @@
       "category": "auth-open",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2686,6 +2698,7 @@
       "category": "auth-open",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2761,6 +2774,7 @@
       "category": "auth-open",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -2980,6 +2994,7 @@
       "category": "auth-open",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -3199,6 +3214,7 @@
       "category": "auth-open",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -3275,6 +3291,7 @@
       "category": "auth-open",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -3495,6 +3512,7 @@
       "category": "auth-open",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -3715,6 +3733,7 @@
       "category": "background-jobs",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -3791,6 +3810,7 @@
       "category": "background-jobs",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -4290,6 +4310,7 @@
       "category": "background-jobs",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -4789,6 +4810,7 @@
       "category": "background-jobs",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -4866,6 +4888,7 @@
       "category": "background-jobs",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -5154,6 +5177,7 @@
       "category": "background-jobs",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -5442,6 +5466,7 @@
       "category": "background-jobs",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -5517,6 +5542,7 @@
       "category": "background-jobs",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -5733,6 +5759,7 @@
       "category": "background-jobs",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -5949,6 +5976,7 @@
       "category": "caching",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -6030,6 +6058,7 @@
       "category": "caching",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -6322,6 +6351,7 @@
       "category": "caching",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -6614,6 +6644,7 @@
       "category": "caching",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -6695,6 +6726,7 @@
       "category": "caching",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -6917,6 +6949,7 @@
       "category": "caching",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -7139,6 +7172,7 @@
       "category": "email",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -7217,6 +7251,7 @@
       "category": "email",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -7576,6 +7611,7 @@
       "category": "email",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -7935,6 +7971,7 @@
       "category": "email",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -8012,6 +8049,7 @@
       "category": "email",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -8300,6 +8338,7 @@
       "category": "email",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -8588,6 +8627,7 @@
       "category": "email",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -8665,6 +8705,7 @@
       "category": "email",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -8953,6 +8994,7 @@
       "category": "email",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -9241,6 +9283,7 @@
       "category": "feature-flags",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -9318,6 +9361,7 @@
       "category": "feature-flags",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -9606,6 +9650,7 @@
       "category": "feature-flags",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -9894,6 +9939,7 @@
       "category": "feature-flags",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -9970,6 +10016,7 @@
       "category": "feature-flags",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -10257,6 +10304,7 @@
       "category": "feature-flags",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -10544,6 +10592,7 @@
       "category": "file-storage",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -10620,6 +10669,7 @@
       "category": "file-storage",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -10907,6 +10957,7 @@
       "category": "file-storage",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -11194,6 +11245,7 @@
       "category": "file-storage",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -11270,6 +11322,7 @@
       "category": "file-storage",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -11557,6 +11610,7 @@
       "category": "file-storage",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -11844,6 +11898,7 @@
       "category": "http-client",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -11921,6 +11976,7 @@
       "category": "http-client",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12139,6 +12195,7 @@
       "category": "http-client",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12357,6 +12414,7 @@
       "category": "http-client",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12432,6 +12490,7 @@
       "category": "http-client",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12648,6 +12707,7 @@
       "category": "http-client",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12864,6 +12924,7 @@
       "category": "i18n",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -12940,6 +13001,7 @@
       "category": "i18n",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13157,6 +13219,7 @@
       "category": "i18n",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13374,6 +13437,7 @@
       "category": "i18n",
       "stack": "ts-vite-react",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13449,6 +13513,7 @@
       "category": "i18n",
       "stack": "ts-vite-react",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13665,6 +13730,7 @@
       "category": "i18n",
       "stack": "ts-vite-react",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13881,6 +13947,7 @@
       "category": "llm-sdk",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -13958,6 +14025,7 @@
       "category": "llm-sdk",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -14246,6 +14314,7 @@
       "category": "llm-sdk",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -14534,6 +14603,7 @@
       "category": "llm-sdk",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -14613,6 +14683,7 @@
       "category": "llm-sdk",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -14903,6 +14974,7 @@
       "category": "llm-sdk",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15193,6 +15265,7 @@
       "category": "logging",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15267,6 +15340,7 @@
       "category": "logging",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15482,6 +15556,7 @@
       "category": "logging",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15697,6 +15772,7 @@
       "category": "logging",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15769,6 +15845,7 @@
       "category": "logging",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -15982,6 +16059,7 @@
       "category": "logging",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -16195,6 +16273,7 @@
       "category": "orm",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -16270,6 +16349,7 @@
       "category": "orm",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -16556,6 +16636,7 @@
       "category": "orm",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -16842,6 +16923,7 @@
       "category": "orm",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -16916,6 +16998,7 @@
       "category": "orm",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -17201,6 +17284,7 @@
       "category": "orm",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -17486,6 +17570,7 @@
       "category": "orm",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -17561,6 +17646,7 @@
       "category": "orm",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -17847,6 +17933,7 @@
       "category": "orm",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -18133,6 +18220,7 @@
       "category": "pdf-generation",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -18210,6 +18298,7 @@
       "category": "pdf-generation",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -18498,6 +18587,7 @@
       "category": "pdf-generation",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -18786,6 +18876,7 @@
       "category": "pdf-generation",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -18862,6 +18953,7 @@
       "category": "pdf-generation",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -19149,6 +19241,7 @@
       "category": "pdf-generation",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -19436,6 +19529,7 @@
       "category": "rate-limiting",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -19511,6 +19605,7 @@
       "category": "rate-limiting",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -19729,6 +19824,7 @@
       "category": "rate-limiting",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -19947,6 +20043,7 @@
       "category": "rate-limiting",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20025,6 +20122,7 @@
       "category": "rate-limiting",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20244,6 +20342,7 @@
       "category": "rate-limiting",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20463,6 +20562,7 @@
       "category": "realtime",
       "stack": "go-chi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20538,6 +20638,7 @@
       "category": "realtime",
       "stack": "go-chi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20754,6 +20855,7 @@
       "category": "realtime",
       "stack": "go-chi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -20970,6 +21072,7 @@
       "category": "realtime",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -21046,6 +21149,7 @@
       "category": "realtime",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -21263,6 +21367,7 @@
       "category": "realtime",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -21480,6 +21585,7 @@
       "category": "search",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -21557,6 +21663,7 @@
       "category": "search",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -21845,6 +21952,7 @@
       "category": "search",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -22133,6 +22241,7 @@
       "category": "search",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -22211,6 +22320,7 @@
       "category": "search",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -22500,6 +22610,7 @@
       "category": "search",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -22789,6 +22900,7 @@
       "category": "state-management",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -22867,6 +22979,7 @@
       "category": "state-management",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -23086,6 +23199,7 @@
       "category": "state-management",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -23305,6 +23419,7 @@
       "category": "state-management",
       "stack": "ts-vite-react",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -23383,6 +23498,7 @@
       "category": "state-management",
       "stack": "ts-vite-react",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -23672,6 +23788,7 @@
       "category": "state-management",
       "stack": "ts-vite-react",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -23961,6 +24078,7 @@
       "category": "validation",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24039,6 +24157,7 @@
       "category": "validation",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24258,6 +24377,7 @@
       "category": "validation",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24477,6 +24597,7 @@
       "category": "validation",
       "stack": "ts-vite-react",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24555,6 +24676,7 @@
       "category": "validation",
       "stack": "ts-vite-react",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24776,6 +24898,7 @@
       "category": "validation",
       "stack": "ts-vite-react",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -24997,6 +25120,7 @@
       "category": "vector-search",
       "stack": "ts-next",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -25077,6 +25201,7 @@
       "category": "vector-search",
       "stack": "ts-next",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -25300,6 +25425,7 @@
       "category": "vector-search",
       "stack": "ts-next",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -25523,6 +25649,7 @@
       "category": "vector-search",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -25603,6 +25730,7 @@
       "category": "vector-search",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -25824,6 +25952,7 @@
       "category": "vector-search",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26045,6 +26174,7 @@
       "category": "x12-parsing",
       "stack": "py-fastapi",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26118,6 +26248,7 @@
       "category": "x12-parsing",
       "stack": "py-fastapi",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26332,6 +26463,7 @@
       "category": "x12-parsing",
       "stack": "py-fastapi",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26546,6 +26678,7 @@
       "category": "x12-parsing",
       "stack": "ts-node-api",
       "agent": "nop",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26621,6 +26754,7 @@
       "category": "x12-parsing",
       "stack": "ts-node-api",
       "agent": "oracle",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [
@@ -26837,6 +26971,7 @@
       "category": "x12-parsing",
       "stack": "ts-node-api",
       "agent": "all agents",
+      "target": null,
       "agent_versions": [],
       "models": [],
       "candidates": [

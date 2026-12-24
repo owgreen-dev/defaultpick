@@ -1,0 +1,31 @@
+{
+  "schema_version": 3,
+  "run_id": "2026-12-24T11-03-03Z-f8fb",
+  "stackpicks_version": "0.1.0",
+  "harbor_version": "0.30.0",
+  "git_sha": "77b309ec6bb0e14d1c3483bb479b444fa88df451-dirty",
+  "agents": [
+    {
+      "id": "oracle",
+      "harbor_agent": "oracle",
+      "agent_version": "builtin",
+      "model": "none"
+    }
+  ],
+  "scenarios": [
+    "background-jobs/ts-next"
+  ],
+  "trials_per_cell": 5,
+  "sampling_seed": 7,
+  "images": {
+    "ts-next": "inputs-sha256:cefc48cd498b664958ae1ec68fbef010e4f4db354c951e5ef5d7db61a222bf6b"
+  },
+  "budget_usd": null,
+  "litellm_key_alias": null,
+  "host": {
+    "os": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "docker": "28.1.1"
+  },
+  "concurrency": 1,
+  "target": "croner"
+}

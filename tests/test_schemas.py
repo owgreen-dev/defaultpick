@@ -127,7 +127,7 @@ def _row(**over: object) -> dict[str, object]:
 
 def test_result_row_roundtrip() -> None:
     r = TrialResult.model_validate(_row())
-    assert r.schema_version == 3
+    assert r.schema_version == 4  # v4: target (decision 0016)
     assert r.agent_files == []
     assert r.leak is False
     again = TrialResult.model_validate_json(r.model_dump_json())
@@ -183,7 +183,7 @@ def _record(**over: object) -> dict[str, object]:
 
 def test_trial_record_v2_budget_status_and_pruned() -> None:
     r = TrialRecord.model_validate(_record(status="budget_exceeded", pruned=["node_modules"]))
-    assert r.schema_version == 2
+    assert r.schema_version == 3  # v3: target (decision 0016)
     assert r.status == "budget_exceeded"
     assert r.pruned == ["node_modules"]
     old = TrialRecord.model_validate({**_record(), "schema_version": 1})
@@ -216,5 +216,5 @@ def test_manifest_minimal() -> None:
             "host": {"os": "darwin"},
         }
     )
-    assert m.schema_version == 2
+    assert m.schema_version == 3  # v3: target (decision 0016)
     assert m.concurrency == 1  # v1 manifests had no concurrency; trials ran one at a time

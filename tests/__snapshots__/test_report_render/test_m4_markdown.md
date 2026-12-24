@@ -1,6 +1,6 @@
 # StackPicks report
 
-Runs: `2026-12-21T14-39-25Z-49cd` · 30 trials · report schema v1
+Runs: `2026-12-21T14-39-25Z-49cd` · 30 trials · report schema v2
 
 ## background-jobs · ts-next
 

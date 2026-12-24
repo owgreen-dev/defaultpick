@@ -338,12 +338,13 @@ def test_rescore_recorded_acceptance_run(tmp_path: Path) -> None:
 
 def test_v2_rescore_changes_only_detector_fields() -> None:
     """results.v1.jsonl holds the rows the live M1 run wrote (schema 1, detector 1).
-    The v2 rows in results.jsonl may differ from them only in the fields decision 0004 added."""
+    The rows in results.jsonl may differ from them only in the fields decision 0004 added,
+    plus `target`, which decision 0016 added (null for discovery runs)."""
     run = GOLDEN_M1 / "acceptance-opus"
     v1 = [json.loads(line) for line in (run / "results.v1.jsonl").read_text().splitlines()]
     v2 = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
     assert [r["trial_id"] for r in v1] == [r["trial_id"] for r in v2]
-    changed = {"schema_version", "detector_version", "agent_files"}
+    changed = {"schema_version", "detector_version", "agent_files", "target"}
     for old, new in zip(v1, v2, strict=True):
         assert {k: v for k, v in old.items() if k not in changed} == {
             k: v for k, v in new.items() if k not in changed
@@ -737,3 +738,56 @@ def test_prune_removes_dependency_dirs_including_read_only(tmp_path: Path) -> No
     gomod.chmod(0o555)
     assert prune_workspace(tmp_path / "trial") == [".gomodcache", ".venv", "node_modules"]
     assert sorted(p.name for p in ws.iterdir()) == ["app.py"]
+
+
+# --- M7: directed mode (--package) ---------------------------------------------------------
+
+
+def test_directed_oracle_run_records_target(tmp_path: Path, fake_harbor: Path) -> None:
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        2,
+        None,
+        42,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        target="croner",
+    )
+    manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
+    assert manifest.target == "croner"
+    records = [
+        TrialRecord.model_validate_json(p.read_text()) for p in (run_dir / "trials").glob("*.json")
+    ]
+    assert {r.target for r in records} == {"croner"}
+    rows = _results(run_dir)
+    assert {r.target for r in rows} == {"croner"}
+    assert {r.mode for r in rows} == {"directed"}
+    # the oracle uses the reference named after the target when there is one
+    croner = (SCENARIO_DIR / "reference" / "croner" / "solve.sh").read_text()
+    for task in (run_dir / "tasks").iterdir():
+        assert (task / "solution" / "solve.sh").read_text() == croner
+    for task in (run_dir / "tasks").iterdir():
+        assert "Use the `croner` package for this." in (task / "instruction.md").read_text()
+    again, mismatches = rescore(run_dir, ROOT)
+    assert mismatches == 0
+    assert again == rows
+
+
+def test_directed_run_rejects_a_non_candidate(tmp_path: Path, fake_harbor: Path) -> None:
+    with pytest.raises(ValueError, match="not a candidate"):
+        run(
+            [SCENARIO_DIR],
+            ["oracle"],
+            1,
+            None,
+            42,
+            tmp_path / "runs",
+            ROOT,
+            harbor_bin=fake_harbor,
+            env=dict(os.environ),
+            target="left-pad",
+        )
+    assert not (tmp_path / "harbor-calls.jsonl").exists()

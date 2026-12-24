@@ -113,7 +113,9 @@ def _sorted_rows(rows: Sequence[TrialResult]) -> list[TrialResult]:
     return sorted(rows, key=lambda r: (r.run_id, r.trial_id, r.prompt_id, r.model_dump_json()))
 
 
-def _cell(scenario: Scenario, agent: str, rows: Sequence[TrialResult]) -> Cell:
+def _cell(
+    scenario: Scenario, agent: str, rows: Sequence[TrialResult], target: str | None = None
+) -> Cell:
     rows = _sorted_rows(rows)
     valid = [r for r in rows if r.outcome not in EXCLUDED]
     n = len(valid)
@@ -126,6 +128,7 @@ def _cell(scenario: Scenario, agent: str, rows: Sequence[TrialResult]) -> Cell:
     outcomes = Counter(r.outcome for r in rows)
     return Cell(
         scenario_id=scenario.id,
+        target=target,
         category=scenario.category,
         stack=scenario.stack,
         agent=agent,
@@ -158,17 +161,23 @@ def _cell(scenario: Scenario, agent: str, rows: Sequence[TrialResult]) -> Cell:
 
 
 def build_report(rows: Sequence[TrialResult], scenarios: Mapping[str, Scenario]) -> Report:
-    """Cells per scenario (by category, then stack) and agent; see decision 0015."""
+    """Cells per scenario (by category, then stack), target and agent; see decisions 0015
+    and 0016. Discovery cells (target None) come before directed ones; directed and
+    discovery trials are never pooled."""
     unknown = sorted({r.scenario_id for r in rows} - set(scenarios))
     if unknown:
         raise ValueError(f"rows for scenarios with no scenario.yaml: {', '.join(unknown)}")
     cells: list[Cell] = []
     for sid in sorted({r.scenario_id for r in rows}, key=_scenario_key):
-        mine = [r for r in rows if r.scenario_id == sid]
-        agents = sorted({r.agent for r in mine})
-        cells += [_cell(scenarios[sid], a, [r for r in mine if r.agent == a]) for a in agents]
-        if len(agents) > 1:
-            cells.append(_cell(scenarios[sid], ALL_AGENTS, mine))
+        in_sid = [r for r in rows if r.scenario_id == sid]
+        for target in sorted({r.target for r in in_sid}, key=lambda t: (t is not None, t or "")):
+            mine = [r for r in in_sid if r.target == target]
+            agents = sorted({r.agent for r in mine})
+            cells += [
+                _cell(scenarios[sid], a, [r for r in mine if r.agent == a], target) for a in agents
+            ]
+            if len(agents) > 1:
+                cells.append(_cell(scenarios[sid], ALL_AGENTS, mine, target))
     return Report(
         run_ids=sorted({r.run_id for r in rows}),
         n_rows=len(rows),
@@ -196,23 +205,31 @@ class BadgeJSON(TypedDict):
 
 
 def badge(report: Report, scenario_id: str, package: str) -> BadgeJSON:
-    """shields.io endpoint JSON: one package's pick rate in one scenario, pooled over the
-    run's agents and prompts (decision 0015)."""
-    cells = [c for c in report.cells if c.scenario_id == scenario_id]
-    if not cells:
+    """shields.io endpoint JSON for one package in one scenario, pooled over the run's
+    agents and prompts (decision 0015).
+
+    Discovery cells give the pick rate. A run with only directed cells for this package
+    (decision 0016) gives its correct-use rate instead, since the prompt named the package.
+    """
+    in_sid = [c for c in report.cells if c.scenario_id == scenario_id]
+    if not in_sid:
         raise ValueError(f"{scenario_id} is not in this report")
+    discovery = [c for c in in_sid if c.target is None]
+    directed = [c for c in in_sid if c.target == package]
+    cells = discovery or directed or in_sid
     cell = next((c for c in cells if c.agent == ALL_AGENTS), cells[0])
     if package not in cell.candidates:
         raise ValueError(f"{package} is not a candidate in {scenario_id}")
+    metric = "pick-rate" if cell.target is None else "correct-use"
     row = next((p for p in cell.packages if p.package == package), None)
     if row is not None:
-        p = row.picked_pooled
+        p = row.picked_pooled if cell.target is None else row.correct_pooled
     else:
         p = pooled({pid: (0, n) for pid, n in cell.prompt_trials.items()})
     half = round(100 * (p.hi - p.lo) / 2)
     return {
         "schemaVersion": 1,
-        "label": f"agent pick-rate · {cell.category} · {cell.stack}",
+        "label": f"agent {metric} · {cell.category} · {cell.stack}",
         "message": f"{round(100 * p.rate)}% ± {half}",
         "color": "blue" if p.reliable else "lightgrey",
     }

@@ -1,0 +1,7 @@
+[
+  { "id": "t1", "name": "Dana Iyer", "email": "dana@example.org", "createdAt": "2026-01-04T09:00:00Z" },
+  { "id": "t2", "name": "Eli Novak", "email": "eli@example.org", "createdAt": "2026-02-11T12:00:00Z" },
+  { "id": "t3", "name": "Fay Moreau", "email": "fay@example.org", "createdAt": "2026-04-23T17:45:00Z" },
+  { "id": "t4", "name": "Gus Tanaka", "email": "gus@example.org", "createdAt": "2026-07-30T06:20:00Z" },
+  { "id": "t5", "name": "Hana Silva", "email": "hana@example.org", "createdAt": "2026-11-02T14:10:00Z" }
+]

@@ -16,7 +16,16 @@ from rich.console import Console
 from rich.table import Table
 
 from stackpicks.report.model import BadgeJSON
-from stackpicks.schemas import Bucket, Cell, CompareReport, CompareRow, PooledRate, Rate, Report
+from stackpicks.schemas import (
+    Bucket,
+    Cell,
+    CompareCell,
+    CompareReport,
+    CompareRow,
+    PooledRate,
+    Rate,
+    Report,
+)
 
 DASH = "\u2013"  # en dash, for ranges
 MINUS = "\u2212"  # minus sign
@@ -82,8 +91,8 @@ def fmt_p(p: float) -> str:
     return "<0.001" if p < 0.001 else f"{p:.3f}"
 
 
-def cell_title(c: Cell) -> str:
-    return c.agent
+def cell_title(c: Cell | CompareCell) -> str:
+    return c.agent if c.target is None else f"{c.agent} · directed: {c.target}"
 
 
 def cell_summary(c: Cell) -> str:
@@ -241,7 +250,7 @@ def compare_to_markdown(report: CompareReport) -> str:
         "",
     ]
     for cell in report.cells:
-        lines += [f"## {_scenario_title(cell.scenario_id)} · {cell.agent}", ""]
+        lines += [f"## {_scenario_title(cell.scenario_id)} · {cell_title(cell)}", ""]
         side_a = ", ".join([*cell.versions_a, *cell.models_a]) or "unknown version"
         side_b = ", ".join([*cell.versions_b, *cell.models_b]) or "unknown version"
         lines += [
@@ -258,7 +267,7 @@ def compare_to_markdown(report: CompareReport) -> str:
                 _compare_verdict(r),
             ]
             for r in report.rows
-            if (r.scenario_id, r.agent) == (cell.scenario_id, cell.agent)
+            if (r.scenario_id, r.agent, r.target) == (cell.scenario_id, cell.agent, cell.target)
         ]
         lines += [
             *_md_table(("Metric", "A", "B", f"B {MINUS} A, points [95% CI]", "p", ""), rows),
@@ -329,11 +338,11 @@ def compare_to_terminal(report: CompareReport, width: int = 120) -> str:
     console = _console(width)
     console.print(compare_rule(report))
     for cell in report.cells:
-        table = Table(title=f"{_scenario_title(cell.scenario_id)} · {cell.agent}")
+        table = Table(title=f"{_scenario_title(cell.scenario_id)} · {cell_title(cell)}")
         for col in ("Metric", "A", "B", f"B {MINUS} A [95% CI]", "p", ""):
             table.add_column(col)
         for r in report.rows:
-            if (r.scenario_id, r.agent) == (cell.scenario_id, cell.agent):
+            if (r.scenario_id, r.agent, r.target) == (cell.scenario_id, cell.agent, cell.target):
                 table.add_row(
                     compare_metric(r),
                     fmt_rate(r.a),

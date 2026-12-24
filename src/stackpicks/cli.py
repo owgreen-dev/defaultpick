@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import secrets
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ from rich.console import Console
 from stackpicks import __version__
 from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report import render_summary, render_table
+from stackpicks.report.benchmark import to_benchmark
 from stackpicks.report.compare import compare_runs
 from stackpicks.report.model import badge, build_report
 from stackpicks.report.render import (
@@ -29,6 +31,7 @@ from stackpicks.report.render import (
 from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
 from stackpicks.run.runner import run as run_matrix
+from stackpicks.scenarios.directed import resolve_target
 from stackpicks.scenarios.library_check import (
     Check,
     RunFn,
@@ -125,11 +128,25 @@ def run(
     dry_run: Annotated[
         bool, typer.Option(help="Print the expected cost from recorded runs; run nothing.")
     ] = False,
+    package: Annotated[
+        str | None,
+        typer.Option(
+            help="Directed mode: every prompt names this candidate (name or package), so the "
+            "run measures correct use."
+        ),
+    ] = None,
 ) -> None:
     """Run a scenario matrix through Harbor (live agents require --budget-usd)."""
     agent_list = _agents(agents)
+    if package is not None:
+        try:
+            for s in scenarios:
+                resolve_target(load_scenario(s), package)
+        except ValueError as e:
+            typer.echo(str(e), err=True)
+            raise typer.Exit(code=2) from e
     if dry_run:
-        _dry_run(scenarios, agent_list, trials, seed or 0, budget_usd, model, runs_dir)
+        _dry_run(scenarios, agent_list, trials, seed or 0, budget_usd, model, runs_dir, package)
         return
     if any(AGENTS[a].live for a in agent_list) and budget_usd is None:
         typer.echo("--budget-usd is required when running a live agent.", err=True)
@@ -149,6 +166,7 @@ def run(
             echo=lambda m: typer.echo(m, err=True),
             concurrency=concurrency,
             keep_workspaces=keep_workspaces,
+            target=package,
         )
     except ValueError as e:
         typer.echo(str(e), err=True)
@@ -169,14 +187,17 @@ def _dry_run(
     budget_usd: float | None,
     model: str | None,
     runs_dir: Path,
+    package: str | None = None,
 ) -> None:
     scenarios = [load_scenario(s) for s in scenario_dirs]
-    planned = expand(scenarios, agent_list, trials, seed)
+    planned = expand(scenarios, agent_list, trials, seed, target=package)
     models = {a: (model or AGENTS[a].model) if AGENTS[a].live else None for a in agent_list}
     history = load_history([runs_dir, REPO_ROOT / "traces" / "golden"])
     cells = estimate_cost(planned, {s.id: s for s in scenarios}, history, models)
     console = Console(file=sys.stdout, width=120, force_terminal=False, no_color=True)
     console.print("dry run: no agents run, nothing spent")
+    if package is not None:
+        console.print(f"directed: {package} (every prompt names it)")
     console.print(
         f"{'scenario':26} {'agent':12} {'model':18} {'trials':>6} "
         f"{'per trial':>9} {'total':>8}  estimate from"
@@ -366,7 +387,10 @@ def report(
     run: RunArg,
     format: Annotated[
         str,
-        typer.Option(help="terminal, json, markdown, html or badge (shields.io endpoint JSON)."),
+        typer.Option(
+            help="terminal, json, markdown, html, badge (shields.io endpoint JSON) or "
+            "benchmark (github-action-benchmark customBiggerIsBetter JSON)."
+        ),
     ] = "terminal",
     scenario: Annotated[
         str | None, typer.Option(help="Badge: scenario id, e.g. email/ts-next.")
@@ -377,7 +401,7 @@ def report(
     width: Annotated[int, typer.Option(help="Terminal width.")] = 160,
 ) -> None:
     """Report a run: rates with intervals per scenario and agent (decision 0015)."""
-    renderers = {"terminal", "json", "markdown", "html", "badge"}
+    renderers = {"terminal", "json", "markdown", "html", "badge", "benchmark"}
     if format not in renderers:
         typer.echo(f"--format must be one of {', '.join(sorted(renderers))}", err=True)
         raise typer.Exit(code=2)
@@ -394,6 +418,8 @@ def report(
             raise typer.Exit(code=2) from e
     elif format == "json":
         text = to_json(rep)
+    elif format == "benchmark":
+        text = json.dumps(to_benchmark(rep), indent=2, ensure_ascii=False) + "\n"
     elif format == "markdown":
         text = to_markdown(rep)
     elif format == "html":

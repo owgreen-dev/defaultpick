@@ -233,3 +233,17 @@ def test_markdown_tables_are_well_formed(m4: Report) -> None:
     assert _table_shapes(md) == {10}
     cmp = compare_to_markdown(_codex_compare())
     assert _table_shapes(cmp) == {6}
+
+
+# --- M7: a directed run (oracle, --package croner, recorded at $0) -------------------------
+
+
+def test_m7_directed_markdown(snap_md: SnapshotAssertion) -> None:
+    rows = _rows("m7/oracle-directed-croner")
+    assert {r.target for r in rows} == {"croner"}
+    assert to_markdown(build_report(rows, SCENARIOS)) == snap_md
+
+
+def test_m7_directed_badge(snap_json: SnapshotAssertion) -> None:
+    rep = build_report(_rows("m7/oracle-directed-croner"), SCENARIOS)
+    assert badge_to_json(badge(rep, "background-jobs/ts-next", "croner")) == snap_json

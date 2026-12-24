@@ -1,0 +1,154 @@
+name: StackPicks
+description: >-
+  Measure whether coding agents (Claude Code, Codex CLI, OpenCode) pick and correctly use a
+  library. Agents run in Docker through Harbor with a hard USD cap; the report goes to the
+  job summary.
+author: OG Green
+
+# Security: the scenarios run agent-written code inside containers. Never call this Action
+# from a `pull_request_target` workflow, which would expose secrets to fork PRs.
+#
+# Model keys are not inputs. Set ANTHROPIC_API_KEY and/or OPENAI_API_KEY in the job's env
+# (from repository secrets or a secrets manager); they go only to the LiteLLM proxy that
+# StackPicks starts, and every trial gets its own budget-capped virtual key.
+
+inputs:
+  scenarios:
+    description: Scenario paths in the StackPicks repo, one per line (e.g. scenarios/email/ts-next).
+    required: true
+  agents:
+    description: Comma-separated agents (claude-code, codex, opencode).
+    default: claude-code
+  trials:
+    description: Trials per scenario and agent. Prompts cycle first, so 5 covers all 5 phrasings.
+    default: "5"
+  budget-usd:
+    description: Hard USD cap for all model calls in this run (LiteLLM budget).
+    required: true
+  package:
+    description: Directed mode. Every prompt names this candidate, so the run measures correct use.
+    default: ""
+  model:
+    description: Override the agent model (provider/name). Empty means each agent's default.
+    default: ""
+  concurrency:
+    description: Trials run at the same time (each needs about 2 CPUs and 2 GB).
+    default: "1"
+  badge-scenario:
+    description: Scenario id for the badge outputs (e.g. email/ts-next). Needs badge-package.
+    default: ""
+  badge-package:
+    description: Package for the badge outputs. Needs badge-scenario.
+    default: ""
+  fail-on-regression:
+    description: Fail the step when stackpicks compare finds a regression against the last run.
+    default: "false"
+  min-drop:
+    description: Smallest drop (a share, 0.10 = 10 points) that can count as a regression.
+    default: "0.10"
+  free-disk:
+    description: Remove preinstalled SDKs from the runner first (agent and verifier images are large).
+    default: "true"
+  benchmark:
+    description: Append this run to the github-action-benchmark history kept in the Actions cache.
+    default: "true"
+  cache-key:
+    description: Namespace for the cached history, so separate matrices keep separate baselines.
+    default: default
+
+outputs:
+  run-id:
+    description: The StackPicks run id.
+    value: ${{ steps.run.outputs.run-id }}
+  usd-spent:
+    description: Recorded model spend for this run, in USD.
+    value: ${{ steps.run.outputs.usd-spent }}
+  regressions:
+    description: Regressions found against the previous cached run (0 when there was none).
+    value: ${{ steps.run.outputs.regressions }}
+  report-dir:
+    description: Directory with report.md, report.json, report.html, benchmark.json (and badge.json).
+    value: ${{ steps.run.outputs.report-dir }}
+  badge-label:
+    description: shields.io badge label (set when badge-scenario and badge-package are given).
+    value: ${{ steps.run.outputs.badge-label }}
+  badge-message:
+    description: shields.io badge message, e.g. "31% ± 9".
+    value: ${{ steps.run.outputs.badge-message }}
+  badge-color:
+    description: shields.io badge colour (lightgrey when fewer than 5 prompts back it).
+    value: ${{ steps.run.outputs.badge-color }}
+
+runs:
+  using: composite
+  steps:
+    - name: Free disk space
+      if: inputs.free-disk == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+        df -h /
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+    - name: Install StackPicks
+      shell: bash
+      run: uv sync --frozen --project "$GITHUB_ACTION_PATH/.."
+
+    - name: Restore history
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/stackpicks-history
+        key: stackpicks-${{ inputs.cache-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: stackpicks-${{ inputs.cache-key }}-
+
+    - name: Run StackPicks
+      id: run
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
+      env:
+        HARBOR_TELEMETRY: "off"
+        INPUT_SCENARIOS: ${{ inputs.scenarios }}
+        INPUT_AGENTS: ${{ inputs.agents }}
+        INPUT_TRIALS: ${{ inputs.trials }}
+        INPUT_BUDGET_USD: ${{ inputs.budget-usd }}
+        INPUT_PACKAGE: ${{ inputs.package }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_CONCURRENCY: ${{ inputs.concurrency }}
+        INPUT_BADGE_SCENARIO: ${{ inputs.badge-scenario }}
+        INPUT_BADGE_PACKAGE: ${{ inputs.badge-package }}
+        INPUT_FAIL_ON_REGRESSION: ${{ inputs.fail-on-regression }}
+        INPUT_MIN_DROP: ${{ inputs.min-drop }}
+
+    - name: Benchmark history
+      if: always() && inputs.benchmark == 'true' && steps.run.outputs.report-dir != ''
+      uses: benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc # v1.22.2
+      with:
+        name: StackPicks
+        tool: customBiggerIsBetter
+        output-file-path: ${{ steps.run.outputs.report-dir }}/benchmark.json
+        external-data-json-path: ${{ runner.temp }}/stackpicks-history/benchmark-data.json
+        summary-always: true
+        # Its alert is a plain ratio with no sampling error; regressions come from
+        # stackpicks compare instead (prior-art/M7.md).
+        comment-on-alert: false
+        fail-on-alert: false
+        github-token: ${{ github.token }}
+
+    - name: Save history
+      if: always() && steps.run.outputs.run-id != ''
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/stackpicks-history
+        key: stackpicks-${{ inputs.cache-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    - name: Upload run
+      if: always() && steps.run.outputs.run-id != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: stackpicks-${{ steps.run.outputs.run-id }}
+        path: |
+          ${{ steps.run.outputs.report-dir }}
+          ${{ steps.run.outputs.run-dir }}
+        if-no-files-found: warn

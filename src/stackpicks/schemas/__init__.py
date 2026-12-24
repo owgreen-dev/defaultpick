@@ -15,10 +15,12 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 SCENARIO_SCHEMA_VERSION = 3  # 2: candidates[].modules, candidates[].ambiguous; 3: overlay
-MANIFEST_SCHEMA_VERSION = 2  # v2 adds concurrency (docs/decisions/0008)
-RESULT_SCHEMA_VERSION = 3  # v2 adds agent_files (0004); v3 adds outcome budget_exceeded (0008)
-RECORD_SCHEMA_VERSION = 2  # v2: status budget_exceeded, pruned (0008)
-REPORT_SCHEMA_VERSION = 1  # report and compare JSON (0015)
+MANIFEST_SCHEMA_VERSION = 3  # v2 adds concurrency (docs/decisions/0008); v3 target (0016)
+RESULT_SCHEMA_VERSION = (
+    4  # v2 agent_files (0004); v3 outcome budget_exceeded (0008); v4 target (0016)
+)
+RECORD_SCHEMA_VERSION = 3  # v2: status budget_exceeded, pruned (0008); v3 target (0016)
+REPORT_SCHEMA_VERSION = 2  # report and compare JSON (0015); v2 target on cells and rows (0016)
 
 Ecosystem = Literal["npm", "pypi", "go"]
 Outcome = Literal[
@@ -158,7 +160,7 @@ class AgentSpec(_Strict):
 
 
 class RunManifest(_Strict):
-    schema_version: Literal[1, 2] = MANIFEST_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = MANIFEST_SCHEMA_VERSION
     run_id: str
     stackpicks_version: str
     harbor_version: str
@@ -174,6 +176,8 @@ class RunManifest(_Strict):
     host: dict[str, str]
     concurrency: int = 1
     """Trials run at the same time. v1 manifests ran one at a time."""
+    target: str | None = None
+    """Directed mode: the candidate every prompt names (v3; None = discovery)."""
 
 
 class TrialRecord(_Strict):
@@ -182,7 +186,7 @@ class TrialRecord(_Strict):
     Everything `rescore` needs besides Harbor's own trial directory.
     """
 
-    schema_version: Literal[1, 2] = RECORD_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = RECORD_SCHEMA_VERSION
     trial_id: str
     run_id: str
     scenario_id: str
@@ -203,10 +207,12 @@ class TrialRecord(_Strict):
     """budget_exceeded: the run's or the trial's LiteLLM budget cut the agent off mid-trial."""
     pruned: list[str] = []
     """Workspace paths deleted from the host copy after scoring (e.g. node_modules)."""
+    target: str | None = None
+    """Directed mode: the candidate the prompt named (v3; None = discovery)."""
 
 
 class TrialResult(_Strict):
-    schema_version: Literal[1, 2, 3] = RESULT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3, 4] = RESULT_SCHEMA_VERSION
     trial_id: str
     harbor_trial_id: str | None
     run_id: str
@@ -237,6 +243,12 @@ class TrialResult(_Strict):
     exit_reason: str
     detector_version: str
     grader_version: str
+    target: str | None = None
+    """Directed mode: the candidate the prompt named (v4; None = discovery)."""
+
+    @property
+    def mode(self) -> Literal["discovery", "directed"]:
+        return "directed" if self.target else "discovery"
 
 
 # --- reports (M6, decision 0015) ----------------------------------------------------------
@@ -289,6 +301,8 @@ class Cell(_Strict):
     stack: str
     agent: str
     """An agent name, or "all agents" for the pooled cell."""
+    target: str | None = None
+    """Directed mode: the candidate the prompts named (v2, decision 0016); None = discovery."""
     agent_versions: list[str]
     models: list[str]
     candidates: list[str]
@@ -311,7 +325,7 @@ class Cell(_Strict):
 
 
 class Report(_Strict):
-    schema_version: Literal[1] = REPORT_SCHEMA_VERSION
+    schema_version: Literal[1, 2] = REPORT_SCHEMA_VERSION
     run_ids: list[str]
     n_rows: int
     cells: list[Cell]
@@ -320,6 +334,8 @@ class Report(_Strict):
 class CompareRow(_Strict):
     scenario_id: str
     agent: str
+    target: str | None = None
+    """Directed mode: the candidate the prompts named (v2, decision 0016); None = discovery."""
     metric: Literal["picked", "correct", "tests_passed"]
     package: str | None
     a: Rate
@@ -338,6 +354,8 @@ class CompareRow(_Strict):
 class CompareCell(_Strict):
     scenario_id: str
     agent: str
+    target: str | None = None
+    """Directed mode: the candidate the prompts named (v2, decision 0016); None = discovery."""
     versions_a: list[str]
     versions_b: list[str]
     models_a: list[str]
@@ -347,7 +365,7 @@ class CompareCell(_Strict):
 
 
 class CompareReport(_Strict):
-    schema_version: Literal[1] = REPORT_SCHEMA_VERSION
+    schema_version: Literal[1, 2] = REPORT_SCHEMA_VERSION
     run_ids_a: list[str]
     run_ids_b: list[str]
     min_drop: float
