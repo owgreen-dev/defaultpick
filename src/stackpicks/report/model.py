@@ -227,6 +227,14 @@ def badge(report: Report, scenario_id: str, package: str) -> BadgeJSON:
     if package not in cell.candidates:
         raise ValueError(f"{package} is not a candidate in {scenario_id}")
     metric = "pick-rate" if cell.target is None else "correct-use"
+    label = f"agent {metric} · {cell.category} · {cell.stack}"
+    if cell.n_valid == 0:  # all skipped, budget-cut or infra errors: no estimate at all
+        return {
+            "schemaVersion": 1,
+            "label": label,
+            "message": "no valid trials",
+            "color": "lightgrey",
+        }
     row = next((p for p in cell.packages if p.package == package), None)
     if row is not None:
         p = row.picked_pooled if cell.target is None else row.correct_pooled
@@ -235,7 +243,7 @@ def badge(report: Report, scenario_id: str, package: str) -> BadgeJSON:
     half = round(100 * (p.hi - p.lo) / 2)
     return {
         "schemaVersion": 1,
-        "label": f"agent {metric} · {cell.category} · {cell.stack}",
+        "label": label,
         "message": f"{round(100 * p.rate)}% ± {half}",
         "color": "blue" if p.reliable else "lightgrey",
     }

@@ -14,7 +14,7 @@ author: OG Green
 
 inputs:
   scenarios:
-    description: Scenario paths in the StackPicks repo, one per line (e.g. scenarios/email/ts-next).
+    description: Scenarios, one per line, as ids (email/ts-next) or repo paths (scenarios/email/ts-next).
     required: true
   agents:
     description: Comma-separated agents (claude-code, codex, opencode).
@@ -91,6 +91,8 @@ runs:
 
     - name: Install uv
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        working-directory: ${{ github.action_path }}/..
 
     - name: Install StackPicks
       shell: bash
@@ -122,7 +124,7 @@ runs:
         INPUT_MIN_DROP: ${{ inputs.min-drop }}
 
     - name: Benchmark history
-      if: always() && inputs.benchmark == 'true' && steps.run.outputs.report-dir != ''
+      if: always() && inputs.benchmark == 'true' && steps.run.outputs.benchmark-entries != '0' && steps.run.outputs.report-dir != ''
       uses: benchmark-action/github-action-benchmark@4322e5726e6334590d251fc4f92bec0efafc45dc # v1.22.2
       with:
         name: StackPicks

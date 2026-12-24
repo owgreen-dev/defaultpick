@@ -38,7 +38,13 @@ for s in ${INPUT_SCENARIOS:-}; do
   case "$s" in
     /* | *..*) die 2 "scenario '$s' must be a path inside the StackPicks repo, e.g. scenarios/email/ts-next" ;;
   esac
-  [ -f "$ROOT/$s/scenario.yaml" ] || die 2 "no scenario.yaml in $s"
+  s="${s%/}"
+  # Accept the scenario id (email/ts-next, as badge-scenario takes it) or the repo path.
+  if [ ! -f "$ROOT/$s/scenario.yaml" ] && [ -f "$ROOT/scenarios/$s/scenario.yaml" ]; then
+    s="scenarios/$s"
+  fi
+  [ -f "$ROOT/$s/scenario.yaml" ] ||
+    die 2 "no scenario '$s': use scenarios/<category>/<stack> or <category>/<stack>, e.g. email/ts-next"
   scenarios+=("$ROOT/$s")
 done
 [ "${#scenarios[@]}" -gt 0 ] || die 2 "scenarios is empty"
@@ -64,6 +70,19 @@ sp report "$run_dir" --format json --out "$REPORT/report.json"
 sp report "$run_dir" --format html --out "$REPORT/report.html"
 sp report "$run_dir" --format benchmark --out "$REPORT/benchmark.json"
 cat "$REPORT/report.md" >>"$SUMMARY"
+entries="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$REPORT/benchmark.json")"
+
+# A run where nothing was valid (all skipped, budget-cut or infra errors) says why.
+python3 - "$run_dir/results.jsonl" >>"$SUMMARY" <<'PY'
+import collections, json, sys
+rows = [json.loads(x) for x in open(sys.argv[1]) if x.strip()]
+bad = {"skipped", "budget_exceeded", "infra_error"}
+if rows and all(r["outcome"] in bad for r in rows):
+    counts = ", ".join(f"{n} {o}" for o, n in sorted(collections.Counter(r["outcome"] for r in rows).items()))
+    print(f"\n**No valid trials** ({counts}). Skipped trials mean the budget was below the "
+          "expected cost per trial; with no recorded cost for this agent and model, that is "
+          "the scenario's max_usd. Raise budget-usd (it stays a hard cap).")
+PY
 
 regressions=0
 if [ -f "$HISTORY/last/results.jsonl" ]; then
@@ -85,6 +104,7 @@ usd="$(python3 -c 'import json,sys; t=sum(json.loads(x)["usd"] for x in open(sys
   echo "report-dir=$REPORT"
   echo "usd-spent=$usd"
   echo "regressions=$regressions"
+  echo "benchmark-entries=$entries"
 } >>"$OUTPUT"
 
 if [ -n "${INPUT_BADGE_SCENARIO:-}" ] && [ -n "${INPUT_BADGE_PACKAGE:-}" ]; then

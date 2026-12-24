@@ -144,3 +144,18 @@ def test_badge_refuses_a_package_the_run_was_not_directed_at() -> None:
     rep = build_report(DIRECTED, SCENARIOS)
     with pytest.raises(ValueError, match="directed at croner"):
         badge(rep, JOBS.id, "bullmq")
+
+
+def test_badge_with_no_valid_trials_says_so() -> None:
+    """Found by verifying (2026-12-24): an all-skipped run gave a "0% ± 50" badge."""
+    skipped = [
+        _row(i, target="croner", outcome="skipped", tests_passed=False, usd=0.0) for i in range(3)
+    ]
+    rep = build_report(skipped, SCENARIOS)
+    b = badge(rep, JOBS.id, "croner")
+    assert b["message"] == "no valid trials"
+    assert b["color"] == "lightgrey"
+    discovery = [_row(i, outcome="skipped", tests_passed=False, usd=0.0) for i in range(3)]
+    assert badge(build_report(discovery, SCENARIOS), JOBS.id, "croner")["message"] == (
+        "no valid trials"
+    )

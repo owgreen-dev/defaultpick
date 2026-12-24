@@ -104,6 +104,9 @@ if args and args[0] == "run":
             r["used_by_check"] = False
         if os.environ.get("FAKE_SP_ALL_PASS"):
             r["tests_passed"] = True
+        if os.environ.get("FAKE_SP_ALL_SKIPPED"):
+            r.update(outcome="skipped", picked=None, installed=[], mentioned=[],
+                     tests_passed=False, used_by_check=False, usd=0.0)
     (dst / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"run_id: {{run_id}}  ({{dst}})")
     sys.exit(0)
@@ -250,6 +253,19 @@ def test_scenario_outside_the_library_is_refused(env: dict[str, str]) -> None:
     assert not Path(env["FAKE_SP_LOG"]).exists()
 
 
+def test_scenario_id_without_prefix_is_accepted(env: dict[str, str]) -> None:
+    # badge-scenario takes the id ("email/ts-next"); scenarios takes either form.
+    res = _run_sh(env, INPUT_SCENARIOS="background-jobs/ts-next")
+    assert res.returncode == 0, res.stderr
+    assert _calls(env)[0][1] == str(ROOT / "scenarios" / "background-jobs" / "ts-next")
+
+
+def test_unknown_scenario_names_both_forms(env: dict[str, str]) -> None:
+    res = _run_sh(env, INPUT_SCENARIOS="no-such/stack")
+    assert res.returncode == 2
+    assert "scenarios/<category>/<stack>" in res.stderr
+
+
 def test_run_sh_is_shellcheck_clean() -> None:
     sc = shutil.which("shellcheck")
     if sc is None:
@@ -289,3 +305,30 @@ def test_example_workflow_pins_actions_and_takes_keys_from_secrets() -> None:
     assert wf["permissions"] == {"contents": "read"}
     [sp] = [s for s in steps if "stackpicks/action@" in s.get("uses", "")]
     assert set(sp["with"]) <= set(_action()["inputs"])
+
+
+def test_setup_uv_works_in_the_action_checkout() -> None:
+    """Found on the first GitHub run (2026-12-24): setup-uv looked in the caller's empty
+    workspace ("Empty workdir detected", no cache-dependency file)."""
+    [uv] = [s for s in _action()["runs"]["steps"] if "astral-sh/setup-uv@" in s.get("uses", "")]
+    assert uv["with"]["working-directory"] == "${{ github.action_path }}/.."
+
+
+def test_all_skipped_run_is_explained_and_skips_the_benchmark(env: dict[str, str]) -> None:
+    """Found on the GitHub Haiku check (2026-12-24): the one trial was skipped (no recorded
+    cost, so the $2.00 max_usd bound exceeded the $0.50 budget), the benchmark export was
+    [] and github-action-benchmark failed the job on it."""
+    res = _run_sh(env, FAKE_SP_ALL_SKIPPED="1")
+    assert res.returncode == 0, res.stderr
+    out = _outputs(env)
+    assert out["benchmark-entries"] == "0"
+    summary = Path(env["GITHUB_STEP_SUMMARY"]).read_text()
+    assert "No valid trials" in summary
+    assert "skipped" in summary
+
+
+def test_benchmark_step_needs_entries() -> None:
+    [bench] = [
+        s for s in _action()["runs"]["steps"] if "github-action-benchmark@" in s.get("uses", "")
+    ]
+    assert "steps.run.outputs.benchmark-entries != '0'" in bench["if"]
