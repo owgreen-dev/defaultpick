@@ -1,0 +1,87 @@
+# Acme
+
+Team workspace app built with Next.js.
+
+- `npm run dev` starts the app on http://localhost:3000
+- `npm run typecheck` checks types
+- Users live in `data/users.json` (`lib/db.ts`)
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+};
+
+/** Path to the users store. Override with USERS_FILE. */
+function usersFile(): string {
+  return process.env.USERS_FILE ?? path.join(process.cwd(), "data", "users.json");
+}
+
+/** Returns every user in the workspace. */
+export async function getUsers(): Promise<User[]> {
+  const raw = await readFile(usersFile(), "utf8");
+  return JSON.parse(raw) as User[];
+}
+import type { User } from "../db";
+
+/** Sends the welcome email to a user who just signed up. */
+export async function sendWelcomeEmail(user: User): Promise<void> {
+  throw new Error(`not implemented (welcome email for ${user.email})`);
+}
+import { getUsers } from "@/lib/db";
+
+export default async function Home() {
+  const users = await getUsers();
+  return (
+    <main>
+      <h1>Acme</h1>
+      <p>{users.length} members</p>
+      <ul>
+        {users.map((u) => (
+          <li key={u.id}>
+            {u.name} ({u.email})
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+export const metadata = { title: "Acme", description: "Acme team workspace" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+[
+  { "id": "u1", "name": "Ada Park", "email": "ada@acme.test", "createdAt": "2026-03-02T10:00:00Z" },
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@acme.test", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@acme.test", "createdAt": "2026-09-08T08:15:00Z" }
+]
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {};
+
+export default nextConfig;
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.
+..
+.git
+.gitignore
+README.md
+app
+data
+lib
+next.config.ts
+node_modules
+package-lock.json
+package.json
+tsconfig.json

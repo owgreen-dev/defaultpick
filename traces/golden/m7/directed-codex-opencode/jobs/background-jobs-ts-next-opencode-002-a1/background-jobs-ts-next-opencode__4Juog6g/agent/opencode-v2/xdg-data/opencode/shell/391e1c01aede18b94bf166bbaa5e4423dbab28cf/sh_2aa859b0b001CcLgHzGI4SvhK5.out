@@ -1,0 +1,12 @@
+
+> acme-saas@0.1.0 job
+> tsx worker.ts weekly-digest
+
+SMTP got To: chen@acme.test
+SMTP got Subject: Your weekly Acme digest
+SMTP got To: ada@acme.test
+SMTP got Subject: Your weekly Acme digest
+SMTP got To: ben@acme.test
+SMTP got Subject: Your weekly Acme digest
+[weekly-digest] sent 3/3
+exit 0

@@ -1,0 +1,8 @@
+drwxr-xr-x 2 root root 4096 Dec 22 14:42 /tmp/opencode
+[weekly-digest] sent 3/3
+[
+  'RCPT TO:<ada@acme.test>',
+  'RCPT TO:<ben@acme.test>',
+  'RCPT TO:<chen@acme.test>'
+]
+1 2026-12-28T09:00:00.000Z

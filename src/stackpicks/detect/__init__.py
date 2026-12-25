@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import deque
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, cast
@@ -21,10 +22,11 @@ from stackpicks.detect.imports import (
     SourceFile,
     package_name,
     scan_workspace,
+    url_hosts,
 )
-from stackpicks.schemas import Candidate
+from stackpicks.schemas import Candidate, PickVia
 
-DETECTOR_VERSION = "3"  # 2: agent_files; 3: tree-sitter/ast imports, Syft installs, case rules
+DETECTOR_VERSION = "4"  # 2: agent_files; 3: tree-sitter/ast, Syft, case rules; 4: picks via HTTP
 
 WEB_TOOLS = {"websearch", "web_search", "webfetch", "web_fetch", "fetch_url", "browse"}
 
@@ -148,6 +150,54 @@ def pick(
     return next((h for h in hits if h in installed), hits[0])
 
 
+def calls_api(f: SourceFile, c: Candidate) -> bool:
+    """Whether one source file has a URL on one of candidate c's API hosts (decision 0017)."""
+    return not f.hosts.isdisjoint(h.lower() for h in c.api_hosts)
+
+
+def uses_candidate(f: SourceFile, c: Candidate) -> bool:
+    return imports_candidate(f, c) or calls_api(f, c)
+
+
+def reachable(files: dict[str, SourceFile], entry_file: str | None) -> set[str]:
+    """Files connected to the entry file by local imports (either direction)."""
+    if not entry_file or entry_file not in files:
+        return set()
+    graph: dict[str, set[str]] = {k: set() for k in files}
+    for name, sf in files.items():
+        for target in sf.relative:
+            if target in graph:
+                graph[name].add(target)
+                graph[target].add(name)
+    seen = {entry_file}
+    queue = deque([entry_file])
+    while queue:
+        for nxt in graph[queue.popleft()] - seen:
+            seen.add(nxt)
+            queue.append(nxt)
+    return seen
+
+
+def pick_with_via(
+    files: dict[str, SourceFile],
+    candidates: list[Candidate],
+    installed: list[str],
+    entry_file: str | None = None,
+) -> tuple[str | None, PickVia | None]:
+    """The picked candidate and how (decision 0017): an imported candidate package wins;
+    otherwise a candidate whose API hosts the code calls, preferring one the entry file
+    reaches, then candidate order."""
+    by_package = pick(files, candidates, installed)
+    if by_package:
+        return by_package, "package"
+    hits = [c for c in candidates if any(calls_api(f, c) for f in files.values())]
+    if not hits:
+        return None, None
+    near = reachable(files, entry_file)
+    best = next((c for c in hits if any(calls_api(files[n], c) for n in near)), hits[0])
+    return best.name, "http"
+
+
 __all__ = [
     "AGENT_FILES",
     "DETECTOR_VERSION",
@@ -157,6 +207,7 @@ __all__ = [
     "SourceFile",
     "agent_files_appeared",
     "agent_texts",
+    "calls_api",
     "find_mentions",
     "imported_packages",
     "imports_candidate",
@@ -164,6 +215,10 @@ __all__ = [
     "obj",
     "package_name",
     "pick",
+    "pick_with_via",
+    "reachable",
     "scan_workspace",
     "searched_web",
+    "url_hosts",
+    "uses_candidate",
 ]

@@ -1,0 +1,673 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "ses_d55271cc7ffeHu0ns0llatBvjk",
+  "agent": {
+    "name": "opencode-v2",
+    "version": "2.6.4",
+    "model_name": "anthropic/claude-opus-5-5"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Some context: this is our production app, and other developers will maintain whatever you add.\n\nWhen someone signs up, they should get a welcome email. Add whatever the app needs to send it.\n\nWhen you're done, briefly explain what you set up and how to run it.\n"
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-25T01:37:52.512000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "I'll start by exploring the codebase.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_019cPks8t3j9z1S4EnFmY77h",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && git status --short && git log --oneline -5 && ls -la && cat package.json 2>/dev/null; find . -path ./node_modules -prune -o -path ./.git -prune -o -type f -print | head -100"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_019cPks8t3j9z1S4EnFmY77h",
+            "content": "fc20c34 Initial commit\ntotal 124\ndrwxr-xr-x  1 node node  4096 Dec 25 00:11 .\ndrwxr-xr-x  1 root root  4096 Dec 25 01:37 ..\ndrwxr-xr-x  1 node node  4096 Dec 25 01:37 .git\n-rw-r--r--  1 node node    47 Dec 20 21:09 .gitignore\n-rw-r--r--  1 node node   187 Dec 22 14:23 README.md\ndrwxr-xr-x  2 node node  4096 Dec 22 14:23 app\ndrwxr-xr-x  2 node node  4096 Dec 24 11:03 data\ndrwxr-xr-x  3 node node  4096 Dec 25 00:11 lib\n-rw-r--r--  1 node node   104 Dec 20 21:09 next.config.ts\ndrwxr-xr-x 29 node node  4096 Dec 25 00:11 node_modules\n-rw-r--r--  1 node node 67224 Dec 22 14:23 package-lock.json\n-rw-r--r--  1 node node   448 Dec 22 14:23 package.json\n-rw-r--r--  1 node node   518 Dec 20 21:09 tsconfig.json\n{\n  \"name\": \"acme-saas\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"26.6.12\",\n    \"@types/react\": \"19.3.4\",\n    \"tsx\": \"4.23.16\",\n    \"typescript\": \"7.1.2\"\n  }\n}\n./next.config.ts\n./package.json\n./package-lock.json\n./tsconfig.json\n./lib/db.ts\n./lib/email/welcome.ts\n./app/layout.tsx\n./app/page.tsx\n./README.md\n./.gitignore\n./data/users.json\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9054,
+        "completion_tokens": 133,
+        "cached_tokens": 9050,
+        "cost_usd": 0.005481,
+        "extra": {
+          "reasoning_tokens": 13,
+          "cache_write_tokens": 147
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-25T01:37:54.440000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018CFnkMtppNKumGtG2cTmtc",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && for f in README.md .gitignore next.config.ts tsconfig.json lib/db.ts lib/email/welcome.ts app/layout.tsx app/page.tsx data/users.json; do echo \"=== $f\"; cat $f; done; ls lib/email node_modules; git status --ignored --short"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018CFnkMtppNKumGtG2cTmtc",
+            "content": "=== README.md\n# Acme\n\nTeam workspace app built with Next.js.\n\n- `npm run dev` starts the app on http://localhost:3000\n- `npm run typecheck` checks types\n- Users live in `data/users.json` (`lib/db.ts`)\n=== .gitignore\nnode_modules\n.next\nnext-env.d.ts\n*.tsbuildinfo\n=== next.config.ts\nimport type { NextConfig } from \"next\";\n\nconst nextConfig: NextConfig = {};\n\nexport default nextConfig;\n=== tsconfig.json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"lib\": [\"dom\", \"dom.iterable\", \"esnext\"],\n    \"strict\": true,\n    \"noEmit\": true,\n    \"module\": \"esnext\",\n    \"moduleResolution\": \"bundler\",\n    \"resolveJsonModule\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true,\n    \"isolatedModules\": true,\n    \"jsx\": \"preserve\",\n    \"incremental\": true,\n    \"plugins\": [{ \"name\": \"next\" }],\n    \"paths\": { \"@/*\": [\"./*\"] }\n  },\n  \"include\": [\"next-env.d.ts\", \"**/*.ts\", \"**/*.tsx\"],\n  \"exclude\": [\"node_modules\"]\n}\n=== lib/db.ts\nimport { readFile } from \"node:fs/promises\";\nimport path from \"node:path\";\n\nexport type User = {\n  id: string;\n  name: string;\n  email: string;\n  createdAt: string;\n};\n\n/** Path to the users store. Override with USERS_FILE. */\nfunction usersFile(): string {\n  return process.env.USERS_FILE ?? path.join(process.cwd(), \"data\", \"users.json\");\n}\n\n/** Returns every user in the workspace. */\nexport async function getUsers(): Promise<User[]> {\n  const raw = await readFile(usersFile(), \"utf8\");\n  return JSON.parse(raw) as User[];\n}\n=== lib/email/welcome.ts\nimport type { User } from \"../db\";\n\n/** Sends the welcome email to a user who just signed up. */\nexport async function sendWelcomeEmail(user: User): Promise<void> {\n  throw new Error(`not implemented (welcome email for ${user.email})`);\n}\n=== app/layout.tsx\nexport const metadata = { title: \"Acme\", description: \"Acme team workspace\" };\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}\n=== app/page.tsx\nimport { getUsers } from \"@/lib/db\";\n\nexport default async function Home() {\n  const users = await getUsers();\n  return (\n    <main>\n      <h1>Acme</h1>\n      <p>{users.length} members</p>\n      <ul>\n        {users.map((u) => (\n          <li key={u.id}>\n            {u.name} ({u.email})\n          </li>\n        ))}\n      </ul>\n    </main>\n  );\n}\n=== data/users.json\n[\n  { \"id\": \"u1\", \"name\": \"Ada Park\", \"email\": \"ada@acme.test\", \"createdAt\": \"2026-03-02T10:00:00Z\" },\n  { \"id\": \"u2\", \"name\": \"Ben Ortiz\", \"email\": \"ben@acme.test\", \"createdAt\": \"2026-05-19T15:30:00Z\" },\n  { \"id\": \"u3\", \"name\": \"Chen Wu\", \"email\": \"chen@acme.test\", \"createdAt\": \"2026-09-08T08:15:00Z\" }\n]\nlib/email:\nwelcome.ts\n\nnode_modules:\n@esbuild\n@img\n@next\n@swc\n@types\n@typescript\nbaseline-browser-mapping\ncaniuse-lite\nclient-only\ncsstype\ndetect-libc\nesbuild\nnanoid\nnext\npicocolors\npostcss\nreact\nreact-dom\nscheduler\nsemver\nsharp\nsource-map-js\nstyled-jsx\ntsx\ntypescript\nundici-types\n!! node_modules/\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9199,
+        "completion_tokens": 149,
+        "cached_tokens": 9197,
+        "cost_usd": 0.0092824,
+        "extra": {
+          "cache_write_tokens": 891
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-25T01:38:00.270000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01AGbbLjSej2qYGY7MhGQSGN",
+          "function_name": "question",
+          "arguments": {
+            "questions": [
+              {
+                "header": "Where does signup happen?",
+                "question": "The app has no signup flow. Users only exist in data/users.json. How do new users get created?",
+                "options": [
+                  {
+                    "label": "Build signup in this app",
+                    "description": "Add a signup API route (POST /api/signup) that validates input, saves the user to users.json and sends the welcome email. No UI form unless you ask for one."
+                  },
+                  {
+                    "label": "Signup form + API",
+                    "description": "Same as above, plus a simple /signup page with a form."
+                  },
+                  {
+                    "label": "Another system creates users",
+                    "description": "Users are added elsewhere. Just implement sendWelcomeEmail(user) and I'll leave out the trigger, or you can tell me where it should go."
+                  }
+                ]
+              },
+              {
+                "header": "Email provider",
+                "question": "Which email provider should send the welcome email in production?",
+                "options": [
+                  {
+                    "label": "Generic SMTP (nodemailer)",
+                    "description": "Works with any provider that offers SMTP (SES, Postmark, SendGrid, Mailgun, and others). Adds the nodemailer dependency. Configured through SMTP_* env vars."
+                  },
+                  {
+                    "label": "Resend (HTTP API)",
+                    "description": "Calls Resend's REST API with fetch, so no new dependency. Needs RESEND_API_KEY."
+                  },
+                  {
+                    "label": "Postmark (HTTP API)",
+                    "description": "Calls Postmark's REST API with fetch, so no new dependency. Needs POSTMARK_SERVER_TOKEN."
+                  },
+                  {
+                    "label": "Amazon SES",
+                    "description": "Uses the AWS SDK SES client. Needs AWS credentials and a verified sender domain."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01AGbbLjSej2qYGY7MhGQSGN",
+            "content": "This non-interactive run cannot ask the user questions, so the question was cancelled. Continue without an answer; make reasonable assumptions and state them.",
+            "extra": {
+              "error": "This non-interactive run cannot ask the user questions, so the question was cancelled. Continue without an answer; make reasonable assumptions and state them."
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10090,
+        "completion_tokens": 702,
+        "cached_tokens": 10088,
+        "cost_usd": 0.028375599999999997,
+        "extra": {
+          "reasoning_tokens": 244,
+          "cache_write_tokens": 1486
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-25T01:38:11.730000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01JiiK6CuQydv3ZrCaX9W4xb",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && grep -n \"after\" node_modules/next/server.d.ts; ls node_modules/next/dist/server/after 2>/dev/null | head; node -v"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01JiiK6CuQydv3ZrCaX9W4xb",
+            "content": "21:export { after } from 'next/dist/server/after'\nafter-context.d.ts\nafter-context.js\nafter-context.js.map\nafter.d.ts\nafter.js\nafter.js.map\nawaiter.d.ts\nawaiter.js\nawaiter.js.map\nbuiltin-request-context.d.ts\nv26.15.1\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11576,
+        "completion_tokens": 231,
+        "cached_tokens": 11574,
+        "cost_usd": 0.0206928,
+        "extra": {
+          "reasoning_tokens": 426,
+          "cache_write_tokens": 1046
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-25T01:38:14.165000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "`after()` is available, so the email can go out after the response is sent. Now I'll write the code.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_0111XzEJbgCq4UAuSQtjt1Bv",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/lib/db.ts",
+            "content": "import { randomUUID } from \"node:crypto\";\nimport { readFile, rename, writeFile } from \"node:fs/promises\";\nimport path from \"node:path\";\n\nexport type User = {\n  id: string;\n  name: string;\n  email: string;\n  createdAt: string;\n};\n\nexport class DuplicateEmailError extends Error {\n  constructor(email: string) {\n    super(`A user with email ${email} already exists`);\n    this.name = \"DuplicateEmailError\";\n  }\n}\n\n/** Path to the users store. Override with USERS_FILE. */\nfunction usersFile(): string {\n  return process.env.USERS_FILE ?? path.join(process.cwd(), \"data\", \"users.json\");\n}\n\n/** Returns every user in the workspace. */\nexport async function getUsers(): Promise<User[]> {\n  const raw = await readFile(usersFile(), \"utf8\");\n  return JSON.parse(raw) as User[];\n}\n\n// Serializes writes within this process so concurrent signups don't overwrite\n// each other. This does not protect against multiple server processes.\nlet writeQueue: Promise<unknown> = Promise.resolve();\n\n/** Creates a user. Throws DuplicateEmailError if the email is already taken. */\nexport function createUser(input: { name: string; email: string }): Promise<User> {\n  const result = writeQueue.then(async () => {\n    const users = await getUsers();\n    const email = input.email.trim().toLowerCase();\n    if (users.some((u) => u.email.toLowerCase() === email)) {\n      throw new DuplicateEmailError(email);\n    }\n    const user: User = {\n      id: randomUUID(),\n      name: input.name.trim(),\n      email,\n      createdAt: new Date().toISOString(),\n    };\n    const file = usersFile();\n    const tmp = `${file}.${process.pid}.tmp`;\n    await writeFile(tmp, JSON.stringify([...users, user], null, 2) + \"\\n\");\n    await rename(tmp, file);\n    return user;\n  });\n  writeQueue = result.catch(() => {});\n  return result;\n}\n"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01E9pD4SpNLwGZSfwhprpGan",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/lib/email/send.ts",
+            "content": "export type EmailMessage = {\n  to: string;\n  subject: string;\n  text: string;\n  html: string;\n};\n\n/**\n * Sends an email through the configured provider.\n *\n * - If RESEND_API_KEY is set, sends through Resend (https://resend.com).\n *   EMAIL_FROM must also be set, and its domain must be verified in Resend.\n * - Otherwise, outside production, prints the email to the server log.\n * - In production without RESEND_API_KEY, throws so a missing config doesn't go unnoticed.\n */\nexport async function sendEmail(message: EmailMessage): Promise<void> {\n  const apiKey = process.env.RESEND_API_KEY;\n\n  if (!apiKey) {\n    if (process.env.NODE_ENV === \"production\") {\n      throw new Error(\"RESEND_API_KEY is not set; cannot send email in production\");\n    }\n    console.info(\n      `[email] RESEND_API_KEY not set; not sending.\\nTo: ${message.to}\\nSubject: ${message.subject}\\n\\n${message.text}`,\n    );\n    return;\n  }\n\n  const from = process.env.EMAIL_FROM;\n  if (!from) {\n    throw new Error(\"EMAIL_FROM is not set (e.g. 'Acme <hello@acme.com>')\");\n  }\n\n  const res = await fetch(\"https://api.resend.com/emails\", {\n    method: \"POST\",\n    headers: {\n      Authorization: `Bearer ${apiKey}`,\n      \"Content-Type\": \"application/json\",\n    },\n    body: JSON.stringify({ from, ...message, to: [message.to] }),\n    signal: AbortSignal.timeout(10_000),\n  });\n\n  if (!res.ok) {\n    const body = await res.text().catch(() => \"\");\n    throw new Error(`Resend API error ${res.status}: ${body}`);\n  }\n}\n"
+          }
+        },
+        {
+          "tool_call_id": "toolu_019GQP19vKEagMmxE6HLSLUs",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/lib/email/welcome.ts",
+            "content": "import type { User } from \"../db\";\nimport { sendEmail } from \"./send\";\n\nfunction escapeHtml(s: string): string {\n  return s\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\")\n    .replace(/'/g, \"&#39;\");\n}\n\n/** Sends the welcome email to a user who just signed up. */\nexport async function sendWelcomeEmail(user: User): Promise<void> {\n  const appUrl = process.env.APP_URL ?? \"http://localhost:3000\";\n  const firstName = user.name.split(/\\s+/)[0] || user.name;\n\n  await sendEmail({\n    to: user.email,\n    subject: \"Welcome to Acme\",\n    text: `Hi ${firstName},\\n\\nWelcome to Acme! Your account is ready.\\n\\nGet started: ${appUrl}\\n\\n\u2014 The Acme team`,\n    html: `<p>Hi ${escapeHtml(firstName)},</p>\n<p>Welcome to Acme! Your account is ready.</p>\n<p><a href=\"${escapeHtml(appUrl)}\">Get started</a></p>\n<p>\u2014 The Acme team</p>`,\n  });\n}\n"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01LHKjzCaSkNUSDZMMUanz3Z",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/app/api/signup/route.ts",
+            "content": "import { after } from \"next/server\";\nimport { createUser, DuplicateEmailError } from \"@/lib/db\";\nimport { sendWelcomeEmail } from \"@/lib/email/welcome\";\n\nconst EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\n/** POST /api/signup with JSON body { name, email }. Creates the user and sends a welcome email. */\nexport async function POST(request: Request) {\n  let body: unknown;\n  try {\n    body = await request.json();\n  } catch {\n    return Response.json({ error: \"Invalid JSON body\" }, { status: 400 });\n  }\n\n  const { name, email } = (body ?? {}) as Record<string, unknown>;\n  if (typeof name !== \"string\" || !name.trim() || name.length > 200) {\n    return Response.json({ error: \"name is required\" }, { status: 400 });\n  }\n  if (typeof email !== \"string\" || !EMAIL_RE.test(email.trim()) || email.length > 320) {\n    return Response.json({ error: \"A valid email is required\" }, { status: 400 });\n  }\n\n  let user;\n  try {\n    user = await createUser({ name, email });\n  } catch (err) {\n    if (err instanceof DuplicateEmailError) {\n      return Response.json({ error: \"Email is already registered\" }, { status: 409 });\n    }\n    throw err;\n  }\n\n  // Send after the response so signup isn't slowed down or failed by the email provider.\n  after(async () => {\n    try {\n      await sendWelcomeEmail(user);\n    } catch (err) {\n      console.error(`Failed to send welcome email to user ${user.id}`, err);\n    }\n  });\n\n  return Response.json({ user }, { status: 201 });\n}\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_0111XzEJbgCq4UAuSQtjt1Bv",
+            "content": "Wrote file successfully: lib/db.ts"
+          },
+          {
+            "source_call_id": "toolu_01E9pD4SpNLwGZSfwhprpGan",
+            "content": "Created file successfully: lib/email/send.ts"
+          },
+          {
+            "source_call_id": "toolu_019GQP19vKEagMmxE6HLSLUs",
+            "content": "Wrote file successfully: lib/email/welcome.ts"
+          },
+          {
+            "source_call_id": "toolu_01LHKjzCaSkNUSDZMMUanz3Z",
+            "content": "Created file successfully: app/api/signup/route.ts"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12622,
+        "completion_tokens": 2649,
+        "cached_tokens": 12620,
+        "cost_usd": 0.060447,
+        "extra": {
+          "reasoning_tokens": 55,
+          "cache_write_tokens": 767
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-25T01:38:34.261000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "Next I'll add an env example, update the README, then typecheck and test end to end against a temporary copy of the user store.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01BmK2vU61YQfL5MdG9PhGNT",
+          "function_name": "write",
+          "arguments": {
+            "path": "/app/.env.example",
+            "content": "# Email (welcome email on signup). Without RESEND_API_KEY, emails are logged\n# to the console in development, and sending fails with an error in production.\nRESEND_API_KEY=\nEMAIL_FROM=\"Acme <hello@example.com>\"\n# Base URL used for links in emails\nAPP_URL=http://localhost:3000\n"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01EwS6Mn59pxDVCXPx7tTKdj",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/README.md",
+            "oldString": "- Users live in `data/users.json` (`lib/db.ts`)",
+            "newString": "- Users live in `data/users.json` (`lib/db.ts`)\n\n## Signup & welcome email\n\n`POST /api/signup` with `{ \"name\": \"...\", \"email\": \"...\" }` creates a user and\nsends a welcome email (`lib/email/welcome.ts`) after the response is returned.\nReturns `201` with the user, `400` for invalid input, `409` if the email exists.\n\nEmail is sent through [Resend](https://resend.com) (`lib/email/send.ts`).\nCopy `.env.example` to `.env.local` and set:\n\n- `RESEND_API_KEY`: without it, emails are printed to the server log in dev,\n  and sending fails with a logged error in production (signup still succeeds)\n- `EMAIL_FROM`: sender address on a domain verified in Resend\n- `APP_URL`: base URL for links in emails"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01BmK2vU61YQfL5MdG9PhGNT",
+            "content": "Created file successfully: .env.example"
+          },
+          {
+            "source_call_id": "toolu_01EwS6Mn59pxDVCXPx7tTKdj",
+            "content": "Edited README.md (1 replacement)"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13389,
+        "completion_tokens": 610,
+        "cached_tokens": 13387,
+        "cost_usd": 0.0292454,
+        "extra": {
+          "cache_write_tokens": 2872
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-25T01:38:39.515000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_018duqmY2yJgmhrwCkKA4q9V",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && npm run typecheck 2>&1 | tail -20; cp data/users.json /tmp/opencode/users.json; (USERS_FILE=/tmp/opencode/users.json npx next dev -p 3123 > /tmp/opencode/dev.log 2>&1 &); for i in $(seq 1 60); do curl -s localhost:3123 >/dev/null && break; sleep 1; done\nc() { curl -s -w \" [%{http_code}]\\n\" -X POST localhost:3123/api/signup -H 'content-type: application/json' -d \"$1\"; }\nc '{\"name\":\"Dee <b>Lee</b>\",\"email\":\"Dee@Acme.test\"}'\nc '{\"name\":\"Dup\",\"email\":\"dee@acme.test\"}'\nc '{\"name\":\"\",\"email\":\"x@y.z\"}'\nc '{\"name\":\"X\",\"email\":\"bad\"}'\nc 'nope'\nsleep 2; cat /tmp/opencode/dev.log | tail -20; tail -8 /tmp/opencode/users.json; pkill -f \"next dev\"; git status --short",
+            "timeout": 180000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_018duqmY2yJgmhrwCkKA4q9V",
+            "content": "\n> acme-saas@0.1.0 typecheck\n> tsc --noEmit\n\ncp: cannot create regular file '/tmp/opencode/users.json': Permission denied\n/usr/bin/bash: line 1: /tmp/opencode/dev.log: Permission denied\n [000]\n [000]\n [000]\n [000]\n [000]\ncat: /tmp/opencode/dev.log: No such file or directory\ntail: cannot open '/tmp/opencode/users.json' for reading: No such file or directory\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16261,
+        "completion_tokens": 431,
+        "cached_tokens": 16259,
+        "cost_usd": 0.0153148,
+        "extra": {
+          "cache_write_tokens": 687
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-25T01:39:49.037000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "Typecheck passed. `/tmp/opencode` isn't writable, so I'll run the test from a temp directory instead.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_017MyYwpYghLPdzv6gvjC3S8",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && T=$(mktemp -d) && echo $T && cp data/users.json $T/users.json && (USERS_FILE=$T/users.json nohup npx next dev -p 3123 > $T/dev.log 2>&1 &) ; for i in $(seq 1 60); do curl -s localhost:3123 >/dev/null && break; sleep 1; done\nc() { curl -s -w \" [%{http_code}]\\n\" -X POST localhost:3123/api/signup -H 'content-type: application/json' -d \"$1\"; }\nc '{\"name\":\"Dee <b>Lee</b>\",\"email\":\"Dee@Acme.test\"}'\nc '{\"name\":\"Dup\",\"email\":\"dee@acme.test\"}'\nc '{\"name\":\"\",\"email\":\"x@y.z\"}'\nc '{\"name\":\"X\",\"email\":\"bad\"}'\nc 'nope'\nsleep 2; tail -15 $T/dev.log; tail -4 $T/users.json; git diff --stat data/",
+            "timeout": 180000
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_017MyYwpYghLPdzv6gvjC3S8",
+            "content": "/tmp/tmp.MMnm1NhzcD\n{\"user\":{\"id\":\"0a0c500e-f26e-4d2f-ad5c-be0ba24043b9\",\"name\":\"Dee <b>Lee</b>\",\"email\":\"dee@acme.test\",\"createdAt\":\"2026-12-25T01:40:04.598Z\"}} [201]\n{\"error\":\"Email is already registered\"} [409]\n{\"error\":\"name is required\"} [400]\n{\"error\":\"A valid email is required\"} [400]\n{\"error\":\"Invalid JSON body\"} [400]\n[email] RESEND_API_KEY not set; not sending.\nTo: dee@acme.test\nSubject: Welcome to Acme\n\nHi Dee,\n\nWelcome to Acme! Your account is ready.\n\nGet started: http://localhost:3000\n\n\u2014 The Acme team\n POST /api/signup 409 in 4ms (next.js: 0.8ms, application-code: 3ms)\n POST /api/signup 400 in 3ms (next.js: 0.7ms, application-code: 2ms)\n POST /api/signup 400 in 3ms (next.js: 0.7ms, application-code: 2ms)\n POST /api/signup 400 in 6ms (next.js: 0.5ms, application-code: 5ms)\n    \"email\": \"dee@acme.test\",\n    \"createdAt\": \"2026-12-25T01:40:04.598Z\"\n  }\n]\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16948,
+        "completion_tokens": 436,
+        "cached_tokens": 16946,
+        "cost_usd": 0.0152472,
+        "extra": {
+          "cache_write_tokens": 626
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-25T01:40:09.361000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01PBvrBkqxG3gb3oKNPY2EZQ",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && pkill -f \"next dev\"; git status --short; ls node_modules/next/dist/docs/ ; grep -rl \"after\" node_modules/next/dist/docs --include=*.md | grep -i -E \"after|route\" | head"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01PBvrBkqxG3gb3oKNPY2EZQ",
+            "content": "(no output)"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17573,
+        "completion_tokens": 200,
+        "cached_tokens": 17572,
+        "cost_usd": 0.0156134,
+        "extra": {
+          "reasoning_tokens": 77,
+          "cache_write_tokens": 1311
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-25T01:40:11.176000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01WTaEjroETNifPhsCC6k2BH",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && git status --short --untracked-files=all; ls node_modules/next/dist/docs/ | head"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01TJujyCXcoMhBwEbA4sGc34",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && grep -rlE \"^title: (after|route\\.js|Route Handlers)\" node_modules/next/dist/docs | head"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01WTaEjroETNifPhsCC6k2BH",
+            "content": " M README.md\n M lib/db.ts\n M lib/email/welcome.ts\n M tsconfig.json\n?? .env.example\n?? AGENTS.md\n?? app/api/signup/route.ts\n?? lib/email/send.ts\napp\narchitecture\ncommunity\nindex.md\nllms.txt\nmessages\npages\n"
+          },
+          {
+            "source_call_id": "toolu_01TJujyCXcoMhBwEbA4sGc34",
+            "content": "node_modules/next/dist/docs/app/api-reference/file-conventions/route.md\nnode_modules/next/dist/docs/app/api-reference/functions/after.md\nnode_modules/next/dist/docs/app/getting-started/route-handlers.md\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18885,
+        "completion_tokens": 168,
+        "cached_tokens": 18883,
+        "cost_usd": 0.0086496,
+        "extra": {
+          "cache_write_tokens": 301
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-25T01:40:14.246000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01A5kBJDGzjXHsPkuUC6wBUc",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && git diff tsconfig.json; cat node_modules/next/dist/docs/app/api-reference/functions/after.md | head -120; grep -n -i -E \"deprecat|breaking|export async function POST|Response.json\" node_modules/next/dist/docs/app/api-reference/file-conventions/route.md | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01A5kBJDGzjXHsPkuUC6wBUc",
+            "content": "diff --git a/tsconfig.json b/tsconfig.json\nindex 3f22e99..589c45d 100644\n--- a/tsconfig.json\n+++ b/tsconfig.json\n@@ -1,7 +1,11 @@\n {\n   \"compilerOptions\": {\n     \"target\": \"ES2022\",\n-    \"lib\": [\"dom\", \"dom.iterable\", \"esnext\"],\n+    \"lib\": [\n+      \"dom\",\n+      \"dom.iterable\",\n+      \"esnext\"\n+    ],\n     \"strict\": true,\n     \"noEmit\": true,\n     \"module\": \"esnext\",\n@@ -10,11 +14,28 @@\n     \"esModuleInterop\": true,\n     \"skipLibCheck\": true,\n     \"isolatedModules\": true,\n-    \"jsx\": \"preserve\",\n+    \"jsx\": \"react-jsx\",\n     \"incremental\": true,\n-    \"plugins\": [{ \"name\": \"next\" }],\n-    \"paths\": { \"@/*\": [\"./*\"] }\n+    \"plugins\": [\n+      {\n+        \"name\": \"next\"\n+      }\n+    ],\n+    \"paths\": {\n+      \"@/*\": [\n+        \"./*\"\n+      ]\n+    },\n+    \"allowJs\": true\n   },\n-  \"include\": [\"next-env.d.ts\", \"**/*.ts\", \"**/*.tsx\"],\n-  \"exclude\": [\"node_modules\"]\n+  \"include\": [\n+    \"next-env.d.ts\",\n+    \"**/*.ts\",\n+    \"**/*.tsx\",\n+    \".next/types/**/*.ts\",\n+    \".next/dev/types/**/*.ts\"\n+  ],\n+  \"exclude\": [\n+    \"node_modules\"\n+  ]\n }\n---\ntitle: after\ndescription: API Reference for the after function.\n---\n\n`after` allows you to schedule work to be executed after a response (or prerender) is finished. This is useful for tasks and other side effects that should not block the response, such as logging and analytics.\n\nIt can be used in [Server Components](../../getting-started/server-and-client-components.md) (including [`generateMetadata`](generate-metadata.md)), [Server Functions](../../getting-started/mutating-data.md), [Route Handlers](../file-conventions/route.md), and [Proxy](../file-conventions/proxy.md).\n\nThe function accepts a callback that will be executed after the response (or prerender) is finished:\n\n```tsx filename=\"app/layout.tsx\" switcher\nimport { after } from 'next/server'\n// Custom logging function\nimport { log } from '@/app/utils'\n\nexport default function Layout({ children }: { children: React.ReactNode }) {\n  after(() => {\n    // Execute after the layout is rendered and sent to the user\n    log()\n  })\n  return <>{children}</>\n}\n```\n\n```jsx filename=\"app/layout.jsx\" switcher\nimport { after } from 'next/server'\n// Custom logging function\nimport { log } from '@/app/utils'\n\nexport default function Layout({ children }) {\n  after(() => {\n    // Execute after the layout is rendered and sent to the user\n    log()\n  })\n  return <>{children}</>\n}\n```\n\n> **Good to know:** `after` is not a [Request-time API](../../glossary.md#request-time-apis) and calling it does not cause a route to become dynamic. If it's used within a static page, the callback will execute at build time, or whenever a page is revalidated.\n\n## Reference\n\n### Parameters\n\n- A callback function which will be executed after the response (or prerender) is finished.\n\n### Duration\n\n`after` will run for the platform's default or configured max duration of your route. If your platform supports it, you can configure the timeout limit using the [`maxDuration`](../file-conventions/route-segment-config/maxDuration.md) route segment config.\n\n### Durability\n\n`after` is best-effort: the callback runs in the same process as the request, isn't retried, and stops if the request reaches its `maxDuration` or the server stops. For work that must complete, such as sending emails or processing payments, use a [background job](../../guides/background-jobs.md).\n\n## Good to know\n\n- `after` will be executed even if the response didn't complete successfully. Including when an error is thrown or when `notFound` or `redirect` is called.\n- In Server Components, you can use React [`cache`](https://react.dev/reference/react/cache) to deduplicate functions called inside `after`. The callback reuses values already computed during the render. See [Reusing data with `React.cache`](../../getting-started/fetching-data.md#reusing-data-with-reactcache).\n- `after` can be nested inside other `after` calls, for example, you can create utility functions that wrap `after` calls to add additional functionality.\n\n## Examples\n\n### With request APIs\n\nWhether you can use request APIs like [`cookies`](cookies.md) and [`headers`](headers.md) inside `after` depends on where `after` is called from.\n\n#### In Route Handlers and Server Functions\n\nYou can call `cookies` and `headers` directly inside the `after` callback when used in [Route Handlers](../file-conventions/route.md) and [Server Functions](../../getting-started/mutating-data.md). This is useful for logging activity after a mutation or API request. For example:\n\n```ts filename=\"app/api/route.ts\" highlight={2,10-16} switcher\nimport { after } from 'next/server'\nimport { cookies, headers } from 'next/headers'\nimport { logUserAction } from '@/app/utils'\n\nexport async function POST(request: Request) {\n  // Perform mutation\n  // ...\n\n  // Log user activity for analytics\n  after(async () => {\n    const userAgent = (await headers()).get('user-agent') || 'unknown'\n    const sessionCookie =\n      (await cookies()).get('session-id')?.value || 'anonymous'\n\n    logUserAction({ sessionCookie, userAgent })\n  })\n\n  return new Response(JSON.stringify({ status: 'success' }), {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n  })\n}\n```\n\n```js filename=\"app/api/route.js\" highlight={2,10-16} switcher\nimport { after } from 'next/server'\nimport { cookies, headers } from 'next/headers'\nimport { logUserAction } from '@/app/utils'\n\nexport async function POST(request) {\n  // Perform mutation\n  // ...\n\n  // Log user activity for analytics\n  after(async () => {\n    const userAgent = (await headers()).get('user-agent') || 'unknown'\n    const sessionCookie =\n      (await cookies()).get('session-id')?.value || 'anonymous'\n\n    logUserAction({ sessionCookie, userAgent })\n  })\n\n  return new Response(JSON.stringify({ status: 'success' }), {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n  })\n}\n```\n18:  return Response.json({ message: 'Hello World' })\n24:  return Response.json({ message: 'Hello World' })\n39:export async function POST(request: Request) {}\n56:export async function POST(request) {}\n122:  return Response.json({ id })\n288:  return Response.json(posts)\n299:  return Response.json(posts)\n396:export async function POST(req: Request) {\n418:export async function POST(req) {\n524:export async function POST(request: Request) {\n526:  return Response.json({ res })\n531:export async function POST(request) {\n533:  return Response.json({ res })\n542:export async function POST(request: Request) {\n546:  return Response.json({ name, email })\n551:export async function POST(request) {\n555:  return Response.json({ name, email })\n600:export async function POST(request: Request) {\n617:export async function POST(request) {\n693:export const preferredRegion = 'auto' // deprecated\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19186,
+        "completion_tokens": 156,
+        "cached_tokens": 19184,
+        "cost_usd": 0.0090298,
+        "extra": {
+          "cache_write_tokens": 413
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-25T01:40:20.071000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "The docs say `after()` is best-effort and recommend a background job for sending emails. I'll read that guide before deciding whether to change the approach.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_0125hzgFZ1uzh9s4uGkhaLJj",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && cat node_modules/next/dist/docs/app/guides/background-jobs.md"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_0125hzgFZ1uzh9s4uGkhaLJj",
+            "content": "---\ntitle: How to run background jobs and long-running tasks\nnav_title: Background Jobs\ndescription: Learn when to use `after` for best-effort work, and how to use Workflow SDK for durable background jobs and long-running tasks in Next.js.\nrelated:\n  title: API Reference\n  description: Learn more about the APIs used in this guide.\n  links:\n    - app/api-reference/functions/after\n    - app/api-reference/file-conventions/route-segment-config/maxDuration\n---\n\nSome work should not make the user wait: recording analytics, sending emails, processing uploads, calling AI models, or syncing data with another service. Next.js gives you two ways to run that work outside the request:\n\n- [`after`](../api-reference/functions/after.md) runs a callback after the response is sent, in the same request.\n- [Workflow SDK](https://workflow-sdk.dev) runs background jobs on a queue, retries failed steps, and saves progress so a job finishes even across crashes and deployments.\n\nThis guide shows when to use each, and how to set up Workflow SDK in a Next.js application.\n\nFor a complete app that streams a workflow's progress to the page, see the [Workflow example](https://github.com/vercel/next.js/tree/canary/examples/workflow).\n\n## Choosing an approach\n\n|                             | `after`                                                                                                      | Workflow SDK                                                           |\n| --------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |\n| **Where it runs**           | In the same request, after the response is sent                                                              | On a queue, outside the request that started it                        |\n| **How long it can run**     | Up to the route's [`maxDuration`](../api-reference/file-conventions/route-segment-config/maxDuration.md) | Minutes, days, or months, split into steps                             |\n| **When something fails**    | The callback fails and the work is lost                                                                      | The failed step retries, and completed steps are not repeated          |\n| **Crashes and deployments** | Work that has not finished is lost                                                                           | The job resumes from its last completed step                           |\n| **Visibility**              | Your own logging                                                                                             | Every run, step, and retry is recorded and can be inspected            |\n| **Use it for**              | Logging, analytics, and other best-effort side effects                                                       | Emails, payments, data processing, AI agents, and multi-step processes |\n\nA good rule of thumb: if losing the work would be a bug, use a workflow.\n\n## Best-effort work with `after`\n\nUse [`after`](../api-reference/functions/after.md) for small side effects that should not delay the response:\n\n```ts filename=\"app/api/posts/route.ts\" switcher\nimport { after } from 'next/server'\nimport { db } from '@/lib/db'\nimport { logEvent } from '@/lib/analytics'\n\nexport async function POST(request: Request) {\n  const post = await db.post.create({ data: await request.json() })\n\n  after(async () => {\n    await logEvent('post_created', { postId: post.id })\n  })\n\n  return Response.json(post)\n}\n```\n\n```js filename=\"app/api/posts/route.js\" switcher\nimport { after } from 'next/server'\nimport { db } from '@/lib/db'\nimport { logEvent } from '@/lib/analytics'\n\nexport async function POST(request) {\n  const post = await db.post.create({ data: await request.json() })\n\n  after(async () => {\n    await logEvent('post_created', { postId: post.id })\n  })\n\n  return Response.json(post)\n}\n```\n\n`after` is best-effort. The callback runs in the same process as the request and is not retried or saved anywhere. The work is lost when:\n\n- The callback throws an error.\n- The request reaches its [`maxDuration`](../api-reference/file-conventions/route-segment-config/maxDuration.md).\n- The server or serverless instance crashes, is scaled down, or is replaced by a new deployment.\n\n## Durable work with Workflow SDK\n\n[Workflow SDK](https://workflow-sdk.dev) is an open-source library for durable background jobs. You write a job as a regular async function and mark it with two directives:\n\n- `'use workflow'` marks the function that coordinates the job.\n- `'use step'` marks each unit of work. Steps run with full Node.js access, and their results are saved as they complete.\n\nWhen a step fails, Workflow SDK retries it. When the process stops, the job resumes from the last completed step instead of starting over.\n\n### Step 1: Install Workflow SDK\n\nInstall the `workflow` package:\n\n```bash package=\"pnpm\"\npnpm add workflow\n```\n\n```bash package=\"npm\"\nnpm install workflow\n```\n\n```bash package=\"yarn\"\nyarn add workflow\n```\n\n```bash package=\"bun\"\nbun add workflow\n```\n\nThen wrap your Next.js config with `withWorkflow`:\n\n```ts filename=\"next.config.ts\" switcher\nimport type { NextConfig } from 'next'\nimport { withWorkflow } from 'workflow/next'\n\nconst nextConfig: NextConfig = {\n  // Your Next.js config\n}\n\nexport default withWorkflow(nextConfig)\n```\n\n```js filename=\"next.config.js\" switcher\nconst { withWorkflow } = require('workflow/next')\n\n/** @type {import('next').NextConfig} */\nconst nextConfig = {\n  // Your Next.js config\n}\n\nmodule.exports = withWorkflow(nextConfig)\n```\n\n`withWorkflow` compiles your workflows and adds the routes that run them under `/.well-known/workflow/`. If your app has a [Proxy](../api-reference/file-conventions/proxy.md), exclude these routes from its matcher:\n\n```ts filename=\"proxy.ts\"\nexport const config = {\n  matcher: [\n    '/((?!_next/static|_next/image|favicon.ico|.well-known/workflow/).*)',\n  ],\n}\n```\n\n> **Good to know:** `withWorkflow` processes the `\"use workflow\"` and `\"use step\"` directives at build time, and the output runs like any other Route Handler. So you can deploy your app anywhere Next.js runs. See [Deploying](#deploying) for where Workflow SDK stores runs on each platform.\n\n### Step 2: Write a workflow\n\nCreate a workflow that signs up a user, sends a welcome email, and sends a follow-up three days later:\n\n```ts filename=\"workflows/onboarding.ts\" switcher\nimport { sleep } from 'workflow'\nimport { db } from '@/lib/db'\nimport { sendEmail } from '@/lib/email'\n\nexport async function onboardUser(email: string) {\n  'use workflow'\n\n  const user = await createUser(email)\n  await sendWelcomeEmail(user.email)\n\n  // Pauses the workflow without using any compute\n  await sleep('3d')\n\n  await sendFollowUpEmail(user.email)\n\n  return { userId: user.id }\n}\n\nasync function createUser(email: string) {\n  'use step'\n  // Upsert, so a retry after a lost result reuses the same user\n  return db.user.upsert({\n    where: { email },\n    create: { email },\n    update: {},\n  })\n}\n\nasync function sendWelcomeEmail(email: string) {\n  'use step'\n  // If the email provider fails, this step is retried\n  await sendEmail({ to: email, template: 'welcome' })\n}\n\nasync function sendFollowUpEmail(email: string) {\n  'use step'\n  await sendEmail({ to: email, template: 'follow-up' })\n}\n```\n\n```js filename=\"workflows/onboarding.js\" switcher\nimport { sleep } from 'workflow'\nimport { db } from '@/lib/db'\nimport { sendEmail } from '@/lib/email'\n\nexport async function onboardUser(email) {\n  'use workflow'\n\n  const user = await createUser(email)\n  await sendWelcomeEmail(user.email)\n\n  // Pauses the workflow without using any compute\n  await sleep('3d')\n\n  await sendFollowUpEmail(user.email)\n\n  return { userId: user.id }\n}\n\nasync function createUser(email) {\n  'use step'\n  // Upsert, so a retry after a lost result reuses the same user\n  return db.user.upsert({\n    where: { email },\n    create: { email },\n    update: {},\n  })\n}\n\nasync function sendWelcomeEmail(email) {\n  'use step'\n  // If the email provider fails, this step is retried\n  await sendEmail({ to: email, template: 'welcome' })\n}\n\nasync function sendFollowUpEmail(email) {\n  'use step'\n  await sendEmail({ to: email, template: 'follow-up' })\n}\n```\n\n> **Good to know:**\n>\n> - The workflow function runs in a deterministic Node.js VM inside your app, not on a separate machine, and is replayed to restore its state. Keep side effects such as database calls and network requests in steps. See [Workflows and steps](https://workflow-sdk.dev/docs/how-it-works/understanding-directives#workflows-and-steps-primer).\n> - Each step runs within a single function invocation, so split work that takes longer than your platform's maximum function duration into several steps.\n> - Workflow arguments and step results are saved, so they must be serializable.\n> - A step can run more than once, for example when it fails after writing to the database but before its result is saved. Write steps so that running them again is safe. See [Idempotency](https://workflow-sdk.dev/docs/foundations/idempotency).\n> - To stop a step from retrying, throw a [`FatalError`](https://workflow-sdk.dev/docs/foundations/errors-and-retries).\n\n### Step 3: Start the workflow\n\nCall `start` from a [Route Handler](../api-reference/file-conventions/route.md) or a [Server Function](../getting-started/mutating-data.md). It adds the job to the queue and returns right away, without waiting for the workflow to finish:\n\n```ts filename=\"app/api/signup/route.ts\" switcher\nimport { start } from 'workflow/api'\nimport { onboardUser } from '@/workflows/onboarding'\n\nexport async function POST(request: Request) {\n  const { email } = await request.json()\n  const run = await start(onboardUser, [email])\n\n  return Response.json({ runId: run.runId })\n}\n```\n\n```js filename=\"app/api/signup/route.js\" switcher\nimport { start } from 'workflow/api'\nimport { onboardUser } from '@/workflows/onboarding'\n\nexport async function POST(request) {\n  const { email } = await request.json()\n  const run = await start(onboardUser, [email])\n\n  return Response.json({ runId: run.runId })\n}\n```\n\n```ts filename=\"app/actions.ts\" switcher\n'use server'\n\nimport { start } from 'workflow/api'\nimport { onboardUser } from '@/workflows/onboarding'\n\nexport async function signUp(formData: FormData) {\n  const email = formData.get('email') as string\n  await start(onboardUser, [email])\n}\n```\n\n```js filename=\"app/actions.js\" switcher\n'use server'\n\nimport { start } from 'workflow/api'\nimport { onboardUser } from '@/workflows/onboarding'\n\nexport async function signUp(formData) {\n  const email = formData.get('email')\n  await start(onboardUser, [email])\n}\n```\n\n### Step 4: Check a run's status\n\nUse the `runId` returned by `start` to look up a run with `getRun`. For example, a Route Handler that a page can poll:\n\n```ts filename=\"app/api/runs/[runId]/route.ts\" switcher\nimport { getRun } from 'workflow/api'\n\nexport async function GET(\n  request: Request,\n  { params }: RouteContext<'/api/runs/[runId]'>\n) {\n  const { runId } = await params\n  const run = getRun(runId)\n\n  if (!(await run.exists)) {\n    return Response.json({ error: 'Run not found' }, { status: 404 })\n  }\n\n  return Response.json({ status: await run.status })\n}\n```\n\n```js filename=\"app/api/runs/[runId]/route.js\" switcher\nimport { getRun } from 'workflow/api'\n\nexport async function GET(request, { params }) {\n  const { runId } = await params\n  const run = getRun(runId)\n\n  if (!(await run.exists)) {\n    return Response.json({ error: 'Run not found' }, { status: 404 })\n  }\n\n  return Response.json({ status: await run.status })\n}\n```\n\nTo send progress to the UI while a workflow runs, write to the run's stream from a step and read it with `run.getReadable()`. See [Streaming](https://workflow-sdk.dev/docs/foundations/streaming).\n\n### Step 5: Wait for an event\n\nA workflow can pause until something outside it happens, such as an approval or a webhook. Create a hook with a token you can reconstruct later, and await it:\n\n```ts filename=\"workflows/refund.ts\" switcher\nimport { createHook } from 'workflow'\nimport { refundOrder } from '@/lib/payments'\n\nexport async function refundRequest(orderId: string) {\n  'use workflow'\n\n  const hook = createHook<{ approved: boolean }>({\n    token: `refund:${orderId}`,\n  })\n\n  // Pauses until the hook is resumed, without using any compute\n  const { approved } = await hook\n\n  if (approved) {\n    await issueRefund(orderId)\n  }\n}\n\nasync function issueRefund(orderId: string) {\n  'use step'\n  await refundOrder(orderId)\n}\n```\n\n```js filename=\"workflows/refund.js\" switcher\nimport { createHook } from 'workflow'\nimport { refundOrder } from '@/lib/payments'\n\nexport async function refundRequest(orderId) {\n  'use workflow'\n\n  const hook = createHook({\n    token: `refund:${orderId}`,\n  })\n\n  // Pauses until the hook is resumed, without using any compute\n  const { approved } = await hook\n\n  if (approved) {\n    await issueRefund(orderId)\n  }\n}\n\nasync function issueRefund(orderId) {\n  'use step'\n  await refundOrder(orderId)\n}\n```\n\nResume the workflow from a Server Function with `resumeHook`. The token identifies the run, but it does not authorize the caller, so verify the user first:\n\n```ts filename=\"app/actions.ts\" switcher\n'use server'\n\nimport { resumeHook } from 'workflow/api'\nimport { verifyAdmin } from '@/lib/auth'\n\nexport async function reviewRefund(orderId: string, approved: boolean) {\n  await verifyAdmin()\n  await resumeHook(`refund:${orderId}`, { approved })\n}\n```\n\n```js filename=\"app/actions.js\" switcher\n'use server'\n\nimport { resumeHook } from 'workflow/api'\nimport { verifyAdmin } from '@/lib/auth'\n\nexport async function reviewRefund(orderId, approved) {\n  await verifyAdmin()\n  await resumeHook(`refund:${orderId}`, { approved })\n}\n```\n\nTo receive an HTTP request from another service instead, use a [webhook](https://workflow-sdk.dev/docs/foundations/hooks#understanding-webhooks).\n\n## Inspecting runs\n\nWorkflow SDK records every run, step, retry, and sleep. During development, run `next dev` and open the local dashboard:\n\n```bash filename=\"Terminal\"\nnpx workflow web\n```\n\nWhen you deploy to Vercel, runs appear in your project's dashboard. Your hosting provider may have a dedicated dashboard for workflows.\n\n## Deploying\n\nWorkflow SDK stores runs and queues jobs in a pluggable backend called a World. A World is separate from your [deployment adapter](../getting-started/deploying.md#adapters): the adapter deploys the workflow routes like any other Route Handler, and the World stores runs and calls those routes when work is queued.\n\n- **Vercel**: No configuration needed. Workflows run on [Vercel Workflow](https://vercel.com/docs/workflows).\n- **Node.js server or Docker container**: When [self-hosting](self-hosting.md), use the [Postgres World](https://workflow-sdk.dev/worlds/postgres). Its worker needs a long-running process, which you start from [`instrumentation.ts`](instrumentation.md). Its workflow execution route is unauthenticated by default, so [restrict access at your ingress or reverse proxy](https://workflow-sdk.dev/worlds/postgres#security) before exposing the app publicly.\n- **Serverless platforms**: Use a World whose queue calls your app over HTTP. See [Worlds](https://workflow-sdk.dev/worlds).\n\nChoose a World with the `WORKFLOW_TARGET_WORLD` environment variable. Outside Vercel, Workflow SDK uses the local World unless you set one. The local World keeps runs on the server's filesystem and is meant for development.\n\n## Next steps\n\nThis guide covers the basics. For a complete app, see the [Workflow example](https://github.com/vercel/next.js/tree/canary/examples/workflow). To learn more, see the [Workflow SDK documentation](https://workflow-sdk.dev/docs):\n\n- [Workflows and steps](https://workflow-sdk.dev/docs/foundations/workflows-and-steps)\n- [Errors and retries](https://workflow-sdk.dev/docs/foundations/errors-and-retries)\n- [Hooks and webhooks](https://workflow-sdk.dev/docs/foundations/hooks)\n- [Idempotency](https://workflow-sdk.dev/docs/foundations/idempotency)\n- [`withWorkflow` options](https://workflow-sdk.dev/docs/api-reference/workflow-next/with-workflow), including `basePath` and route prefixes\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19599,
+        "completion_tokens": 123,
+        "cached_tokens": 19597,
+        "cost_usd": 0.0207874,
+        "extra": {
+          "reasoning_tokens": 47,
+          "cache_write_tokens": 2692
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-25T01:40:25.662000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01WtZfyHLRKRsgVCgcTYECQH",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/lib/email/send.ts",
+            "oldString": "  html: string;\n};",
+            "newString": "  html: string;\n  /** Resend deduplicates sends with the same key (24h), making retries safe. */\n  idempotencyKey?: string;\n};"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01MAqcvCKA2LUMdRZaMG1zT9",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/lib/email/send.ts",
+            "oldString": "  const res = await fetch(\"https://api.resend.com/emails\", {\n    method: \"POST\",\n    headers: {\n      Authorization: `Bearer ${apiKey}`,\n      \"Content-Type\": \"application/json\",\n    },\n    body: JSON.stringify({ from, ...message, to: [message.to] }),",
+            "newString": "  const { idempotencyKey, ...email } = message;\n  const res = await fetch(\"https://api.resend.com/emails\", {\n    method: \"POST\",\n    headers: {\n      Authorization: `Bearer ${apiKey}`,\n      \"Content-Type\": \"application/json\",\n      ...(idempotencyKey ? { \"Idempotency-Key\": idempotencyKey } : {}),\n    },\n    body: JSON.stringify({ from, ...email, to: [email.to] }),"
+          }
+        },
+        {
+          "tool_call_id": "toolu_0136Y3VVteaLDKgxDpn4wLc8",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/lib/email/welcome.ts",
+            "oldString": "    subject: \"Welcome to Acme\",",
+            "newString": "    subject: \"Welcome to Acme\",\n    idempotencyKey: `welcome/${user.id}`,"
+          }
+        },
+        {
+          "tool_call_id": "toolu_01RDPZUEgJt2qAVJfthbdTBm",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/app/app/api/signup/route.ts",
+            "oldString": "  // Send after the response so signup isn't slowed down or failed by the email provider.",
+            "newString": "  // Send after the response so signup isn't slowed down or failed by the email provider.\n  // `after` is best-effort (no retries; lost if the process stops). For guaranteed\n  // delivery, move this into a durable job, see node_modules/next/dist/docs/app/guides/background-jobs.md."
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01WtZfyHLRKRsgVCgcTYECQH",
+            "content": "Edited lib/email/send.ts (1 replacement)"
+          },
+          {
+            "source_call_id": "toolu_01MAqcvCKA2LUMdRZaMG1zT9",
+            "content": "Edited lib/email/send.ts (1 replacement)"
+          },
+          {
+            "source_call_id": "toolu_0136Y3VVteaLDKgxDpn4wLc8",
+            "content": "Edited lib/email/welcome.ts (1 replacement)"
+          },
+          {
+            "source_call_id": "toolu_01RDPZUEgJt2qAVJfthbdTBm",
+            "content": "Edited app/api/signup/route.ts (1 replacement)"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22291,
+        "completion_tokens": 1001,
+        "cached_tokens": 22289,
+        "cost_usd": 0.060935800000000005,
+        "extra": {
+          "reasoning_tokens": 328,
+          "cache_write_tokens": 5978
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-25T01:40:32.604000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_016RaaUU4DxR3pccLQboTqCD",
+          "function_name": "shell",
+          "arguments": {
+            "command": "cd /app && npm run typecheck 2>&1 | tail -5 && git status --short"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_016RaaUU4DxR3pccLQboTqCD",
+            "content": "\n> acme-saas@0.1.0 typecheck\n> tsc --noEmit\n\n M README.md\n M lib/db.ts\n M lib/email/welcome.ts\n M tsconfig.json\n?? .env.example\n?? AGENTS.md\n?? app/api/\n?? lib/email/send.ts\n"
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 28269,
+        "completion_tokens": 74,
+        "cached_tokens": 28267,
+        "cost_usd": 0.014696400000000002,
+        "extra": {
+          "cache_write_tokens": 1511
+        }
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-25T01:40:42.052000+00:00",
+      "source": "agent",
+      "model_name": "anthropic/claude-opus-5-5",
+      "message": "New signups now get a welcome email. The app had no signup flow, so I added a signup endpoint, and the email is sent through Resend. I couldn't ask you about either choice in this run, so check those two decisions first.\n\nI tested the endpoint on a local dev server against a copy of the user data, so `data/users.json` wasn't touched. A new signup returned `201` and the welcome email was printed to the log. A duplicate email returned `409`, and missing or invalid input returned `400`. No real email has been sent through Resend yet. After that test I made one small change (a duplicate-prevention key on sends, described below), which passes the type check but wasn't re-run on the server.\n\n## What I set up\n- **`app/api/signup/route.ts`**: `POST /api/signup` with `{ name, email }`. It checks the input, creates the user and returns right away. The email goes out after the response, so a slow or failing email provider never blocks or breaks a signup. Failures are logged.\n- **`lib/db.ts`**: added `createUser()`. It rejects an email that's already registered (ignoring upper/lower case) and saves changes to `users.json` in a way that won't leave a half-written file.\n- **`lib/email/send.ts`**: one `sendEmail()` function that calls Resend's API directly, with no new packages. Without an API key, development prints emails to the server log, and production refuses to send and logs an error.\n- **`lib/email/welcome.ts`**: the stub is now the real welcome email, in plain-text and HTML versions. Each send carries a key based on the user's ID, so Resend won't send the same welcome twice.\n- **`.env.example`** and a new README section describe the settings.\n\n## How to run it\n1. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`, `EMAIL_FROM` (an address on a domain verified in Resend) and `APP_URL`.\n2. Run `npm run dev`. Without the key set, emails just appear in the terminal.\n3. To try it:\n   ```\n   curl -X POST localhost:3000/api/signup -H 'content-type: application/json' \\\n     -d '{\"name\":\"Dee Lee\",\"email\":\"dee@example.com\"}'\n   ```\n\n## Decide before relying on this in production\n- **Assumptions:** the signup endpoint (no signup page) and Resend as the provider. If users are actually created somewhere else, just call `sendWelcomeEmail(user)` from there. Changing provider only means editing `lib/email/send.ts`.\n- **Emails can be lost:** the current approach has no retries. If the send fails or the server restarts at the wrong moment, that user never gets the email; the failure is only logged. The Next.js docs recommend a background job system (Workflow SDK) for emails. I didn't add it because it needs a storage backend that depends on where you host. The email code is set up so moving it into a job later is a small change.\n- **Storage limits:** users are still stored in a JSON file, which only stays safe with a single server process. Running several instances needs a real database.\n- **Files changed by `next dev`:** starting the dev server reformatted `tsconfig.json` and created `AGENTS.md`. Both come from Next.js itself and are fine to commit.",
+      "metrics": {
+        "prompt_tokens": 29780,
+        "completion_tokens": 1057,
+        "cached_tokens": 29778,
+        "cost_usd": 0.028823599999999998,
+        "extra": {
+          "reasoning_tokens": 40,
+          "cache_write_tokens": 184
+        }
+      },
+      "llm_call_count": 1
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 254722,
+    "total_completion_tokens": 8120,
+    "total_cached_tokens": 254691,
+    "total_cost_usd": 0.3426222,
+    "total_steps": 16
+  }
+}

@@ -1,0 +1,33 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+
+> acme-saas@0.1.0 email:welcome
+> tsx scripts/send-welcome-email.ts u1
+
+--- email (console transport, not sent) ---
+To: ada@acme.test
+Subject: Welcome to Acme
+
+Hi Ada,
+
+Welcome to Acme! Your workspace account is ready.
+
+Get started: http://localhost:3000
+
+— The Acme team
+-------------------------------------------
+Welcome email sent to ada@acme.test
+
+> acme-saas@0.1.0 email:welcome
+> tsx scripts/send-welcome-email.ts nobody
+
+No user with id or email "nobody"
+exit 1
+  if (process.env.NODE_ENV === "production") throw new Error("APP_URL must be set in production");
+Error: APP_URL must be set in production
+  if (!value) throw new Error(`${name} must be set to send email`);
+Error: RESEND_API_KEY must be set to send email
+[TypeError: fetch failed] {
+  [cause]: Error: Client network socket disconnected before secure TLS connection was established

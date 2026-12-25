@@ -1,0 +1,4 @@
+env/lib/python3.14/site-packages/pixeltable_pgserver/pginstall/bin/pg_ctl
+env/lib/python3.14/site-packages/pixeltable_pgserver/pginstall/bin/initdb
+env/lib/python3.14/site-packages/pixeltable_pgserver/pginstall18/bin/pg_ctl
+env/lib/python3.14/site-packages/pixeltable_pgserver/pginstall18/bin/initdb

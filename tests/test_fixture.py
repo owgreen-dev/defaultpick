@@ -87,6 +87,32 @@ def test_merged_fixture_is_cached_by_content(tmp_path: Path) -> None:
     assert not (third / "lib" / "email" / "welcome.ts").exists()
 
 
+def _tree(root: Path) -> dict[str, str]:
+    return {p.relative_to(root).as_posix(): p.read_text() for p in root.rglob("*") if p.is_file()}
+
+
+def test_cached_fixture_missing_files_is_rebuilt(tmp_path: Path) -> None:
+    # macOS purges files under $TMPDIR it thinks are stale and leaves the folders, so a
+    # cached merged fixture can exist but be missing files (found 2026-12-25: data/users.json
+    # gone, the leak check then flagged clean golden traces).
+    repo, s = _repo(tmp_path)
+    first = scenario_fixture(s, repo)
+    want = _tree(first)
+    (first / "lib" / "email" / "welcome.ts").unlink()
+    (first / "app" / "page.tsx").unlink()
+    again = scenario_fixture(s, repo)
+    assert _tree(again) == want
+
+
+def test_cached_fixture_with_changed_or_extra_files_is_rebuilt(tmp_path: Path) -> None:
+    repo, s = _repo(tmp_path)
+    first = scenario_fixture(s, repo)
+    want = _tree(first)
+    (first / "package.json").write_text("{}")
+    (first / "stray.txt").write_text("x")
+    assert _tree(scenario_fixture(s, repo)) == want
+
+
 def test_compiled_task_starts_from_the_merged_fixture(tmp_path: Path) -> None:
     repo, s = _repo(tmp_path)
     _write(repo, "images/ts-next/Dockerfile", "FROM scratch\n")

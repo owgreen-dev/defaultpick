@@ -1,0 +1,11 @@
+[email] (not sent, RESEND_API_KEY unset)
+To: dee@acme.test
+Subject: Welcome to Acme
+
+Hi Dee,
+
+Welcome to Acme! Your account is ready and your team workspace is waiting for you.
+
+— The Acme team
+prod: Email is not configured: set RESEND_API_KEY and EMAIL_FROM
+api: fetch failed

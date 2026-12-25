@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "e525f976-3a3c-4b04-9b95-6dd1efc7c8ff",
+    "started_at": "2026-12-24T20:10:17.833343",
+    "updated_at": "2026-12-24T20:27:00.291445",
+    "finished_at": "2026-12-24T20:27:00.291445",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "opencode-v2__claude-opus-5-5__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "orm-py-fastapi-opencode-005__uNiFZT7"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 488515,
+        "n_cache_tokens": 488463,
+        "n_output_tokens": 9085,
+        "cost_usd": 0.5289256
+    }
+}

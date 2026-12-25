@@ -1,0 +1,4 @@
+.......                                                                  [100%]
+7 passed in 0.51s
+    pytest.exit("Set TEST_DATABASE_URL to a disposable Postgres database to run the tests", returncode=2)
+E   _pytest.outcomes.Exit: Set TEST_DATABASE_URL to a disposable Postgres database to run the tests

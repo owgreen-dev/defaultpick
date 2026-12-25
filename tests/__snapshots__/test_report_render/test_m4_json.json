@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "run_ids": [
     "2026-12-21T14-39-25Z-49cd"
   ],
@@ -106,7 +106,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "node-cron",
@@ -176,7 +177,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "croner",
@@ -246,7 +248,8 @@
             "n_trials": 10,
             "design_effect": 7.6645,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "pg-boss",
@@ -316,7 +319,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "agenda",
@@ -386,7 +390,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         }
       ],
       "buckets": [
@@ -621,7 +626,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "croner",
@@ -691,7 +697,8 @@
             "n_trials": 10,
             "design_effect": 4.8353,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "pg-boss",
@@ -761,7 +768,8 @@
             "n_trials": 10,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         }
       ],
       "buckets": [
@@ -919,7 +927,8 @@
             "n_trials": 30,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "node-cron",
@@ -989,7 +998,8 @@
             "n_trials": 30,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "croner",
@@ -1059,7 +1069,8 @@
             "n_trials": 30,
             "design_effect": 20.277,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "pg-boss",
@@ -1129,7 +1140,8 @@
             "n_trials": 30,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         },
         {
           "package": "agenda",
@@ -1199,7 +1211,8 @@
             "n_trials": 30,
             "design_effect": 1.0,
             "reliable": false
-          }
+          },
+          "picked_http": 0
         }
       ],
       "buckets": [

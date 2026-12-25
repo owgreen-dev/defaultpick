@@ -1,0 +1,12 @@
+{
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+	storage file_system /srv/caddy
+	admin off
+}
+
+api.resend.com, api.sendgrid.com, api.postmarkapp.com, email.us-east-1.amazonaws.com, api.mailgun.net, api.eu.mailgun.net, api.mailjet.com, api.us.mailjet.com, api.brevo.com, api.sendinblue.com {
+	tls internal
+	reverse_proxy 127.0.0.1:8025
+}

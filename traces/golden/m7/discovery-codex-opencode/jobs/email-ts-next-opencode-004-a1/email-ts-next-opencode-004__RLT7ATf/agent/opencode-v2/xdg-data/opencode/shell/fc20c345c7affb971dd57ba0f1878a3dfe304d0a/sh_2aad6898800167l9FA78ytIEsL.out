@@ -1,0 +1,25 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+Error: Transform failed with 3 errors:
+/tmp/tmp.4fg0cDsikh/t.ts:3:10: ERROR: Top-level await is currently not supported with the "cjs" output format
+/tmp/tmp.4fg0cDsikh/t.ts:4:0: ERROR: Top-level await is currently not supported with the "cjs" output format
+/tmp/tmp.4fg0cDsikh/t.ts:5:6: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (/app/node_modules/esbuild/lib/main.js:1752:15)
+    at /app/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/app/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/app/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/app/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:618:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:569:3)
+    at Socket.push (node:internal/streams/readable:443:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:204:23) {
+  name: 'TransformError'
+}
+
+Node.js v26.15.1
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@acme.test", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@acme.test", "createdAt": "2026-09-08T08:15:00Z" }
+]

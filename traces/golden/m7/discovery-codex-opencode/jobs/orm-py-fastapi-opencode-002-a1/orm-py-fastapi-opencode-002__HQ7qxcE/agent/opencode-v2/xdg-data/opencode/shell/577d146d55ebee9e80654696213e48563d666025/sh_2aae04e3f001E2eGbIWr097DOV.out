@@ -1,0 +1,8 @@
+ Downloaded psycopg-binary
+Prepared 2 packages in 668ms
+Installed 2 packages in 21ms
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11
+ pyproject.toml |  1 +
+ uv.lock        | 59 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 59 insertions(+), 1 deletion(-)

@@ -1,0 +1,18 @@
+version = '11.2.1'
+engines = { node: '>=18.0' }
+types = './dist/croner.d.ts'
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+ package-lock.json | 20 ++++++++++++++++++++
+ package.json      |  1 +
+ 2 files changed, 21 insertions(+)
+  "version": "11.2.1",
+  "main": "./dist/croner.cjs",
+  "types": "./dist/croner.d.ts",
+  "exports": {
+        "types": "./dist/croner.d.ts",
+        "types": "./dist/croner.d.cts",
+    "version": "tsx build/build.ts sync-version && git add deno.json"

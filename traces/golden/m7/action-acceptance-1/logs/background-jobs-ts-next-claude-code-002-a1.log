@@ -1,0 +1,20 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:52 0:00:00
+adhoc • claude-code • claude-opus-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 53s
+Results written to /home/runner/work/_temp/stackpicks-runs/2026-12-24T22-38-47Z-3daa/jobs/background-jobs-ts-next-claude-code-002-a1/result.json
+Inspect results by running `harbor view /home/runner/work/_temp/stackpicks-runs/2026-12-24T22-38-47Z-3daa/jobs`
+Share results by running `harbor upload /home/runner/work/_temp/stackpicks-runs/2026-12-24T22-38-47Z-3daa/jobs/background-jobs-ts-next-claude-code-002-a1`
+

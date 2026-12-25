@@ -1,0 +1,5 @@
+error: Failed to create virtual environment
+  cause: failed to create directory `pgenv`: Permission denied (os error 13)
+error: No virtual environment or system Python installation found for path `pgenv/bin/python`; run `uv venv` to create an environment
+error: No virtual environment or system Python installation found for path `pgenv/bin/python`; run `uv venv` to create an environment
+find: ‘pgenv’: No such file or directory

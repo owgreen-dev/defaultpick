@@ -1,0 +1,5 @@
+tar (grandchild): bzip2: Cannot exec: No such file or directory
+tar (grandchild): Error is not recoverable: exiting now
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+ls: cannot access 'pg/bin': No such file or directory

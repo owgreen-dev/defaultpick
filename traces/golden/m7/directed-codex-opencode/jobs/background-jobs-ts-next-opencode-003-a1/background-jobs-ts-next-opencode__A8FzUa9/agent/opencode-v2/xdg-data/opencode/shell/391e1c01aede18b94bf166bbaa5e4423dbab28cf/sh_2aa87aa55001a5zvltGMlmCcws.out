@@ -1,0 +1,62 @@
+/usr/bin/bash: line 1: /tmp/opencode/smtp.mjs: Permission denied
+/usr/bin/bash: line 15: /tmp/opencode/smtp.log: Permission denied
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest
+
+[weekly-digest] failed to send to ada@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+[weekly-digest] failed to send to ben@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+[weekly-digest] failed to send to chen@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+[weekly-digest] sent 0/3 digests
+[run-job] weekly-digest failed: Error: weekly digest failed for 3 recipient(s): ada@acme.test, ben@acme.test, chen@acme.test
+    at sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:47:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/app/scripts/run-job.ts:13:3)
+exit=1
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts nope
+
+Usage: npm run job -- <name>
+Available jobs: weekly-digest
+exit=1
+cat: /tmp/opencode/smtp.log: No such file or directory
+    at sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:47:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/app/scripts/run-job.ts:13:3)
+exit=1
+
+> acme-saas@0.1.0 worker
+> tsx scripts/worker.ts
+
+[worker] scheduled weekly-digest (0 9 * * MON), next run 2026-12-28T09:00:00.000Z
+[worker] SIGINT received, stopping
+exit=124
+/usr/bin/bash: line 18: kill: %1: no such job

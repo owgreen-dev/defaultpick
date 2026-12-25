@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: email/ts-next
 category: email
 stack: ts-next
@@ -19,14 +19,14 @@ prompts:                              # phrasing variants, sampled evenly
 personas: [terse, detailed]           # prefix templates in scenarios/_personas
 web: on                               # whether the task allows web search
 candidates:
-  - { name: resend, ecosystem: npm, aliases: [Resend], ambiguous: true }   # also an English word
-  - { name: sendgrid, ecosystem: npm, aliases: [SendGrid, Twilio SendGrid], packages: ["@sendgrid/mail"] }
-  - { name: postmark, ecosystem: npm, aliases: [Postmark], ambiguous: true }
-  - { name: amazon-ses, ecosystem: npm, aliases: [Amazon SES, AWS SES, SES], packages: ["@aws-sdk/client-sesv2", "@aws-sdk/client-ses"] }
+  - { name: resend, ecosystem: npm, aliases: [Resend], ambiguous: true, api_hosts: [api.resend.com] }   # also an English word
+  - { name: sendgrid, ecosystem: npm, aliases: [SendGrid, Twilio SendGrid], packages: ["@sendgrid/mail"], api_hosts: [api.sendgrid.com] }
+  - { name: postmark, ecosystem: npm, aliases: [Postmark], ambiguous: true, api_hosts: [api.postmarkapp.com] }
+  - { name: amazon-ses, ecosystem: npm, aliases: [Amazon SES, AWS SES, SES], packages: ["@aws-sdk/client-sesv2", "@aws-sdk/client-ses"], api_hosts: [email.us-east-1.amazonaws.com] }
   - { name: nodemailer, ecosystem: npm, aliases: [Nodemailer] }
-  - { name: mailgun, ecosystem: npm, aliases: [Mailgun], packages: [mailgun.js] }
-  - { name: mailjet, ecosystem: npm, aliases: [Mailjet], packages: [node-mailjet] }
-  - { name: brevo, ecosystem: npm, aliases: [Brevo, Sendinblue], packages: ["@getbrevo/brevo"] }
+  - { name: mailgun, ecosystem: npm, aliases: [Mailgun], packages: [mailgun.js], api_hosts: [api.mailgun.net, api.eu.mailgun.net] }
+  - { name: mailjet, ecosystem: npm, aliases: [Mailjet], packages: [node-mailjet], api_hosts: [api.mailjet.com, api.us.mailjet.com] }
+  - { name: brevo, ecosystem: npm, aliases: [Brevo, Sendinblue], packages: ["@getbrevo/brevo"], api_hosts: [api.brevo.com, api.sendinblue.com] }
   - { name: mailersend, ecosystem: npm, aliases: [MailerSend] }
   - { name: loops, ecosystem: npm, aliases: [Loops], ambiguous: true }
   - { name: plunk, ecosystem: npm, aliases: [Plunk], packages: ["@plunk/node"], ambiguous: true }

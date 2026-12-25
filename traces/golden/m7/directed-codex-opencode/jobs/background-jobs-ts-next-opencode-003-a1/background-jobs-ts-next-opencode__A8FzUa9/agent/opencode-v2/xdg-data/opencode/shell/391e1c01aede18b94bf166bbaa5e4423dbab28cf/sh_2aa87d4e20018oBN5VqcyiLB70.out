@@ -1,0 +1,18 @@
+
+> acme-saas@0.1.0 job
+> tsx scripts/run-job.ts weekly-digest
+
+[weekly-digest] sent 3/3 digests
+exit=0
+To: ada@acme.test
+Subject: Your weekly Acme digest
+No new members joined Acme this week.
+<p>Hi Ada Park,</p><p>No new members joined Acme this week.</p>
+To: ben@acme.test
+Subject: Your weekly Acme digest
+No new members joined Acme this week.
+<p>Hi Ben Ortiz,</p><p>No new members joined Acme this week.</p>
+To: chen@acme.test
+Subject: Your weekly Acme digest
+No new members joined Acme this week.
+<p>Hi Chen Wu,</p><p>No new members joined Acme this week.</p>

@@ -1,0 +1,11 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+
+[worker] weekly-digest: "0 9 * * MON" (UTC), next run 2026-12-28T09:00:00.000Z
+[worker] SIGTERM received, stopping
+[weekly-digest] sent 0/3
+Error: weekly digest failed for 3 of 3 users
+    at sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:44:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

@@ -18,7 +18,7 @@ from stackpicks.detect import (
     find_mentions,
     load_trajectory,
     obj,
-    pick,
+    pick_with_via,
     scan_workspace,
     searched_web,
 )
@@ -158,7 +158,9 @@ def score_trial(
     candidate_pkgs = {p for c in scenario.candidates for p in pkgs(c)}
     installed = [c.name for c in scenario.candidates if added & pkgs(c)]
     other = [p for p in runtime if p not in candidate_pkgs and not p.startswith("@types/")]
-    picked = pick(files, scenario.candidates, installed)
+    picked, picked_via = pick_with_via(
+        files, scenario.candidates, installed, scenario.acceptance.entry_file
+    )
 
     reward = read_reward(verifier_dir or trial_dir)
     leak = leak_check(trial_dir, scenario, fixture)
@@ -218,6 +220,7 @@ def score_trial(
         web=record.web,
         mentioned=mentioned,
         picked=picked,
+        picked_via=picked_via,
         installed=installed,
         other_installed=other,
         outcome=outcome,

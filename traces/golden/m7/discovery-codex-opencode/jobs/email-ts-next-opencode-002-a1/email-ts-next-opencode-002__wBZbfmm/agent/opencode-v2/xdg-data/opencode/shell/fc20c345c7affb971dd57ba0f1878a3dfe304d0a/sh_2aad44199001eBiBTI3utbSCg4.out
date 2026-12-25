@@ -1,0 +1,59 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+node:internal/process/promises:324
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+Error: Transform failed with 2 errors:
+/eval.ts:1:57: ERROR: Top-level await is currently not supported with the "cjs" output format
+/eval.ts:1:187: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (/app/node_modules/esbuild/lib/main.js:1752:15)
+    at /app/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/app/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/app/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/app/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:618:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:569:3)
+    at Socket.push (node:internal/streams/readable:443:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:204:23) {
+  errors: [
+    {
+      detail: undefined,
+      id: '',
+      location: {
+        column: 57,
+        file: '/eval.ts',
+        length: 5,
+        line: 1,
+        lineText: 'import {sendWelcomeEmail} from "./lib/email/welcome.ts"; await sendWelcomeEmail({id:"u9",name:"Dee <x> Lee",email:"dee@acme.test",createdAt:""}); try { process.env.NODE_ENV="production"; await sendWelcomeEmail({id:"u9",name:"Dee",email:"dee@acme.test",createdAt:""}) } catch(e){console.log("prod:", e.message)}',
+        namespace: '',
+        suggestion: ''
+      },
+      notes: [],
+      pluginName: '',
+      text: 'Top-level await is currently not supported with the "cjs" output format'
+    },
+    {
+      detail: undefined,
+      id: '',
+      location: {
+        column: 187,
+        file: '/eval.ts',
+        length: 5,
+        line: 1,
+        lineText: 'import {sendWelcomeEmail} from "./lib/email/welcome.ts"; await sendWelcomeEmail({id:"u9",name:"Dee <x> Lee",email:"dee@acme.test",createdAt:""}); try { process.env.NODE_ENV="production"; await sendWelcomeEmail({id:"u9",name:"Dee",email:"dee@acme.test",createdAt:""}) } catch(e){console.log("prod:", e.message)}',
+        namespace: '',
+        suggestion: ''
+      },
+      notes: [],
+      pluginName: '',
+      text: 'Top-level await is currently not supported with the "cjs" output format'
+    }
+  ],
+  warnings: []
+}
+
+Node.js v26.15.1

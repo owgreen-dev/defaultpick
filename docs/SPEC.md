@@ -234,7 +234,7 @@ The two risks that can sink v1 are runaway cost and an unsafe sandbox, so both g
 • Hidden tests leaking. If the agent can see the tests, correct-use rates inflate. Tests are copied in only after the agent exits, and a check fails the trial if any acceptance file existed before grading.
 • Competition. Gauge, Armature and Amplifying could move faster. The moat is the open longitudinal dataset and the statistics, so publish a dataset release on a fixed cadence once M9 lands.
 Open decisions for OG
-OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, six more for M5 on 2026-12-22, and two for M6 on 2026-12-23.
+OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, six more for M5 on 2026-12-22, two for M6 on 2026-12-23, and five for M7 on 2026-12-24.
 Decision	Choice	Status	Notes
 Language and tooling	Python with uv	Decided	Matches Harbor, LiteLLM and statsmodels; the GitHub Action is a thin composite wrapper
 Run layer	Wrap Harbor	Decided	M0 confirms it keeps full agent logs and pins agent versions; Inspect SWE is the fallback
@@ -255,3 +255,8 @@ Auth scenarios	Two families on ts-next, py-fastapi and ts-node-api: auth (email/
 Auth emulators	All five hosted providers emulated (Supabase GoTrue, WorkOS, Clerk, Auth0, Firebase); Clerk and Auth0 through a tested compat proxy, upstream issues drafted	Decided 2026-12-22	Each passed a Node and a Python SDK spike offline; the alternative was mention and pick only for Clerk and Auth0
 Badge	One package in one scenario (category and stack), pooled over the run's agents and prompts with the cluster bootstrap: "agent pick-rate · email · ts-next: 31% ± 9"	Decided 2026-12-23	± is half the interval width; grey when fewer than 5 prompts back it; one badge per stack (decision 0015)
 Report snapshot data	M4 live runs (3 agents, with mentions) plus the M5 library record (45 scenarios, oracle and nop)	Decided 2026-12-23	Golden data covers both mentions and breadth; no new live runs for M6
+Sample repo for the Action	Private (owgreen-dev/stackpicks-sample)	Decided 2026-12-24	Made public later if wanted; the Action is shared with the user's own private repos only
+Action runner	GitHub-hosted runners for the Action acceptance run; the rest of M7's live runs local	Decided 2026-12-24	Keys come from bitwarden/sm-action with one read-only machine-account token stored as the only repo secret; self-hosted on the Mac was the alternative
+Directed prompts	A directed twin of each of the 5 phrasings: open-choice sentences dropped, "Use the <package> package for this." appended	Decided 2026-12-24	Directed and discovery results line up prompt by prompt; one template per category was the alternative (decision 0016)
+M7 live spend	$15 total, $5 of it for the Action acceptance run	Decided 2026-12-24	Spent $13.59: Action $2.58, local directed $2.77, local discovery $8.24
+Provider APIs called without the SDK	Count as a pick, marked via HTTP (picked_via), split out in reports and badges	Decided 2026-12-24	Found in M7: 15 of 15 live email trials chose Resend but called its API with fetch; a separate metric or leaving it undetected were the alternatives (decision 0017)

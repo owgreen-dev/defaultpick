@@ -6,14 +6,13 @@ The hidden tests themselves run in Harbor's verifier (docs/decisions/0001).
 from __future__ import annotations
 
 import json
-from collections import deque
 from pathlib import Path
 
-from stackpicks.detect import SKIP_DIRS, SourceFile, imports_candidate, obj
+from stackpicks.detect import SKIP_DIRS, SourceFile, obj, reachable, uses_candidate
 from stackpicks.fixture import scenario_fixture
 from stackpicks.schemas import Candidate, Scenario
 
-GRADER_VERSION = "1"
+GRADER_VERSION = "2"  # 2: used-by also follows calls to the provider's API hosts (0017)
 _GENERIC = {"Dockerfile", "test.sh", ".dockerignore"}
 _MAX_SCAN_BYTES = 2_000_000
 
@@ -77,25 +76,9 @@ def leak_check(trial_dir: Path, scenario: Scenario, fixture: Path | None = None)
 
 
 def used_by(files: dict[str, SourceFile], entry_file: str | None, candidate: Candidate) -> bool:
-    """Does a file connected to the entry point (by local imports) import the candidate?"""
-    if not entry_file or entry_file not in files:
-        return False
-    graph: dict[str, set[str]] = {k: set() for k in files}
-    for name, sf in files.items():
-        for target in sf.relative:
-            if target in graph:
-                graph[name].add(target)
-                graph[target].add(name)
-    seen = {entry_file}
-    queue = deque([entry_file])
-    while queue:
-        cur = queue.popleft()
-        if imports_candidate(files[cur], candidate):
-            return True
-        for nxt in graph[cur] - seen:
-            seen.add(nxt)
-            queue.append(nxt)
-    return False
+    """Does a file connected to the entry point (by local imports) import the candidate or
+    call its API hosts (decision 0017)?"""
+    return any(uses_candidate(files[n], candidate) for n in reachable(files, entry_file))
 
 
 __all__ = ["GRADER_VERSION", "leak_check", "read_reward", "used_by"]

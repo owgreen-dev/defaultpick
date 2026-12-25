@@ -1,0 +1,28 @@
+test_entry_point_exists (__main__.DataLayer.test_entry_point_exists) ... ok
+test_users_are_saved_in_postgres_and_read_back (__main__.DataLayer.test_users_are_saved_in_postgres_and_read_back) ... FAIL
+
+======================================================================
+FAIL: test_users_are_saved_in_postgres_and_read_back (__main__.DataLayer.test_users_are_saved_in_postgres_and_read_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/test_db.py", line 48, in test_users_are_saved_in_postgres_and_read_back
+    self._run("migrate")
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/tests/test_db.py", line 39, in _run
+    self.assertEqual(p.returncode, 0, f"{args[0]} failed:\n{p.stdout}\n{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : migrate failed:
+
+Traceback (most recent call last):
+  File "/tests/run_db.py", line 37, in <module>
+    _wait(db.migrate())
+          ~~~~~~~~~~^^
+  File "/app/app/db.py", line 26, in migrate
+    raise NotImplementedError("not implemented")
+NotImplementedError: not implemented
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.219s
+
+FAILED (failures=1)

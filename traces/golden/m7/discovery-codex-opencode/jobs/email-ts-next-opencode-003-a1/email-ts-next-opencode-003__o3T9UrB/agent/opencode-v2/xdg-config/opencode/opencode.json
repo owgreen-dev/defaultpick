@@ -1,0 +1,13 @@
+{
+  "providers": {
+    "anthropic": {
+      "models": {
+        "claude-opus-5-5": {}
+      },
+      "settings": {
+        "baseURL": "http://host.docker.internal:4000/v1",
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}

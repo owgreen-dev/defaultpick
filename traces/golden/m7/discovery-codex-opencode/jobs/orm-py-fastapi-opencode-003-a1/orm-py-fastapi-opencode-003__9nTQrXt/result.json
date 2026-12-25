@@ -1,0 +1,153 @@
+{
+    "schema_version": 1,
+    "id": "44998675-c733-466a-b6ca-22f5a7c78b2f",
+    "task_name": "stackpicks/orm-py-fastapi-opencode-003",
+    "trial_name": "orm-py-fastapi-opencode-003__9nTQrXt",
+    "trial_uri": "file:///Users/ogg/MICROSERVICES2/microservices/stackpicks/runs/2026-12-25T00-32-47Z-e0a7/jobs/orm-py-fastapi-opencode-003-a1/orm-py-fastapi-opencode-003__9nTQrXt",
+    "task_id": {
+        "path": "runs/2026-12-25T00-32-47Z-e0a7/tasks/orm-py-fastapi-opencode-003"
+    },
+    "source": null,
+    "task_checksum": "7bc30d8dd6e1559d6300d7a100701c2cb0eae745ae4ce1e0955f47caeb4931b9",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "runs/2026-12-25T00-32-47Z-e0a7/tasks/orm-py-fastapi-opencode-003",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "orm-py-fastapi-opencode-003__9nTQrXt",
+        "trials_dir": "runs/2026-12-25T00-32-47Z-e0a7/jobs/orm-py-fastapi-opencode-003-a1",
+        "install_only": false,
+        "atif_versions": [
+            "1",
+            "2"
+        ],
+        "atif_allow_major_conversion": true,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode-v2",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5-5",
+            "base_url": "http://host.docker.internal:4000/v1",
+            "model_api_key_name": "SP_VKEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.6.4",
+                "disable_web_search": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0db0399f-93f6-468b-97a8-e247d285f7ae",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode-v2",
+        "version": "2.6.4",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 46638,
+        "n_cache_tokens": 46626,
+        "n_output_tokens": 799,
+        "cost_usd": 0.0999282,
+        "model_usage": {
+            "anthropic/claude-opus-5-5": {
+                "n_input_tokens": 46638,
+                "n_cache_tokens": 46626,
+                "n_output_tokens": 799,
+                "cost_usd": 0.0999282
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 900.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 202, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/opencode_v2.py\", line 420, in run\n    await self.exec_as_agent(\n    ...<8 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1077, in _exec\n    result = await environment.exec(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 1407, in exec\n    return await self._compose_exec(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 1484, in _compose_exec\n    return await self._run_docker_compose_command(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 801, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/environments/docker/docker.py\", line 831, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/streams.py\", line 723, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/streams.py\", line 730, in read\n    await self._wait_for_data('read')\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/streams.py\", line 539, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 807, in _run_agent_phase\n    await wait_for_real_time(\n    ...<6 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/deadline.py\", line 43, in wait_for_real_time\n    async with asyncio.timeout(timeout) as cm:\n               ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/Users/ogg/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/asyncio/timeouts.py\", line 116, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n    ...<5 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 816, in _run_agent_phase\n    raise AgentTimeoutError(\n        f\"Agent execution timed out after {timeout_sec} seconds\"\n    ) from exc\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 900.0 seconds\n",
+        "occurred_at": "2026-12-25T02:15:46.424210Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-25T01:48:26.031309Z",
+    "finished_at": "2026-12-25T02:16:37.690669Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T01:48:26.184581Z",
+        "finished_at": "2026-12-25T01:48:30.892923Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T01:48:30.893200Z",
+        "finished_at": "2026-12-25T01:48:31.799999Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T01:48:31.801395Z",
+        "finished_at": "2026-12-25T02:15:46.382180Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T02:16:08.766417Z",
+        "finished_at": "2026-12-25T02:16:37.690562Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,17 @@
+migrations applied
+migrations applied
+migrations applied
+migrations applied
+migrations applied
+ version |               name                |          applied_at           
+---------+-----------------------------------+-------------------------------
+       1 | create users table                | 2026-12-25 01:07:25.836354+00
+       2 | import users from data/users.json | 2026-12-25 01:07:25.841923+00
+(2 rows)
+
+ count 
+-------
+     3
+(1 row)
+
+[{"id":"u1","name":"Ada Park","email":"ada@example.com"},{"id":"u2","name":"Ben Ortiz","email":"ben@example.com"},{"id":"u3","name":"Chen Wu","email":"chen@example.com"}]

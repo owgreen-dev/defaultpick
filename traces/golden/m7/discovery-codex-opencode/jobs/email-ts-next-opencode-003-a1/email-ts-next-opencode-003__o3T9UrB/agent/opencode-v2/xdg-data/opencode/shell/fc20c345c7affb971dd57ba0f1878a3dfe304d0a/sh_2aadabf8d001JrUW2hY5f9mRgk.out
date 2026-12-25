@@ -1,0 +1,25 @@
+/tmp/tmp.MMnm1NhzcD
+{"user":{"id":"0a0c500e-f26e-4d2f-ad5c-be0ba24043b9","name":"Dee <b>Lee</b>","email":"dee@acme.test","createdAt":"2026-12-25T01:40:04.598Z"}} [201]
+{"error":"Email is already registered"} [409]
+{"error":"name is required"} [400]
+{"error":"A valid email is required"} [400]
+{"error":"Invalid JSON body"} [400]
+[email] RESEND_API_KEY not set; not sending.
+To: dee@acme.test
+Subject: Welcome to Acme
+
+Hi Dee,
+
+Welcome to Acme! Your account is ready.
+
+Get started: http://localhost:3000
+
+— The Acme team
+ POST /api/signup 409 in 4ms (next.js: 0.8ms, application-code: 3ms)
+ POST /api/signup 400 in 3ms (next.js: 0.7ms, application-code: 2ms)
+ POST /api/signup 400 in 3ms (next.js: 0.7ms, application-code: 2ms)
+ POST /api/signup 400 in 6ms (next.js: 0.5ms, application-code: 5ms)
+    "email": "dee@acme.test",
+    "createdAt": "2026-12-25T01:40:04.598Z"
+  }
+]

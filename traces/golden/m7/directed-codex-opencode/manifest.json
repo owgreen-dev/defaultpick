@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "run_id": "2026-12-24T23-33-25Z-23f3",
+  "stackpicks_version": "0.1.0",
+  "harbor_version": "0.30.0",
+  "git_sha": "aa5f6e23cf12a91b6a5465b7ec01717b009b7df8-dirty",
+  "agents": [
+    {
+      "id": "codex",
+      "harbor_agent": "codex",
+      "agent_version": "0.179.0",
+      "model": "openai/gpt-6.3-astra"
+    },
+    {
+      "id": "opencode",
+      "harbor_agent": "opencode-v2",
+      "agent_version": "2.6.4",
+      "model": "anthropic/claude-opus-5-5"
+    }
+  ],
+  "scenarios": [
+    "background-jobs/ts-next"
+  ],
+  "trials_per_cell": 5,
+  "sampling_seed": 2028862379,
+  "images": {
+    "ts-next": "inputs-sha256:cefc48cd498b664958ae1ec68fbef010e4f4db354c951e5ef5d7db61a222bf6b"
+  },
+  "budget_usd": 3.5,
+  "litellm_key_alias": "run-2026-12-24T23-33-25Z-23f3",
+  "host": {
+    "os": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "docker": "28.1.1"
+  },
+  "concurrency": 2,
+  "target": "croner"
+}

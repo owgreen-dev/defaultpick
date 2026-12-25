@@ -1,0 +1,13 @@
+Inference credentials: 1 mappings across 1 trials
+claude-code / anthropic (1 trials): SP_VKEY → ANTHROPIC_API_KEY; base URL=http://host.docker.internal:4000 (configured/default); API format=anthropic_messages (agent_default)
+Skipping image OS validation for hb__bf8077080055c1eee5b59ebfddd6a8a2: docker inspect returned 1
+Claude Code is already available at the requested version
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: chown node /tmp/claude-code-instruction-cf0892a0bf4948cf9d7c19e688012eca.txt && chmod 600 /tmp/claude-code-instruction-cf0892a0bf4948cf9d7c19e688012eca.txt
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-cf0892a0bf4948cf9d7c19e688012eca.txt 2>/dev/null; claude --verbose --output-format=stream-json --max-turns 40 --max-budget-usd 2 --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-cf0892a0bf4948cf9d7c19e688012eca.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to runs/2026-12-25T00-11-19Z-6b63/jobs/email-ts-next-claude-code-001-a1/email-ts-next-claude-code-001__vPJBMrp/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__2ce8a80d1eb7ec919a7db3f836a10953: docker inspect returned 1

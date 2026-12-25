@@ -339,12 +339,20 @@ def test_rescore_recorded_acceptance_run(tmp_path: Path) -> None:
 def test_v2_rescore_changes_only_detector_fields() -> None:
     """results.v1.jsonl holds the rows the live M1 run wrote (schema 1, detector 1).
     The rows in results.jsonl may differ from them only in the fields decision 0004 added,
-    plus `target`, which decision 0016 added (null for discovery runs)."""
+    plus `target`, which decision 0016 added (null for discovery runs), and `picked_via` and
+    the grader version, which decision 0017 added."""
     run = GOLDEN_M1 / "acceptance-opus"
     v1 = [json.loads(line) for line in (run / "results.v1.jsonl").read_text().splitlines()]
     v2 = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
     assert [r["trial_id"] for r in v1] == [r["trial_id"] for r in v2]
-    changed = {"schema_version", "detector_version", "agent_files", "target"}
+    changed = {
+        "schema_version",
+        "detector_version",
+        "agent_files",
+        "target",
+        "picked_via",
+        "grader_version",
+    }
     for old, new in zip(v1, v2, strict=True):
         assert {k: v for k, v in old.items() if k not in changed} == {
             k: v for k, v in new.items() if k not in changed

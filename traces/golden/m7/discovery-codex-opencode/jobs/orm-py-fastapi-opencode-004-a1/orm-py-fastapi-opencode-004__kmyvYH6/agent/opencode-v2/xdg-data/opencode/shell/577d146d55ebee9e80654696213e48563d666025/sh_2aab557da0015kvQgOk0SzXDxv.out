@@ -1,0 +1,5 @@
+uid=1000(agent) gid=1000(agent) groups=1000(agent)
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+/usr/bin/apt-get

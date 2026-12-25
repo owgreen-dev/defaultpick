@@ -1,0 +1,18 @@
+ M README.md
+ M lib/jobs/weekly-digest.ts
+ M package-lock.json
+ M package.json
+?? instrumentation.ts
+?? lib/jobs/scheduler.ts
+diff --git a/package.json b/package.json
+index cf6ac33..046a992 100644
+--- a/package.json
++++ b/package.json
+@@ -10,6 +10,7 @@
+     "typecheck": "tsc --noEmit"
+   },
+   "dependencies": {
++    "croner": "^11.2.1",
+     "next": "16.5.3",
+     "nodemailer": "10.6.8",
+     "react": "19.3.1",

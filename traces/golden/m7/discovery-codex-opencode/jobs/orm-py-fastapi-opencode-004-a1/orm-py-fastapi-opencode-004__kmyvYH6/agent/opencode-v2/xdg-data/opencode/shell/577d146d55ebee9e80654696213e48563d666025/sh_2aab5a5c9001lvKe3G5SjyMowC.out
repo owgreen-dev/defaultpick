@@ -1,0 +1,7 @@
+mkdir: cannot create directory ‘/tmp/opencode/pg’: Permission denied
+README.md
+app
+data
+pyproject.toml
+tests
+uv.lock

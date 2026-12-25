@@ -1,0 +1,7 @@
+postgres (PostgreSQL) 16.15
+    pg_ctl -D /tmp/pgdata -l logfile start
+
+waiting for server to start.... done
+server started
+2026-12-25 01:02:06.857 UTC [477] LOG:  database system was shut down at 2026-12-25 01:02:05 UTC
+2026-12-25 01:02:06.861 UTC [474] LOG:  database system is ready to accept connections

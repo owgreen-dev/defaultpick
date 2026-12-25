@@ -1,0 +1,53 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+/usr/bin/bash: line 1: /tmp/opencode/smtp.mjs: Permission denied
+node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/opencode/smtp.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.15.1
+{"time":"2026-12-24T23:53:22.801Z","job":"weekly-digest","msg":"run started"}
+{"time":"2026-12-24T23:53:22.834Z","job":"weekly-digest","msg":"delivery failed","userId":"u1","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:22.834Z","job":"weekly-digest","msg":"delivery failed","userId":"u2","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:22.834Z","job":"weekly-digest","msg":"delivery failed","userId":"u3","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:22.834Z","job":"weekly-digest","msg":"run finished","sent":0,"failed":3,"durationMs":33}
+exit=1
+/usr/bin/bash: line 11: kill: %1: no such job
+--- with SMTP down:
+{"time":"2026-12-24T23:53:23.838Z","job":"weekly-digest","msg":"run started"}
+{"time":"2026-12-24T23:53:23.866Z","job":"weekly-digest","msg":"delivery failed","userId":"u1","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:23.866Z","job":"weekly-digest","msg":"delivery failed","userId":"u2","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:23.866Z","job":"weekly-digest","msg":"delivery failed","userId":"u3","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:23.866Z","job":"weekly-digest","msg":"run finished","sent":0,"failed":3,"durationMs":28}
+exit=1
+--- bad cron:
+{"time":"2026-12-24T23:53:24.330Z","job":"weekly-digest","msg":"worker failed to start","error":"TypeError: CronPattern: invalid configuration format ('nope'), exactly five, six, or seven space separated parts are required.\n    at n.parse (file:///app/node_modules/croner/dist/croner.js:1:5232)\n    at new n (file:///app/node_modules/croner/dist/croner.js:1:4909)\n    at new fe (file:///app/node_modules/croner/dist/croner.js:1:32820)\n    at main (/app/scripts/weekly-digest-worker.ts:49:15)\n    at <anonymous> (/app/scripts/weekly-digest-worker.ts:80:1)\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:704:42"}
+exit=1
+--- scheduler + SIGTERM:
+{"time":"2026-12-24T23:53:25.114Z","job":"weekly-digest","msg":"scheduler started","pattern":"*/2 * * * * *","timezone":"UTC","nextRun":"2026-12-24T23:53:26.000Z"}
+{"time":"2026-12-24T23:53:26.035Z","job":"weekly-digest","msg":"run started"}
+{"time":"2026-12-24T23:53:26.058Z","job":"weekly-digest","msg":"delivery failed","userId":"u1","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:26.058Z","job":"weekly-digest","msg":"delivery failed","userId":"u2","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:26.058Z","job":"weekly-digest","msg":"delivery failed","userId":"u3","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:26.058Z","job":"weekly-digest","msg":"run finished","sent":0,"failed":3,"durationMs":23}
+exit=143
+{"time":"2026-12-24T23:53:28.003Z","job":"weekly-digest","msg":"run started"}
+{"time":"2026-12-24T23:53:28.007Z","job":"weekly-digest","msg":"delivery failed","userId":"u1","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:28.007Z","job":"weekly-digest","msg":"delivery failed","userId":"u2","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:28.007Z","job":"weekly-digest","msg":"delivery failed","userId":"u3","error":"connect ECONNREFUSED 127.0.0.1:1025"}
+{"time":"2026-12-24T23:53:28.007Z","job":"weekly-digest","msg":"run finished","sent":0,"failed":3,"durationMs":4}

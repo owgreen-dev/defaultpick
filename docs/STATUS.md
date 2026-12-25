@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-23, after M6 (reports and `compare`).** This file is updated in place at the end of
+**As of 2026-12-24, after M7 (GitHub Action, directed mode, picks via HTTP).** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -30,12 +30,14 @@ Two modes:
 | M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
 | M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
-| M7 | GitHub Action, directed mode | Next | | live |
-| M8 | MCP server, skill, open-data export | Not started | | $0 |
+| M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, final M7 commit | $13.59 |
+| M8 | MCP server, skill, open-data export | Next | | $0 |
 | M9 | First public dataset | OG's call on budget and timing | | live |
 
-Live spend so far: about **$11.28** (M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
-trials $0.43, acceptance $7.17, Codex re-run $2.10, $0.50 test $0.38). Figures come from
+Live spend so far: about **$24.87** (M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
+trials $0.43, acceptance $7.17, Codex re-run $2.10, $0.50 test $0.38; M7 $13.59 of its $15
+cap: GitHub Haiku check $0.02, Action acceptance $2.57, local croner-directed Codex and
+OpenCode $2.77, local discovery $8.24). Figures come from
 LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 
 ## What's built
@@ -123,19 +125,52 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
     from `traces/golden/m4` (live, with mentions) and the M5 library record. Library choices:
     [prior-art/M6.md](prior-art/M6.md). Walkthrough: [walkthroughs/M6.md](walkthroughs/M6.md).
 
+- **M7: directed mode, the GitHub Action, picks via HTTP.**
+  - *Directed mode:* `stackpicks run <scenario> --package <name>` gives every prompt a
+    directed twin that names the package (decision 0016). Results, records and manifests
+    carry `target`; report cells, badges and `compare` keep directed and discovery apart.
+    A directed-only badge shows correct use.
+  - *The Action* ([action/action.yml](../action/action.yml), logic in
+    [action/run.sh](../action/run.sh)): composite, every third-party action pinned by SHA,
+    no secrets as inputs. It installs StackPicks with uv, runs the matrix under
+    `budget-usd`, writes the report to the job summary, compares with the previous run
+    from the Actions cache, feeds github-action-benchmark (skipped when there is nothing to
+    record) and sets badge outputs. A run where every trial is an infra error fails the
+    job. Example workflow with Bitwarden's sm-action: [action/example](../action/example).
+  - *Linux:* agents reach the LiteLLM proxy on Docker's bridge gateway IP
+    ([infra/litellm/compose.linux.yaml](../infra/litellm/compose.linux.yaml)); macOS keeps
+    `host.docker.internal`.
+  - *Picks via HTTP:* code that calls a candidate's API hosts without importing its
+    package counts as a pick with `picked_via: "http"` (decision 0017; result schema v5,
+    report schema v3, scenario schema v4). Reports and badges show the share.
+  - *Acceptance:* the Action ran on `workflow_dispatch` in the private sample repo
+    owgreen-dev/stackpicks-sample with a $5 budget, twice: runs
+    [51679607166](https://github.com/owgreen-dev/stackpicks-sample/actions/runs/51679607166)
+    ($1.22) and
+    [51682781559](https://github.com/owgreen-dev/stackpicks-sample/actions/runs/51682781559)
+    ($1.35, summary includes the comparison, 0 regressions). Recorded in
+    `traces/golden/m7/action-acceptance-1` and `-2`. Walkthrough:
+    [walkthroughs/M7.md](walkthroughs/M7.md); choices: [prior-art/M7.md](prior-art/M7.md).
+
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1009 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1192 passed, 33 skipped |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
 | Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
-| Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 41 passed |
+| Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 49 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
-| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md`, `M5.md`, `M6.md`) | exit 0 each |
-| Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 51 passed |
+| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M7.md`) | exit 0 each |
+| Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 53 passed |
+| M7 tests (Action, directed, benchmark, picks via HTTP) | `uv run pytest tests/test_action.py tests/test_directed.py tests/test_report_directed.py tests/test_benchmark.py tests/test_detect_http.py tests/test_report_http.py` | 172 passed |
+| Directed dry run, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 5 --package croner --dry-run` | `directed: croner (every prompt names it)`, an estimate within $5 (depends on `runs/`) |
+| Directed badge from the Action run, $0 | `uv run stackpicks report traces/golden/m7/action-acceptance-1 --format badge --scenario background-jobs/ts-next --package croner` | `agent correct-use · background-jobs · ts-next`, `80% ± 29` |
+| Compare the two Action runs, $0 | `uv run stackpicks compare traces/golden/m7/action-acceptance-1 traces/golden/m7/action-acceptance-2` | `Regressions: 0` |
+| Picks via HTTP, $0 | `uv run stackpicks report traces/golden/m7/discovery-claude-code --format badge --scenario email/ts-next --package resend` | `100% ± 22 (100% via HTTP)` |
+| The Action on GitHub | Actions tab of owgreen-dev/stackpicks-sample → StackPicks → Run workflow (scenario, agents, trials, budget, package) | job summary with the report and, from the second run, the comparison. **Costs about $1.20 for 5 Opus trials.** |
 | Report on the M4 run, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format markdown` | a section per scenario with a table per agent and one for all agents (also `terminal`, `json`, `html`) |
 | Badge JSON, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format badge --scenario background-jobs/ts-next --package croner` | message `23% ± 41`, colour `lightgrey` (only 2 prompts in that run) |
 | Compare two runs, $0 | `uv run stackpicks compare traces/golden/m4/acceptance-3agents traces/golden/m4/codex-http` | Codex rows only; claude-code and opencode listed as only in A; `Regressions: 0` |
@@ -153,11 +188,14 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   `run --dry-run`.
 - **`run` still prints its short M1 table.** Use `stackpicks report <run>` for the full
   report.
-- **`export`** prints "arrives in M8". Directed mode (`--package`) is M7.
-- **Live agents have run only background-jobs/ts-next.** The other 44 scenarios have been
-  run only by the oracle and nop agents. Python and Go pick detection works on those oracle
-  workspaces (40 of 52 py-fastapi and 16 of 22 go-chi references have a detected pick; the
-  rest are no-library or non-candidate references), but not yet on real agent runs.
+- **`export`** prints "arrives in M8".
+- **Live agents have run 3 of 45 scenarios:** background-jobs/ts-next, email/ts-next and
+  orm/py-fastapi (all three agents on each). The other 42 have been run only by the oracle
+  and nop agents. Python pick detection now works on real agent runs (orm/py-fastapi);
+  Go has only oracle workspaces.
+- **The Action writes badge values as step outputs, not to a gist.** Publishing a badge
+  needs a token, and the Action takes no secrets as inputs; a workflow can pass the outputs
+  to a gist step itself.
 
 ## Known issues and risks
 
@@ -252,6 +290,50 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 - **An existing test changed:** `tests/test_smoke.py` checked that `compare` printed
   "arrives in M6"; it now checks the same stub message on `export` ("M8").
 
+**M7: Action, Linux and picks via HTTP**
+- **Every live M7 run is in the golden data.** The two local Codex/OpenCode runs are in
+  `traces/golden/m7/directed-codex-opencode` (from `runs/2026-12-24T23-33-25Z-23f3`) and
+  `traces/golden/m7/discovery-codex-opencode` (from `runs/2026-12-25T00-32-47Z-e0a7`).
+  Each keeps its live rows as `results.v4.jsonl`, next to rescored v5 `results.jsonl`.
+  Rescoring changed only version fields and `picked_via` in the directed run. In the
+  discovery run it also turned the 10 email trials into Resend picks via HTTP.
+- **The key scan flags 3 Codex rollout files** in `discovery-codex-opencode`. Those are
+  false positives: `sk-` followed by 16+ characters occurs by chance inside OpenAI's opaque
+  505-character `payload.response_id` values, starting partway through the ID. No key is
+  in the traces. Gitleaks also flagged 2 OpenCode `pty/*/service.json` files holding the
+  token for a socket that lived only inside the trial container. Those runtime files were
+  dropped from the golden copy, matching the empty `pty` folders in the M4 golden data, and
+  are still in `runs/`.
+- **Fixed: a damaged fixture cache made clean traces fail.** Merged fixtures (base plus
+  overlay) are cached under the OS temp folder. On 2026-12-25 macOS purged old files there
+  but left the folders, and the cached background-jobs fixture lost `data/users.json`. The
+  leak check then counted the hidden tests' `users.json` as leaked, and 20 tests on golden
+  M1/M2 traces failed. `scenario_fixture()` now checks the cached copy file by file against
+  the source tree and rebuilds it if anything is missing, extra or changed
+  (`tests/test_fixture.py`). Results from before the fix are safe: every earlier run was
+  scored while the cache was intact, and the golden rows still rescore identically.
+- **That discovery run's summary crashed:** the scenario files were changed (adding
+  `api_hosts`) while it ran, and the old code then failed to read them when printing its
+  table. All 20 trials and results were saved; the rows were rescored afterwards. Don't
+  edit scenarios during a live run.
+- **Every live email trial (15 of 15, three agents) called Resend's API with `fetch`**
+  rather than an SDK. Picks via HTTP depend on literal hostnames in code: a host built at
+  run time or a tenant domain from an env var (Auth0, Supabase) isn't detected, and a URL in
+  a Python docstring counts.
+- **`rescore` writes `results.rescored.jsonl`**; it has to replace `results.jsonl` before
+  `report` and `compare` read it (by design: recorded results are never overwritten).
+- **The Linux proxy fix is proven on GitHub's runner and in Docker-in-Docker only.** Other
+  Linux hosts with a non-default bridge or rootless Docker are untested.
+- **Job summaries can't be read through the API** (the check-run output is empty); the
+  acceptance summaries were checked from the run logs and the uploaded artifacts. Open the
+  run links above to see them.
+- **The Bitwarden machine-account token** in the sample repo can read the model keys.
+  Revoke it in Bitwarden if it ever leaks.
+- **The M6 walkthrough went stale at M7's first commit** (report schema v1 → v2) and STATUS
+  still said it verified. All walkthroughs were refreshed and verified at the end of M7.
+  M7 also rescored the M1 and M4 golden rows to result schema v5 (only version fields and
+  `picked_via` changed), and ruff now skips `traces/` (recorded agent code).
+
 **Housekeeping**
 - `.claude/` and `docs/SETUP1.md` are untracked and kept out of commits on purpose.
 
@@ -277,29 +359,34 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   (decision 0015, spec decision table).
 - **The CLI list has no `report` command** (M6): reports needed their own command, since
   `run` prints a short table as it finishes. Added in M6.
+- **"Updates the badge JSON"** (M7): the Action can't write a badge anywhere without a
+  token, and it takes no secrets as inputs. It sets badge outputs instead.
+- **Agents often skip the provider's SDK** (M7): the spec measures packages, but in every
+  live email trial the agents called the provider's HTTP API directly. Decided with OG:
+  count it as a pick, marked via HTTP (decision 0017).
+- **`host.docker.internal` is Docker Desktop only** (M7): harbor-notes assumed it; Linux
+  needs the bridge gateway.
 - **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
   them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: M7, GitHub Action and directed mode
+## Next: M8, agent-native access and open data
 
-What it adds (spec): `--package` directed mode, where the prompt names the library and the
-run measures correct use; a composite GitHub Action that installs StackPicks with uv, runs a
-small configured matrix, writes the job summary, updates the badge JSON and feeds
-github-action-benchmark for history charts and regression alerts.
+What it adds (spec): an MCP server (official Python SDK) with the tools `plan_run`,
+`estimate_cost`, `run` and `get_report`; a `skills/stackpicks/SKILL.md`; and
+`stackpicks export`, which writes ATIF trajectories plus results JSONL under CC-BY after a
+gitleaks scan.
 
-Acceptance (spec): the Action runs on `workflow_dispatch` in a sample repo with a $5
-budget and posts a summary.
+Acceptance (spec): Claude Code, through the MCP server, produces a dry-run cost estimate for
+a scenario; the export passes gitleaks with zero findings.
 
-Cost: **live**, up to $5 for the acceptance run plus smoke trials. It also involves a
-public GitHub repo and Action run, so creating and pushing it must happen outside weekday
-8am–5pm.
+Cost: **$0** for the acceptance (a dry run spends nothing). Running Claude Code against the
+MCP server happens on the host as an MCP client, not as a measured agent, so it needs a
+clear note in harbor-notes on how that squares with "never run an agent CLI on the host".
 
 Open questions for OG:
-- Which sample repo: a new public repo under your account, or a private one (job summaries
-  work in both)?
-- How the Action gets model keys: a repo secret holding a LiteLLM key with its own cap, or
-  provider keys plus a LiteLLM proxy inside the job?
-- Which matrix for the acceptance run (for example one scenario, one agent, a few trials
-  on a cheap model) to stay under $5.
-- Directed-mode prompts: one fixed template per category that names the package, or a
-  directed variant of each of the 5 phrasings?
+- Should the MCP `run` tool be allowed to start live runs at all, or only dry runs and
+  reports (live runs would need `--budget-usd` and keys inside the MCP server)?
+- Export scope: only golden runs, or any run directory? And should export strip agent
+  workspaces (they hold agent-written code under the agent's terms) or include them?
+- The acceptance step runs Claude Code on the host as the MCP client. OK, or should it run
+  in a container too?

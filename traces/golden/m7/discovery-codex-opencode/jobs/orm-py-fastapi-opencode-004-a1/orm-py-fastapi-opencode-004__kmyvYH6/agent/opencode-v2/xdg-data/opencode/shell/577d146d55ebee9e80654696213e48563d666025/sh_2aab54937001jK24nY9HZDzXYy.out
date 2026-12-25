@@ -1,0 +1,7 @@
+/usr/local/bin/uv
+ls: cannot access '/usr/lib/postgresql': No such file or directory
+ls: cannot access '/usr/local/pgsql': No such file or directory
+uv 0.14.0 (aarch64-unknown-linux-musl)
+Would install 2 packages
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11

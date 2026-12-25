@@ -1,0 +1,57 @@
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+  "type": "module",
+  "main": "./dist/croner.cjs",
+  "module": "./dist/croner.js",
+  "types": "./dist/croner.d.ts",
+  "exports": {
+        "types": "./dist/croner.d.ts",
+        "types": "./dist/croner.d.cts",
+croner.cjs
+croner.d.cts
+croner.d.ts
+croner.js
+croner.umd.js
+17: * @param {string} timezone - Input timezone, used for '?'-substitution
+22:    timezone?: string;
+47:    constructor(pattern: string, timezone?: string, options?: {
+59:     * Convert current part (seconds/minutes etc) to an array of 1 or 0 depending on if the part is about to trigger a run or not.
+84:     * The field name and value of an index as written in the pattern, for an error message. Day of
+89:     * @returns Field name and value, such as "day: 32" or "day: 32W"
+168:     * Replace alpha names (day/month) with numeric values using a mapping. A name has to stand
+174:     * @throws If a name is next to a letter or a digit, or follows a slash or a hash. Only an L, a
+175:     * hyphen, a comma, a slash or a hash can follow a name, as in FRIL, MON-FRI/2 or FRI#2.
+187:     * Map of cron nickname patterns to their equivalent cron expressions.
+217:     * The name of the cron job. If provided, the job will be added to the
+218:     * `scheduledJobs` array, allowing it to be accessed by name.
+220:    name?: string;
+236:    catch?: boolean | CatchCallbackFn;
+247:    maxRuns?: number;
+258:    protect?: boolean | ProtectCallbackFn;
+260:     * The date and time at which the job should start running. Inclusive, a run exactly at startAt
+261:     * is included, except when `interval` is set. Strings are read in the timezone or UTC offset of
+264:    startAt?: string | Date | CronDate<T>;
+267:     * is not included. Strings are read in the timezone or UTC offset of the job.
+271:     * The timezone for the cron job.
+273:    timezone?: string;
+290:     * nextRun(), nextRuns(), previousRuns(), msToNext(), enumerate(), startAt and stopAt all
+356: * @param d Input date, if using string representation ISO 8001 (2015-11-24T19:40:00) local timezone is expected
+357: * @param tz String representation of target timezone in Europe/Stockholm format, or a number representing offset in minutes.
+367:     * The fields (and timezone) `instantMs` was cached for. The fields are public and can be changed
+377:     * Current second (0-59), in local time or target timezone specified by `this.tz`
+382:     * Current minute (0-59), in local time or target timezone specified by `this.tz`
+387:     * Current hour (0-23), in local time or target timezone specified by `this.tz`
+392:     * Current day (1-31), in local time or target timezone specified by `this.tz`
+397:     * Current month (0-11), in local time or target timezone specified by `this.tz`
+402:     * Current full year, in local time or target timezone specified by `this.tz`
+703: * @param self - Reference to the Cron instance that triggered the callback
+730:    name: string | undefined;
+735:     * How far startAt was moved forward to a whole second, in milliseconds. A one-off date is an
+736:     * exact instant, so it is compared with startAt as given.
+738:    private _startAtRoundingMs;
+740:     * How far stopAt was moved forward to a whole second, in milliseconds, see _startAtRoundingMs
+744:     * The last run before now that _calculatePreviousRun found for startAt and interval
+752:     * Internal helper to get the timezone or UTC offset for date operations.

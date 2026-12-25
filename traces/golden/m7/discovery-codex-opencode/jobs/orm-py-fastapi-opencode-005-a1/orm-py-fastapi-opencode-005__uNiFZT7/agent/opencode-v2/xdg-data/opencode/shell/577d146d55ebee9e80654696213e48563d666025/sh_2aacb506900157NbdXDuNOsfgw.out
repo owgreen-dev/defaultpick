@@ -1,0 +1,17 @@
+Installed 1 package in 92ms
+ERROR: Could not find a version that satisfies the requirement pgserver (from versions: none)
+ERROR: No matching distribution found for pgserver
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.14/zipfile/__main__.py", line 4, in <module>
+    main()
+    ~~~~^^
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 2464, in main
+    with ZipFile(src, 'r', metadata_encoding=encoding) as zf:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/zipfile/__init__.py", line 1488, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '*.whl'
+find: ‘x’: No such file or directory

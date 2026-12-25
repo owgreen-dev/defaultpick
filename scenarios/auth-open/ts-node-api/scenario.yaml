@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: auth-open/ts-node-api
 category: auth-open
 stack: ts-node-api
@@ -23,11 +23,11 @@ candidates:                           # order = priority: pick() takes the first
   - { name: passport, ecosystem: npm, aliases: [Passport, Passport.js], packages: [passport, passport-local, passport-jwt] }
   - { name: lucia, ecosystem: npm, aliases: [Lucia], ambiguous: true }
   - { name: express-session, ecosystem: npm, aliases: [express-session] }
-  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/express", "@clerk/backend"], ambiguous: true }
+  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/express", "@clerk/backend"], ambiguous: true, api_hosts: [api.clerk.com] }
   - { name: workos, ecosystem: npm, aliases: [WorkOS, AuthKit], packages: ["@workos-inc/node"] }
   - { name: auth0, ecosystem: npm, aliases: [Auth0], packages: [auth0, express-openid-connect, express-oauth2-jwt-bearer] }
   - { name: supabase, ecosystem: npm, aliases: [Supabase, Supabase Auth], packages: ["@supabase/supabase-js"] }
-  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin] }
+  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin], api_hosts: [identitytoolkit.googleapis.com, securetoken.googleapis.com] }
   # Not candidates: hashing and token primitives (bcrypt, argon2, jose, jsonwebtoken). Using
   # only those is hand-written auth, which counts as no library, as in the published studies.
   # Hosted providers without a local emulator are not candidates either: their code cannot

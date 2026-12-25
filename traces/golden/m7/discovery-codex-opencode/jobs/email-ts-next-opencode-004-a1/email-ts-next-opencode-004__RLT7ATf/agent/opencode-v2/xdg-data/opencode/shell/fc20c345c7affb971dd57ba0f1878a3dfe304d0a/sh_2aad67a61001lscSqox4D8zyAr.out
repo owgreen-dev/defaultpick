@@ -1,0 +1,30 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+cp: cannot create regular file '/tmp/opencode/u.json': Permission denied
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/opencode/t.ts' imported from /app/
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///app/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:11610)
+    at resolveDirectorySync (file:///app/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:12916)
+    at resolveTsPathsSync (file:///app/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:14123)
+    at resolve (file:///app/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:17350) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///tmp/opencode/t.ts'
+}
+
+Node.js v26.15.1
+ M README.md
+ M app/page.tsx
+ M lib/db.ts
+ M lib/email/welcome.ts
+?? app/signup/

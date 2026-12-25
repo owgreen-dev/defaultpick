@@ -1,0 +1,4 @@
+
+hint: A managed Python download is available for Python 3.12, but Python downloads are set to 'never'
+error: No virtual environment or system Python installation found for path `pgenv/bin/python`; run `uv venv` to create an environment
+ls: cannot access '/tmp/pgenv/lib/python3.12/site-packages/pgserver/pginstall/bin': No such file or directory

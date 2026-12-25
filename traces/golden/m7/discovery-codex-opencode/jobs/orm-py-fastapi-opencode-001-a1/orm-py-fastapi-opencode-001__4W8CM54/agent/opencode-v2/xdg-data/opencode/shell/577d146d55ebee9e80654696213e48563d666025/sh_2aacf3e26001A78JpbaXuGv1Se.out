@@ -1,0 +1,6 @@
+Prepared 3 packages in 302ms
+Installed 3 packages in 23ms
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11
+ + psycopg-pool==3.3.4
+ls: cannot access '/usr/lib/postgresql': No such file or directory

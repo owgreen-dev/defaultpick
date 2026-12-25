@@ -1,0 +1,78 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+/usr/bin/bash: line 1: /tmp/opencode/smtp.mjs: Permission denied
+/usr/bin/bash: line 18: /tmp/opencode/smtp.pid: Permission denied
+node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/opencode/smtp.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.15.1
+
+> acme-saas@0.1.0 job
+> tsx worker.ts weekly-digest
+
+[weekly-digest] sent 0/3
+[weekly-digest] failed for ada@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+[weekly-digest] failed for ben@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+[weekly-digest] failed for chen@acme.test: Error: connect ECONNREFUSED 127.0.0.1:1025
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16) {
+  errno: -111,
+  code: 'ESOCKET',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 1025,
+  originalCode: 'ECONNREFUSED',
+  command: 'CONN'
+}
+Error: weekly digest failed for 3 of 3 users
+    at Object.sendWeeklyDigest (/app/lib/jobs/weekly-digest.ts:63:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async runOnce (/app/worker.ts:13:3)
+exit 1
+
+> acme-saas@0.1.0 job
+> tsx worker.ts nope
+
+Unknown job "nope". Available: weekly-digest
+exit 1
+
+> acme-saas@0.1.0 worker
+> tsx worker.ts
+
+[worker] scheduled weekly-digest (0 9 * * MON), next run 2026-12-28T09:00:00.000Z
+[worker] SIGINT received, stopping
+cat: /tmp/opencode/smtp.pid: No such file or directory
+kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]

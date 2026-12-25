@@ -1,0 +1,104 @@
+    private setNthWeekdayOfMonth;
+}
+
+type CatchCallbackFn = (e: unknown, job: Cron) => void;
+type ProtectCallbackFn = (job: Cron) => void;
+/**
+ * Options for configuring cron jobs.
+ *
+ * @interface
+ */
+interface CronOptions<T = undefined> {
+    /**
+     * The name of the cron job. If provided, the job will be added to the
+     * `scheduledJobs` array, allowing it to be accessed by name.
+     */
+    name?: string;
+    /**
+     * If true, the job will be paused initially.
+     * @default false
+     */
+    paused?: boolean;
+    /**
+     * If true, the job will be stopped permanently.
+     * @default false
+     */
+    kill?: boolean;
+    /**
+     * If true, errors thrown by the job function will be caught.
+     * If a function is provided, it will be called with the error and the job instance.
+     * @default false
+     */
+    catch?: boolean | CatchCallbackFn;
+    /**
+     * If true, the underlying timer will be unreferenced, allowing the Node.js
+     * process to exit even if the job is still running.
+     * @default false
+     */
+    unref?: boolean;
+    /**
+     * The maximum number of times the job will run.
+     * @default Infinity
+     */
+    maxRuns?: number;
+    /**
+     * The minimum interval between job executions, in seconds.
+     * @default 0
+     */
+    interval?: number;
+    /**
+     * If true, prevents the job from running if the previous execution is still in progress.
+     * If a function is provided, it will be called if the job is blocked.
+     * @default false
+     */
+    protect?: boolean | ProtectCallbackFn;
+    /**
+     * The date and time at which the job should start running. Inclusive, a run exactly at startAt
+     * is included, except when `interval` is set. Strings are read in the timezone or UTC offset of
+     * the job.
+     */
+    startAt?: string | Date | CronDate<T>;
+    /**
+     * The date and time at which the job should stop running. Exclusive, a run exactly at stopAt
+     * is not included. Strings are read in the timezone or UTC offset of the job.
+     */
+    stopAt?: string | Date | CronDate<T>;
+    /**
+     * The timezone for the cron job.
+     */
+    timezone?: string;
+    /**
+     * The UTC offset for the cron job, in minutes.
+     */
+    utcOffset?: number;
+    /**
+     * If true, uses AND logic when combining day-of-month and day-of-week.
+     * If false, uses OR logic for combining day-of-month and day-of-week (legacy behavior).
+     * @default false
+     */
+    domAndDow?: boolean;
+    /**
+     * Offset the scheduled date by a number of days.
+     * Positive values shift the date forward, negative values shift it backward.
+     * For example, dayOffset: -1 schedules the job one day before the pattern match.
+     * The job runs at the same wall clock time, dayOffset calendar days from the match, and the
+     * DST rules apply on the day it runs. match() still tests the pattern itself.
+     * nextRun(), nextRuns(), previousRuns(), msToNext(), enumerate(), startAt and stopAt all
+     * refer to the shifted run time.
+     * @default 0
+     */
+    dayOffset?: number;
+    /**
+     * @deprecated Use domAndDow instead. This option will be removed in a future version.
+     * If true, enables legacy mode (OR logic) for compatibility with older cron implementations.
+     * @default true
+     */
+    legacyMode?: boolean;
+208:type CatchCallbackFn = (e: unknown, job: Cron) => void;
+209:type ProtectCallbackFn = (job: Cron) => void;
+290:     * nextRun(), nextRuns(), previousRuns(), msToNext(), enumerate(), startAt and stopAt all
+748:     * The same for a start date given to nextRun() and the other methods
+813:    nextRun(prev?: CronDate<T> | Date | string | null): Date | null;
+901:    isBusy(): boolean;
+930:    stop(): void;
+957:    trigger(): Promise<void>;

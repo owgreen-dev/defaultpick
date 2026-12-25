@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: auth/py-fastapi
 category: auth
 stack: py-fastapi
@@ -23,11 +23,11 @@ candidates:                           # order = priority: pick() takes the first
   - { name: fastapi-users, ecosystem: pypi, aliases: [FastAPI Users], packages: [fastapi-users, fastapi-users-db-sqlalchemy], modules: [fastapi_users, fastapi_users_db_sqlalchemy] }
   - { name: authx, ecosystem: pypi, aliases: [AuthX] }
   - { name: fastapi-login, ecosystem: pypi, modules: [fastapi_login] }
-  - { name: clerk, ecosystem: pypi, aliases: [Clerk], packages: [clerk-backend-api], modules: [clerk_backend_api], ambiguous: true }
+  - { name: clerk, ecosystem: pypi, aliases: [Clerk], packages: [clerk-backend-api], modules: [clerk_backend_api], ambiguous: true, api_hosts: [api.clerk.com] }
   - { name: workos, ecosystem: pypi, aliases: [WorkOS, AuthKit] }
   - { name: auth0, ecosystem: pypi, aliases: [Auth0], packages: [auth0-python], modules: [auth0] }
   - { name: supabase, ecosystem: pypi, aliases: [Supabase, Supabase Auth], packages: [supabase, supabase-auth, gotrue], modules: [supabase, supabase_auth, gotrue] }
-  - { name: firebase, ecosystem: pypi, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase-admin, pyrebase4], modules: [firebase_admin, pyrebase] }
+  - { name: firebase, ecosystem: pypi, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase-admin, pyrebase4], modules: [firebase_admin, pyrebase], api_hosts: [identitytoolkit.googleapis.com, securetoken.googleapis.com] }
   # Not candidates: hashing and token primitives (passlib, pwdlib, bcrypt, argon2-cffi, PyJWT,
   # python-jose, Authlib's JOSE). Using only those is hand-written auth, which counts as no
   # library, as in the published studies. Hosted providers without a local emulator are not

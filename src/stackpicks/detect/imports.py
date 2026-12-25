@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import posixpath
+import re
 import sys
 from dataclasses import dataclass, field
 from functools import cache
@@ -97,6 +98,26 @@ class SourceFile:
     ecosystem: Ecosystem = "npm"
     packages: set[str] = field(default_factory=set[str])
     relative: set[str] = field(default_factory=set[str])
+    hosts: set[str] = field(default_factory=set[str])
+
+
+_BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+_SLASH_COMMENT = re.compile(r"(?<![:\w])//.*$", re.MULTILINE)  # not the // of "https://"
+_HASH_COMMENT = re.compile(r"#.*$", re.MULTILINE)
+_URL_HOST = re.compile(r"https?://([A-Za-z0-9][A-Za-z0-9.-]*)")
+
+
+def url_hosts(text: str, suffix: str) -> set[str]:
+    """Hostnames of http(s) URLs in code, ignoring comments (decision 0017).
+
+    Comments are dropped first so doc links don't count; a "#" after a URL's host (a
+    fragment) only cuts what follows the host.
+    """
+    if suffix == ".py":
+        code = _HASH_COMMENT.sub("", text)
+    else:
+        code = _SLASH_COMMENT.sub("", _BLOCK_COMMENT.sub("", text))
+    return {h.lower().rstrip(".") for h in _URL_HOST.findall(code)}
 
 
 # --- TypeScript / JavaScript ---------------------------------------------------------------
@@ -333,6 +354,7 @@ def scan_workspace(workspace: Path) -> dict[str, SourceFile]:
             files[rel] = _scan_go(rel, text, known, mods)
         else:
             files[rel] = _scan_ts(rel, text, known)
+        files[rel].hosts = url_hosts(text.decode("utf-8", "replace"), p.suffix)
     return files
 
 
@@ -345,4 +367,5 @@ __all__ = [
     "package_name",
     "scan_workspace",
     "ts_specifiers",
+    "url_hosts",
 ]

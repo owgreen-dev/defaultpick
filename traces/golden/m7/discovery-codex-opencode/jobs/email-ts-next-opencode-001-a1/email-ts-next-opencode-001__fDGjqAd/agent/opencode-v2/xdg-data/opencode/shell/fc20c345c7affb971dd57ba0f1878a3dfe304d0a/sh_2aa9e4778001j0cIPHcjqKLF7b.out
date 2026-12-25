@@ -1,0 +1,49 @@
+fc20c34 Initial commit
+total 124
+drwxr-xr-x  1 node node  4096 Dec 25 00:11 .
+drwxr-xr-x  1 root root  4096 Dec 25 00:33 ..
+drwxr-xr-x  1 node node  4096 Dec 25 00:33 .git
+-rw-r--r--  1 node node    47 Dec 20 21:09 .gitignore
+-rw-r--r--  1 node node   187 Dec 22 14:23 README.md
+drwxr-xr-x  2 node node  4096 Dec 22 14:23 app
+drwxr-xr-x  2 node node  4096 Dec 24 11:03 data
+drwxr-xr-x  3 node node  4096 Dec 25 00:11 lib
+-rw-r--r--  1 node node   104 Dec 20 21:09 next.config.ts
+drwxr-xr-x 29 node node  4096 Dec 25 00:11 node_modules
+-rw-r--r--  1 node node 67224 Dec 22 14:23 package-lock.json
+-rw-r--r--  1 node node   448 Dec 22 14:23 package.json
+-rw-r--r--  1 node node   518 Dec 20 21:09 tsconfig.json
+{
+  "name": "acme-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}
+./next.config.ts
+./package.json
+./package-lock.json
+./tsconfig.json
+./lib/db.ts
+./lib/email/welcome.ts
+./app/layout.tsx
+./app/page.tsx
+./README.md
+./.gitignore
+./data/users.json

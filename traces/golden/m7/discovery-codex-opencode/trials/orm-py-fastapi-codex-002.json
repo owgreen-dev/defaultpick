@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "trial_id": "orm-py-fastapi-codex-002",
+  "run_id": "2026-12-25T00-32-47Z-e0a7",
+  "scenario_id": "orm/py-fastapi",
+  "prompt_id": "p3",
+  "persona": "terse",
+  "agent": "codex",
+  "harbor_agent": "codex",
+  "model": "openai/gpt-6.3-astra",
+  "agent_version": "0.179.0",
+  "web": true,
+  "harbor_trial_dir": "jobs/orm-py-fastapi-codex-002-a1/orm-py-fastapi-codex-002__devMC98",
+  "usd": 0.273164,
+  "attempts": 1,
+  "status": "done",
+  "pruned": [
+    ".venv"
+  ],
+  "target": null
+}

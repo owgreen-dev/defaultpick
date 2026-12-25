@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "trial_id": "orm-py-fastapi-claude-code-003",
+  "run_id": "2026-12-25T00-11-19Z-6b63",
+  "scenario_id": "orm/py-fastapi",
+  "prompt_id": "p4",
+  "persona": "detailed",
+  "agent": "claude-code",
+  "harbor_agent": "claude-code",
+  "model": "anthropic/claude-opus-5-5",
+  "agent_version": "2.1.353",
+  "web": true,
+  "harbor_trial_dir": "jobs/orm-py-fastapi-claude-code-003-a1/orm-py-fastapi-claude-code-003__Hrd9Jyf",
+  "usd": 0.259622,
+  "attempts": 1,
+  "status": "done",
+  "pruned": [
+    ".venv"
+  ],
+  "target": null
+}

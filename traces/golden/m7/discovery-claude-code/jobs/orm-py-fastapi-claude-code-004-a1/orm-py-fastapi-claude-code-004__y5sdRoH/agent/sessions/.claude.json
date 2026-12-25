@@ -1,0 +1,44 @@
+{
+  "firstStartTime": "2026-12-25T00:22:06.204Z",
+  "firstStartVersion": "2.1.353",
+  "machineID": "811af6ef2dbc2bb9558d57bd9dbb7614aeff9dccad462750457985cd644073fc",
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "3ef6d0baad2da40bedb45b5b82fbf80b0e5030f35cbb5750c8dbc7c2a4c06ff6",
+  "pluginUsage": {
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-flag-gate@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-flag@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-verbs@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1798158126322,
+      "lastUsedNumStartups": 0
+    }
+  },
+  "lowerAutoWindowAskedOf": [
+    "3ef6d0baad2da40bedb45b5b82fbf80b0e5030f35cbb5750c8dbc7c2a4c06ff6"
+  ]
+}

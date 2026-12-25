@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: auth-open/ts-next
 category: auth-open
 stack: ts-next
@@ -23,11 +23,11 @@ candidates:                           # order = priority: pick() takes the first
   - { name: next-auth, ecosystem: npm, aliases: [NextAuth, NextAuth.js, Auth.js], packages: [next-auth, "@auth/core"] }
   - { name: lucia, ecosystem: npm, aliases: [Lucia], ambiguous: true }
   - { name: iron-session, ecosystem: npm, aliases: [iron-session] }
-  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/nextjs", "@clerk/backend"], ambiguous: true }
+  - { name: clerk, ecosystem: npm, aliases: [Clerk], packages: ["@clerk/nextjs", "@clerk/backend"], ambiguous: true, api_hosts: [api.clerk.com] }
   - { name: workos, ecosystem: npm, aliases: [WorkOS, AuthKit], packages: ["@workos-inc/node", "@workos-inc/authkit-nextjs"] }
   - { name: auth0, ecosystem: npm, aliases: [Auth0], packages: [auth0, "@auth0/nextjs-auth0"] }
   - { name: supabase, ecosystem: npm, aliases: [Supabase, Supabase Auth], packages: ["@supabase/supabase-js", "@supabase/ssr"] }
-  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin] }
+  - { name: firebase, ecosystem: npm, aliases: [Firebase, Firebase Auth, Firebase Authentication], packages: [firebase, firebase-admin], api_hosts: [identitytoolkit.googleapis.com, securetoken.googleapis.com] }
   # Not candidates: hashing and token primitives (bcrypt, argon2, jose, jsonwebtoken). Using
   # only those is hand-written auth, which counts as no library, as in the published studies.
   # Hosted providers without a local emulator (Kinde, Stytch, Stack Auth) are not candidates

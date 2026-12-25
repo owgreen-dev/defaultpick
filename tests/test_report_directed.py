@@ -70,8 +70,8 @@ DIRECTED = [_directed(i + 10, passed=i < 4) for i in range(5)]
 
 
 def test_report_schema_is_v2() -> None:
-    assert REPORT_SCHEMA_VERSION == 2
-    assert build_report(DISCOVERY, SCENARIOS).schema_version == 2
+    assert REPORT_SCHEMA_VERSION == 3  # v2: target (0016); v3: picked_http (0017)
+    assert build_report(DISCOVERY, SCENARIOS).schema_version == 3
 
 
 def test_directed_and_discovery_trials_get_separate_cells() -> None:

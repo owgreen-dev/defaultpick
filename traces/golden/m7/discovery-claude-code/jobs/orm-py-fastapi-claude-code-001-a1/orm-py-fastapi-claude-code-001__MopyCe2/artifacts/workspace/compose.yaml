@@ -1,0 +1,20 @@
+# Local development database. Production uses a managed Postgres via DATABASE_URL.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: acme
+      POSTGRES_DB: acme
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acme"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  pgdata:

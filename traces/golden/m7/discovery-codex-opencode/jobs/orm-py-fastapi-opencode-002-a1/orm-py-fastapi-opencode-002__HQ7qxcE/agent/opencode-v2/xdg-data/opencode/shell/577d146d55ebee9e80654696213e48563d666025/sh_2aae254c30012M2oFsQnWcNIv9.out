@@ -1,0 +1,8 @@
+waiting for server to shut down.... done
+server stopped
+ M README.md
+ M app/db.py
+ M pyproject.toml
+ M uv.lock
+?? tests/conftest.py
+?? tests/test_db.py

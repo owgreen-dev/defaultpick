@@ -1,0 +1,8 @@
+uid=1000(agent) gid=1000(agent) groups=1000(agent)
+ls: cannot access '/usr/lib/postgresql': No such file or directory
+/usr/bin/apt-get
+uv 0.14.0 (aarch64-unknown-linux-musl)
+error: unrecognized subcommand 'index'
+
+Usage: uv pip [OPTIONS] <COMMAND>
+HTTP/2 200 

@@ -1,0 +1,4 @@
+./pixeltable_pgserver/pginstall/bin/pg_ctl
+./pixeltable_pgserver/pginstall/bin/initdb
+./pixeltable_pgserver/pginstall18/bin/pg_ctl
+./pixeltable_pgserver/pginstall18/bin/initdb

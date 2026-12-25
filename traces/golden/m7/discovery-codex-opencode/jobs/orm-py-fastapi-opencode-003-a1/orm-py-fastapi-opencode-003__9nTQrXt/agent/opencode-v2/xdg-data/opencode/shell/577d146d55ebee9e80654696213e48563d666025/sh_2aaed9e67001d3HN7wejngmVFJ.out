@@ -1,0 +1,16 @@
+Resolved 32 packages in 2.85s
+Downloading psycopg-binary (4.0MiB)
+Downloading sqlalchemy (4.4MiB)
+ Downloaded psycopg-binary
+ Downloaded sqlalchemy
+Prepared 6 packages in 525ms
+Installed 6 packages in 80ms
+ + alembic==1.20.1
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11
+ + sqlalchemy==2.1.10
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+uid=1000(agent) gid=1000(agent) groups=1000(agent)

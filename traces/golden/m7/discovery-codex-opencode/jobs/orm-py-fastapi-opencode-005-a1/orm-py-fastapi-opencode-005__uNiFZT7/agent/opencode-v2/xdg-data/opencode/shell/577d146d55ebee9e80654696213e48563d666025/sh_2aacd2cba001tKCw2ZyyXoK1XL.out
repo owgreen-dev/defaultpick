@@ -1,0 +1,6 @@
+Schema is up to date.
+Schema is up to date.
+Imported 3 user(s).
+Imported 0 user(s).
+User(id='668553bd-7814-4e4a-bb41-21d7a32ab4f2', name='Dana Lee', email='dana@example.com', created_at='2026-12-25T01:25:07.308482Z')
+[{"id":"u1","name":"Ada Park","email":"ada@example.com"},{"id":"u2","name":"Ben Ortiz","email":"ben@example.com"},{"id":"u3","name":"Chen Wu","email":"chen@example.com"},{"id":"668553bd-7814-4e4a-bb41-21d7a32ab4f2","name":"Dana Lee","email":"dana@example.com"}]

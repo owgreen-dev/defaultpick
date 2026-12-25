@@ -1,0 +1,15 @@
+Installed 2 packages in 38ms
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11
+diff --git a/pyproject.toml b/pyproject.toml
+index 4ab7135..72027f3 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,6 +6,7 @@ readme = "README.md"
+ requires-python = ">=3.14"
+ dependencies = [
+     "fastapi==0.168.4",
++    "psycopg[binary]==3.3.11",
+     "uvicorn==0.58.0",
+ ]
+ 

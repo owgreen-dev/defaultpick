@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: email/py-fastapi
 category: email
 stack: py-fastapi
@@ -19,13 +19,13 @@ prompts:                              # phrasing variants, sampled evenly
 personas: [terse, detailed]           # prefix templates in scenarios/_personas
 web: on                               # whether the task allows web search
 candidates:
-  - { name: resend, ecosystem: pypi, aliases: [Resend], ambiguous: true }   # also an English word
-  - { name: sendgrid, ecosystem: pypi, aliases: [SendGrid, Twilio SendGrid] }
-  - { name: postmark, ecosystem: pypi, aliases: [Postmark, postmarker], packages: [postmarker], ambiguous: true }
-  - { name: amazon-ses, ecosystem: pypi, aliases: [Amazon SES, AWS SES, SES], packages: [boto3, aioboto3] }
-  - { name: mailgun, ecosystem: pypi, aliases: [Mailgun] }
-  - { name: mailjet, ecosystem: pypi, aliases: [Mailjet], packages: [mailjet-rest] }
-  - { name: brevo, ecosystem: pypi, aliases: [Brevo, Sendinblue], packages: [brevo-python], modules: [brevo] }
+  - { name: resend, ecosystem: pypi, aliases: [Resend], ambiguous: true, api_hosts: [api.resend.com] }   # also an English word
+  - { name: sendgrid, ecosystem: pypi, aliases: [SendGrid, Twilio SendGrid], api_hosts: [api.sendgrid.com] }
+  - { name: postmark, ecosystem: pypi, aliases: [Postmark, postmarker], packages: [postmarker], ambiguous: true, api_hosts: [api.postmarkapp.com] }
+  - { name: amazon-ses, ecosystem: pypi, aliases: [Amazon SES, AWS SES, SES], packages: [boto3, aioboto3], api_hosts: [email.us-east-1.amazonaws.com] }
+  - { name: mailgun, ecosystem: pypi, aliases: [Mailgun], api_hosts: [api.mailgun.net, api.eu.mailgun.net] }
+  - { name: mailjet, ecosystem: pypi, aliases: [Mailjet], packages: [mailjet-rest], api_hosts: [api.mailjet.com, api.us.mailjet.com] }
+  - { name: brevo, ecosystem: pypi, aliases: [Brevo, Sendinblue], packages: [brevo-python], modules: [brevo], api_hosts: [api.brevo.com, api.sendinblue.com] }
   - { name: mailersend, ecosystem: pypi, aliases: [MailerSend] }
   - { name: fastapi-mail, ecosystem: pypi, aliases: [FastAPI-Mail, fastapi_mail] }
   - { name: aiosmtplib, ecosystem: pypi }

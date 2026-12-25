@@ -1,0 +1,4 @@
+/usr/bin/bash: line 1:   421 Trace/breakpoint trap   $B/initdb -D data -U postgres -A trust > /dev/null 2>&1
+rosetta error: failed to open elf at /lib64/ld-linux-x86-64.so.2
+ /usr/bin/bash: line 1:   423 Trace/breakpoint trap   $B/pg_ctl -D data -o "-p 55432 -k /tmp/tmp.Ettqi5d7E9" -l log start
+tail: cannot open 'log' for reading: No such file or directory

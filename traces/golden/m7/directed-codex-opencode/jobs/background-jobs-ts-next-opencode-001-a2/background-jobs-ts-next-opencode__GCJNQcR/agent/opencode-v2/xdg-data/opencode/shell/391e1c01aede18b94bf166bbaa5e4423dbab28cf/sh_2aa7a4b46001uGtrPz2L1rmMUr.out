@@ -1,0 +1,27 @@
+{"time":"2026-12-24T23:54:32.727Z","job":"weekly-digest","msg":"run started"}
+SINK  To: ada@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 1
+SINK  To: ben@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 2
+SINK  To: chen@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 3
+{"time":"2026-12-24T23:54:32.770Z","job":"weekly-digest","msg":"run finished","sent":3,"failed":0,"durationMs":43}
+exit=0
+--- scheduler + SIGTERM (direct tsx):
+{"time":"2026-12-24T23:54:33.076Z","job":"weekly-digest","msg":"scheduler started","pattern":"*/2 * * * * *","timezone":"UTC","nextRun":"2026-12-24T23:54:34.000Z"}
+{"time":"2026-12-24T23:54:34.030Z","job":"weekly-digest","msg":"run started"}
+SINK  To: ada@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 4
+SINK  To: ben@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 5
+SINK  To: chen@acme.test
+SINK  Subject: Your weekly Acme digest
+SINK received mail 6
+{"time":"2026-12-24T23:54:34.067Z","job":"weekly-digest","msg":"run finished","sent":3,"failed":0,"durationMs":37}
+{"time":"2026-12-24T23:54:35.330Z","job":"weekly-digest","msg":"shutting down","signal":"SIGTERM","waitingForRun":false}
+exit=0

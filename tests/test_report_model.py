@@ -86,7 +86,9 @@ def _cell(report: Report, scenario_id: str = JOBS.id, agent: str = "claude-code"
 
 def test_report_header() -> None:
     r = build_report(_ten(), SCENARIOS)
-    assert r.schema_version == REPORT_SCHEMA_VERSION == 2  # v2: target (decision 0016)
+    assert (
+        r.schema_version == REPORT_SCHEMA_VERSION == 3
+    )  # v2: target (0016); v3: picked_http (0017)
     assert r.run_ids == ["run-a"]
     assert r.n_rows == 13
 

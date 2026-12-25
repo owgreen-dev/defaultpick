@@ -1,0 +1,12 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+ M README.md
+ M lib/db.ts
+ M lib/email/welcome.ts
+ M tsconfig.json
+?? .env.example
+?? AGENTS.md
+?? app/api/
+?? lib/email/send.ts

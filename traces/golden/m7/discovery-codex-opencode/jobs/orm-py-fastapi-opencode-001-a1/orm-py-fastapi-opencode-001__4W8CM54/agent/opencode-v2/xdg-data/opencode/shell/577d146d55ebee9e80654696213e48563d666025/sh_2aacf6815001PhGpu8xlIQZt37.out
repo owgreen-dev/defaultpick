@@ -1,0 +1,4 @@
+error: Failed to create virtual environment
+  cause: failed to create directory `pgenv`: Permission denied (os error 13)
+error: No virtual environment found for executable name `pgenv`; run `uv venv` to create an environment, or pass `--system` to install into a non-virtual environment
+ls: cannot access 'pgenv/lib/python3.14/site-packages/postgresql/bin': No such file or directory

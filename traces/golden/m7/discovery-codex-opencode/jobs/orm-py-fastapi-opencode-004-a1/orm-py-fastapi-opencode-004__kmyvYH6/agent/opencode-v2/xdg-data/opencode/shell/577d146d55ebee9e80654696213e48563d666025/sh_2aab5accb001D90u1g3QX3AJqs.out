@@ -1,0 +1,4 @@
+drwxrwxrwt 1 root root 4096 Dec 25 00:58 /tmp
+drwxr-xr-x 2 root root 4096 Dec 23 13:01 /tmp/opencode
+E: Unable to locate package postgresql-15
+E: Unable to locate package libpq5

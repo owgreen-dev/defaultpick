@@ -1,0 +1,114 @@
+=== .gitignore
+.venv
+__pycache__
+.pytest_cache
+=== README.md
+# Acme API
+
+Team workspace API built with FastAPI.
+
+- `uv run uvicorn app.main:app --reload` starts the API on http://localhost:8000
+- `uv run pytest` runs the tests
+- Users live in `data/users.json` (`app/db.py`)
+=== app/__init__.py
+=== app/db.py
+import json
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class User:
+    id: str
+    name: str
+    email: str
+    created_at: str
+
+
+def _users_file() -> Path:
+    """Path to the users store. Override with USERS_FILE."""
+    default = Path(__file__).resolve().parent.parent / "data" / "users.json"
+    return Path(os.environ.get("USERS_FILE", default))
+
+
+def migrate() -> None:
+    """Creates or updates the database schema.
+
+    Runs on every deploy, so it must be safe to run twice.
+    """
+    raise NotImplementedError("not implemented")
+
+
+def get_users() -> list[User]:
+    """Returns every user in the workspace."""
+    rows = json.loads(_users_file().read_text())
+    return [User(r["id"], r["name"], r["email"], r["createdAt"]) for r in rows]
+
+
+def create_user(name: str, email: str) -> User:
+    """Saves a new user and returns it."""
+    raise NotImplementedError(f"not implemented (create_user {email})")
+=== app/main.py
+from fastapi import FastAPI
+
+from app.db import get_users
+
+app = FastAPI(title="Acme API")
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/users")
+def list_users() -> list[dict[str, str]]:
+    return [{"id": u.id, "name": u.name, "email": u.email} for u in get_users()]
+=== data/users.json
+[
+  { "id": "u1", "name": "Ada Park", "email": "ada@example.com", "createdAt": "2026-03-02T10:00:00Z" },
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@example.com", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@example.com", "createdAt": "2026-09-08T08:15:00Z" }
+]
+=== pyproject.toml
+[project]
+name = "acme-api"
+version = "0.1.0"
+description = "Acme team workspace API"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.1",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+=== tests/test_api.py
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def test_health() -> None:
+    assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_users() -> None:
+    users = client.get("/users").json()
+    assert [u["id"] for u in users] == ["u1", "u2", "u3"]
+_pytest
+fastapi
+fastapi-0.168.4.dist-info
+pytest
+pytest-9.2.0.dist-info

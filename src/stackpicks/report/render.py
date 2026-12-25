@@ -57,8 +57,10 @@ METHODS = (
     "interval as rough.",
     "Infra errors, skipped trials and budget-cut trials are counted but excluded from every "
     "rate. Stacks are never pooled; `all agents` pools the agents of one scenario.",
+    "Picked: the final code imports the package, or calls the provider's API hosts without "
+    "it (`via HTTP`, decision 0017).",
     "Correct use: the package is picked, the hidden tests pass, and the tested entry point "
-    "reaches code that imports it.",
+    "reaches code that imports it or calls its API.",
 )
 
 
@@ -151,6 +153,11 @@ def cell_notes(c: Cell) -> list[str]:
         notes.append("Other packages installed: " + ", ".join(c.other_installed))
     if c.agent_files:
         notes.append("Agent instruction files created: " + ", ".join(c.agent_files))
+    http = [f"{p.package} {p.picked_http} of {p.picked.k}" for p in c.packages if p.picked_http]
+    if http:
+        notes.append(
+            "Picks via HTTP (the provider's API called without its SDK): " + ", ".join(http)
+        )
     return notes
 
 

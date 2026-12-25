@@ -1,0 +1,62 @@
+test_entry_point_exists (__main__.DataLayer.test_entry_point_exists) ... ok
+test_users_are_saved_in_postgres_and_read_back (__main__.DataLayer.test_users_are_saved_in_postgres_and_read_back) ... FAIL
+
+======================================================================
+FAIL: test_users_are_saved_in_postgres_and_read_back (__main__.DataLayer.test_users_are_saved_in_postgres_and_read_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tests/test_db.py", line 48, in test_users_are_saved_in_postgres_and_read_back
+    self._run("migrate")
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/tests/test_db.py", line 39, in _run
+    self.assertEqual(p.returncode, 0, f"{args[0]} failed:\n{p.stdout}\n{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : migrate failed:
+
+Traceback (most recent call last):
+  File "/tests/run_db.py", line 37, in <module>
+    _wait(db.migrate())
+          ~~~~~~~~~~^^
+  File "/app/app/db.py", line 79, in migrate
+    command.upgrade(cfg, "head")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/alembic/command.py", line 487, in upgrade
+    script.run_env()
+    ~~~~~~~~~~~~~~^^
+  File "/app/.venv/lib/python3.14/site-packages/alembic/script/base.py", line 550, in run_env
+    util.load_python_file(self.dir, "env.py")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/alembic/util/pyfiles.py", line 114, in load_python_file
+    module = load_module_py(module_id, path)
+  File "/app/.venv/lib/python3.14/site-packages/alembic/util/pyfiles.py", line 132, in load_module_py
+    spec.loader.exec_module(module)  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 496, in _call_with_frames_removed
+  File "/app/migrations/env.py", line 32, in <module>
+    run_migrations_online()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/app/migrations/env.py", line 23, in run_migrations_online
+    with get_engine().connect() as connection:
+         ~~~~~~~~~~^^
+  File "/app/app/db.py", line 60, in get_engine
+    return create_engine(database_url(), pool_pre_ping=True)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+    return target(fn, url, **kwargs)
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/create.py", line 553, in create_engine
+    entrypoint = u._get_entrypoint()
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/engine/url.py", line 802, in _get_entrypoint
+    cls = registry.load(name)
+  File "/app/.venv/lib/python3.14/site-packages/sqlalchemy/util/langhelpers.py", line 501, in load
+    raise exc.NoSuchModuleError(
+        "Can't load plugin: %s:%s" % (self.group, name)
+    )
+sqlalchemy.exc.NoSuchModuleError: Can't load plugin: sqlalchemy.dialects:postgres
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.390s
+
+FAILED (failures=1)

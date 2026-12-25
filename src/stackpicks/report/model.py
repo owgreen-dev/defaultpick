@@ -106,6 +106,7 @@ def _package_row(rows: Sequence[TrialResult], name: str) -> PackageRow:
         correct_given_picked=_cond(rows, correct, picked),
         picked_pooled=pooled(_per_prompt(rows, picked)),
         correct_pooled=pooled(_per_prompt(rows, correct)),
+        picked_http=_count(rows, lambda r: picked(r) and r.picked_via == "http"),
     )
 
 
@@ -241,10 +242,13 @@ def badge(report: Report, scenario_id: str, package: str) -> BadgeJSON:
     else:
         p = pooled({pid: (0, n) for pid, n in cell.prompt_trials.items()})
     half = round(100 * (p.hi - p.lo) / 2)
+    message = f"{round(100 * p.rate)}% ± {half}"
+    if row is not None and row.picked_http and row.picked.k:
+        message += f" ({round(100 * row.picked_http / row.picked.k)}% via HTTP)"
     return {
         "schemaVersion": 1,
         "label": label,
-        "message": f"{round(100 * p.rate)}% ± {half}",
+        "message": message,
         "color": "blue" if p.reliable else "lightgrey",
     }
 

@@ -1,0 +1,27 @@
+# Compiled by stackpicks from orm/py-fastapi (p3, detailed).
+schema_version = "1.4"
+artifacts = [{ source = "/app", destination = "workspace", exclude = [".next"] }]
+
+[task]
+name = "stackpicks/orm-py-fastapi-opencode-003"
+version = "1.0.0"
+description = "StackPicks orm/py-fastapi p3/detailed"
+keywords = ["stackpicks", "orm", "py-fastapi"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+network_mode = "allowlist"
+allowed_hosts = ["pypi.org", "files.pythonhosted.org"]
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096

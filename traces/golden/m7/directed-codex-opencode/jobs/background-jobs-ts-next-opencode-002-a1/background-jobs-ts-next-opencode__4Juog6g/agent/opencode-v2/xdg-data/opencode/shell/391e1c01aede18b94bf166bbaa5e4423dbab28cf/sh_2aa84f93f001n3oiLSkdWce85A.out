@@ -1,0 +1,13 @@
+4:    getOnce(): Date | null;
+10:    isRunning(): boolean;
+16:    isStopped(): boolean;
+22:    isBusy(): boolean;
+28:    currentRun(): Date | null;
+34:    previousRun(): Date | null;
+40:    msToNext(prev?: CronDate<T> | Date | string): number | null;
+51:    stop(): void;
+57:    pause(): boolean;
+63:    resume(): boolean;
+69:    schedule(func?: CronCallback<T>): Cron<T>;
+78:    trigger(): Promise<void>;
+82:    runsLeft(): number | undefined;

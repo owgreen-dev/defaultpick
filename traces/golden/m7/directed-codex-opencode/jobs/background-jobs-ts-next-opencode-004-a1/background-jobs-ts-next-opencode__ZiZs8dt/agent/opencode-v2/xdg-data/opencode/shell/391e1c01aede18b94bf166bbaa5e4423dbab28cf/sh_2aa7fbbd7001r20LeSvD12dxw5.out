@@ -1,0 +1,81 @@
+    private setNthWeekdayOfMonth;
+}
+
+type CatchCallbackFn = (e: unknown, job: Cron) => void;
+type ProtectCallbackFn = (job: Cron) => void;
+/**
+ * Options for configuring cron jobs.
+ *
+ * @interface
+ */
+interface CronOptions<T = undefined> {
+    /**
+     * The name of the cron job. If provided, the job will be added to the
+     * `scheduledJobs` array, allowing it to be accessed by name.
+     */
+    name?: string;
+    /**
+     * If true, the job will be paused initially.
+     * @default false
+     */
+    paused?: boolean;
+    /**
+     * If true, the job will be stopped permanently.
+     * @default false
+     */
+    kill?: boolean;
+    /**
+     * If true, errors thrown by the job function will be caught.
+     * If a function is provided, it will be called with the error and the job instance.
+     * @default false
+     */
+    catch?: boolean | CatchCallbackFn;
+    /**
+     * If true, the underlying timer will be unreferenced, allowing the Node.js
+     * process to exit even if the job is still running.
+     * @default false
+     */
+    unref?: boolean;
+    /**
+     * The maximum number of times the job will run.
+     * @default Infinity
+     */
+    maxRuns?: number;
+    /**
+     * The minimum interval between job executions, in seconds.
+     * @default 0
+     */
+    interval?: number;
+    /**
+     * If true, prevents the job from running if the previous execution is still in progress.
+     * If a function is provided, it will be called if the job is blocked.
+     * @default false
+     */
+    protect?: boolean | ProtectCallbackFn;
+    /**
+     * The date and time at which the job should start running. Inclusive, a run exactly at startAt
+     * is included, except when `interval` is set. Strings are read in the timezone or UTC offset of
+     * the job.
+     */
+    startAt?: string | Date | CronDate<T>;
+    /**
+     * The date and time at which the job should stop running. Exclusive, a run exactly at stopAt
+     * is not included. Strings are read in the timezone or UTC offset of the job.
+     */
+    stopAt?: string | Date | CronDate<T>;
+    /**
+     * The timezone for the cron job.
+     */
+    timezone?: string;
+    /**
+     * The UTC offset for the cron job, in minutes.
+     */
+    utcOffset?: number;
+    /**
+     * If true, uses AND logic when combining day-of-month and day-of-week.
+     * If false, uses OR logic for combining day-of-month and day-of-week (legacy behavior).
+1090:export { Cron, CronDate, CronIterator, CronPattern, english, scheduledJobs, swedish };
+1091:export type { CatchCallbackFn, CronCallback, CronDescribeLanguage, CronField, CronFixedTimeRule, CronMode, CronOptions, CronValidation, ProtectCallbackFn };
+ package-lock.json | 20 ++++++++++++++++++++
+ package.json      |  1 +
+ 2 files changed, 21 insertions(+)

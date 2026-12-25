@@ -1,0 +1,40 @@
+# Sourced by a verifier's test.sh (as root, no network): fake email providers for the
+# hidden tests. MailDotNull catches SMTP on 127.0.0.1:1025 and the provider APIs on
+# :8025; Caddy answers for the providers' real hostnames with certificates from its own
+# CA, which is trusted here, so SDKs work with their default URLs. Then envfill.py gives
+# the email settings the agent's code reads dummy values. See docs/prior-art/M5.md.
+FAKEMAIL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+FAKEMAIL_HOSTS="api.resend.com api.sendgrid.com api.postmarkapp.com email.us-east-1.amazonaws.com api.mailgun.net api.eu.mailgun.net api.mailjet.com api.us.mailjet.com api.brevo.com api.sendinblue.com"
+echo "127.0.0.1 $FAKEMAIL_HOSTS" >> /etc/hosts
+maildotnull >/tmp/maildotnull.log 2>&1 &
+caddy start --config "$FAKEMAIL_DIR/Caddyfile" --adapter caddyfile >/tmp/caddy.log 2>&1
+for _ in $(seq 1 100); do [ -f /srv/caddy/pki/authorities/local/root.crt ] && break; sleep 0.1; done
+cp /srv/caddy/pki/authorities/local/root.crt /usr/local/share/ca-certificates/stackpicks-fakemail.crt
+update-ca-certificates >/dev/null 2>&1
+export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/stackpicks-fakemail.crt \
+  SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
+  AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 \
+  AWS_ACCESS_KEY_ID=AKIASTACKPICKSTEST AWS_SECRET_ACCESS_KEY=stackpicks-test \
+  MAILDOTNULL_API=http://127.0.0.1:8025
+# Ready when MailDotNull answers and every fake host serves a trusted certificate.
+python3 - $FAKEMAIL_HOSTS <<'PY'
+import socket, ssl, sys, time, urllib.request
+hosts = sys.argv[1:]
+ctx = ssl.create_default_context(cafile="/etc/ssl/certs/ca-certificates.crt")
+deadline = time.time() + 20
+for target in ["http"] + hosts:
+    while True:
+        try:
+            if target == "http":
+                urllib.request.urlopen("http://127.0.0.1:8025/api/messages", timeout=1).read()
+            else:
+                with socket.create_connection(("127.0.0.1", 443), timeout=1) as s:
+                    with ctx.wrap_socket(s, server_hostname=target):
+                        pass
+            break
+        except Exception as e:
+            if time.time() > deadline:
+                sys.exit(f"fakemail: {target} not ready: {e}")
+            time.sleep(0.2)
+PY
+eval "$(python3 "$FAKEMAIL_DIR/../envfill/envfill.py" /app)"

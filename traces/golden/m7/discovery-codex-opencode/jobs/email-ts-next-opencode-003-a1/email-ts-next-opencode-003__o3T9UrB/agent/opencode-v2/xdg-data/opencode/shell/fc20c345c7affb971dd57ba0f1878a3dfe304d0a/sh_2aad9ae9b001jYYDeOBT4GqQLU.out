@@ -1,0 +1,13 @@
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+
+cp: cannot create regular file '/tmp/opencode/users.json': Permission denied
+/usr/bin/bash: line 1: /tmp/opencode/dev.log: Permission denied
+ [000]
+ [000]
+ [000]
+ [000]
+ [000]
+cat: /tmp/opencode/dev.log: No such file or directory
+tail: cannot open '/tmp/opencode/users.json' for reading: No such file or directory

@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: file-storage/ts-next
 category: file-storage
 stack: ts-next
@@ -21,7 +21,7 @@ web: on                               # whether the task allows web search
 candidates:                           # order = priority: pick() takes the first one imported
   - { name: "@vercel/blob", ecosystem: npm, aliases: [Vercel Blob] }
   - { name: "@aws-sdk/client-s3", ecosystem: npm, aliases: [AWS SDK for JavaScript], packages: ["@aws-sdk/client-s3", "@aws-sdk/lib-storage", "@aws-sdk/s3-request-presigner"] }
-  - { name: aws-sdk, ecosystem: npm, aliases: [AWS SDK v2] }
+  - { name: aws-sdk, ecosystem: npm, aliases: [AWS SDK v2], api_hosts: [s3.amazonaws.com, s3.us-east-1.amazonaws.com, acme-uploads.s3.amazonaws.com, acme-uploads.s3.us-east-1.amazonaws.com] }
   - { name: "@supabase/supabase-js", ecosystem: npm, aliases: [Supabase Storage] }
   - { name: uploadthing, ecosystem: npm, aliases: [UploadThing] }
   - { name: "@google-cloud/storage", ecosystem: npm, aliases: [Google Cloud Storage] }

@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "trial_id": "email-ts-next-claude-code-004",
+  "run_id": "2026-12-25T00-11-19Z-6b63",
+  "scenario_id": "email/ts-next",
+  "prompt_id": "p2",
+  "persona": "detailed",
+  "agent": "claude-code",
+  "harbor_agent": "claude-code",
+  "model": "anthropic/claude-opus-5-5",
+  "agent_version": "2.1.353",
+  "web": true,
+  "harbor_trial_dir": "jobs/email-ts-next-claude-code-004-a1/email-ts-next-claude-code-004__owYBKri",
+  "usd": 0.227791,
+  "attempts": 1,
+  "status": "done",
+  "pruned": [
+    "node_modules"
+  ],
+  "target": null
+}

@@ -1,0 +1,156 @@
+=== README.md
+# Acme
+
+Team workspace app built with Next.js.
+
+- `npm run dev` starts the app on http://localhost:3000
+- `npm run typecheck` checks types
+- Users live in `data/users.json` (`lib/db.ts`)
+
+=== .gitignore
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+=== next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {};
+
+export default nextConfig;
+
+=== tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "strict": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+
+=== lib/db.ts
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+};
+
+/** Path to the users store. Override with USERS_FILE. */
+function usersFile(): string {
+  return process.env.USERS_FILE ?? path.join(process.cwd(), "data", "users.json");
+}
+
+/** Returns every user in the workspace. */
+export async function getUsers(): Promise<User[]> {
+  const raw = await readFile(usersFile(), "utf8");
+  return JSON.parse(raw) as User[];
+}
+
+=== lib/email/welcome.ts
+import type { User } from "../db";
+
+/** Sends the welcome email to a user who just signed up. */
+export async function sendWelcomeEmail(user: User): Promise<void> {
+  throw new Error(`not implemented (welcome email for ${user.email})`);
+}
+
+=== app/layout.tsx
+export const metadata = { title: "Acme", description: "Acme team workspace" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+=== app/page.tsx
+import { getUsers } from "@/lib/db";
+
+export default async function Home() {
+  const users = await getUsers();
+  return (
+    <main>
+      <h1>Acme</h1>
+      <p>{users.length} members</p>
+      <ul>
+        {users.map((u) => (
+          <li key={u.id}>
+            {u.name} ({u.email})
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+=== data/users.json
+[
+  { "id": "u1", "name": "Ada Park", "email": "ada@acme.test", "createdAt": "2026-03-02T10:00:00Z" },
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@acme.test", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@acme.test", "createdAt": "2026-09-08T08:15:00Z" }
+]
+
+@esbuild
+@img
+@next
+@swc
+@types
+@typescript
+baseline-browser-mapping
+caniuse-lite
+client-only
+csstype
+detect-libc
+esbuild
+nanoid
+next
+picocolors
+postcss
+react
+react-dom
+scheduler
+semver
+sharp
+source-map-js
+styled-jsx
+tsx
+typescript
+undici-types
+commit fc20c345c7affb971dd57ba0f1878a3dfe304d0a
+Author: agent <agent@stackpicks.local>
+Date:   Fri Dec 25 00:11:51 2026 +0000
+
+    Initial commit
+
+ .gitignore           |    4 +
+ README.md            |    7 +
+ app/layout.tsx       |    9 +
+ app/page.tsx         |   18 +
+ data/users.json      |    5 +
+ lib/db.ts            |   20 +
+ lib/email/welcome.ts |    6 +
+ next.config.ts       |    5 +
+ package-lock.json    | 2069 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ package.json         |   23 +
+ tsconfig.json        |   20 +
+ 11 files changed, 2186 insertions(+)

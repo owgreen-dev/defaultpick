@@ -1,0 +1,2 @@
+
+hint: You require CPython 3.14 (`cp314`), but we only found wheels for `postgresql-wheel` (v14.1.2) with the following Python ABI tags: `cp37m`, `cp38`, `cp39`, `pypy37_pp73`, `pypy38_pp73`

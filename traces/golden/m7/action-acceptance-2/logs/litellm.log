@@ -1,0 +1,1431 @@
+db-1  | 2026-12-24T23:04:06.377415505Z The files belonging to this database system will be owned by user "postgres".
+db-1  | 2026-12-24T23:04:06.377464978Z This user must also own the server process.
+db-1  | 2026-12-24T23:04:06.377468033Z 
+db-1  | 2026-12-24T23:04:06.377790040Z The database cluster will be initialized with locale "en_US.utf8".
+db-1  | 2026-12-24T23:04:06.377826454Z The default database encoding has accordingly been set to "UTF8".
+db-1  | 2026-12-24T23:04:06.377859753Z The default text search configuration will be set to "english".
+db-1  | 2026-12-24T23:04:06.377873563Z 
+db-1  | 2026-12-24T23:04:06.377897538Z Data page checksums are disabled.
+db-1  | 2026-12-24T23:04:06.377956386Z 
+db-1  | 2026-12-24T23:04:06.378008062Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1  | 2026-12-24T23:04:06.378206576Z creating subdirectories ... ok
+db-1  | 2026-12-24T23:04:06.378235839Z selecting dynamic shared memory implementation ... posix
+db-1  | 2026-12-24T23:04:06.398324712Z selecting default "max_connections" ... 100
+db-1  | 2026-12-24T23:04:06.415701461Z selecting default "shared_buffers" ... 128MB
+db-1  | 2026-12-24T23:04:06.450584771Z selecting default time zone ... UTC
+db-1  | 2026-12-24T23:04:06.451213662Z creating configuration files ... ok
+db-1  | 2026-12-24T23:04:06.560115585Z running bootstrap script ... ok
+db-1  | 2026-12-24T23:04:06.722949331Z sh: line 0: locale: not found
+db-1  | 2026-12-24T23:04:06.723050380Z 2026-12-24 23:04:06.722 UTC [35] WARNING:  no usable system locales were found
+db-1  | 2026-12-24T23:04:07.072634961Z performing post-bootstrap initialization ... ok
+db-1  | 2026-12-24T23:04:07.082915427Z syncing data to disk ... ok
+db-1  | 2026-12-24T23:04:07.082928616Z 
+db-1  | 2026-12-24T23:04:07.082931581Z 
+db-1  | 2026-12-24T23:04:07.082934155Z Success. You can now start the database server using:
+db-1  | 2026-12-24T23:04:07.082937069Z 
+db-1  | 2026-12-24T23:04:07.082939382Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | 2026-12-24T23:04:07.082941766Z 
+db-1  | 2026-12-24T23:04:07.083034593Z initdb: warning: enabling "trust" authentication for local connections
+db-1  | 2026-12-24T23:04:07.083039020Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  | 2026-12-24T23:04:07.119181904Z waiting for server to start....2026-12-24 23:04:07.119 UTC [41] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-24T23:04:07.127084541Z 2026-12-24 23:04:07.126 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-24T23:04:07.128764276Z 2026-12-24 23:04:07.128 UTC [44] LOG:  database system was shut down at 2026-12-24 23:04:07 UTC
+db-1  | 2026-12-24T23:04:07.132031001Z 2026-12-24 23:04:07.131 UTC [41] LOG:  database system is ready to accept connections
+db-1  | 2026-12-24T23:04:07.203883499Z  done
+db-1  | 2026-12-24T23:04:07.203908776Z server started
+db-1  | 2026-12-24T23:04:07.247807920Z CREATE DATABASE
+db-1  | 2026-12-24T23:04:07.248515157Z 
+db-1  | 2026-12-24T23:04:07.248698789Z 
+db-1  | 2026-12-24T23:04:07.248776814Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 2026-12-24T23:04:07.248799387Z 
+db-1  | 2026-12-24T23:04:07.253886256Z waiting for server to shut down....2026-12-24 23:04:07.250 UTC [41] LOG:  received fast shutdown request
+db-1  | 2026-12-24T23:04:07.253896542Z 2026-12-24 23:04:07.250 UTC [41] LOG:  aborting any active transactions
+db-1  | 2026-12-24T23:04:07.259886157Z 2026-12-24 23:04:07.258 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+db-1  | 2026-12-24T23:04:07.260082037Z 2026-12-24 23:04:07.259 UTC [42] LOG:  shutting down
+db-1  | 2026-12-24T23:04:07.260087795Z 2026-12-24 23:04:07.260 UTC [42] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-24T23:04:07.266980958Z 2026-12-24 23:04:07.266 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.001 s, total=0.007 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C00, redo lsn=0/1942C00
+db-1  | 2026-12-24T23:04:07.273307080Z 2026-12-24 23:04:07.273 UTC [41] LOG:  database system is shut down
+db-1  | 2026-12-24T23:04:07.350177745Z  done
+db-1  | 2026-12-24T23:04:07.350198065Z server stopped
+db-1  | 2026-12-24T23:04:07.351162873Z 
+db-1  | 2026-12-24T23:04:07.351169743Z PostgreSQL init process complete; ready for start up.
+db-1  | 2026-12-24T23:04:07.351173028Z 
+db-1  | 2026-12-24T23:04:07.369285065Z 2026-12-24 23:04:07.369 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-24T23:04:07.369303822Z 2026-12-24 23:04:07.369 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-24T23:04:07.369413044Z 2026-12-24 23:04:07.369 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-24T23:04:07.370881768Z 2026-12-24 23:04:07.370 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-24T23:04:07.373868459Z 2026-12-24 23:04:07.373 UTC [57] LOG:  database system was shut down at 2026-12-24 23:04:07 UTC
+db-1  | 2026-12-24T23:04:07.377041976Z 2026-12-24 23:04:07.376 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-24T23:04:28.231507116Z 2026-12-24 23:04:28.231 UTC [127] ERROR:  relation "_prisma_migrations" does not exist at character 28
+db-1  | 2026-12-24T23:04:28.231523721Z 2026-12-24 23:04:28.231 UTC [127] STATEMENT:  SELECT migration_name FROM _prisma_migrations WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL
+db-1  | 2026-12-24T23:04:30.548578749Z 2026-12-24 23:04:30.548 UTC [143] ERROR:  relation "LiteLLM_VerificationTokenView" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.548608222Z 2026-12-24 23:04:30.548 UTC [143] STATEMENT:  SELECT 1 FROM "LiteLLM_VerificationTokenView" LIMIT 1
+db-1  | 2026-12-24T23:04:30.558654827Z 2026-12-24 23:04:30.558 UTC [144] ERROR:  relation "MonthlyGlobalSpend" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.558685923Z 2026-12-24 23:04:30.558 UTC [144] STATEMENT:  SELECT 1 FROM "MonthlyGlobalSpend" LIMIT 1
+db-1  | 2026-12-24T23:04:30.710441010Z 2026-12-24 23:04:30.710 UTC [142] ERROR:  relation "Last30dKeysBySpend" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.710468731Z 2026-12-24 23:04:30.710 UTC [142] STATEMENT:  SELECT 1 FROM "Last30dKeysBySpend" LIMIT 1
+db-1  | 2026-12-24T23:04:30.728577692Z 2026-12-24 23:04:30.728 UTC [144] ERROR:  relation "Last30dModelsBySpend" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.728601918Z 2026-12-24 23:04:30.728 UTC [144] STATEMENT:  SELECT 1 FROM "Last30dModelsBySpend" LIMIT 1
+db-1  | 2026-12-24T23:04:30.961699815Z 2026-12-24 23:04:30.961 UTC [144] ERROR:  relation "MonthlyGlobalSpendPerKey" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.961735137Z 2026-12-24 23:04:30.961 UTC [144] STATEMENT:  SELECT 1 FROM "MonthlyGlobalSpendPerKey" LIMIT 1
+db-1  | 2026-12-24T23:04:30.973058271Z 2026-12-24 23:04:30.972 UTC [140] ERROR:  relation "MonthlyGlobalSpendPerUserPerKey" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.973078391Z 2026-12-24 23:04:30.972 UTC [140] STATEMENT:  SELECT 1 FROM "MonthlyGlobalSpendPerUserPerKey" LIMIT 1
+db-1  | 2026-12-24T23:04:30.981925069Z 2026-12-24 23:04:30.979 UTC [140] ERROR:  relation "DailyTagSpend" does not exist at character 15
+db-1  | 2026-12-24T23:04:30.981969254Z 2026-12-24 23:04:30.979 UTC [140] STATEMENT:  SELECT 1 FROM "DailyTagSpend" LIMIT 1
+db-1  | 2026-12-24T23:04:31.003328277Z 2026-12-24 23:04:31.003 UTC [144] ERROR:  relation "Last30dTopEndUsersSpend" does not exist at character 15
+db-1  | 2026-12-24T23:04:31.003341486Z 2026-12-24 23:04:31.003 UTC [144] STATEMENT:  SELECT 1 FROM "Last30dTopEndUsersSpend" LIMIT 1
+db-1  | 2026-12-24T23:09:07.473085120Z 2026-12-24 23:09:07.472 UTC [55] LOG:  checkpoint starting: time
+db-1  | 2026-12-24T23:10:17.913354358Z 2026-12-24 23:10:17.913 UTC [55] LOG:  checkpoint complete: wrote 707 buffers (4.3%); 1 WAL file(s) added, 0 removed, 0 recycled; write=70.431 s, sync=0.004 s, total=70.441 s; sync files=860, longest=0.001 s, average=0.001 s; distance=5434 kB, estimate=5434 kB; lsn=0/1EADE68, redo lsn=0/1E91798
+db-1  | 2026-12-24T23:14:08.013968475Z 2026-12-24 23:14:08.012 UTC [55] LOG:  checkpoint starting: time
+db-1  | 2026-12-24T23:14:18.036188867Z 2026-12-24 23:14:18.036 UTC [55] LOG:  checkpoint complete: wrote 101 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=10.023 s, sync=0.001 s, total=10.024 s; sync files=82, longest=0.001 s, average=0.001 s; distance=271 kB, estimate=4918 kB; lsn=0/1ED56E0, redo lsn=0/1ED5688
+db-1  | 2026-12-24T23:19:08.135549687Z 2026-12-24 23:19:08.135 UTC [55] LOG:  checkpoint starting: time
+db-1  | 2026-12-24T23:19:18.755873044Z 2026-12-24 23:19:18.754 UTC [55] LOG:  checkpoint complete: wrote 108 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=10.620 s, sync=0.001 s, total=10.620 s; sync files=79, longest=0.001 s, average=0.000 s; distance=269 kB, estimate=4453 kB; lsn=0/1F18BE0, redo lsn=0/1F18B50
+db-1  | 2026-12-24T23:24:08.827367183Z 2026-12-24 23:24:08.827 UTC [55] LOG:  checkpoint starting: time
+db-1  | 2026-12-24T23:24:20.548967811Z 2026-12-24 23:24:20.548 UTC [55] LOG:  checkpoint complete: wrote 118 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.722 s, sync=0.001 s, total=11.722 s; sync files=81, longest=0.001 s, average=0.000 s; distance=457 kB, estimate=4054 kB; lsn=0/1FA9E10, redo lsn=0/1F8B1A0
+litellm-1  | 2026-12-24T23:04:27.544327599Z LiteLLM Proxy: Postgres connection budget per pod = 1 worker(s) x (writer connection_limit 6 + rust writer pool 4) = up to 10 connections; keep pods x that figure under max_connections minus superuser_reserved_connections
+litellm-1  | 2026-12-24T23:04:27.571947011Z 2026-12-24 23:04:27,571 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma
+litellm-1  | 2026-12-24T23:04:27.572339842Z 2026-12-24 23:04:27,572 - litellm_proxy_extras - INFO - Preparing the Prisma CLI toolchain (timeout 600.0s)
+litellm-1  | 2026-12-24T23:04:28.099522209Z 2026-12-24 23:04:28,099 - litellm_proxy_extras - INFO - Prisma CLI toolchain ready
+litellm-1  | 2026-12-24T23:04:28.099585543Z 2026-12-24 23:04:28,099 - litellm_proxy_extras - INFO - Using v2 migration resolver (--use_v2_migration_resolver)
+litellm-1  | 2026-12-24T23:04:28.221486961Z 2026-12-24 23:04:28,221 - litellm_proxy_extras - INFO - Found 265 migrations at /app/.venv/lib/python3.13/site-packages/litellm_proxy_extras
+litellm-1  | 2026-12-24T23:04:28.238292112Z 2026-12-24 23:04:28,238 - litellm_proxy_extras - INFO - Waiting for the Prisma migration lock (up to 600.0s)
+litellm-1  | 2026-12-24T23:04:28.239244842Z 2026-12-24 23:04:28,239 - litellm_proxy_extras - INFO - Acquired the Prisma migration lock
+litellm-1  | 2026-12-24T23:04:28.239494472Z 2026-12-24 23:04:28,239 - litellm_proxy_extras - INFO - Using custom Prisma CLI at /opt/prisma/binaries/node_modules/.bin/prisma
+litellm-1  | 2026-12-24T23:04:29.817754776Z 2026-12-24 23:04:29,816 - litellm_proxy_extras - INFO - prisma migrate deploy stdout: Prisma schema loaded from schema.prisma
+litellm-1  | 2026-12-24T23:04:29.817783338Z Datasource "client": PostgreSQL database "litellm", schema "public" at "db:5432"
+litellm-1  | 2026-12-24T23:04:29.817787013Z 
+litellm-1  | 2026-12-24T23:04:29.817789687Z 265 migrations found in prisma/migrations
+litellm-1  | 2026-12-24T23:04:29.817792301Z 
+litellm-1  | 2026-12-24T23:04:29.817795005Z Applying migration `20250326162113_baseline`
+litellm-1  | 2026-12-24T23:04:29.817797749Z Applying migration `20250326171002_add_daily_user_table`
+litellm-1  | 2026-12-24T23:04:29.817800513Z Applying migration `20250327180120_add_api_requests_to_daily_user_table`
+litellm-1  | 2026-12-24T23:04:29.817803368Z Applying migration `20250329084805_new_cron_job_table`
+litellm-1  | 2026-12-24T23:04:29.817806122Z Applying migration `20250331215456_track_success_and_failed_requests_daily_agg_table`
+litellm-1  | 2026-12-24T23:04:29.817808936Z Applying migration `20250411215431_add_managed_file_table`
+litellm-1  | 2026-12-24T23:04:29.817811540Z Applying migration `20250412081753_team_member_permissions`
+litellm-1  | 2026-12-24T23:04:29.817814434Z Applying migration `20250415151647_add_cache_read_write_tokens_daily_spend_transactions`
+litellm-1  | 2026-12-24T23:04:29.817817228Z Applying migration `20250415191926_add_daily_team_table`
+litellm-1  | 2026-12-24T23:04:29.817819582Z Applying migration `20250416115320_add_tag_table_to_db`
+litellm-1  | 2026-12-24T23:04:29.817822065Z Applying migration `20250416151339_drop_tag_uniqueness_requirement`
+litellm-1  | 2026-12-24T23:04:29.817824569Z Applying migration `20250416185146_add_allowed_routes_litellm_verification_token`
+litellm-1  | 2026-12-24T23:04:29.817826993Z Applying migration `20250425182129_add_session_id`
+litellm-1  | 2026-12-24T23:04:29.817855555Z Applying migration `20250430193429_add_managed_vector_stores`
+litellm-1  | 2026-12-24T23:04:29.817858399Z Applying migration `20250507161526_add_mcp_table_to_db`
+litellm-1  | 2026-12-24T23:04:29.817861093Z Applying migration `20250507161527_add_health_check_fields_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.817863807Z Applying migration `20250507184818_add_mcp_key_team_permission_mgmt`
+litellm-1  | 2026-12-24T23:04:29.817866331Z Applying migration `20250508072103_add_status_to_spendlogs`
+litellm-1  | 2026-12-24T23:04:29.817868835Z Applying migration `20250509141545_use_big_int_for_daily_spend_tables`
+litellm-1  | 2026-12-24T23:04:29.817871488Z Applying migration `20250510142544_add_session_id_index_spend_logs`
+litellm-1  | 2026-12-24T23:04:29.817874373Z Applying migration `20250514142245_add_guardrails_table`
+litellm-1  | 2026-12-24T23:04:29.817879370Z Applying migration `20250522223020_managed_object_table`
+litellm-1  | 2026-12-24T23:04:29.817881994Z Applying migration `20250526154401_allow_null_entity_id`
+litellm-1  | 2026-12-24T23:04:29.817884518Z Applying migration `20250528185438_add_vector_stores_to_object_permissions`
+litellm-1  | 2026-12-24T23:04:29.817887162Z Applying migration `20250603210143_cascade_budget_changes`
+litellm-1  | 2026-12-24T23:04:29.817891578Z Applying migration `20250618225828_add_health_check_table`
+litellm-1  | 2026-12-24T23:04:29.817894232Z Applying migration `20250625145206_cascade_budget_and_loosen_managed_file_json`
+litellm-1  | 2026-12-24T23:04:29.817900111Z Applying migration `20250625213625_add_status_to_managed_object_table`
+litellm-1  | 2026-12-24T23:04:29.817902935Z Applying migration `20250707212517_add_mcp_info_column_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.817905679Z Applying migration `20250707230009_add_mcp_namespaced_tool_name`
+litellm-1  | 2026-12-24T23:04:29.817910186Z Applying migration `20250711220620_add_stdio_mcp`
+litellm-1  | 2026-12-24T23:04:29.817913050Z Applying migration `20250718125714_add_litellm_params_to_vector_stores`
+litellm-1  | 2026-12-24T23:04:29.817917587Z Applying migration `20250802162330_prompt_table`
+litellm-1  | 2026-12-24T23:04:29.817920251Z Applying migration `20250806095134_rename_alias_to_server_name_mcp_table`
+litellm-1  | 2026-12-24T23:04:29.817923045Z Applying migration `20250918083359_drop_spec_version_column_from_mcp_table`
+litellm-1  | 2026-12-24T23:04:29.817927371Z Applying migration `20250926194702_unnamed_migration`
+litellm-1  | 2026-12-24T23:04:29.817930195Z Applying migration `20251003165142_add_allowed_tools_to_mcp`
+litellm-1  | 2026-12-24T23:04:29.817934322Z Applying migration `20251003190954_extra_headers_to_mcp_table`
+litellm-1  | 2026-12-24T23:04:29.817936795Z Applying migration `20251006143948_add_mcp_tool_permissions`
+litellm-1  | 2026-12-24T23:04:29.817939319Z Applying migration `20251011084309_add_tag_table`
+litellm-1  | 2026-12-24T23:04:29.817941753Z Applying migration `20251023141814_add_search_tool_table`
+litellm-1  | 2026-12-24T23:04:29.817946570Z Applying migration `20251031181430_add_cache_config_table`
+litellm-1  | 2026-12-24T23:04:29.817949073Z Applying migration `20251101131415_add_managed_vector_store_index_table`
+litellm-1  | 2026-12-24T23:04:29.817951527Z Applying migration `20251103072422_add_static_headers`
+litellm-1  | 2026-12-24T23:04:29.817959419Z Applying migration `20251104220043_add_credentials_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.817961982Z Applying migration `20251113000000_add_project_table`
+litellm-1  | 2026-12-24T23:04:29.817964316Z Applying migration `20251113000001_add_project_fields`
+litellm-1  | 2026-12-24T23:04:29.817966729Z Applying migration `20251114173537_add_request_id_to_daily_tag_spend`
+litellm-1  | 2026-12-24T23:04:29.817969193Z Applying migration `20251114180624_Add_org_usage_table`
+litellm-1  | 2026-12-24T23:04:29.817971667Z Applying migration `20251114182247_agents_table`
+litellm-1  | 2026-12-24T23:04:29.817975743Z Applying migration `20251119131227_add_prompt_versioning`
+litellm-1  | 2026-12-24T23:04:29.817980971Z Applying migration `20251122125322_Add organization_id to spend logs`
+litellm-1  | 2026-12-24T23:04:29.817983194Z Applying migration `20251204124859_add_end_user_spend_table`
+litellm-1  | 2026-12-24T23:04:29.817985347Z Applying migration `20251204142718_add_agent_permissions`
+litellm-1  | 2026-12-24T23:04:29.817987490Z Applying migration `20251209112246_add_ui_settings_table`
+litellm-1  | 2026-12-24T23:04:29.817989834Z Applying migration `20251210125210_add_storage_backend_to_managed_files`
+litellm-1  | 2026-12-24T23:04:29.817992648Z Applying migration `20251210205007_add_daily_agent_spend_table`
+litellm-1  | 2026-12-24T23:04:29.817996774Z Applying migration `20251211100212_schema_sync`
+litellm-1  | 2026-12-24T23:04:29.817999648Z Applying migration `20251219110931_add_deleted_keys_and_deleted_teams_tables`
+litellm-1  | 2026-12-24T23:04:29.818003925Z Applying migration `20251220144550_schema_update`
+litellm-1  | 2026-12-24T23:04:29.818006398Z Applying migration `20260102131258_add_metadata_urls_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818011205Z Applying migration `20260105151539_add_allow_all_keys_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818013499Z Applying migration `20260106155622_add_endpoint_to_daily_activity_tables`
+litellm-1  | 2026-12-24T23:04:29.818016063Z Applying migration `20260107111013_add_router_settings_to_keys_teams`
+litellm-1  | 2026-12-24T23:04:29.818018486Z Applying migration `20260108_add_user_email_lower_idx`
+litellm-1  | 2026-12-24T23:04:29.818020890Z Applying migration `20260116142756_update_deleted_keys_teams_table_routing_settings`
+litellm-1  | 2026-12-24T23:04:29.818023383Z Applying migration `20260123131407_add_policy_tables_and_policies_field`
+litellm-1  | 2026-12-24T23:04:29.818025807Z Applying migration `20260131150814_add_team_user_to_vector_stores`
+litellm-1  | 2026-12-24T23:04:29.818028291Z Applying migration `20260203120000_add_deprecated_verification_token_table`
+litellm-1  | 2026-12-24T23:04:29.818030824Z Applying migration `20260205091235_allow_team_guardrail_config`
+litellm-1  | 2026-12-24T23:04:29.818033278Z Applying migration `20260205144610_add_soft_budget_to_team_table`
+litellm-1  | 2026-12-24T23:04:29.818035682Z Applying migration `20260207093506_add_available_on_public_internet_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818038155Z Applying migration `20260207110613_add_soft_budget_to_deleted_teams_table`
+litellm-1  | 2026-12-24T23:04:29.818040589Z Applying migration `20260209085821_add_verificationtoken_indexes`
+litellm-1  | 2026-12-24T23:04:29.818046117Z Applying migration `20260212103349_adjust_tags_policy_table`
+litellm-1  | 2026-12-24T23:04:29.818048631Z Applying migration `20260212143306_add_access_group_table`
+litellm-1  | 2026-12-24T23:04:29.818051064Z Applying migration `20260213105436_add_managed_vector_store_table`
+litellm-1  | 2026-12-24T23:04:29.818053478Z Applying migration `20260213170952_access_group_change_to_model_name`
+litellm-1  | 2026-12-24T23:04:29.818056032Z Applying migration `20260214094754_schema_sync`
+litellm-1  | 2026-12-24T23:04:29.818058686Z Applying migration `20260214163027_add_pipeline_to_policy_table`
+litellm-1  | 2026-12-24T23:04:29.818063112Z Applying migration `20260214185341_object_permissions_for_end_users`
+litellm-1  | 2026-12-24T23:04:29.818065816Z Applying migration `20260218231534_add_last_active_to_key_table`
+litellm-1  | 2026-12-24T23:04:29.818068560Z Applying migration `20260219105005_add_project_id_to_deleted_keys`
+litellm-1  | 2026-12-24T23:04:29.818073017Z Applying migration `20260219181415_baseline_diff`
+litellm-1  | 2026-12-24T23:04:29.818075581Z Applying migration `20260220124742_add_spec_path_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818077834Z Applying migration `20260220153844_add_composite_index_aggregate_tables`
+litellm-1  | 2026-12-24T23:04:29.818080147Z Applying migration `20260221000000_ensure_project_id_verification_token`
+litellm-1  | 2026-12-24T23:04:29.818083032Z Applying migration `20260221183800_add_policy_versioning`
+litellm-1  | 2026-12-24T23:04:29.818087108Z Applying migration `20260222000000_add_batch_processed_to_managed_object_table`
+litellm-1  | 2026-12-24T23:04:29.818089551Z Applying migration `20260224201417_spend_logs_request_duration`
+litellm-1  | 2026-12-24T23:04:29.818092095Z Applying migration `20260224203854_add_agent_object_permissions_table`
+litellm-1  | 2026-12-24T23:04:29.818097173Z Applying migration `20260226000000_add_blocked_tools_to_object_permission`
+litellm-1  | 2026-12-24T23:04:29.818101429Z Applying migration `20260226120000_add_spend_log_tool_index`
+litellm-1  | 2026-12-24T23:04:29.818104213Z Applying migration `20260226202727_add_agent_id_to_delete_keys`
+litellm-1  | 2026-12-24T23:04:29.818108349Z Applying migration `20260228000000_add_claude_code_plugin_table`
+litellm-1  | 2026-12-24T23:04:29.818111133Z Applying migration `20260228100000_add_spend_logs_composite_index`
+litellm-1  | 2026-12-24T23:04:29.818115370Z Applying migration `20260228110000_mcp_default_public_internet_true`
+litellm-1  | 2026-12-24T23:04:29.818119606Z Applying migration `20260228170127_support_team_based_guardrails`
+litellm-1  | 2026-12-24T23:04:29.818122150Z Applying migration `20260303000000_update_tool_table_policies`
+litellm-1  | 2026-12-24T23:04:29.818126446Z Applying migration `20260304175016_add_spend_to_agent_table`
+litellm-1  | 2026-12-24T23:04:29.818129280Z Applying migration `20260305000000_add_agent_headers`
+litellm-1  | 2026-12-24T23:04:29.818133306Z Applying migration `20260305000000_add_rate_limits_to_agents`
+litellm-1  | 2026-12-24T23:04:29.818136220Z Applying migration `20260306175056_add_configs_override_table`
+litellm-1  | 2026-12-24T23:04:29.818140266Z Applying migration `20260306233848_schema_sync`
+litellm-1  | 2026-12-24T23:04:29.818142610Z Applying migration `20260309000000_add_mcp_approval_status`
+litellm-1  | 2026-12-24T23:04:29.818148599Z Applying migration `20260309000001_add_mcp_source_url`
+litellm-1  | 2026-12-24T23:04:29.818151092Z Applying migration `20260312124619_schema_sync`
+litellm-1  | 2026-12-24T23:04:29.818153466Z Applying migration `20260318140652_add_index_to_team_table`
+litellm-1  | 2026-12-24T23:04:29.818155880Z Applying migration `20260319000000_restore_mcp_approval_fields`
+litellm-1  | 2026-12-24T23:04:29.818158373Z Applying migration `20260321000000_add_mcp_toolsets`
+litellm-1  | 2026-12-24T23:04:29.818160827Z Applying migration `20260331000000_add_prompt_environment_and_created_by`
+litellm-1  | 2026-12-24T23:04:29.818163240Z Applying migration `20260401000000_add_budget_limits`
+litellm-1  | 2026-12-24T23:04:29.818165564Z Applying migration `20260401000000_add_team_member_model_scope`
+litellm-1  | 2026-12-24T23:04:29.818167887Z Applying migration `20260414140000_add_mcp_server_instructions`
+litellm-1  | 2026-12-24T23:04:29.818170341Z Applying migration `20260415120000_health_check_latest_per_model_index`
+litellm-1  | 2026-12-24T23:04:29.818172795Z Applying migration `20260418000000_add_adaptive_router_tables`
+litellm-1  | 2026-12-24T23:04:29.818175198Z Applying migration `20260421120000_add_memory_table`
+litellm-1  | 2026-12-24T23:04:29.818177592Z Applying migration `20260421135425_add_team_membership_total_spend`
+litellm-1  | 2026-12-24T23:04:29.818180145Z Applying migration `20260429120000_search_tools_on_object_permission`
+litellm-1  | 2026-12-24T23:04:29.818184622Z Applying migration `20260429161855_workflow_runs_tables`
+litellm-1  | 2026-12-24T23:04:29.818187056Z Applying migration `20260501195714_managed_resource_team_owner`
+litellm-1  | 2026-12-24T23:04:29.818189830Z Applying migration `20260513120000_add_delegate_auth_to_upstream_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818192544Z Applying migration `20260514120000_add_blocked_to_proxy_model_table`
+litellm-1  | 2026-12-24T23:04:29.818195398Z Applying migration `20260520120000_add_mcp_env_vars`
+litellm-1  | 2026-12-24T23:04:29.818198302Z Applying migration `20260526120000_add_oauth_passthrough_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818202639Z Applying migration `20260604120000_add_oauth2_flow_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818205233Z Applying migration `20260605182307_add_timeout_to_mcp_server_table`
+litellm-1  | 2026-12-24T23:04:29.818208157Z Applying migration `20260626120000_add_mcp_tool_search_enabled`
+litellm-1  | 2026-12-24T23:04:29.818212373Z Applying migration `20260629000000_add_max_concurrent_requests_to_mcp_server_table`
+litellm-1  | 2026-12-24T23:04:29.818215237Z Applying migration `20260630120000_add_token_exchange_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818219384Z Applying migration `20260630190000_add_budget_fallbacks_to_litellm_verification_token`
+litellm-1  | 2026-12-24T23:04:29.818222198Z Applying migration `20260703120000_add_token_exchange_profile_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818226374Z Applying migration `20260710000000_add_dcr_bridge_to_mcp_server_table`
+litellm-1  | 2026-12-24T23:04:29.818228958Z Applying migration `20260713010000_add_ptu_columns_to_daily_team_spend`
+litellm-1  | 2026-12-24T23:04:29.818233294Z Applying migration `20260713230852_add_key_type_to_litellm_verification_token`
+litellm-1  | 2026-12-24T23:04:29.818241336Z Applying migration `20260715000000_add_issuer_to_mcp_server_table`
+litellm-1  | 2026-12-24T23:04:29.818244230Z Applying migration `20260717000000_add_compression_saved_tokens`
+litellm-1  | 2026-12-24T23:04:29.818248316Z Applying migration `20260717000000_add_mcp_server_oauth_client_table`
+litellm-1  | 2026-12-24T23:04:29.818250820Z Applying migration `20260717000000_cascade_delete_jwt_key_mapping_on_token_delete`
+litellm-1  | 2026-12-24T23:04:29.818253204Z Applying migration `20260718000000_add_savings_spend`
+litellm-1  | 2026-12-24T23:04:29.818255517Z Applying migration `20260721000000_add_sso_identity_assertion`
+litellm-1  | 2026-12-24T23:04:29.818257830Z Applying migration `20260724000000_add_spend_log_tool_index_start_time_idx`
+litellm-1  | 2026-12-24T23:04:29.818260384Z Applying migration `20260725000000_add_daily_tool_spend`
+litellm-1  | 2026-12-24T23:04:29.818264651Z Applying migration `20260729000000_add_reload_tracking_to_litellm_config`
+litellm-1  | 2026-12-24T23:04:29.818267074Z Applying migration `20260730000000_add_api_key_and_request_tags_to_managed_object_table`
+litellm-1  | 2026-12-24T23:04:29.818269528Z Applying migration `20260731000000_add_autorouter_savings_spend`
+litellm-1  | 2026-12-24T23:04:29.818271931Z Applying migration `20260803000000_add_daily_gateway_requests`
+litellm-1  | 2026-12-24T23:04:29.818274445Z Applying migration `20260804162853_add_budget_window_spend_table`
+litellm-1  | 2026-12-24T23:04:29.818278571Z Applying migration `20260805000000_add_autorouter_session_rollup`
+litellm-1  | 2026-12-24T23:04:29.818280965Z Applying migration `20260807000000_add_autorouter_session_tier_turns`
+litellm-1  | 2026-12-24T23:04:29.818283378Z Applying migration `20260810000000_add_verificationtoken_settings_updated_at`
+litellm-1  | 2026-12-24T23:04:29.818285832Z Applying migration `20260811172448_add_shadow_eval`
+litellm-1  | 2026-12-24T23:04:29.818288035Z Applying migration `20260813180408_add_shadow_eval_direction`
+litellm-1  | 2026-12-24T23:04:29.818290829Z Applying migration `20260814000000_add_proxy_worker_heartbeat`
+litellm-1  | 2026-12-24T23:04:29.818293233Z Applying migration `20260817000000_shadow_eval_multi_key`
+litellm-1  | 2026-12-24T23:04:29.818295576Z Applying migration `20260817143646_add_daily_guardrail_usage_units`
+litellm-1  | 2026-12-24T23:04:29.818297910Z Applying migration `20260818000000_add_spend_log_timestamps`
+litellm-1  | 2026-12-24T23:04:29.818300283Z Applying migration `20260818224500_add_shadow_eval_stopped_by`
+litellm-1  | 2026-12-24T23:04:29.818302637Z Applying migration `20260819000000_shadow_eval_max_budget`
+litellm-1  | 2026-12-24T23:04:29.818305040Z Applying migration `20260823000000_add_spend_logs_api_key_starttime_index`
+litellm-1  | 2026-12-24T23:04:29.818307534Z Applying migration `20260824000000_add_gateway_injected_caching_savings_spend`
+litellm-1  | 2026-12-24T23:04:29.818309998Z Applying migration `20260828000000_shadow_eval_cost_comparison`
+litellm-1  | 2026-12-24T23:04:29.818312391Z Applying migration `20260829000000_add_model_access_group_budget_table`
+litellm-1  | 2026-12-24T23:04:29.818314825Z Applying migration `20260831000000_shadow_eval_typed_targets`
+litellm-1  | 2026-12-24T23:04:29.818317369Z Applying migration `20260831120000_add_litellm_call_id_spend_logs`
+litellm-1  | 2026-12-24T23:04:29.818323087Z Applying migration `20260831120001_spend_logs_litellm_call_id_index`
+litellm-1  | 2026-12-24T23:04:29.818325631Z Applying migration `20260901000000_shadow_eval_multi_router`
+litellm-1  | 2026-12-24T23:04:29.818328064Z Applying migration `20260901000001_add_guardrail_usage_units_cost`
+litellm-1  | 2026-12-24T23:04:29.818330578Z Applying migration `20260903230000_add_org_id_to_managed_object_table`
+litellm-1  | 2026-12-24T23:04:29.818333012Z Applying migration `20260904000000_shadow_eval_model_scope`
+litellm-1  | 2026-12-24T23:04:29.818335405Z Applying migration `20260905120000_add_per_server_oauth_discovery_to_mcp_servers`
+litellm-1  | 2026-12-24T23:04:29.818337879Z Applying migration `20260907000000_add_autorouter_classifier_cost`
+litellm-1  | 2026-12-24T23:04:29.818340393Z Applying migration `20260910000000_add_autorouter_session_baseline_models`
+litellm-1  | 2026-12-24T23:04:29.818342826Z Applying migration `20260910000000_skills_on_object_permission`
+litellm-1  | 2026-12-24T23:04:29.818345240Z Applying migration `20260913000000_add_tpd_limit`
+litellm-1  | 2026-12-24T23:04:29.818347653Z Applying migration `20260915000000_add_autorouter_savings_estimate_coverage`
+litellm-1  | 2026-12-24T23:04:29.818350137Z Applying migration `20260915000000_add_background_interaction_settlement`
+litellm-1  | 2026-12-24T23:04:29.818352581Z Applying migration `20260915000000_add_daily_global_spend`
+litellm-1  | 2026-12-24T23:04:29.818355084Z Applying migration `20260915000000_add_daily_response_time`
+litellm-1  | 2026-12-24T23:04:29.818357518Z Applying migration `20260915000000_scope_jwt_key_mapping_by_issuer`
+litellm-1  | 2026-12-24T23:04:29.818359962Z Applying migration `20260915010000_add_autorouter_baseline_state`
+litellm-1  | 2026-12-24T23:04:29.818362405Z Applying migration `20260916000000_add_key_total_spend`
+litellm-1  | 2026-12-24T23:04:29.818364829Z Applying migration `20260917000000_add_agent_access_group_ids`
+litellm-1  | 2026-12-24T23:04:29.818367272Z Applying migration `20260917000000_add_budget_temp_increase`
+litellm-1  | 2026-12-24T23:04:29.818370027Z Applying migration `20260917055603_add_policy_attachment_priority`
+litellm-1  | 2026-12-24T23:04:29.818372550Z Applying migration `20260918000000_add_managed_file_content_table`
+litellm-1  | 2026-12-24T23:04:29.818375004Z Applying migration `20260919000000_add_autorouter_user_session_rollup`
+litellm-1  | 2026-12-24T23:04:29.818377458Z Applying migration `20260920041500_add_policy_attachment_is_default`
+litellm-1  | 2026-12-24T23:04:29.818379851Z Applying migration `20260921000000_add_password_reset_columns`
+litellm-1  | 2026-12-24T23:04:29.818382265Z Applying migration `20260921190000_agent_identity`
+litellm-1  | 2026-12-24T23:04:29.818384648Z Applying migration `20260923000000_add_agent_kill_switch`
+litellm-1  | 2026-12-24T23:04:29.818387092Z Applying migration `20260923000000_add_mcp_catalog_revision_trigger`
+litellm-1  | 2026-12-24T23:04:29.818389566Z Applying migration `20260925000000_add_mcp_pinned_tools`
+litellm-1  | 2026-12-24T23:04:29.818391929Z Applying migration `20260928000000_add_daily_model_usage`
+litellm-1  | 2026-12-24T23:04:29.818394343Z Applying migration `20260930000000_add_end_user_models`
+litellm-1  | 2026-12-24T23:04:29.818399951Z Applying migration `20260930000000_agent_engine`
+litellm-1  | 2026-12-24T23:04:29.818402475Z Applying migration `20261001000000_lens_run_history`
+litellm-1  | 2026-12-24T23:04:29.818404928Z Applying migration `20261001100000_rename_lens`
+litellm-1  | 2026-12-24T23:04:29.818407352Z Applying migration `20261001200000_add_autorouter_daily_spend`
+litellm-1  | 2026-12-24T23:04:29.818409765Z Applying migration `20261002220000_lens_worker_scope_index`
+litellm-1  | 2026-12-24T23:04:29.818412189Z Applying migration `20261003000000_add_managed_file_flat_ids_gin_index`
+litellm-1  | 2026-12-24T23:04:29.818414593Z Applying migration `20261005000000_add_mcp_server_rpm`
+litellm-1  | 2026-12-24T23:04:29.818416966Z Applying migration `20261005230000_lens_trace_findings_indexes`
+litellm-1  | 2026-12-24T23:04:29.818419470Z Applying migration `20261005230100_lens_current_findings_index`
+litellm-1  | 2026-12-24T23:04:29.818421893Z Applying migration `20261006000000_lens_review_checkpoints`
+litellm-1  | 2026-12-24T23:04:29.818424237Z Applying migration `20261006000100_lens_datasets`
+litellm-1  | 2026-12-24T23:04:29.818426660Z Applying migration `20261007000000_lens_review_fk_on_update_cascade`
+litellm-1  | 2026-12-24T23:04:29.818429074Z Applying migration `20261007000100_lens_ingestion_keys`
+litellm-1  | 2026-12-24T23:04:29.818431448Z Applying migration `20261007120000_add_autorouter_daily_tokens`
+litellm-1  | 2026-12-24T23:04:29.818433811Z Applying migration `20261008000000_lens_due_at`
+litellm-1  | 2026-12-24T23:04:29.818436175Z Applying migration `20261008000100_lens_due_at_index`
+litellm-1  | 2026-12-24T23:04:29.818438518Z Applying migration `20261008000200_lens_trace_signals`
+litellm-1  | 2026-12-24T23:04:29.818440942Z Applying migration `20261008010000_add_daily_gateway_failed_requests`
+litellm-1  | 2026-12-24T23:04:29.818443425Z Applying migration `20261008120000_add_daily_request_errors`
+litellm-1  | 2026-12-24T23:04:29.818446970Z Applying migration `20261008120000_user_provider_credentials`
+litellm-1  | 2026-12-24T23:04:29.818449404Z Applying migration `20261009000000_add_credential_display_name`
+litellm-1  | 2026-12-24T23:04:29.818451848Z Applying migration `20261009000100_telemetry_reports`
+litellm-1  | 2026-12-24T23:04:29.818454271Z Applying migration `20261013000000_access_group_mcp_tool_permissions`
+litellm-1  | 2026-12-24T23:04:29.818457206Z Applying migration `20261013000000_add_access_group_skill_names`
+litellm-1  | 2026-12-24T23:04:29.818459639Z Applying migration `20261015000000_managed_object_end_user_id`
+litellm-1  | 2026-12-24T23:04:29.818462123Z Applying migration `20261015120000_add_environment_variables_revision_trigger`
+litellm-1  | 2026-12-24T23:04:29.818464587Z Applying migration `20261016000000_background_interaction_settlement_settled_at_index`
+litellm-1  | 2026-12-24T23:04:29.818467090Z Applying migration `20261021000000_managed_file_created_by_created_at_index`
+litellm-1  | 2026-12-24T23:04:29.818469564Z Applying migration `20261027000000_add_accounting_ledger_tables`
+litellm-1  | 2026-12-24T23:04:29.818471967Z Applying migration `20261028000000_subscription_accounts`
+litellm-1  | 2026-12-24T23:04:29.818474381Z Applying migration `20261029000000_add_background_response_settlement`
+litellm-1  | 2026-12-24T23:04:29.818479809Z Applying migration `20261103010000_spendlogs_accounting_delivery`
+litellm-1  | 2026-12-24T23:04:29.818482363Z Applying migration `20261104000000_skill_zip_upload`
+litellm-1  | 2026-12-24T23:04:29.818484807Z Applying migration `20261104010000_drop_accounting_event_tables`
+litellm-1  | 2026-12-24T23:04:29.818487220Z Applying migration `20261104020000_spendlogs_delivery_id_drop_default`
+litellm-1  | 2026-12-24T23:04:29.818489694Z Applying migration `20261105000000_scheduled_job_runs`
+litellm-1  | 2026-12-24T23:04:29.818492127Z Applying migration `20261105000000_skill_version_history`
+litellm-1  | 2026-12-24T23:04:29.818494531Z Applying migration `20261105010000_skill_submissions`
+litellm-1  | 2026-12-24T23:04:29.818497015Z Applying migration `20261105020000_skill_scanning`
+litellm-1  | 2026-12-24T23:04:29.818499398Z Applying migration `20261105094500_add_skill_download_history`
+litellm-1  | 2026-12-24T23:04:29.818501712Z Applying migration `20261109013000_add_alerts`
+litellm-1  | 2026-12-24T23:04:29.818504075Z Applying migration `20261109090000_add_performance_alerts`
+litellm-1  | 2026-12-24T23:04:29.818506519Z Applying migration `20261110000000_add_budget_model_tpm_rpm_limit`
+litellm-1  | 2026-12-24T23:04:29.818508992Z Applying migration `20261110120000_add_daily_spend_guardrail_spend`
+litellm-1  | 2026-12-24T23:04:29.818511466Z Applying migration `20261111000000_add_performance_alert_access`
+litellm-1  | 2026-12-24T23:04:29.818513880Z Applying migration `20261111120000_add_access_group_vector_store_ids`
+litellm-1  | 2026-12-24T23:04:29.818516383Z Applying migration `20261112000000_customer_hierarchy`
+litellm-1  | 2026-12-24T23:04:29.818518827Z Applying migration `20261112120000_rename_customer_member_budget_columns`
+litellm-1  | 2026-12-24T23:04:29.818521291Z Applying migration `20261113000000_customer_daily_usage`
+litellm-1  | 2026-12-24T23:04:29.818523694Z Applying migration `20261113120000_add_reusable_budget_limits`
+litellm-1  | 2026-12-24T23:04:29.818526088Z Applying migration `20261113120000_drop_customer_budget_reset_at`
+litellm-1  | 2026-12-24T23:04:29.818528501Z Applying migration `20261113130000_customer_hierarchy_schema_cleanup`
+litellm-1  | 2026-12-24T23:04:29.818530925Z Applying migration `20261113140000_customer_budget_increase_requests`
+litellm-1  | 2026-12-24T23:04:29.818533328Z Applying migration `20261113150000_add_spend_reset_window`
+litellm-1  | 2026-12-24T23:04:29.818535732Z Applying migration `20261113150000_user_budget_windows`
+litellm-1  | 2026-12-24T23:04:29.818538556Z Applying migration `20261115000000_customer_hierarchy_indexes`
+litellm-1  | 2026-12-24T23:04:29.818541080Z Applying migration `20261116000000_customer_hierarchy_prisma_drift`
+litellm-1  | 2026-12-24T23:04:29.818543443Z Applying migration `20261116000000_shadow_eval_same_model_skip`
+litellm-1  | 2026-12-24T23:04:29.818545867Z Applying migration `20261117000000_shadow_eval_rubric_grades`
+litellm-1  | 2026-12-24T23:04:29.818548290Z Applying migration `20261118000000_add_daily_spend_customer_margin_spend`
+litellm-1  | 2026-12-24T23:04:29.818550704Z Applying migration `20261118000000_apps`
+litellm-1  | 2026-12-24T23:04:29.818553007Z Applying migration `20261118010000_app_resource_definition`
+litellm-1  | 2026-12-24T23:04:29.818555401Z Applying migration `20261118020000_app_auto_create_customers`
+litellm-1  | 2026-12-24T23:04:29.818560278Z Applying migration `20261118020000_managed_object_billing_context`
+litellm-1  | 2026-12-24T23:04:29.818562802Z Applying migration `20261118030000_app_customer_margin`
+litellm-1  | 2026-12-24T23:04:29.818565266Z Applying migration `20261118030000_customer_cache_cost`
+litellm-1  | 2026-12-24T23:04:29.818567669Z Applying migration `20261119000000_app_association_base_budgets`
+litellm-1  | 2026-12-24T23:04:29.818570103Z Applying migration `20261119000000_object_permission_apps`
+litellm-1  | 2026-12-24T23:04:29.818572506Z Applying migration `20261120190000_app_groups`
+litellm-1  | 2026-12-24T23:04:29.818574860Z Applying migration `20261121000000_unused_budget_rollover`
+litellm-1  | 2026-12-24T23:04:29.818577293Z 
+litellm-1  | 2026-12-24T23:04:29.818579617Z The following migrations have been applied:
+litellm-1  | 2026-12-24T23:04:29.818581990Z 
+litellm-1  | 2026-12-24T23:04:29.818584264Z migrations/
+litellm-1  | 2026-12-24T23:04:29.818586637Z   └─ 20250326162113_baseline/
+litellm-1  | 2026-12-24T23:04:29.818589662Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818592085Z   └─ 20250326171002_add_daily_user_table/
+litellm-1  | 2026-12-24T23:04:29.818594599Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818596983Z   └─ 20250327180120_add_api_requests_to_daily_user_table/
+litellm-1  | 2026-12-24T23:04:29.818599416Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818601770Z   └─ 20250329084805_new_cron_job_table/
+litellm-1  | 2026-12-24T23:04:29.818604173Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818606617Z   └─ 20250331215456_track_success_and_failed_requests_daily_agg_table/
+litellm-1  | 2026-12-24T23:04:29.818609131Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818611484Z   └─ 20250411215431_add_managed_file_table/
+litellm-1  | 2026-12-24T23:04:29.818613888Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818616231Z   └─ 20250412081753_team_member_permissions/
+litellm-1  | 2026-12-24T23:04:29.818618725Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818621148Z   └─ 20250415151647_add_cache_read_write_tokens_daily_spend_transactions/
+litellm-1  | 2026-12-24T23:04:29.818623662Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818626026Z   └─ 20250415191926_add_daily_team_table/
+litellm-1  | 2026-12-24T23:04:29.818628439Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818630803Z   └─ 20250416115320_add_tag_table_to_db/
+litellm-1  | 2026-12-24T23:04:29.818633186Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818635520Z   └─ 20250416151339_drop_tag_uniqueness_requirement/
+litellm-1  | 2026-12-24T23:04:29.818637943Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818640287Z   └─ 20250416185146_add_allowed_routes_litellm_verification_token/
+litellm-1  | 2026-12-24T23:04:29.818642740Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818645104Z   └─ 20250425182129_add_session_id/
+litellm-1  | 2026-12-24T23:04:29.818650302Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818652735Z   └─ 20250430193429_add_managed_vector_stores/
+litellm-1  | 2026-12-24T23:04:29.818655189Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818657712Z   └─ 20250507161526_add_mcp_table_to_db/
+litellm-1  | 2026-12-24T23:04:29.818660126Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818662450Z   └─ 20250507161527_add_health_check_fields_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.818664933Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818667267Z   └─ 20250507184818_add_mcp_key_team_permission_mgmt/
+litellm-1  | 2026-12-24T23:04:29.818669720Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818672124Z   └─ 20250508072103_add_status_to_spendlogs/
+litellm-1  | 2026-12-24T23:04:29.818674577Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818676931Z   └─ 20250509141545_use_big_int_for_daily_spend_tables/
+litellm-1  | 2026-12-24T23:04:29.818679375Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818681698Z   └─ 20250510142544_add_session_id_index_spend_logs/
+litellm-1  | 2026-12-24T23:04:29.818684092Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818686445Z   └─ 20250514142245_add_guardrails_table/
+litellm-1  | 2026-12-24T23:04:29.818688829Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818691182Z   └─ 20250522223020_managed_object_table/
+litellm-1  | 2026-12-24T23:04:29.818693716Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818698132Z   └─ 20250526154401_allow_null_entity_id/
+litellm-1  | 2026-12-24T23:04:29.818700616Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818703010Z   └─ 20250528185438_add_vector_stores_to_object_permissions/
+litellm-1  | 2026-12-24T23:04:29.818705403Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818707717Z   └─ 20250603210143_cascade_budget_changes/
+litellm-1  | 2026-12-24T23:04:29.818710080Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818712444Z   └─ 20250618225828_add_health_check_table/
+litellm-1  | 2026-12-24T23:04:29.818714897Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818717261Z   └─ 20250625145206_cascade_budget_and_loosen_managed_file_json/
+litellm-1  | 2026-12-24T23:04:29.818719744Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818722108Z   └─ 20250625213625_add_status_to_managed_object_table/
+litellm-1  | 2026-12-24T23:04:29.818724581Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818727015Z   └─ 20250707212517_add_mcp_info_column_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.818729459Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818731842Z   └─ 20250707230009_add_mcp_namespaced_tool_name/
+litellm-1  | 2026-12-24T23:04:29.818734256Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818736609Z   └─ 20250711220620_add_stdio_mcp/
+litellm-1  | 2026-12-24T23:04:29.818738983Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818741296Z   └─ 20250718125714_add_litellm_params_to_vector_stores/
+litellm-1  | 2026-12-24T23:04:29.818746935Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818749418Z   └─ 20250802162330_prompt_table/
+litellm-1  | 2026-12-24T23:04:29.818751872Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818754235Z   └─ 20250806095134_rename_alias_to_server_name_mcp_table/
+litellm-1  | 2026-12-24T23:04:29.818756699Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818759093Z   └─ 20250918083359_drop_spec_version_column_from_mcp_table/
+litellm-1  | 2026-12-24T23:04:29.818761556Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818763950Z   └─ 20250926194702_unnamed_migration/
+litellm-1  | 2026-12-24T23:04:29.818766343Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818768777Z   └─ 20251003165142_add_allowed_tools_to_mcp/
+litellm-1  | 2026-12-24T23:04:29.818771431Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818773854Z   └─ 20251003190954_extra_headers_to_mcp_table/
+litellm-1  | 2026-12-24T23:04:29.818776318Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818778972Z   └─ 20251006143948_add_mcp_tool_permissions/
+litellm-1  | 2026-12-24T23:04:29.818783258Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818785572Z   └─ 20251011084309_add_tag_table/
+litellm-1  | 2026-12-24T23:04:29.818787895Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818790579Z   └─ 20251023141814_add_search_tool_table/
+litellm-1  | 2026-12-24T23:04:29.818793043Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818795396Z   └─ 20251031181430_add_cache_config_table/
+litellm-1  | 2026-12-24T23:04:29.818797800Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818800183Z   └─ 20251101131415_add_managed_vector_store_index_table/
+litellm-1  | 2026-12-24T23:04:29.818802637Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818805001Z   └─ 20251103072422_add_static_headers/
+litellm-1  | 2026-12-24T23:04:29.818807444Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818809818Z   └─ 20251104220043_add_credentials_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.818812251Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818814615Z   └─ 20251113000000_add_project_table/
+litellm-1  | 2026-12-24T23:04:29.818817008Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818819362Z   └─ 20251113000001_add_project_fields/
+litellm-1  | 2026-12-24T23:04:29.818821795Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818824169Z   └─ 20251114173537_add_request_id_to_daily_tag_spend/
+litellm-1  | 2026-12-24T23:04:29.818826603Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818897137Z   └─ 20251114180624_Add_org_usage_table/
+litellm-1  | 2026-12-24T23:04:29.818901173Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818903577Z   └─ 20251114182247_agents_table/
+litellm-1  | 2026-12-24T23:04:29.818905960Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818908484Z   └─ 20251119131227_add_prompt_versioning/
+litellm-1  | 2026-12-24T23:04:29.818915494Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818918058Z   └─ 20251122125322_Add organization_id to spend logs/
+litellm-1  | 2026-12-24T23:04:29.818920692Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818923306Z   └─ 20251204124859_add_end_user_spend_table/
+litellm-1  | 2026-12-24T23:04:29.818925839Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818928293Z   └─ 20251204142718_add_agent_permissions/
+litellm-1  | 2026-12-24T23:04:29.818930737Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818933230Z   └─ 20251209112246_add_ui_settings_table/
+litellm-1  | 2026-12-24T23:04:29.818935994Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818938528Z   └─ 20251210125210_add_storage_backend_to_managed_files/
+litellm-1  | 2026-12-24T23:04:29.818941082Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818943556Z   └─ 20251210205007_add_daily_agent_spend_table/
+litellm-1  | 2026-12-24T23:04:29.818945899Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818948393Z   └─ 20251211100212_schema_sync/
+litellm-1  | 2026-12-24T23:04:29.818951157Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818953811Z   └─ 20251219110931_add_deleted_keys_and_deleted_teams_tables/
+litellm-1  | 2026-12-24T23:04:29.818956565Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818959009Z   └─ 20251220144550_schema_update/
+litellm-1  | 2026-12-24T23:04:29.818977726Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818980500Z   └─ 20260102131258_add_metadata_urls_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.818983254Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818985778Z   └─ 20260105151539_add_allow_all_keys_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.818988422Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818990946Z   └─ 20260106155622_add_endpoint_to_daily_activity_tables/
+litellm-1  | 2026-12-24T23:04:29.818993550Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.818996033Z   └─ 20260107111013_add_router_settings_to_keys_teams/
+litellm-1  | 2026-12-24T23:04:29.818998627Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819001151Z   └─ 20260108_add_user_email_lower_idx/
+litellm-1  | 2026-12-24T23:04:29.819003725Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819006218Z   └─ 20260116142756_update_deleted_keys_teams_table_routing_settings/
+litellm-1  | 2026-12-24T23:04:29.819008812Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819011186Z   └─ 20260123131407_add_policy_tables_and_policies_field/
+litellm-1  | 2026-12-24T23:04:29.819013900Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819016984Z   └─ 20260131150814_add_team_user_to_vector_stores/
+litellm-1  | 2026-12-24T23:04:29.819019418Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819021952Z   └─ 20260203120000_add_deprecated_verification_token_table/
+litellm-1  | 2026-12-24T23:04:29.819024676Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819030715Z   └─ 20260205091235_allow_team_guardrail_config/
+litellm-1  | 2026-12-24T23:04:29.819033269Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819035672Z   └─ 20260205144610_add_soft_budget_to_team_table/
+litellm-1  | 2026-12-24T23:04:29.819038096Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819040529Z   └─ 20260207093506_add_available_on_public_internet_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819055181Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819057735Z   └─ 20260207110613_add_soft_budget_to_deleted_teams_table/
+litellm-1  | 2026-12-24T23:04:29.819060218Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819062612Z   └─ 20260209085821_add_verificationtoken_indexes/
+litellm-1  | 2026-12-24T23:04:29.819064895Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819067229Z   └─ 20260212103349_adjust_tags_policy_table/
+litellm-1  | 2026-12-24T23:04:29.819069642Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819071936Z   └─ 20260212143306_add_access_group_table/
+litellm-1  | 2026-12-24T23:04:29.819074279Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819076603Z   └─ 20260213105436_add_managed_vector_store_table/
+litellm-1  | 2026-12-24T23:04:29.819079046Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819081410Z   └─ 20260213170952_access_group_change_to_model_name/
+litellm-1  | 2026-12-24T23:04:29.819083893Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819086367Z   └─ 20260214094754_schema_sync/
+litellm-1  | 2026-12-24T23:04:29.819088751Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819091004Z   └─ 20260214163027_add_pipeline_to_policy_table/
+litellm-1  | 2026-12-24T23:04:29.819093378Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819095661Z   └─ 20260214185341_object_permissions_for_end_users/
+litellm-1  | 2026-12-24T23:04:29.819098004Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819100348Z   └─ 20260218231534_add_last_active_to_key_table/
+litellm-1  | 2026-12-24T23:04:29.819102761Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819105175Z   └─ 20260219105005_add_project_id_to_deleted_keys/
+litellm-1  | 2026-12-24T23:04:29.819107679Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819110072Z   └─ 20260219181415_baseline_diff/
+litellm-1  | 2026-12-24T23:04:29.819112666Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819115230Z   └─ 20260220124742_add_spec_path_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819117754Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819143622Z   └─ 20260220153844_add_composite_index_aggregate_tables/
+litellm-1  | 2026-12-24T23:04:29.819146196Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819148850Z   └─ 20260221000000_ensure_project_id_verification_token/
+litellm-1  | 2026-12-24T23:04:29.819151514Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819153857Z   └─ 20260221183800_add_policy_versioning/
+litellm-1  | 2026-12-24T23:04:29.819156291Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819162390Z   └─ 20260222000000_add_batch_processed_to_managed_object_table/
+litellm-1  | 2026-12-24T23:04:29.819165074Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819167457Z   └─ 20260224201417_spend_logs_request_duration/
+litellm-1  | 2026-12-24T23:04:29.819169911Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819172465Z   └─ 20260224203854_add_agent_object_permissions_table/
+litellm-1  | 2026-12-24T23:04:29.819174928Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819177392Z   └─ 20260226000000_add_blocked_tools_to_object_permission/
+litellm-1  | 2026-12-24T23:04:29.819179946Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819182940Z   └─ 20260226120000_add_spend_log_tool_index/
+litellm-1  | 2026-12-24T23:04:29.819185364Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819187697Z   └─ 20260226202727_add_agent_id_to_delete_keys/
+litellm-1  | 2026-12-24T23:04:29.819190031Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819192424Z   └─ 20260228000000_add_claude_code_plugin_table/
+litellm-1  | 2026-12-24T23:04:29.819194908Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819197402Z   └─ 20260228100000_add_spend_logs_composite_index/
+litellm-1  | 2026-12-24T23:04:29.819199955Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819202229Z   └─ 20260228110000_mcp_default_public_internet_true/
+litellm-1  | 2026-12-24T23:04:29.819219024Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819221728Z   └─ 20260228170127_support_team_based_guardrails/
+litellm-1  | 2026-12-24T23:04:29.819224422Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819227025Z   └─ 20260303000000_update_tool_table_policies/
+litellm-1  | 2026-12-24T23:04:29.819229860Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819232574Z   └─ 20260304175016_add_spend_to_agent_table/
+litellm-1  | 2026-12-24T23:04:29.819235278Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819237911Z   └─ 20260305000000_add_agent_headers/
+litellm-1  | 2026-12-24T23:04:29.819240706Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819243159Z   └─ 20260305000000_add_rate_limits_to_agents/
+litellm-1  | 2026-12-24T23:04:29.819245783Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819248477Z   └─ 20260306175056_add_configs_override_table/
+litellm-1  | 2026-12-24T23:04:29.819251281Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819253885Z   └─ 20260306233848_schema_sync/
+litellm-1  | 2026-12-24T23:04:29.819256489Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819259013Z   └─ 20260309000000_add_mcp_approval_status/
+litellm-1  | 2026-12-24T23:04:29.819261376Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819263620Z   └─ 20260309000001_add_mcp_source_url/
+litellm-1  | 2026-12-24T23:04:29.819266133Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819307064Z   └─ 20260312124619_schema_sync/
+litellm-1  | 2026-12-24T23:04:29.819314425Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819316778Z   └─ 20260318140652_add_index_to_team_table/
+litellm-1  | 2026-12-24T23:04:29.819319042Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819321215Z   └─ 20260319000000_restore_mcp_approval_fields/
+litellm-1  | 2026-12-24T23:04:29.819323488Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819325762Z   └─ 20260321000000_add_mcp_toolsets/
+litellm-1  | 2026-12-24T23:04:29.819328005Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819330338Z   └─ 20260331000000_add_prompt_environment_and_created_by/
+litellm-1  | 2026-12-24T23:04:29.819332872Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819335546Z   └─ 20260401000000_add_budget_limits/
+litellm-1  | 2026-12-24T23:04:29.819337970Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819340333Z   └─ 20260401000000_add_team_member_model_scope/
+litellm-1  | 2026-12-24T23:04:29.819342737Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819345150Z   └─ 20260414140000_add_mcp_server_instructions/
+litellm-1  | 2026-12-24T23:04:29.819347554Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819349917Z   └─ 20260415120000_health_check_latest_per_model_index/
+litellm-1  | 2026-12-24T23:04:29.819352381Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819373793Z   └─ 20260418000000_add_adaptive_router_tables/
+litellm-1  | 2026-12-24T23:04:29.819376296Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819378680Z   └─ 20260421120000_add_memory_table/
+litellm-1  | 2026-12-24T23:04:29.819381134Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819383477Z   └─ 20260421135425_add_team_membership_total_spend/
+litellm-1  | 2026-12-24T23:04:29.819385961Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819388304Z   └─ 20260429120000_search_tools_on_object_permission/
+litellm-1  | 2026-12-24T23:04:29.819390648Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819393772Z   └─ 20260429161855_workflow_runs_tables/
+litellm-1  | 2026-12-24T23:04:29.819396136Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819398349Z   └─ 20260501195714_managed_resource_team_owner/
+litellm-1  | 2026-12-24T23:04:29.819400753Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819403366Z   └─ 20260513120000_add_delegate_auth_to_upstream_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819408304Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819410807Z   └─ 20260514120000_add_blocked_to_proxy_model_table/
+litellm-1  | 2026-12-24T23:04:29.819413201Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819415504Z   └─ 20260520120000_add_mcp_env_vars/
+litellm-1  | 2026-12-24T23:04:29.819417838Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819420191Z   └─ 20260526120000_add_oauth_passthrough_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819422555Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819424868Z   └─ 20260604120000_add_oauth2_flow_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819430577Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819432930Z   └─ 20260605182307_add_timeout_to_mcp_server_table/
+litellm-1  | 2026-12-24T23:04:29.819435314Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819454532Z   └─ 20260626120000_add_mcp_tool_search_enabled/
+litellm-1  | 2026-12-24T23:04:29.819456966Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819459429Z   └─ 20260629000000_add_max_concurrent_requests_to_mcp_server_table/
+litellm-1  | 2026-12-24T23:04:29.819461863Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819464257Z   └─ 20260630120000_add_token_exchange_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819466610Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819468913Z   └─ 20260630190000_add_budget_fallbacks_to_litellm_verification_token/
+litellm-1  | 2026-12-24T23:04:29.819471277Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819473600Z   └─ 20260703120000_add_token_exchange_profile_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819476114Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819478518Z   └─ 20260710000000_add_dcr_bridge_to_mcp_server_table/
+litellm-1  | 2026-12-24T23:04:29.819480811Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819483145Z   └─ 20260713010000_add_ptu_columns_to_daily_team_spend/
+litellm-1  | 2026-12-24T23:04:29.819485418Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819487771Z   └─ 20260713230852_add_key_type_to_litellm_verification_token/
+litellm-1  | 2026-12-24T23:04:29.819490135Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819492378Z   └─ 20260715000000_add_issuer_to_mcp_server_table/
+litellm-1  | 2026-12-24T23:04:29.819494802Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819497065Z   └─ 20260717000000_add_compression_saved_tokens/
+litellm-1  | 2026-12-24T23:04:29.819499399Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819501642Z   └─ 20260717000000_add_mcp_server_oauth_client_table/
+litellm-1  | 2026-12-24T23:04:29.819503965Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819506239Z   └─ 20260717000000_cascade_delete_jwt_key_mapping_on_token_delete/
+litellm-1  | 2026-12-24T23:04:29.819508582Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819510846Z   └─ 20260718000000_add_savings_spend/
+litellm-1  | 2026-12-24T23:04:29.819513159Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819515502Z   └─ 20260721000000_add_sso_identity_assertion/
+litellm-1  | 2026-12-24T23:04:29.819535142Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819537645Z   └─ 20260724000000_add_spend_log_tool_index_start_time_idx/
+litellm-1  | 2026-12-24T23:04:29.819540039Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819542372Z   └─ 20260725000000_add_daily_tool_spend/
+litellm-1  | 2026-12-24T23:04:29.819544696Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819546989Z   └─ 20260729000000_add_reload_tracking_to_litellm_config/
+litellm-1  | 2026-12-24T23:04:29.819553028Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819555452Z   └─ 20260730000000_add_api_key_and_request_tags_to_managed_object_table/
+litellm-1  | 2026-12-24T23:04:29.819557885Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819560209Z   └─ 20260731000000_add_autorouter_savings_spend/
+litellm-1  | 2026-12-24T23:04:29.819562662Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819565096Z   └─ 20260803000000_add_daily_gateway_requests/
+litellm-1  | 2026-12-24T23:04:29.819567560Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819569763Z   └─ 20260804162853_add_budget_window_spend_table/
+litellm-1  | 2026-12-24T23:04:29.819571966Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819574079Z   └─ 20260805000000_add_autorouter_session_rollup/
+litellm-1  | 2026-12-24T23:04:29.819576292Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819578526Z   └─ 20260807000000_add_autorouter_session_tier_turns/
+litellm-1  | 2026-12-24T23:04:29.819581070Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819583493Z   └─ 20260810000000_add_verificationtoken_settings_updated_at/
+litellm-1  | 2026-12-24T23:04:29.819585847Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819588100Z   └─ 20260811172448_add_shadow_eval/
+litellm-1  | 2026-12-24T23:04:29.819590353Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819592537Z   └─ 20260813180408_add_shadow_eval_direction/
+litellm-1  | 2026-12-24T23:04:29.819594800Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819597083Z   └─ 20260814000000_add_proxy_worker_heartbeat/
+litellm-1  | 2026-12-24T23:04:29.819616432Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819618685Z   └─ 20260817000000_shadow_eval_multi_key/
+litellm-1  | 2026-12-24T23:04:29.819620979Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819623222Z   └─ 20260817143646_add_daily_guardrail_usage_units/
+litellm-1  | 2026-12-24T23:04:29.819625545Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819627839Z   └─ 20260818000000_add_spend_log_timestamps/
+litellm-1  | 2026-12-24T23:04:29.819630152Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819632426Z   └─ 20260818224500_add_shadow_eval_stopped_by/
+litellm-1  | 2026-12-24T23:04:29.819634759Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819637072Z   └─ 20260819000000_shadow_eval_max_budget/
+litellm-1  | 2026-12-24T23:04:29.819639406Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819641689Z   └─ 20260823000000_add_spend_logs_api_key_starttime_index/
+litellm-1  | 2026-12-24T23:04:29.819644003Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819646226Z   └─ 20260824000000_add_gateway_injected_caching_savings_spend/
+litellm-1  | 2026-12-24T23:04:29.819648640Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819650913Z   └─ 20260828000000_shadow_eval_cost_comparison/
+litellm-1  | 2026-12-24T23:04:29.819653216Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819655490Z   └─ 20260829000000_add_model_access_group_budget_table/
+litellm-1  | 2026-12-24T23:04:29.819660938Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819663241Z   └─ 20260831000000_shadow_eval_typed_targets/
+litellm-1  | 2026-12-24T23:04:29.819665525Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819667798Z   └─ 20260831120000_add_litellm_call_id_spend_logs/
+litellm-1  | 2026-12-24T23:04:29.819670101Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819672315Z   └─ 20260831120001_spend_logs_litellm_call_id_index/
+litellm-1  | 2026-12-24T23:04:29.819674578Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819676821Z   └─ 20260901000000_shadow_eval_multi_router/
+litellm-1  | 2026-12-24T23:04:29.819695449Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819698043Z   └─ 20260901000001_add_guardrail_usage_units_cost/
+litellm-1  | 2026-12-24T23:04:29.819700336Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819702630Z   └─ 20260903230000_add_org_id_to_managed_object_table/
+litellm-1  | 2026-12-24T23:04:29.819705053Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819708739Z   └─ 20260904000000_shadow_eval_model_scope/
+litellm-1  | 2026-12-24T23:04:29.819711192Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819713526Z   └─ 20260905120000_add_per_server_oauth_discovery_to_mcp_servers/
+litellm-1  | 2026-12-24T23:04:29.819715909Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819718293Z   └─ 20260907000000_add_autorouter_classifier_cost/
+litellm-1  | 2026-12-24T23:04:29.819720676Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819722960Z   └─ 20260910000000_add_autorouter_session_baseline_models/
+litellm-1  | 2026-12-24T23:04:29.819725323Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819727637Z   └─ 20260910000000_skills_on_object_permission/
+litellm-1  | 2026-12-24T23:04:29.819730010Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819732283Z   └─ 20260913000000_add_tpd_limit/
+litellm-1  | 2026-12-24T23:04:29.819734567Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819736900Z   └─ 20260915000000_add_autorouter_savings_estimate_coverage/
+litellm-1  | 2026-12-24T23:04:29.819739414Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819741707Z   └─ 20260915000000_add_background_interaction_settlement/
+litellm-1  | 2026-12-24T23:04:29.819743971Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819746214Z   └─ 20260915000000_add_daily_global_spend/
+litellm-1  | 2026-12-24T23:04:29.819748497Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819750751Z   └─ 20260915000000_add_daily_response_time/
+litellm-1  | 2026-12-24T23:04:29.819753104Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819755408Z   └─ 20260915000000_scope_jwt_key_mapping_by_issuer/
+litellm-1  | 2026-12-24T23:04:29.819757821Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819774366Z   └─ 20260915010000_add_autorouter_baseline_state/
+litellm-1  | 2026-12-24T23:04:29.819776769Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819782117Z   └─ 20260916000000_add_key_total_spend/
+litellm-1  | 2026-12-24T23:04:29.819784591Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819786854Z   └─ 20260917000000_add_agent_access_group_ids/
+litellm-1  | 2026-12-24T23:04:29.819789118Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819791301Z   └─ 20260917000000_add_budget_temp_increase/
+litellm-1  | 2026-12-24T23:04:29.819793564Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819795797Z   └─ 20260917055603_add_policy_attachment_priority/
+litellm-1  | 2026-12-24T23:04:29.819798061Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819800274Z   └─ 20260918000000_add_managed_file_content_table/
+litellm-1  | 2026-12-24T23:04:29.819802577Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819804791Z   └─ 20260919000000_add_autorouter_user_session_rollup/
+litellm-1  | 2026-12-24T23:04:29.819807044Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819809558Z   └─ 20260920041500_add_policy_attachment_is_default/
+litellm-1  | 2026-12-24T23:04:29.819811941Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819814275Z   └─ 20260921000000_add_password_reset_columns/
+litellm-1  | 2026-12-24T23:04:29.819816909Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819823739Z   └─ 20260921190000_agent_identity/
+litellm-1  | 2026-12-24T23:04:29.819826313Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819891709Z   └─ 20260923000000_add_agent_kill_switch/
+litellm-1  | 2026-12-24T23:04:29.819897999Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819900442Z   └─ 20260923000000_add_mcp_catalog_revision_trigger/
+litellm-1  | 2026-12-24T23:04:29.819902916Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819905300Z   └─ 20260925000000_add_mcp_pinned_tools/
+litellm-1  | 2026-12-24T23:04:29.819907743Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819910047Z   └─ 20260928000000_add_daily_model_usage/
+litellm-1  | 2026-12-24T23:04:29.819912490Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819914804Z   └─ 20260930000000_add_end_user_models/
+litellm-1  | 2026-12-24T23:04:29.819917207Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819920512Z   └─ 20260930000000_agent_engine/
+litellm-1  | 2026-12-24T23:04:29.819922946Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819925269Z   └─ 20261001000000_lens_run_history/
+litellm-1  | 2026-12-24T23:04:29.819927673Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819930016Z   └─ 20261001100000_rename_lens/
+litellm-1  | 2026-12-24T23:04:29.819932340Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819934613Z   └─ 20261001200000_add_autorouter_daily_spend/
+litellm-1  | 2026-12-24T23:04:29.819937147Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819941663Z   └─ 20261002220000_lens_worker_scope_index/
+litellm-1  | 2026-12-24T23:04:29.819944327Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819950667Z   └─ 20261003000000_add_managed_file_flat_ids_gin_index/
+litellm-1  | 2026-12-24T23:04:29.819973591Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819976255Z   └─ 20261005000000_add_mcp_server_rpm/
+litellm-1  | 2026-12-24T23:04:29.819978548Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819980791Z   └─ 20261005230000_lens_trace_findings_indexes/
+litellm-1  | 2026-12-24T23:04:29.819983085Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819985318Z   └─ 20261005230100_lens_current_findings_index/
+litellm-1  | 2026-12-24T23:04:29.819987631Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819989945Z   └─ 20261006000000_lens_review_checkpoints/
+litellm-1  | 2026-12-24T23:04:29.819992328Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.819994642Z   └─ 20261006000100_lens_datasets/
+litellm-1  | 2026-12-24T23:04:29.819996985Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820001542Z   └─ 20261007000000_lens_review_fk_on_update_cascade/
+litellm-1  | 2026-12-24T23:04:29.820004186Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820006499Z   └─ 20261007000100_lens_ingestion_keys/
+litellm-1  | 2026-12-24T23:04:29.820008863Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820011206Z   └─ 20261007120000_add_autorouter_daily_tokens/
+litellm-1  | 2026-12-24T23:04:29.820013590Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820015933Z   └─ 20261008000000_lens_due_at/
+litellm-1  | 2026-12-24T23:04:29.820018277Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820020640Z   └─ 20261008000100_lens_due_at_index/
+litellm-1  | 2026-12-24T23:04:29.820023044Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820033680Z   └─ 20261008000200_lens_trace_signals/
+litellm-1  | 2026-12-24T23:04:29.820055372Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820057845Z   └─ 20261008010000_add_daily_gateway_failed_requests/
+litellm-1  | 2026-12-24T23:04:29.820060219Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820062502Z   └─ 20261008120000_add_daily_request_errors/
+litellm-1  | 2026-12-24T23:04:29.820064836Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820069262Z   └─ 20261008120000_user_provider_credentials/
+litellm-1  | 2026-12-24T23:04:29.820071976Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820074310Z   └─ 20261009000000_add_credential_display_name/
+litellm-1  | 2026-12-24T23:04:29.820078746Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820081290Z   └─ 20261009000100_telemetry_reports/
+litellm-1  | 2026-12-24T23:04:29.820083644Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820085867Z   └─ 20261013000000_access_group_mcp_tool_permissions/
+litellm-1  | 2026-12-24T23:04:29.820088311Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820090644Z   └─ 20261013000000_add_access_group_skill_names/
+litellm-1  | 2026-12-24T23:04:29.820092977Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820098776Z   └─ 20261015000000_managed_object_end_user_id/
+litellm-1  | 2026-12-24T23:04:29.820101170Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820103513Z   └─ 20261015120000_add_environment_variables_revision_trigger/
+litellm-1  | 2026-12-24T23:04:29.820105967Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820108290Z   └─ 20261016000000_background_interaction_settlement_settled_at_index/
+litellm-1  | 2026-12-24T23:04:29.820110714Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820113538Z   └─ 20261021000000_managed_file_created_by_created_at_index/
+litellm-1  | 2026-12-24T23:04:29.820133357Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820135791Z   └─ 20261027000000_add_accounting_ledger_tables/
+litellm-1  | 2026-12-24T23:04:29.820138164Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820140478Z   └─ 20261028000000_subscription_accounts/
+litellm-1  | 2026-12-24T23:04:29.820142891Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820145215Z   └─ 20261029000000_add_background_response_settlement/
+litellm-1  | 2026-12-24T23:04:29.820147658Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820150032Z   └─ 20261103010000_spendlogs_accounting_delivery/
+litellm-1  | 2026-12-24T23:04:29.820152335Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820154649Z   └─ 20261104000000_skill_zip_upload/
+litellm-1  | 2026-12-24T23:04:29.820156952Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820159326Z   └─ 20261104010000_drop_accounting_event_tables/
+litellm-1  | 2026-12-24T23:04:29.820161659Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820163882Z   └─ 20261104020000_spendlogs_delivery_id_drop_default/
+litellm-1  | 2026-12-24T23:04:29.820166216Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820168479Z   └─ 20261105000000_scheduled_job_runs/
+litellm-1  | 2026-12-24T23:04:29.820170783Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820173136Z   └─ 20261105000000_skill_version_history/
+litellm-1  | 2026-12-24T23:04:29.820175490Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820177873Z   └─ 20261105010000_skill_submissions/
+litellm-1  | 2026-12-24T23:04:29.820180237Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820182530Z   └─ 20261105020000_skill_scanning/
+litellm-1  | 2026-12-24T23:04:29.820184904Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820187267Z   └─ 20261105094500_add_skill_download_history/
+litellm-1  | 2026-12-24T23:04:29.820189641Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820191944Z   └─ 20261109013000_add_alerts/
+litellm-1  | 2026-12-24T23:04:29.820194197Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820212014Z   └─ 20261109090000_add_performance_alerts/
+litellm-1  | 2026-12-24T23:04:29.820214307Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820216510Z   └─ 20261110000000_add_budget_model_tpm_rpm_limit/
+litellm-1  | 2026-12-24T23:04:29.820218714Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820223711Z   └─ 20261110120000_add_daily_spend_guardrail_spend/
+litellm-1  | 2026-12-24T23:04:29.820226115Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820228348Z   └─ 20261111000000_add_performance_alert_access/
+litellm-1  | 2026-12-24T23:04:29.820230621Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820232865Z   └─ 20261111120000_add_access_group_vector_store_ids/
+litellm-1  | 2026-12-24T23:04:29.820235228Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820237431Z   └─ 20261112000000_customer_hierarchy/
+litellm-1  | 2026-12-24T23:04:29.820239715Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820241958Z   └─ 20261112120000_rename_customer_member_budget_columns/
+litellm-1  | 2026-12-24T23:04:29.820244362Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820246515Z   └─ 20261113000000_customer_daily_usage/
+litellm-1  | 2026-12-24T23:04:29.820248788Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820251092Z   └─ 20261113120000_add_reusable_budget_limits/
+litellm-1  | 2026-12-24T23:04:29.820253365Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820255568Z   └─ 20261113120000_drop_customer_budget_reset_at/
+litellm-1  | 2026-12-24T23:04:29.820257791Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820260065Z   └─ 20261113130000_customer_hierarchy_schema_cleanup/
+litellm-1  | 2026-12-24T23:04:29.820262318Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820264471Z   └─ 20261113140000_customer_budget_increase_requests/
+litellm-1  | 2026-12-24T23:04:29.820266705Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820268888Z   └─ 20261113150000_add_spend_reset_window/
+litellm-1  | 2026-12-24T23:04:29.820271311Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820274686Z   └─ 20261113150000_user_budget_windows/
+litellm-1  | 2026-12-24T23:04:29.820293865Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820296188Z   └─ 20261115000000_customer_hierarchy_indexes/
+litellm-1  | 2026-12-24T23:04:29.820298522Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820300765Z   └─ 20261116000000_customer_hierarchy_prisma_drift/
+litellm-1  | 2026-12-24T23:04:29.820303068Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820305292Z   └─ 20261116000000_shadow_eval_same_model_skip/
+litellm-1  | 2026-12-24T23:04:29.820307575Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820309929Z   └─ 20261117000000_shadow_eval_rubric_grades/
+litellm-1  | 2026-12-24T23:04:29.820312192Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820314415Z   └─ 20261118000000_add_daily_spend_customer_margin_spend/
+litellm-1  | 2026-12-24T23:04:29.820316719Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820319032Z   └─ 20261118000000_apps/
+litellm-1  | 2026-12-24T23:04:29.820321466Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820323759Z   └─ 20261118010000_app_resource_definition/
+litellm-1  | 2026-12-24T23:04:29.820326012Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820331350Z   └─ 20261118020000_app_auto_create_customers/
+litellm-1  | 2026-12-24T23:04:29.820333704Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820335927Z   └─ 20261118020000_managed_object_billing_context/
+litellm-1  | 2026-12-24T23:04:29.820338190Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820340554Z   └─ 20261118030000_app_customer_margin/
+litellm-1  | 2026-12-24T23:04:29.820342827Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820345111Z   └─ 20261118030000_customer_cache_cost/
+litellm-1  | 2026-12-24T23:04:29.820347324Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820349457Z   └─ 20261119000000_app_association_base_budgets/
+litellm-1  | 2026-12-24T23:04:29.820351710Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820353944Z   └─ 20261119000000_object_permission_apps/
+litellm-1  | 2026-12-24T23:04:29.820356167Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820374865Z   └─ 20261120190000_app_groups/
+litellm-1  | 2026-12-24T23:04:29.820377118Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820379291Z   └─ 20261121000000_unused_budget_rollover/
+litellm-1  | 2026-12-24T23:04:29.820381525Z     └─ migration.sql
+litellm-1  | 2026-12-24T23:04:29.820383778Z       
+litellm-1  | 2026-12-24T23:04:29.820386031Z All migrations have been successfully applied.
+litellm-1  | 2026-12-24T23:04:29.820388285Z 
+litellm-1  | 2026-12-24T23:04:29.856797519Z INFO:     Started server process [1]
+litellm-1  | 2026-12-24T23:04:29.857206475Z INFO:     Waiting for application startup.
+litellm-1  | 2026-12-24T23:04:29.858350659Z 
+litellm-1  | 2026-12-24T23:04:29.858363578Z    ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+litellm-1  | 2026-12-24T23:04:29.858368124Z    ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+litellm-1  | 2026-12-24T23:04:29.858371580Z    ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+litellm-1  | 2026-12-24T23:04:29.858375045Z    ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+litellm-1  | 2026-12-24T23:04:29.858380192Z    ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+litellm-1  | 2026-12-24T23:04:29.858383367Z    ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+litellm-1  | 2026-12-24T23:04:29.858386872Z 
+litellm-1  | 2026-12-24T23:04:29.858493510Z 
+litellm-1  | 2026-12-24T23:04:29.858498878Z #------------------------------------------------------------#
+litellm-1  | 2026-12-24T23:04:29.858501862Z #                                                            #
+litellm-1  | 2026-12-24T23:04:29.858504526Z #       'This feature doesn't meet my needs because...'       #
+litellm-1  | 2026-12-24T23:04:29.858519188Z #        https://github.com/BerriAI/litellm/issues/new        #
+litellm-1  | 2026-12-24T23:04:29.858522022Z #                                                            #
+litellm-1  | 2026-12-24T23:04:29.858525087Z #------------------------------------------------------------#
+litellm-1  | 2026-12-24T23:04:29.858528031Z 
+litellm-1  | 2026-12-24T23:04:29.858530625Z  Thank you for using LiteLLM! - Krrish & Ishaan
+litellm-1  | 2026-12-24T23:04:29.858533810Z 
+litellm-1  | 2026-12-24T23:04:29.858536494Z 
+litellm-1  | 2026-12-24T23:04:29.858552187Z 
+litellm-1  | 2026-12-24T23:04:29.858555101Z Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+litellm-1  | 2026-12-24T23:04:29.858560169Z 
+litellm-1  | 2026-12-24T23:04:29.858562662Z 
+litellm-1  | 2026-12-24T23:04:29.873704150Z 23:04:29 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+litellm-1  | 2026-12-24T23:04:29.874062310Z LiteLLM: Proxy initialized with Config, Set models:
+litellm-1  | 2026-12-24T23:04:29.874072235Z     claude-opus-5-5
+litellm-1  | 2026-12-24T23:04:29.874076100Z     claude-haiku-5-5
+litellm-1  | 2026-12-24T23:04:29.874079095Z     gpt-6.3-astra
+litellm-1  | 2026-12-24T23:04:29.949929844Z 2026-12-24 23:04:29,949 - litellm_proxy_extras - INFO - Building index LiteLLM_SpendLogs_api_key_startTime_idx on LiteLLM_SpendLogs concurrently
+litellm-1  | 2026-12-24T23:04:30.233104511Z query-engine ac9d7041ed77bcc8a8dbd2ab6616b39013829574
+litellm-1  | 2026-12-24T23:04:30.310403114Z {"timestamp":"2026-12-24T23:04:30.310232Z","level":"INFO","fields":{"message":"Started query engine http server on http://127.0.0.1:45407","ip":"127.0.0.1","port":"45407"},"target":"query_engine::server"}
+litellm-1  | 2026-12-24T23:04:31.249959941Z 23:04:31 - LiteLLM Proxy:WARNING: proxy_server.py:2163 - gc.freeze pinned 2109908 startup objects
+litellm-1  | 2026-12-24T23:04:31.250760737Z INFO:     Application startup complete.
+litellm-1  | 2026-12-24T23:04:31.255400736Z INFO:     Uvicorn running on http://0.0.0.0:4000 (Press CTRL+C to quit)
+litellm-1  | 2026-12-24T23:04:32.005129719Z 2026-12-24 23:04:32,004 - litellm_proxy_extras - INFO - Building index LiteLLM_SpendLogs_litellm_call_id_idx on LiteLLM_SpendLogs concurrently
+litellm-1  | 2026-12-24T23:04:34.020826440Z 2026-12-24 23:04:34,020 - litellm_proxy_extras - INFO - Building index LiteLLM_DailyUserSpend_api_key_date_idx on LiteLLM_DailyUserSpend concurrently
+litellm-1  | 2026-12-24T23:04:34.119223268Z INFO:     127.0.0.1:48138 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:34.653926544Z INFO:     172.18.0.1:56764 - "GET /model/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:34.712882005Z INFO:     172.18.0.1:56770 - "POST /team/new HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:34.735176001Z INFO:     172.18.0.1:56782 - "GET /team/info?team_id=d6058f5e-7194-4351-8999-6af75424dff6 HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:34.778568001Z INFO:     172.18.0.1:56786 - "POST /key/generate HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:36.036384551Z 2026-12-24 23:04:36,036 - litellm_proxy_extras - INFO - Building index LiteLLM_EndUserTable_restricted_idx on LiteLLM_EndUserTable concurrently
+litellm-1  | 2026-12-24T23:04:37.266725544Z INFO:     127.0.0.1:48174 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:38.045345096Z 2026-12-24 23:04:38,044 - litellm_proxy_extras - INFO - Request-log indexes are all in place
+litellm-1  | 2026-12-24T23:04:40.391907481Z INFO:     127.0.0.1:52694 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:43.506508997Z INFO:     127.0.0.1:52706 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:46.610246449Z INFO:     127.0.0.1:52710 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:49.737811462Z INFO:     127.0.0.1:57132 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:52.859954888Z INFO:     127.0.0.1:57140 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:55.952904950Z INFO:     127.0.0.1:57150 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:04:59.042805310Z INFO:     127.0.0.1:48552 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:02.156156129Z INFO:     127.0.0.1:48562 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:05.288149683Z INFO:     127.0.0.1:48572 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:08.475478830Z INFO:     127.0.0.1:46310 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:11.670067975Z INFO:     127.0.0.1:46320 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:14.838820815Z INFO:     127.0.0.1:46336 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:17.933916272Z INFO:     127.0.0.1:34268 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:21.139966238Z INFO:     127.0.0.1:34278 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:24.262728169Z INFO:     127.0.0.1:34280 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:27.396705556Z INFO:     127.0.0.1:34296 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:30.491584049Z INFO:     127.0.0.1:37326 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:33.587062517Z INFO:     127.0.0.1:37330 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:36.736037964Z INFO:     127.0.0.1:37332 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:39.876890758Z INFO:     127.0.0.1:33024 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:43.005418175Z INFO:     127.0.0.1:33032 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:46.095026475Z INFO:     127.0.0.1:33034 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:49.290899021Z INFO:     127.0.0.1:59898 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:52.480467116Z INFO:     127.0.0.1:59914 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:55.714963447Z INFO:     127.0.0.1:59918 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:05:58.843810080Z INFO:     127.0.0.1:36228 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:02.063589953Z INFO:     127.0.0.1:36244 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:05.209866446Z INFO:     127.0.0.1:36256 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:08.424912762Z INFO:     127.0.0.1:48502 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:11.594130692Z INFO:     127.0.0.1:48508 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:14.710410476Z INFO:     127.0.0.1:48518 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:17.832291503Z INFO:     127.0.0.1:48534 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:20.963877900Z INFO:     127.0.0.1:39750 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:24.057604540Z INFO:     127.0.0.1:39760 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:27.177224034Z INFO:     127.0.0.1:39768 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:30.307891165Z INFO:     127.0.0.1:46300 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:33.442931670Z INFO:     127.0.0.1:46302 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:36.544871427Z INFO:     127.0.0.1:46314 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:39.656243573Z INFO:     127.0.0.1:56594 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:42.779300955Z INFO:     127.0.0.1:56600 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:45.895925930Z INFO:     127.0.0.1:56608 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:49.017208739Z INFO:     127.0.0.1:60140 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:52.131921495Z INFO:     127.0.0.1:60142 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:55.276303251Z INFO:     127.0.0.1:60148 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:06:58.373095329Z INFO:     127.0.0.1:51058 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:01.494869056Z INFO:     127.0.0.1:51064 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:04.601530590Z INFO:     127.0.0.1:51072 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:07.721924127Z INFO:     127.0.0.1:51088 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:10.856870486Z INFO:     127.0.0.1:39798 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:14.006875243Z INFO:     127.0.0.1:39802 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:17.134018154Z INFO:     127.0.0.1:39808 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:20.274433582Z INFO:     127.0.0.1:35334 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:23.401057839Z INFO:     127.0.0.1:35342 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:26.516307728Z INFO:     127.0.0.1:35348 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:29.637629515Z INFO:     127.0.0.1:47172 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:32.756123080Z INFO:     127.0.0.1:47174 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:35.893672544Z INFO:     127.0.0.1:47176 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:39.015635237Z INFO:     127.0.0.1:56100 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:42.221111759Z INFO:     127.0.0.1:56116 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:45.334636704Z INFO:     127.0.0.1:56120 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:48.422010756Z INFO:     127.0.0.1:34092 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:51.548359205Z INFO:     127.0.0.1:34096 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:54.676387039Z INFO:     127.0.0.1:34108 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:07:57.771750359Z INFO:     127.0.0.1:34112 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:00.957204757Z INFO:     127.0.0.1:50284 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:04.050962988Z INFO:     127.0.0.1:50292 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:07.153916431Z INFO:     127.0.0.1:50296 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:10.263430050Z INFO:     127.0.0.1:45048 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:13.385815071Z INFO:     127.0.0.1:45064 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:16.480734826Z INFO:     127.0.0.1:45070 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:19.617301785Z INFO:     127.0.0.1:39122 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:22.707383134Z INFO:     127.0.0.1:39130 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:25.800824394Z INFO:     127.0.0.1:39146 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:28.889213471Z INFO:     127.0.0.1:47558 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:31.975714958Z INFO:     127.0.0.1:47566 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:34.718088189Z INFO:     172.18.0.1:34192 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:35.063341320Z INFO:     127.0.0.1:47578 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:36.067745702Z INFO:     172.18.0.1:34214 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:38.151269923Z INFO:     127.0.0.1:44966 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:38.173278905Z INFO:     172.18.0.1:34226 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:41.237613033Z INFO:     127.0.0.1:44968 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:43.414502671Z INFO:     172.18.0.1:47048 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:44.351172974Z INFO:     127.0.0.1:44982 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:45.278288540Z INFO:     172.18.0.1:47070 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:46.946958054Z INFO:     172.18.0.1:47090 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:47.444268290Z INFO:     127.0.0.1:44992 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:50.532912112Z INFO:     127.0.0.1:34390 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:53.620545978Z INFO:     127.0.0.1:34394 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:56.707555352Z INFO:     127.0.0.1:34396 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:08:59.796380812Z INFO:     127.0.0.1:39972 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:02.883534171Z INFO:     127.0.0.1:39984 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:05.970048567Z INFO:     127.0.0.1:40000 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:09.057587005Z INFO:     127.0.0.1:46934 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:12.145492912Z INFO:     127.0.0.1:46940 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:15.232454346Z INFO:     127.0.0.1:46950 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:18.327012797Z INFO:     127.0.0.1:40134 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:21.422490987Z INFO:     127.0.0.1:40150 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:24.515119608Z INFO:     127.0.0.1:40164 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:27.620085167Z INFO:     127.0.0.1:40166 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:27.959630852Z INFO:     172.18.0.1:56894 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:30.707811343Z INFO:     127.0.0.1:49836 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:33.794065533Z INFO:     127.0.0.1:49846 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:36.881315465Z INFO:     127.0.0.1:49860 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:37.604890000Z INFO:     172.18.0.1:53750 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:39.968328986Z INFO:     127.0.0.1:35386 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:43.095969576Z INFO:     127.0.0.1:35400 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:44.142787936Z INFO:     172.18.0.1:53740 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:46.210213221Z INFO:     127.0.0.1:35410 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:49.300803077Z INFO:     127.0.0.1:34496 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:49.595923947Z INFO:     172.18.0.1:34438 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:52.387557757Z INFO:     127.0.0.1:34500 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:55.476052126Z INFO:     127.0.0.1:34504 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:09:58.564427039Z INFO:     127.0.0.1:54706 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:01.652042089Z INFO:     127.0.0.1:54718 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:04.738886490Z INFO:     127.0.0.1:54726 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:07.826555132Z INFO:     127.0.0.1:54732 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:08.097370209Z INFO:     172.18.0.1:43432 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:10.913209553Z INFO:     127.0.0.1:58446 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:14.003117249Z INFO:     127.0.0.1:58460 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:17.089524543Z INFO:     127.0.0.1:58462 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:20.177078211Z INFO:     127.0.0.1:58440 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:23.267012293Z INFO:     127.0.0.1:58442 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:26.354526194Z INFO:     127.0.0.1:58450 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:29.443677597Z INFO:     127.0.0.1:41756 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:29.452892263Z INFO:     172.18.0.1:38236 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:32.536168511Z INFO:     127.0.0.1:41758 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:32.901089576Z INFO:     172.18.0.1:38256 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:35.626198965Z INFO:     127.0.0.1:41764 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:38.715515843Z INFO:     127.0.0.1:55354 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:41.805530143Z INFO:     127.0.0.1:55364 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:44.934255421Z INFO:     127.0.0.1:55374 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:48.049886136Z INFO:     127.0.0.1:55420 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:51.169285113Z INFO:     127.0.0.1:55426 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:54.284377054Z INFO:     127.0.0.1:55432 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:10:57.400274619Z INFO:     127.0.0.1:55434 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:00.520757139Z INFO:     127.0.0.1:47944 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:03.647321839Z INFO:     127.0.0.1:47956 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:06.758670471Z INFO:     127.0.0.1:47962 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:09.951736832Z INFO:     127.0.0.1:42508 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:13.041866628Z INFO:     127.0.0.1:42516 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:16.128119761Z INFO:     127.0.0.1:42522 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:19.215072628Z INFO:     127.0.0.1:56524 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:22.310324637Z INFO:     127.0.0.1:56540 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:25.437888128Z INFO:     127.0.0.1:56542 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:28.542954815Z INFO:     127.0.0.1:54250 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:31.639906577Z INFO:     127.0.0.1:54258 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:34.751683819Z INFO:     127.0.0.1:54274 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:37.879038611Z INFO:     127.0.0.1:54280 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:41.010048705Z INFO:     127.0.0.1:40198 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:44.180192092Z INFO:     127.0.0.1:40212 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:47.276282499Z INFO:     127.0.0.1:40224 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:50.361738426Z INFO:     127.0.0.1:33116 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:53.449244358Z INFO:     127.0.0.1:33124 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:56.537036121Z INFO:     127.0.0.1:33132 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:11:59.624901123Z INFO:     127.0.0.1:38906 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:02.737431858Z INFO:     127.0.0.1:38908 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:05.915994108Z INFO:     127.0.0.1:38922 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:06.602108208Z INFO:     172.18.0.1:41270 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:09.016958714Z INFO:     127.0.0.1:47094 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:09.612602147Z INFO:     172.18.0.1:46754 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:12.141249667Z INFO:     127.0.0.1:47110 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:15.287352159Z INFO:     127.0.0.1:47118 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:17.225221230Z INFO:     172.18.0.1:46760 - "GET /team/info?team_id=d6058f5e-7194-4351-8999-6af75424dff6 HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:17.244964927Z INFO:     172.18.0.1:46772 - "POST /key/generate HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:18.419011328Z INFO:     127.0.0.1:47902 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:21.538086134Z INFO:     127.0.0.1:47914 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:24.684952396Z INFO:     127.0.0.1:47928 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:27.808537571Z INFO:     127.0.0.1:47932 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:30.958435593Z INFO:     127.0.0.1:47700 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:34.080235122Z INFO:     127.0.0.1:47712 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:37.180405300Z INFO:     127.0.0.1:47718 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:40.298123661Z INFO:     127.0.0.1:60038 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:43.427391100Z INFO:     127.0.0.1:60042 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:46.520285769Z INFO:     127.0.0.1:60050 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:49.632920177Z INFO:     127.0.0.1:52406 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:52.767966582Z INFO:     127.0.0.1:52408 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:55.863747300Z INFO:     127.0.0.1:52410 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:12:58.949315712Z INFO:     127.0.0.1:56816 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:02.040497773Z INFO:     127.0.0.1:56820 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:05.127316175Z INFO:     127.0.0.1:56828 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:08.260517496Z INFO:     127.0.0.1:35058 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:11.349229127Z INFO:     127.0.0.1:35064 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:14.445374090Z INFO:     127.0.0.1:35066 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:14.560984447Z INFO:     172.18.0.1:47140 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:15.745367392Z INFO:     172.18.0.1:47158 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:17.550582764Z INFO:     127.0.0.1:35082 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:17.739345122Z INFO:     172.18.0.1:47166 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:20.654772937Z INFO:     127.0.0.1:45310 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:23.764003999Z INFO:     127.0.0.1:45318 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:23.765560170Z INFO:     172.18.0.1:48460 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:25.716997098Z INFO:     172.18.0.1:48484 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:26.872206849Z INFO:     127.0.0.1:45320 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:29.993753504Z INFO:     127.0.0.1:38618 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:33.095875535Z INFO:     127.0.0.1:38622 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:36.188138602Z INFO:     127.0.0.1:38628 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:39.099305928Z INFO:     172.18.0.1:48994 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:39.278663797Z INFO:     127.0.0.1:58786 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:42.414689203Z INFO:     127.0.0.1:58788 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:45.511324340Z INFO:     127.0.0.1:58800 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:46.623086420Z INFO:     172.18.0.1:49014 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:48.611211084Z INFO:     127.0.0.1:38946 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:48.763878450Z INFO:     172.18.0.1:51726 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:51.696683748Z INFO:     127.0.0.1:38948 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:54.783523275Z INFO:     127.0.0.1:38956 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:13:57.870052746Z INFO:     127.0.0.1:38972 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:00.957890236Z INFO:     127.0.0.1:56150 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:01.618525349Z INFO:     172.18.0.1:51744 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:04.070345275Z INFO:     127.0.0.1:56162 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:07.187925105Z INFO:     127.0.0.1:56170 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:10.299169506Z INFO:     127.0.0.1:47338 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:13.413279017Z INFO:     127.0.0.1:47340 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:16.558890695Z INFO:     127.0.0.1:47348 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:19.729945629Z INFO:     127.0.0.1:57964 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:22.897510876Z INFO:     127.0.0.1:57970 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:26.057926067Z INFO:     127.0.0.1:57982 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:29.154090492Z INFO:     127.0.0.1:54208 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:32.239711836Z INFO:     127.0.0.1:54210 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:35.326451317Z INFO:     127.0.0.1:54212 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:38.415450726Z INFO:     127.0.0.1:34632 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:41.550619212Z INFO:     127.0.0.1:34642 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:44.647868842Z INFO:     127.0.0.1:34644 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:47.842243120Z INFO:     127.0.0.1:34646 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:50.969922267Z INFO:     127.0.0.1:51932 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:54.112336494Z INFO:     127.0.0.1:51946 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:14:57.210040309Z INFO:     127.0.0.1:51954 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:00.300702939Z INFO:     127.0.0.1:47454 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:03.390376820Z INFO:     127.0.0.1:47468 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:06.480064512Z INFO:     127.0.0.1:47482 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:09.587923674Z INFO:     127.0.0.1:38628 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:12.719119216Z INFO:     127.0.0.1:38642 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:14.274211177Z INFO:     172.18.0.1:37730 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:15.809931991Z INFO:     127.0.0.1:38658 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:17.285272053Z INFO:     172.18.0.1:37734 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:18.929253530Z INFO:     127.0.0.1:47714 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:22.037136471Z INFO:     127.0.0.1:47716 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:22.138892473Z INFO:     172.18.0.1:39550 - "GET /team/info?team_id=d6058f5e-7194-4351-8999-6af75424dff6 HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:22.152475434Z INFO:     172.18.0.1:39554 - "POST /key/generate HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:25.137955892Z INFO:     127.0.0.1:47740 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:28.262333320Z INFO:     127.0.0.1:51352 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:31.363958543Z INFO:     127.0.0.1:51354 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:34.485175326Z INFO:     127.0.0.1:51360 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:37.585906362Z INFO:     127.0.0.1:51368 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:40.702378961Z INFO:     127.0.0.1:49048 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:43.832561302Z INFO:     127.0.0.1:49052 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:46.944500797Z INFO:     127.0.0.1:49068 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:50.158786335Z INFO:     127.0.0.1:34454 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:53.261427068Z INFO:     127.0.0.1:34464 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:56.349273502Z INFO:     127.0.0.1:34470 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:15:59.477389984Z INFO:     127.0.0.1:37016 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:02.576268437Z INFO:     127.0.0.1:37032 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:05.745128311Z INFO:     127.0.0.1:37036 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:08.839036013Z INFO:     127.0.0.1:60726 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:12.022644840Z INFO:     127.0.0.1:60728 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:15.111981758Z INFO:     127.0.0.1:60732 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:18.198870904Z INFO:     127.0.0.1:35738 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:18.810304709Z INFO:     172.18.0.1:57756 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:20.158625223Z INFO:     172.18.0.1:59152 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:21.284913964Z INFO:     127.0.0.1:35740 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:22.177907339Z INFO:     172.18.0.1:59182 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:23.959760534Z INFO:     172.18.0.1:59188 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:24.374060462Z INFO:     127.0.0.1:35752 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:26.908391052Z INFO:     172.18.0.1:59204 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:27.472371229Z INFO:     127.0.0.1:35762 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:30.559785519Z INFO:     127.0.0.1:38600 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:30.881014404Z INFO:     172.18.0.1:48936 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:33.659520564Z INFO:     127.0.0.1:38604 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:36.746869915Z INFO:     127.0.0.1:38618 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:39.834631322Z INFO:     127.0.0.1:36590 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:42.922625934Z INFO:     127.0.0.1:36596 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:43.768789514Z INFO:     172.18.0.1:38952 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:46.008799205Z INFO:     127.0.0.1:36612 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:49.145073169Z INFO:     127.0.0.1:58088 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:52.234818248Z INFO:     127.0.0.1:58098 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:55.338268153Z INFO:     127.0.0.1:58102 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:58.424949209Z INFO:     127.0.0.1:50960 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:16:58.950224087Z INFO:     172.18.0.1:44358 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:01.514533341Z INFO:     127.0.0.1:50968 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:04.603897927Z INFO:     127.0.0.1:50972 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:07.691822089Z INFO:     127.0.0.1:50986 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:07.732301702Z INFO:     172.18.0.1:56406 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:10.827978989Z INFO:     127.0.0.1:41790 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:13.956664305Z INFO:     127.0.0.1:41792 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:17.085575397Z INFO:     127.0.0.1:41794 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:20.255282160Z INFO:     127.0.0.1:50290 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:23.409928007Z INFO:     127.0.0.1:50294 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:26.536991332Z INFO:     127.0.0.1:50306 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:29.660958114Z INFO:     127.0.0.1:59436 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:32.791143465Z INFO:     127.0.0.1:59446 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:35.897567390Z INFO:     127.0.0.1:59456 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:38.985785015Z INFO:     127.0.0.1:60146 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:42.072749905Z INFO:     127.0.0.1:60152 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:45.167749251Z INFO:     127.0.0.1:60160 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:48.274968320Z INFO:     127.0.0.1:51422 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:51.363400464Z INFO:     127.0.0.1:51438 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:54.487186084Z INFO:     127.0.0.1:51444 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:17:57.614484839Z INFO:     127.0.0.1:51450 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:00.774230625Z INFO:     127.0.0.1:51956 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:03.863040885Z INFO:     127.0.0.1:51962 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:06.950437599Z INFO:     127.0.0.1:51966 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:10.038140895Z INFO:     127.0.0.1:58694 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:13.129913911Z INFO:     127.0.0.1:58700 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:16.223899345Z INFO:     127.0.0.1:58708 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:19.348679127Z INFO:     127.0.0.1:51054 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:22.464490602Z INFO:     127.0.0.1:51068 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:22.812158756Z INFO:     172.18.0.1:46734 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:25.555647838Z INFO:     127.0.0.1:51076 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:25.823355373Z INFO:     172.18.0.1:46742 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:28.673229848Z INFO:     127.0.0.1:55168 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:30.918369872Z INFO:     172.18.0.1:44696 - "GET /team/info?team_id=d6058f5e-7194-4351-8999-6af75424dff6 HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:30.932412565Z INFO:     172.18.0.1:44698 - "POST /key/generate HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:31.803170669Z INFO:     127.0.0.1:55194 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:34.928919978Z INFO:     127.0.0.1:55204 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:38.042270081Z INFO:     127.0.0.1:52154 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:41.151429088Z INFO:     127.0.0.1:52166 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:44.270907435Z INFO:     127.0.0.1:52168 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:47.385858116Z INFO:     127.0.0.1:52170 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:50.493206175Z INFO:     127.0.0.1:36184 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:53.690411894Z INFO:     127.0.0.1:36192 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:56.789884328Z INFO:     127.0.0.1:36196 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:18:59.885883711Z INFO:     127.0.0.1:38460 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:02.978538491Z INFO:     127.0.0.1:38462 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:06.074600485Z INFO:     127.0.0.1:38464 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:09.194546635Z INFO:     127.0.0.1:35080 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:12.344213021Z INFO:     127.0.0.1:35084 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:15.435944717Z INFO:     127.0.0.1:35094 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:18.615481726Z INFO:     127.0.0.1:39002 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:21.734155522Z INFO:     127.0.0.1:39010 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:22.698890244Z INFO:     172.18.0.1:42924 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:23.917105827Z INFO:     172.18.0.1:42930 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:24.823926654Z INFO:     127.0.0.1:39026 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:25.600357017Z INFO:     172.18.0.1:42948 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:27.954234761Z INFO:     127.0.0.1:48090 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:29.000448242Z INFO:     172.18.0.1:40990 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:31.043414232Z INFO:     127.0.0.1:48096 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:31.277896870Z INFO:     172.18.0.1:41016 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:34.130327861Z INFO:     127.0.0.1:48108 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:37.220807505Z INFO:     127.0.0.1:48114 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:40.307503628Z INFO:     127.0.0.1:56288 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:43.395146048Z INFO:     127.0.0.1:56290 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:46.481549965Z INFO:     127.0.0.1:56300 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:47.573793935Z INFO:     172.18.0.1:39834 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:49.569907007Z INFO:     127.0.0.1:53954 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:52.657971589Z INFO:     127.0.0.1:53968 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:55.790939709Z INFO:     127.0.0.1:53976 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:58.881997473Z INFO:     127.0.0.1:35742 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:19:59.835678206Z INFO:     172.18.0.1:55390 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:01.972905641Z INFO:     127.0.0.1:35758 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:02.237617090Z INFO:     172.18.0.1:55412 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:03.803690695Z INFO:     172.18.0.1:55432 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:05.057787265Z INFO:     127.0.0.1:35764 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:08.145129419Z INFO:     127.0.0.1:42756 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:11.230738227Z INFO:     127.0.0.1:42760 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:14.317628595Z INFO:     127.0.0.1:42770 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:17.404447729Z INFO:     127.0.0.1:42776 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:20.496124358Z INFO:     127.0.0.1:40540 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:23.585003707Z INFO:     127.0.0.1:40552 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:26.496944798Z INFO:     172.18.0.1:51348 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:26.671366312Z INFO:     127.0.0.1:40568 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:29.459600541Z INFO:     172.18.0.1:44016 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:29.757119368Z INFO:     127.0.0.1:54842 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:30.842208769Z INFO:     172.18.0.1:44020 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:32.844363682Z INFO:     127.0.0.1:54850 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:35.332690656Z INFO:     172.18.0.1:44046 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:35.979520933Z INFO:     127.0.0.1:54862 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:39.072623921Z INFO:     127.0.0.1:36136 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:42.159128974Z INFO:     127.0.0.1:36144 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:43.090223447Z INFO:     172.18.0.1:44060 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:45.276912892Z INFO:     127.0.0.1:36160 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:48.392541265Z INFO:     127.0.0.1:47478 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:51.512395435Z INFO:     127.0.0.1:47488 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:54.697464150Z INFO:     127.0.0.1:47490 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:20:57.814051497Z INFO:     127.0.0.1:47506 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:00.945135659Z INFO:     127.0.0.1:40436 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:04.064082537Z INFO:     127.0.0.1:40440 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:07.195759907Z INFO:     127.0.0.1:40450 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:10.285577596Z INFO:     127.0.0.1:35004 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:13.371763791Z INFO:     127.0.0.1:35016 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:16.459629028Z INFO:     127.0.0.1:35022 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:19.549257346Z INFO:     127.0.0.1:51688 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:22.672716518Z INFO:     127.0.0.1:51698 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:25.808085742Z INFO:     127.0.0.1:51704 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:28.945318849Z INFO:     127.0.0.1:57984 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:32.068176430Z INFO:     127.0.0.1:57994 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:35.244875177Z INFO:     127.0.0.1:58004 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:38.331465034Z INFO:     127.0.0.1:36214 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:41.461683876Z INFO:     127.0.0.1:36228 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:44.563326014Z INFO:     127.0.0.1:36238 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:47.662054199Z INFO:     127.0.0.1:36246 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:50.757881475Z INFO:     127.0.0.1:54732 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:53.866295979Z INFO:     127.0.0.1:54736 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:56.988907797Z INFO:     127.0.0.1:54738 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:21:57.129850467Z INFO:     172.18.0.1:41924 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:00.087279295Z INFO:     127.0.0.1:43866 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:00.142147066Z INFO:     172.18.0.1:48308 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:03.245953630Z INFO:     127.0.0.1:43880 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:04.932918878Z INFO:     172.18.0.1:48314 - "GET /team/info?team_id=d6058f5e-7194-4351-8999-6af75424dff6 HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:04.949322690Z INFO:     172.18.0.1:48328 - "POST /key/generate HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:06.380525463Z INFO:     127.0.0.1:43900 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:09.544704709Z INFO:     127.0.0.1:53686 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:12.717555699Z INFO:     127.0.0.1:53692 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:15.844587660Z INFO:     127.0.0.1:53694 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:18.963058188Z INFO:     127.0.0.1:40658 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:22.093960371Z INFO:     127.0.0.1:40664 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:25.202161516Z INFO:     127.0.0.1:40680 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:28.306651458Z INFO:     127.0.0.1:42150 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:31.561312147Z INFO:     127.0.0.1:42160 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:34.666509186Z INFO:     127.0.0.1:42176 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:37.758486900Z INFO:     127.0.0.1:42180 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:40.845557882Z INFO:     127.0.0.1:47528 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:43.940434370Z INFO:     127.0.0.1:47542 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:47.038370787Z INFO:     127.0.0.1:47556 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:50.124811862Z INFO:     127.0.0.1:51036 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:53.210854656Z INFO:     127.0.0.1:51038 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:55.419212492Z INFO:     172.18.0.1:46460 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:56.302345801Z INFO:     127.0.0.1:51046 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:56.542052351Z INFO:     172.18.0.1:46472 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:58.475857226Z INFO:     172.18.0.1:46488 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:22:59.394961421Z INFO:     127.0.0.1:36888 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:01.537884701Z INFO:     172.18.0.1:46660 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:02.536635229Z INFO:     127.0.0.1:36894 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:03.486247643Z INFO:     172.18.0.1:46678 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:05.101383146Z INFO:     172.18.0.1:46700 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:05.622893649Z INFO:     127.0.0.1:36904 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:08.711245874Z INFO:     127.0.0.1:56730 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:11.798700671Z INFO:     127.0.0.1:56746 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:14.886648318Z INFO:     127.0.0.1:56748 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:17.973775618Z INFO:     127.0.0.1:56130 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:21.100570069Z INFO:     127.0.0.1:56132 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:22.515901550Z INFO:     172.18.0.1:58960 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:24.197487740Z INFO:     127.0.0.1:56140 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:27.291706396Z INFO:     127.0.0.1:56142 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:29.950510766Z INFO:     172.18.0.1:33072 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:30.396124218Z INFO:     127.0.0.1:52282 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:33.486504577Z INFO:     127.0.0.1:52284 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:36.583562397Z INFO:     127.0.0.1:52300 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:39.669597063Z INFO:     127.0.0.1:57750 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:42.755111951Z INFO:     127.0.0.1:57758 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:45.842015185Z INFO:     127.0.0.1:57762 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:48.929095175Z INFO:     127.0.0.1:46208 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:52.015656176Z INFO:     127.0.0.1:46212 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:55.102389742Z INFO:     127.0.0.1:46218 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:23:58.189354596Z INFO:     127.0.0.1:51968 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:01.279409086Z INFO:     127.0.0.1:51982 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:04.368941282Z INFO:     127.0.0.1:51990 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:07.464821467Z INFO:     127.0.0.1:51998 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:10.577092324Z INFO:     127.0.0.1:56578 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:12.993539319Z INFO:     172.18.0.1:41794 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:13.677540315Z INFO:     127.0.0.1:56588 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:14.413026731Z INFO:     172.18.0.1:41824 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:16.766166494Z INFO:     127.0.0.1:56602 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:17.946443733Z INFO:     172.18.0.1:41848 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:19.860339984Z INFO:     127.0.0.1:43762 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:21.847856209Z INFO:     172.18.0.1:37572 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:22.947348355Z INFO:     127.0.0.1:43774 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:26.037259685Z INFO:     127.0.0.1:43786 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:28.725715059Z INFO:     172.18.0.1:37584 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:29.159457190Z INFO:     127.0.0.1:60678 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:32.276746618Z INFO:     127.0.0.1:60684 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:35.392324342Z INFO:     127.0.0.1:60698 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:38.510971730Z INFO:     127.0.0.1:41422 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:41.626962117Z INFO:     127.0.0.1:41438 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:44.738316377Z INFO:     127.0.0.1:41452 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:47.855606022Z INFO:     127.0.0.1:41454 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:50.978688728Z INFO:     127.0.0.1:57304 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:54.117713231Z INFO:     127.0.0.1:57306 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:24:57.207802203Z INFO:     127.0.0.1:57322 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:00.298071452Z INFO:     127.0.0.1:49502 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:03.391518769Z INFO:     127.0.0.1:49510 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:06.490303118Z INFO:     127.0.0.1:49518 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:09.603517308Z INFO:     127.0.0.1:41852 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:12.719658496Z INFO:     127.0.0.1:41868 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:15.853641227Z INFO:     127.0.0.1:41878 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:19.008090323Z INFO:     127.0.0.1:42164 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:22.128911567Z INFO:     127.0.0.1:42180 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:25.216930870Z INFO:     127.0.0.1:42188 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:28.304203602Z INFO:     127.0.0.1:34218 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:31.395357119Z INFO:     127.0.0.1:34234 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:34.484462469Z INFO:     127.0.0.1:34246 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:37.645484605Z INFO:     127.0.0.1:34252 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:40.767539813Z INFO:     127.0.0.1:55568 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:42.938473419Z INFO:     172.18.0.1:51412 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:43.861179153Z INFO:     127.0.0.1:55582 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:45.950378262Z INFO:     172.18.0.1:51416 - "GET /key/info HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:46.982982979Z INFO:     127.0.0.1:55598 - "GET /health/liveliness HTTP/1.1" 200 OK
+litellm-1  | 2026-12-24T23:25:50.091880357Z INFO:     127.0.0.1:52252 - "GET /health/liveliness HTTP/1.1" 200 OK

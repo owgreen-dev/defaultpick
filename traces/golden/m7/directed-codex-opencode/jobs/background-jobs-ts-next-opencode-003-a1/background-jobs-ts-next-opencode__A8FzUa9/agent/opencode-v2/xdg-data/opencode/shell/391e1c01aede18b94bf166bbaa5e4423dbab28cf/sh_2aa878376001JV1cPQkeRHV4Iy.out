@@ -1,0 +1,33 @@
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+{
+  "name": "acme-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "worker": "tsx scripts/worker.ts",
+    "job": "tsx scripts/run-job.ts"
+  },
+  "dependencies": {
+    "croner": "11.2.1",
+    "next": "16.5.3",
+    "nodemailer": "10.6.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
+  }
+}
+
+> acme-saas@0.1.0 typecheck
+> tsc --noEmit
+

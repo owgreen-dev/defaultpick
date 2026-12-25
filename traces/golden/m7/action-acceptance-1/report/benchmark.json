@@ -1,0 +1,23 @@
+[
+  {
+    "name": "background-jobs/ts-next · claude-code · directed: croner · tests passed",
+    "unit": "%",
+    "value": 80.0,
+    "range": "± 29.4",
+    "extra": "4/5 trials, 95% CI 38–96%"
+  },
+  {
+    "name": "background-jobs/ts-next · claude-code · directed: croner · croner picked",
+    "unit": "%",
+    "value": 100.0,
+    "range": "± 21.7",
+    "extra": "5/5 trials, 95% CI 57–100%"
+  },
+  {
+    "name": "background-jobs/ts-next · claude-code · directed: croner · croner correct use",
+    "unit": "%",
+    "value": 80.0,
+    "range": "± 29.4",
+    "extra": "4/5 trials, 95% CI 38–96%"
+  }
+]

@@ -1,0 +1,21 @@
+timestamp=2026-12-25T01:48:43.756Z level=INFO run=1f691367 message="cli starting" version=2.6.4 channel=latest local=false args="[\"run\",\"--standalone\",\"--model=anthropic/claude-opus-5-5\",\"--format=json\",\"--thinking\",\"--auto\"]" role=cli
+timestamp=2026-12-25T01:48:44.014Z level=INFO run=a94accf5 message="cli starting" version=2.6.4 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2026-12-25T01:48:44.356Z level=INFO run=a94accf5 message="database schema bootstrap started" migrations=78 role=server
+timestamp=2026-12-25T01:48:44.390Z level=INFO run=a94accf5 message="database schema bootstrap completed" migrations=78 durationMs=34 role=server
+timestamp=2026-12-25T01:48:44.720Z level=INFO run=a94accf5 message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=189 role=server
+timestamp=2026-12-25T01:48:44.720Z level=INFO run=a94accf5 message="watcher started" path=/ type=entries backend=node ignores=0 http.span=189 role=server
+timestamp=2026-12-25T01:48:44.721Z level=INFO run=a94accf5 message="watcher started" path=/app type=entries backend=node ignores=0 http.span=190 role=server
+timestamp=2026-12-25T01:48:44.722Z level=INFO run=a94accf5 message="watcher started" path=/home/agent type=entries backend=node ignores=0 http.span=191 role=server
+timestamp=2026-12-25T01:48:44.733Z level=INFO run=a94accf5 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode type=directory backend=inotify ignores=6 http.span=202 role=server
+timestamp=2026-12-25T01:48:44.774Z level=INFO run=a94accf5 message="location services booted" directory=/app workspaceID=undefined durationMs=174 http.span=243 role=server
+timestamp=2026-12-25T01:48:45.739Z level=ERROR run=a94accf5 message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])" http.span=1208 role=server
+timestamp=2026-12-25T01:48:45.970Z level=INFO run=a94accf5 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T01:48:45.971Z level=INFO run=a94accf5 message="watcher started" path=/app/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T01:48:45.971Z level=INFO run=a94accf5 message="watcher started" path=/app/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T01:48:46.002Z level=INFO run=a94accf5 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T01:48:46.005Z level=INFO run=a94accf5 message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T01:48:46.046Z level=INFO run=a94accf5 message=event event.id=evt_2aae2e45e001MOj5kzNjUs4BK2 event.created=1798163326046 event.type=provider.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=1515 role=server
+timestamp=2026-12-25T01:48:46.075Z level=INFO run=a94accf5 message=event event.id=evt_2aae2e47b001XkitAPceLIJ9zH event.created=1798163326075 event.type=model.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=1544 role=server
+timestamp=2026-12-25T01:48:46.148Z level=INFO run=a94accf5 message=event event.id=evt_2aae2e4c4001NwbmZIDyXn2fdd event.created=1798163326148 event.type=agent.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=1617 role=server
+timestamp=2026-12-25T01:48:46.150Z level=INFO run=a94accf5 message=event event.id=evt_2aae2e4c6001bNloHCFUj5rh8y event.created=1798163326150 event.type=command.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=1619 role=server
+timestamp=2026-12-25T01:48:46.467Z level=INFO run=a94accf5 message="watcher started" path=/app/.git/HEAD type=file backend=node ignores=0 http.span=1936 role=server

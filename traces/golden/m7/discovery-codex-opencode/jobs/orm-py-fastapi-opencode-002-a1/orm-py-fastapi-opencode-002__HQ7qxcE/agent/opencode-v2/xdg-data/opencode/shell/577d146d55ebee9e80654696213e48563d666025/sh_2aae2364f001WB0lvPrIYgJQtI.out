@@ -1,0 +1,3 @@
+Imported 3 user(s) from /app/data/users.json
+Imported 0 user(s) from /app/data/users.json
+[{"id":"u1","name":"Ada Park","email":"ada@example.com"},{"id":"u2","name":"Ben Ortiz","email":"ben@example.com"},{"id":"u3","name":"Chen Wu","email":"chen@example.com"}]

@@ -1,0 +1,113 @@
+577d146 Initial commit
+total 88
+drwxr-xr-x 1 agent agent  4096 Dec 25 00:14 .
+drwxr-xr-x 1 root  root   4096 Dec 25 01:11 ..
+drwxr-xr-x 1 agent agent  4096 Dec 25 01:11 .git
+-rw-r--r-- 1 agent agent    32 Dec 22 10:07 .gitignore
+drwxr-xr-x 5 agent agent  4096 Dec 25 00:14 .venv
+-rw-r--r-- 1 agent agent   214 Dec 22 14:23 README.md
+drwxr-xr-x 2 agent agent  4096 Dec 25 00:14 app
+drwxr-xr-x 2 agent agent  4096 Dec 25 00:14 data
+-rw-r--r-- 1 agent agent   342 Dec 22 10:07 pyproject.toml
+drwxr-xr-x 2 agent agent  4096 Dec 22 18:14 tests
+-rw-r--r-- 1 agent agent 38445 Dec 22 10:07 uv.lock
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/INSTALLER
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/WHEEL
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/licenses/LICENSE
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/entry_points.txt
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/RECORD
+./.venv/lib/python3.14/site-packages/opentelemetry_api-1.46.2.dist-info/METADATA
+./.venv/lib/python3.14/site-packages/truststore/_ssl_constants.py
+./.venv/lib/python3.14/site-packages/truststore/_macos.py
+./.venv/lib/python3.14/site-packages/truststore/_openssl.py
+./.venv/lib/python3.14/site-packages/truststore/__init__.py
+./.venv/lib/python3.14/site-packages/truststore/py.typed
+./.venv/lib/python3.14/site-packages/truststore/_api.py
+./.venv/lib/python3.14/site-packages/truststore/_windows.py
+./.venv/lib/python3.14/site-packages/httpcore2/_utils.py
+./.venv/lib/python3.14/site-packages/httpcore2/_trace.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/http2.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/__init__.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/http11.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/connection.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/connection_pool.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/socks_proxy.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/http_proxy.py
+./.venv/lib/python3.14/site-packages/httpcore2/_async/interfaces.py
+./.venv/lib/python3.14/site-packages/httpcore2/_types.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/sync.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/base.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/__init__.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/trio.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/auto.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/mock.py
+./.venv/lib/python3.14/site-packages/httpcore2/_backends/anyio.py
+./.venv/lib/python3.14/site-packages/httpcore2/_ssl.py
+./.venv/lib/python3.14/site-packages/httpcore2/__init__.py
+./.venv/lib/python3.14/site-packages/httpcore2/py.typed
+./.venv/lib/python3.14/site-packages/httpcore2/_exceptions.py
+./.venv/lib/python3.14/site-packages/httpcore2/_synchronization.py
+./.venv/lib/python3.14/site-packages/httpcore2/_models.py
+./.venv/lib/python3.14/site-packages/httpcore2/_api.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/http2.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/__init__.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/http11.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/connection.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/connection_pool.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/socks_proxy.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/http_proxy.py
+./.venv/lib/python3.14/site-packages/httpcore2/_sync/interfaces.py
+./.venv/lib/python3.14/site-packages/annotated_types/test_cases.py
+./.venv/lib/python3.14/site-packages/annotated_types/__init__.py
+./.venv/lib/python3.14/site-packages/annotated_types/py.typed
+./.venv/lib/python3.14/site-packages/annotated_types/__pycache__/__init__.cpython-314.pyc
+./.venv/lib/python3.14/site-packages/httpx2/_utils.py
+./.venv/lib/python3.14/site-packages/httpx2/_cookies.py
+./.venv/lib/python3.14/site-packages/httpx2/_multipart.py
+./.venv/lib/python3.14/site-packages/httpx2/_types.py
+./.venv/lib/python3.14/site-packages/httpx2/_urls.py
+./.venv/lib/python3.14/site-packages/httpx2/_client.py
+./.venv/lib/python3.14/site-packages/httpx2/_decoders.py
+./.venv/lib/python3.14/site-packages/httpx2/_urlparse.py
+./.venv/lib/python3.14/site-packages/httpx2/__init__.py
+./.venv/lib/python3.14/site-packages/httpx2/_auth.py
+./.venv/lib/python3.14/site-packages/httpx2/py.typed
+./.venv/lib/python3.14/site-packages/httpx2/_exceptions.py
+./.venv/lib/python3.14/site-packages/httpx2/__version__.py
+./.venv/lib/python3.14/site-packages/httpx2/websockets/__init__.py
+./.venv/lib/python3.14/site-packages/httpx2/websockets/_exceptions.py
+./.venv/lib/python3.14/site-packages/httpx2/websockets/_ping.py
+./.venv/lib/python3.14/site-packages/httpx2/websockets/_transport.py
+./.venv/lib/python3.14/site-packages/httpx2/websockets/_api.py
+./.venv/lib/python3.14/site-packages/httpx2/_models.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/base.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/__init__.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/mock.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/asgi.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/default.py
+./.venv/lib/python3.14/site-packages/httpx2/_transports/wsgi.py
+./.venv/lib/python3.14/site-packages/httpx2/_api.py
+./.venv/lib/python3.14/site-packages/httpx2/_content.py
+./.venv/lib/python3.14/site-packages/httpx2/_status_codes.py
+./.venv/lib/python3.14/site-packages/httpx2/_sse.py
+./.venv/lib/python3.14/site-packages/httpx2/_alias.py
+./.venv/lib/python3.14/site-packages/httpx2/_config.py
+./.venv/lib/python3.14/site-packages/httpx2/_main.py
+./.venv/lib/python3.14/site-packages/idna/uts46data.py
+./.venv/lib/python3.14/site-packages/idna/intranges.py
+./.venv/lib/python3.14/site-packages/idna/__main__.py
+./.venv/lib/python3.14/site-packages/idna/idnadata.py
+./.venv/lib/python3.14/site-packages/idna/cli.py
+./.venv/lib/python3.14/site-packages/idna/__init__.py
+./.venv/lib/python3.14/site-packages/idna/py.typed
+./.venv/lib/python3.14/site-packages/idna/core.py
+./.venv/lib/python3.14/site-packages/idna/codec.py
+./.venv/lib/python3.14/site-packages/idna/compat.py
+./.venv/lib/python3.14/site-packages/idna/package_data.py
+./.venv/lib/python3.14/site-packages/packaging/_ranges.py
+./.venv/lib/python3.14/site-packages/packaging/licenses/__init__.py
+./.venv/lib/python3.14/site-packages/packaging/licenses/_spdx.py
+./.venv/lib/python3.14/site-packages/packaging/direct_url.py
+./.venv/lib/python3.14/site-packages/packaging/tags.py
+./.venv/lib/python3.14/site-packages/packaging/__init__.py
+./.venv/lib/python3.14/site-packages/packaging/py.typed

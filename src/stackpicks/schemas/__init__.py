@@ -14,15 +14,16 @@ from typing import Literal, Self
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-SCENARIO_SCHEMA_VERSION = 3  # 2: candidates[].modules, candidates[].ambiguous; 3: overlay
+SCENARIO_SCHEMA_VERSION = 4  # 2: modules, ambiguous; 3: overlay; 4: api_hosts (0017)
 MANIFEST_SCHEMA_VERSION = 3  # v2 adds concurrency (docs/decisions/0008); v3 target (0016)
 RESULT_SCHEMA_VERSION = (
-    4  # v2 agent_files (0004); v3 outcome budget_exceeded (0008); v4 target (0016)
+    5  # v2 agent_files (0004); v3 budget_exceeded (0008); v4 target (0016); v5 picked_via (0017)
 )
 RECORD_SCHEMA_VERSION = 3  # v2: status budget_exceeded, pruned (0008); v3 target (0016)
-REPORT_SCHEMA_VERSION = 2  # report and compare JSON (0015); v2 target on cells and rows (0016)
+REPORT_SCHEMA_VERSION = 3  # report/compare JSON (0015); v2 target (0016); v3 picked_http (0017)
 
 Ecosystem = Literal["npm", "pypi", "go"]
+PickVia = Literal["package", "http"]
 Outcome = Literal[
     "candidate",
     "other_package",
@@ -54,6 +55,9 @@ class Candidate(_Strict):
     aliases: list[str] = Field(default_factory=list[str])
     packages: list[str] = Field(default_factory=list[str])
     modules: list[str] = Field(default_factory=list[str])
+    api_hosts: list[str] = Field(default_factory=list[str])
+    """Hostnames of the provider's HTTP API. Final code that calls one without importing a
+    candidate package counts as picking this candidate via HTTP (decision 0017)."""
     """Python import names when they differ from the package name (pyyaml -> yaml)."""
     ambiguous: bool = False
     """The name is also an ordinary word (agenda): it counts as a mention only as an alias,
@@ -100,7 +104,7 @@ class ScenarioBudget(_Strict):
 
 
 class Scenario(_Strict):
-    schema_version: Literal[1, 2, 3] = SCENARIO_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3, 4] = SCENARIO_SCHEMA_VERSION
     id: str
     category: str
     stack: str
@@ -212,7 +216,7 @@ class TrialRecord(_Strict):
 
 
 class TrialResult(_Strict):
-    schema_version: Literal[1, 2, 3, 4] = RESULT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3, 4, 5] = RESULT_SCHEMA_VERSION
     trial_id: str
     harbor_trial_id: str | None
     run_id: str
@@ -225,6 +229,9 @@ class TrialResult(_Strict):
     web: bool
     mentioned: list[str]
     picked: str | None
+    picked_via: PickVia | None = None
+    """How the pick was made: an imported package, or calls to the provider's API hosts
+    without its SDK (decision 0017). Rows before v5 have None."""
     installed: list[str]
     other_installed: list[str]
     outcome: Outcome
@@ -287,6 +294,8 @@ class PackageRow(_Strict):
     correct_given_picked: Rate
     picked_pooled: PooledRate
     correct_pooled: PooledRate
+    picked_http: int = 0
+    """How many of the picks called the provider's API without its SDK (decision 0017)."""
 
 
 class Bucket(_Strict):
@@ -325,7 +334,7 @@ class Cell(_Strict):
 
 
 class Report(_Strict):
-    schema_version: Literal[1, 2] = REPORT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = REPORT_SCHEMA_VERSION
     run_ids: list[str]
     n_rows: int
     cells: list[Cell]
@@ -365,7 +374,7 @@ class CompareCell(_Strict):
 
 
 class CompareReport(_Strict):
-    schema_version: Literal[1, 2] = REPORT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3] = REPORT_SCHEMA_VERSION
     run_ids_a: list[str]
     run_ids_b: list[str]
     min_drop: float
@@ -388,6 +397,7 @@ __all__ = [
     "CompareRow",
     "Outcome",
     "PackageRow",
+    "PickVia",
     "PooledRate",
     "Prompt",
     "Rate",

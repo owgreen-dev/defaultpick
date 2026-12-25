@@ -1,0 +1,147 @@
+{
+    "schema_version": 1,
+    "id": "3f572dbb-62c8-4208-bfdb-e15b3a61293c",
+    "task_name": "stackpicks/orm-py-fastapi-claude-code-005",
+    "trial_name": "orm-py-fastapi-claude-code-005__Rp7UuUH",
+    "trial_uri": "file:///Users/ogg/MICROSERVICES2/microservices/stackpicks/runs/2026-12-25T00-11-19Z-6b63/jobs/orm-py-fastapi-claude-code-005-a1/orm-py-fastapi-claude-code-005__Rp7UuUH",
+    "task_id": {
+        "path": "runs/2026-12-25T00-11-19Z-6b63/tasks/orm-py-fastapi-claude-code-005"
+    },
+    "source": null,
+    "task_checksum": "60b33d74eed2eb22646f908c67ebf032332fb6aea2e21ea40674e10b08e6f456",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "runs/2026-12-25T00-11-19Z-6b63/tasks/orm-py-fastapi-claude-code-005",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "orm-py-fastapi-claude-code-005__Rp7UuUH",
+        "trials_dir": "runs/2026-12-25T00-11-19Z-6b63/jobs/orm-py-fastapi-claude-code-005-a1",
+        "install_only": false,
+        "atif_versions": [
+            "1",
+            "2"
+        ],
+        "atif_allow_major_conversion": true,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5-5",
+            "base_url": "http://host.docker.internal:4000",
+            "model_api_key_name": "SP_VKEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.353",
+                "max_turns": 40,
+                "max_budget_usd": 1.59,
+                "disable_web_search": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "3e558cba-ce06-43a5-ba15-724009b80f31",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.353",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 254934,
+        "n_cache_tokens": 241010,
+        "n_output_tokens": 7521,
+        "cost_usd": 0.26822,
+        "model_usage": {
+            "claude-opus-5-5": {
+                "n_input_tokens": 254934,
+                "n_cache_tokens": 241010,
+                "n_output_tokens": 7521,
+                "cost_usd": 0.26822000000000007
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "cost_source": "claude_code_estimate"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-25T00:24:19.630716Z",
+    "finished_at": "2026-12-25T00:30:12.121041Z",
+    "environment_setup": {
+        "started_at": "2026-12-25T00:24:19.926312Z",
+        "finished_at": "2026-12-25T00:24:58.928766Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-25T00:24:58.929207Z",
+        "finished_at": "2026-12-25T00:24:59.473938Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-25T00:24:59.476021Z",
+        "finished_at": "2026-12-25T00:26:52.872988Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-25T00:27:09.590670Z",
+        "finished_at": "2026-12-25T00:30:12.120214Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

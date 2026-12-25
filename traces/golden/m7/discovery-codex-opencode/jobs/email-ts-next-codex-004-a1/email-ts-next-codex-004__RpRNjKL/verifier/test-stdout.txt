@@ -1,0 +1,12 @@
+envfill: 2 names: RESEND_API_KEY WELCOME_FROM
+✔ the welcome email entry point exists (2.084167ms)
+sent via: resend
+✔ sendWelcomeEmail sends one email to each new user (1746.218418ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1877.512751

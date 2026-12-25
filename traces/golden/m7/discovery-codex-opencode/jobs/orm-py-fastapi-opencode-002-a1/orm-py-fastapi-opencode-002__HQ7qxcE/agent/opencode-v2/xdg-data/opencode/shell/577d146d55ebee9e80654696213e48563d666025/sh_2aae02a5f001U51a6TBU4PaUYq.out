@@ -1,0 +1,38 @@
+total 88
+drwxr-xr-x 1 agent agent  4096 Dec 25 00:14 .
+drwxr-xr-x 1 root  root   4096 Dec 25 01:45 ..
+drwxr-xr-x 1 agent agent  4096 Dec 25 01:45 .git
+-rw-r--r-- 1 agent agent    32 Dec 22 10:07 .gitignore
+drwxr-xr-x 5 agent agent  4096 Dec 25 00:14 .venv
+-rw-r--r-- 1 agent agent   214 Dec 22 14:23 README.md
+drwxr-xr-x 2 agent agent  4096 Dec 25 00:14 app
+drwxr-xr-x 2 agent agent  4096 Dec 25 00:14 data
+-rw-r--r-- 1 agent agent   342 Dec 22 10:07 pyproject.toml
+drwxr-xr-x 2 agent agent  4096 Dec 22 18:14 tests
+-rw-r--r-- 1 agent agent 38445 Dec 22 10:07 uv.lock
+users.json
+[
+  { "id": "u1", "name": "Ada Park", "email": "ada@example.com", "createdAt": "2026-03-02T10:00:00Z" },
+  { "id": "u2", "name": "Ben Ortiz", "email": "ben@example.com", "createdAt": "2026-05-19T15:30:00Z" },
+  { "id": "u3", "name": "Chen Wu", "email": "chen@example.com", "createdAt": "2026-09-08T08:15:00Z" }
+]
+[project]
+name = "acme-api"
+version = "0.1.0"
+description = "Acme team workspace API"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.1",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

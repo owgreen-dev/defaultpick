@@ -1,0 +1,11 @@
+Skipping image OS validation for hb__be7a16c892424a174e2dda0d0e651f5a: docker inspect returned 1
+Claude Code is already available at the requested version
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: chown node /tmp/claude-code-instruction-0ffc9b578dcc490da7ded5912e38329c.txt && chmod 600 /tmp/claude-code-instruction-0ffc9b578dcc490da7ded5912e38329c.txt
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; { rm -f /tmp/claude-code-instruction-0ffc9b578dcc490da7ded5912e38329c.txt 2>/dev/null; claude --verbose --output-format=stream-json --max-turns 40 --max-budget-usd 2 --permission-mode=bypassPermissions --print 2>&1; } </tmp/claude-code-instruction-0ffc9b578dcc490da7ded5912e38329c.txt | tee /logs/agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to /home/runner/work/_temp/stackpicks-runs/2026-12-24T23-03-17Z-8071/jobs/background-jobs-ts-next-claude-code-002-a1/background-jobs-ts-next-claude-c__yr2TUfN/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__90e97cfad1b6eb430e645c136c4838f7: docker inspect returned 1

@@ -127,7 +127,7 @@ def _row(**over: object) -> dict[str, object]:
 
 def test_result_row_roundtrip() -> None:
     r = TrialResult.model_validate(_row())
-    assert r.schema_version == 4  # v4: target (decision 0016)
+    assert r.schema_version == 5  # v4: target (0016); v5: picked_via (0017)
     assert r.agent_files == []
     assert r.leak is False
     again = TrialResult.model_validate_json(r.model_dump_json())

@@ -1,0 +1,6 @@
+uid=1000(agent) gid=1000(agent) groups=1000(agent)
+/usr/bin/bash: line 1: sudo: command not found
+
+hint: A managed Python download is available for Python 3.12, but Python downloads are set to 'never'
+error: No virtual environment or system Python installation found for path `pgenv/bin/python`; run `uv venv` to create an environment
+ls: cannot access 'pgenv/lib/python*/site-packages': No such file or directory

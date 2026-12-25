@@ -1,0 +1,12 @@
+postgresql_binaries
+postgresql_binaries-18.6.0.dist-info
+pgenv2/lib/python3.14/site-packages/postgresql_binaries
+pgenv2/lib/python3.14/site-packages/postgresql_binaries/postgresql-18.6.0-aarch64-unknown-linux-gnu.tar.gz
+pgenv2/lib/python3.14/site-packages/postgresql_binaries/__init__.py
+pgenv2/lib/python3.14/site-packages/postgresql_binaries/py.typed
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info/INSTALLER
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info/WHEEL
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info/REQUESTED
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info/RECORD
+pgenv2/lib/python3.14/site-packages/postgresql_binaries-18.6.0.dist-info/METADATA

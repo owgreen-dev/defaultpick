@@ -1,0 +1,23 @@
+ M README.md
+ M app/db.py
+ M app/main.py
+ M pyproject.toml
+ M tests/test_api.py
+ M uv.lock
+?? app/manage.py
+?? app/migrations/
+?? tests/conftest.py
+?? tests/test_db.py
+diff --git a/pyproject.toml b/pyproject.toml
+index 4ab7135..6e8d091 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -6,6 +6,8 @@ readme = "README.md"
+ requires-python = ">=3.14"
+ dependencies = [
+     "fastapi==0.168.4",
++    "psycopg-pool>=3.3.4",
++    "psycopg[binary]>=3.3.11",
+     "uvicorn==0.58.0",
+ ]
+ 

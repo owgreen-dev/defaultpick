@@ -1,0 +1,5 @@
+290:     * nextRun(), nextRuns(), previousRuns(), msToNext(), enumerate(), startAt and stopAt all
+748:     * The same for a start date given to nextRun() and the other methods
+813:    nextRun(prev?: CronDate<T> | Date | string | null): Date | null;
+868:    getPattern(): string | undefined;
+901:    isBusy(): boolean;

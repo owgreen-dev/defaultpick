@@ -1,0 +1,21 @@
+timestamp=2026-12-25T00:33:45.552Z level=INFO run=bc6113b4 message="cli starting" version=2.6.4 channel=latest local=false args="[\"run\",\"--standalone\",\"--model=anthropic/claude-opus-5-5\",\"--format=json\",\"--thinking\",\"--auto\"]" role=cli
+timestamp=2026-12-25T00:33:45.656Z level=INFO run=fcdf331a message="cli starting" version=2.6.4 channel=latest local=false args="[\"serve\",\"--stdio\",\"--port\",\"0\"]" role=cli
+timestamp=2026-12-25T00:33:46.003Z level=INFO run=fcdf331a message="database schema bootstrap started" migrations=78 role=server
+timestamp=2026-12-25T00:33:46.018Z level=INFO run=fcdf331a message="database schema bootstrap completed" migrations=78 durationMs=15 role=server
+timestamp=2026-12-25T00:33:46.326Z level=INFO run=fcdf331a message="watcher started" path=/etc type=entries backend=node ignores=0 http.span=192 role=server
+timestamp=2026-12-25T00:33:46.327Z level=INFO run=fcdf331a message="watcher started" path=/ type=entries backend=node ignores=0 http.span=193 role=server
+timestamp=2026-12-25T00:33:46.327Z level=INFO run=fcdf331a message="watcher started" path=/app type=entries backend=node ignores=0 http.span=193 role=server
+timestamp=2026-12-25T00:33:46.328Z level=INFO run=fcdf331a message="watcher started" path=/home/node type=entries backend=node ignores=0 http.span=194 role=server
+timestamp=2026-12-25T00:33:46.336Z level=INFO run=fcdf331a message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode type=directory backend=inotify ignores=6 http.span=202 role=server
+timestamp=2026-12-25T00:33:46.490Z level=INFO run=fcdf331a message="location services booted" directory=/app workspaceID=undefined durationMs=241 http.span=356 role=server
+timestamp=2026-12-25T00:33:46.914Z level=ERROR run=fcdf331a message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt) (cause: TypeError: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()))])" http.span=780 role=server
+timestamp=2026-12-25T00:33:47.009Z level=INFO run=fcdf331a message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T00:33:47.026Z level=INFO run=fcdf331a message="watcher started" path=/app/AGENTS.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T00:33:47.026Z level=INFO run=fcdf331a message="watcher started" path=/app/CLAUDE.md type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T00:33:47.042Z level=INFO run=fcdf331a message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skill type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T00:33:47.043Z level=INFO run=fcdf331a message="watcher started" path=/logs/agent/opencode-v2/xdg-config/opencode/skills type=file backend=node ignores=0 role=server
+timestamp=2026-12-25T00:33:47.060Z level=INFO run=fcdf331a message=event event.id=evt_2aa9e3e34001zOrfvFGXtkbBUz event.created=1798158827060 event.type=provider.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=926 role=server
+timestamp=2026-12-25T00:33:47.072Z level=INFO run=fcdf331a message=event event.id=evt_2aa9e3e3f001DOBwLk2f5dXOuK event.created=1798158827071 event.type=model.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=938 role=server
+timestamp=2026-12-25T00:33:47.091Z level=INFO run=fcdf331a message=event event.id=evt_2aa9e3e530016xMiqE9i555Fri event.created=1798158827091 event.type=agent.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=957 role=server
+timestamp=2026-12-25T00:33:47.091Z level=INFO run=fcdf331a message=event event.id=evt_2aa9e3e530025XIgJYljvkjXxO event.created=1798158827091 event.type=command.updated event.location.directory=/app event.location.workspaceID=undefined event.data={} http.span=957 role=server
+timestamp=2026-12-25T00:33:47.147Z level=INFO run=fcdf331a message="watcher started" path=/app/.git/HEAD type=file backend=node ignores=0 http.span=1013 role=server

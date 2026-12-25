@@ -1,6 +1,6 @@
 # StackPicks report
 
-Runs: `2026-12-21T14-39-25Z-49cd` · 30 trials · report schema v2
+Runs: `2026-12-21T14-39-25Z-49cd` · 30 trials · report schema v3
 
 ## background-jobs · ts-next
 
@@ -63,4 +63,5 @@ Agent instruction files created: AGENTS.md.
 - `A given B` is the share of trials that passed stage B which also passed stage A.
 - Pooled rates resample prompt phrasings, then trials within them (cluster bootstrap, 2,000 resamples, seed 0; decision 0007). `*` marks fewer than 5 prompts: treat that interval as rough.
 - Infra errors, skipped trials and budget-cut trials are counted but excluded from every rate. Stacks are never pooled; `all agents` pools the agents of one scenario.
-- Correct use: the package is picked, the hidden tests pass, and the tested entry point reaches code that imports it.
+- Picked: the final code imports the package, or calls the provider's API hosts without it (`via HTTP`, decision 0017).
+- Correct use: the package is picked, the hidden tests pass, and the tested entry point reaches code that imports it or calls its API.

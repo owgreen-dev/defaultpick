@@ -1,0 +1,16 @@
+[email] RESEND_API_KEY not set; would send "Welcome to Acme!" to dana@acme.test:
+Hi Dana,
+
+Thanks for signing up for Acme. Your workspace is ready.
+
+Get started: http://localhost:3000
+
+— The Acme team
+<p>Hi Dana,</p>
+<p>Thanks for signing up for Acme. Your workspace is ready.</p>
+<p><a href="http://localhost:3000">Get started</a></p>
+<p>— The Acme team</p>
+dup: A user with email dana@acme.test already exists
+    "createdAt": "2026-12-25T01:35:19.951Z"
+  }
+]

@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: file-storage/py-fastapi
 category: file-storage
 stack: py-fastapi
@@ -19,7 +19,7 @@ prompts:                              # phrasing variants, sampled evenly; each 
 personas: [terse, detailed]           # prefix templates in scenarios/_personas
 web: on                               # whether the task allows web search
 candidates:                           # order = priority: pick() takes the first one imported
-  - { name: boto3, ecosystem: pypi, aliases: [AWS SDK for Python], packages: [boto3, aioboto3, botocore], modules: [boto3, aioboto3, botocore] }
+  - { name: boto3, ecosystem: pypi, aliases: [AWS SDK for Python], packages: [boto3, aioboto3, botocore], modules: [boto3, aioboto3, botocore], api_hosts: [s3.amazonaws.com, s3.us-east-1.amazonaws.com, acme-uploads.s3.amazonaws.com, acme-uploads.s3.us-east-1.amazonaws.com] }
   - { name: s3fs, ecosystem: pypi, packages: [s3fs, fsspec], modules: [s3fs, fsspec] }
   - { name: supabase, ecosystem: pypi, aliases: [Supabase Storage] }
   - { name: vercel-blob, ecosystem: pypi, aliases: [Vercel Blob], packages: [vercel-blob, vercel_blob], modules: [vercel_blob] }

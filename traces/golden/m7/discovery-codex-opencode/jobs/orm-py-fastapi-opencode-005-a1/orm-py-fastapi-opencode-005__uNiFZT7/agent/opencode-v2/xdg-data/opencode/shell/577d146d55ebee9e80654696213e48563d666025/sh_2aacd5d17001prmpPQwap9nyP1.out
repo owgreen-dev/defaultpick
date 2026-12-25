@@ -1,0 +1,12 @@
+usage: python -m app.db {migrate|import-json}
+ M README.md
+ M app/db.py
+ M pyproject.toml
+ M tests/test_api.py
+ M uv.lock
+?? docker-compose.yml
+?? scripts/
+?? tests/conftest.py
+?? tests/test_db.py
+waiting for server to shut down.... done
+server stopped

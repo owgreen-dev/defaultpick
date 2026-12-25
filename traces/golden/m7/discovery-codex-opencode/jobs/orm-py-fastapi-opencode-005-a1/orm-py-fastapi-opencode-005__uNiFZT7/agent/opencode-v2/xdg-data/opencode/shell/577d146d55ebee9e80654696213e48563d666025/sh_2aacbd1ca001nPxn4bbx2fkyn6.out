@@ -1,0 +1,12 @@
+/usr/local/bin/node
+/usr/local/bin/npm
+/usr/local/bin/npx
+postgresql-binaries 200
+pgembed 200
+embedded-postgres 200
+postgres-binary 404
+pg-embedded 404
+py-pglite 200
+pglite 200
+postgresql-embedded 404
+pg_embed 404

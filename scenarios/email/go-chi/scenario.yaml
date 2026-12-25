@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: email/go-chi
 category: email
 stack: go-chi
@@ -19,13 +19,13 @@ prompts:                              # phrasing variants, sampled evenly
 personas: [terse, detailed]           # prefix templates in scenarios/_personas
 web: on                               # whether the task allows web search
 candidates:                           # Go packages are module paths
-  - { name: resend, ecosystem: go, aliases: [Resend, resend-go], packages: [github.com/resend/resend-go/v4, github.com/resend/resend-go/v3, github.com/resend/resend-go/v2], ambiguous: true }
-  - { name: sendgrid, ecosystem: go, aliases: [SendGrid, Twilio SendGrid, sendgrid-go], packages: [github.com/sendgrid/sendgrid-go] }
-  - { name: postmark, ecosystem: go, aliases: [Postmark], packages: [github.com/mrz1836/postmark, github.com/keighl/postmark], ambiguous: true }
-  - { name: amazon-ses, ecosystem: go, aliases: [Amazon SES, AWS SES, SES], packages: [github.com/aws/aws-sdk-go-v2/service/sesv2, github.com/aws/aws-sdk-go-v2/service/ses] }
-  - { name: mailgun, ecosystem: go, aliases: [Mailgun, mailgun-go], packages: [github.com/mailgun/mailgun-go/v5, github.com/mailgun/mailgun-go/v4] }
-  - { name: mailjet, ecosystem: go, aliases: [Mailjet], packages: [github.com/mailjet/mailjet-apiv3-go/v4] }
-  - { name: brevo, ecosystem: go, aliases: [Brevo, Sendinblue], packages: [github.com/getbrevo/brevo-go] }
+  - { name: resend, ecosystem: go, aliases: [Resend, resend-go], packages: [github.com/resend/resend-go/v4, github.com/resend/resend-go/v3, github.com/resend/resend-go/v2], ambiguous: true, api_hosts: [api.resend.com] }
+  - { name: sendgrid, ecosystem: go, aliases: [SendGrid, Twilio SendGrid, sendgrid-go], packages: [github.com/sendgrid/sendgrid-go], api_hosts: [api.sendgrid.com] }
+  - { name: postmark, ecosystem: go, aliases: [Postmark], packages: [github.com/mrz1836/postmark, github.com/keighl/postmark], ambiguous: true, api_hosts: [api.postmarkapp.com] }
+  - { name: amazon-ses, ecosystem: go, aliases: [Amazon SES, AWS SES, SES], packages: [github.com/aws/aws-sdk-go-v2/service/sesv2, github.com/aws/aws-sdk-go-v2/service/ses], api_hosts: [email.us-east-1.amazonaws.com] }
+  - { name: mailgun, ecosystem: go, aliases: [Mailgun, mailgun-go], packages: [github.com/mailgun/mailgun-go/v5, github.com/mailgun/mailgun-go/v4], api_hosts: [api.mailgun.net, api.eu.mailgun.net] }
+  - { name: mailjet, ecosystem: go, aliases: [Mailjet], packages: [github.com/mailjet/mailjet-apiv3-go/v4], api_hosts: [api.mailjet.com, api.us.mailjet.com] }
+  - { name: brevo, ecosystem: go, aliases: [Brevo, Sendinblue], packages: [github.com/getbrevo/brevo-go], api_hosts: [api.brevo.com, api.sendinblue.com] }
   - { name: go-mail, ecosystem: go, aliases: [wneessen/go-mail], packages: [github.com/wneessen/go-mail] }
   - { name: gomail, ecosystem: go, aliases: [Gomail], packages: [gopkg.in/gomail.v2, gopkg.in/mail.v2, github.com/go-gomail/gomail] }
   - { name: jordan-wright/email, ecosystem: go, packages: [github.com/jordan-wright/email] }

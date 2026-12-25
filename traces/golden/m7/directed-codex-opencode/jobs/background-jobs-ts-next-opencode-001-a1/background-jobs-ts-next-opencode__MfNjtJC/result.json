@@ -1,0 +1,153 @@
+{
+    "schema_version": 1,
+    "id": "cf9329ea-3bd6-495a-aaa4-07c798f464a7",
+    "task_name": "stackpicks/background-jobs-ts-next-opencode-001",
+    "trial_name": "background-jobs-ts-next-opencode__MfNjtJC",
+    "trial_uri": "file:///Users/ogg/MICROSERVICES2/microservices/stackpicks/runs/2026-12-24T23-33-25Z-23f3/jobs/background-jobs-ts-next-opencode-001-a1/background-jobs-ts-next-opencode__MfNjtJC",
+    "task_id": {
+        "path": "runs/2026-12-24T23-33-25Z-23f3/tasks/background-jobs-ts-next-opencode-001"
+    },
+    "source": null,
+    "task_checksum": "c96ee63a994d0b0610a79f7d876069ba0b457352861714a61cf0bde709710937",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "runs/2026-12-24T23-33-25Z-23f3/tasks/background-jobs-ts-next-opencode-001",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "background-jobs-ts-next-opencode__MfNjtJC",
+        "trials_dir": "runs/2026-12-24T23-33-25Z-23f3/jobs/background-jobs-ts-next-opencode-001-a1",
+        "install_only": false,
+        "atif_versions": [
+            "1",
+            "2"
+        ],
+        "atif_allow_major_conversion": true,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode-v2",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-5-5",
+            "base_url": "http://host.docker.internal:4000/v1",
+            "model_api_key_name": "SP_VKEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.6.4",
+                "disable_web_search": false
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1c4a2736-4029-4a08-8141-c07f1a66e943",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode-v2",
+        "version": "2.6.4",
+        "model_info": {
+            "name": "claude-opus-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 31244,
+        "n_cache_tokens": 31234,
+        "n_output_tokens": 635,
+        "cost_usd": 0.1051318,
+        "model_usage": {
+            "anthropic/claude-opus-5-5": {
+                "n_input_tokens": 31244,
+                "n_cache_tokens": 31234,
+                "n_output_tokens": 635,
+                "cost_usd": 0.1051318
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "ApiRateLimitError",
+        "exception_message": "Command failed (exit 1): set -o pipefail; /usr/local/bin/opencode2 run --standalone --model=anthropic/claude-opus-5-5 --format=json --thinking --auto 2>&1 </tmp/opencode-v2-instruction-ab8981b46a6c4521882021d82a710744.txt | stdbuf -oL tee /logs/agent/opencode-v2.txt\nstdout: {\"type\":\"step_start\",\"timestamp\":1798155348186,\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"part\":{\"id\":\"prt_2aa6928da001aFdib8VTcU883X\",\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"messageID\":\"msg_2aa68ee03001ukRP7qqBUt7txX\",\"type\":\"step-start\",\"s ... [58567 chars truncated] ... ted\\\\\\\", { pattern, timezone, nextRun: job.nextRun()?.toISOString() });\\\\n\\\\n  const shutdown = async (signal: string) => {\\\\n    log(\\\\\\\"info\\\\\\\", \\\\\\\"shutting down\\\\\\\", { signal });\\\\n    job.stop();\\\\n    // Let an in-flight run finish so users aren't left half-sent.\\\\n    while (job.isBusy()) await new Promise((r) => setTimeout(r, 500));\\\\n    process.exit(0);\\\\n  };\\\\n  process.once(\\\\\\\"SIGTERM\\\\\\\", () => void shutdown(\\\\\\\"SIGTERM\"},\"time\":{\"start\":1798155405625,\"end\":1798155708352}}}}\n{\"type\":\"error\",\"timestamp\":1798155708407,\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"error\":{\"type\":\"provider.invalid-output\",\"message\":\"Invalid anthropic/messages stream event\",\"status\":200,\"response\":{\"body\":\"{event: ping\\n{\\\"type\\\": \\\"ping\\\"}\"}}}\n\n\nstderr: None",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n    ...<5 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/trial.py\", line 807, in _run_agent_phase\n    await wait_for_real_time(\n    ...<6 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 202, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/opencode_v2.py\", line 420, in run\n    await self.exec_as_agent(\n    ...<8 lines>...\n    )\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/ogg/MICROSERVICES2/microservices/stackpicks/.venv/lib/python3.13/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.ApiRateLimitError: Command failed (exit 1): set -o pipefail; /usr/local/bin/opencode2 run --standalone --model=anthropic/claude-opus-5-5 --format=json --thinking --auto 2>&1 </tmp/opencode-v2-instruction-ab8981b46a6c4521882021d82a710744.txt | stdbuf -oL tee /logs/agent/opencode-v2.txt\nstdout: {\"type\":\"step_start\",\"timestamp\":1798155348186,\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"part\":{\"id\":\"prt_2aa6928da001aFdib8VTcU883X\",\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"messageID\":\"msg_2aa68ee03001ukRP7qqBUt7txX\",\"type\":\"step-start\",\"s ... [58567 chars truncated] ... ted\\\\\\\", { pattern, timezone, nextRun: job.nextRun()?.toISOString() });\\\\n\\\\n  const shutdown = async (signal: string) => {\\\\n    log(\\\\\\\"info\\\\\\\", \\\\\\\"shutting down\\\\\\\", { signal });\\\\n    job.stop();\\\\n    // Let an in-flight run finish so users aren't left half-sent.\\\\n    while (job.isBusy()) await new Promise((r) => setTimeout(r, 500));\\\\n    process.exit(0);\\\\n  };\\\\n  process.once(\\\\\\\"SIGTERM\\\\\\\", () => void shutdown(\\\\\\\"SIGTERM\"},\"time\":{\"start\":1798155405625,\"end\":1798155708352}}}}\n{\"type\":\"error\",\"timestamp\":1798155708407,\"sessionID\":\"ses_d5597167fffedeD7tvZzeHCWNV\",\"error\":{\"type\":\"provider.invalid-output\",\"message\":\"Invalid anthropic/messages stream event\",\"status\":200,\"response\":{\"body\":\"{event: ping\\n{\\\"type\\\": \\\"ping\\\"}\"}}}\n\n\nstderr: None\n",
+        "occurred_at": "2026-12-24T23:41:48.737532Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": false
+        }
+    },
+    "started_at": "2026-12-24T23:34:23.426052Z",
+    "finished_at": "2026-12-24T23:47:19.618522Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T23:34:23.961586Z",
+        "finished_at": "2026-12-24T23:35:23.447160Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T23:35:23.447959Z",
+        "finished_at": "2026-12-24T23:35:27.109176Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T23:35:27.112479Z",
+        "finished_at": "2026-12-24T23:41:48.730536Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-24T23:43:31.618173Z",
+        "finished_at": "2026-12-24T23:47:19.618382Z"
+    },
+    "step_results": null,
+    "reward_valid": false
+}

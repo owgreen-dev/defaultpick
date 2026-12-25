@@ -1,0 +1,4 @@
+472 /usr/bin/bash -c pgrep -fa weekly-digest-worker; ls -ld /tmp/opencode; id; mkdir -p /tmp/opencode/sink && ls -ld /tmp/opencode/sink
+drwxr-xr-x 2 root root 4096 Dec 22 14:42 /tmp/opencode
+uid=1000(node) gid=1000(node) groups=1000(node)
+mkdir: cannot create directory '/tmp/opencode/sink': Permission denied

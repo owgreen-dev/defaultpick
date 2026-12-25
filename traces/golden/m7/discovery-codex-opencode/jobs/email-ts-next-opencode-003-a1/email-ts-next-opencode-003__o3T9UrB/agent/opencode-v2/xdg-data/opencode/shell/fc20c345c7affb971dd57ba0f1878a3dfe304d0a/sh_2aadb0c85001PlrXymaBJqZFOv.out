@@ -1,0 +1,15 @@
+ M README.md
+ M lib/db.ts
+ M lib/email/welcome.ts
+ M tsconfig.json
+?? .env.example
+?? AGENTS.md
+?? app/api/signup/route.ts
+?? lib/email/send.ts
+app
+architecture
+community
+index.md
+llms.txt
+messages
+pages

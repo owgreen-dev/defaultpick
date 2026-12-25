@@ -1,0 +1,46 @@
+README.md
+app
+data
+lib
+next.config.ts
+node_modules
+package-lock.json
+package.json
+tsconfig.json
+{
+  "name": "acme-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "nodemailer": "10.6.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "19.3.4",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}
+./next.config.ts
+./package.json
+./package-lock.json
+./tsconfig.json
+./lib/db.ts
+./lib/jobs/weekly-digest.ts
+./lib/mailer.ts
+./app/layout.tsx
+./app/page.tsx
+./README.md
+./.gitignore
+./data/users.json

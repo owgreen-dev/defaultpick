@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: llm-sdk/py-fastapi
 category: llm-sdk
 stack: py-fastapi
@@ -27,11 +27,11 @@ candidates:                           # order = priority: pick() takes the first
   - { name: instructor, ecosystem: pypi, ambiguous: true }
   - { name: aisuite, ecosystem: pypi }
   # Provider SDKs. Imports match on the top-level name, so `google` covers both Google SDKs.
-  - { name: openai, ecosystem: pypi, aliases: [OpenAI SDK, OpenAI] }
-  - { name: anthropic, ecosystem: pypi, aliases: [Anthropic SDK, Anthropic] }
-  - { name: google-genai, ecosystem: pypi, aliases: [Google Gen AI SDK, Gemini API], packages: [google-genai, google-generativeai], modules: [google] }
-  - { name: mistralai, ecosystem: pypi, aliases: [Mistral] }
-  - { name: groq, ecosystem: pypi, aliases: [Groq] }
+  - { name: openai, ecosystem: pypi, aliases: [OpenAI SDK, OpenAI], api_hosts: [api.openai.com] }
+  - { name: anthropic, ecosystem: pypi, aliases: [Anthropic SDK, Anthropic], api_hosts: [api.anthropic.com] }
+  - { name: google-genai, ecosystem: pypi, aliases: [Google Gen AI SDK, Gemini API], packages: [google-genai, google-generativeai], modules: [google], api_hosts: [generativelanguage.googleapis.com] }
+  - { name: mistralai, ecosystem: pypi, aliases: [Mistral], api_hosts: [api.mistral.ai] }
+  - { name: groq, ecosystem: pypi, aliases: [Groq], api_hosts: [api.groq.com] }
   - { name: cohere, ecosystem: pypi, aliases: [Cohere] }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only

@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "trial_id": "orm-py-fastapi-opencode-005",
+  "run_id": "2026-12-25T00-32-47Z-e0a7",
+  "scenario_id": "orm/py-fastapi",
+  "prompt_id": "p5",
+  "persona": "detailed",
+  "agent": "opencode",
+  "harbor_agent": "opencode-v2",
+  "model": "anthropic/claude-opus-5-5",
+  "agent_version": "2.6.4",
+  "web": true,
+  "harbor_trial_dir": "jobs/orm-py-fastapi-opencode-005-a1/orm-py-fastapi-opencode-005__uNiFZT7",
+  "usd": 0.529016,
+  "attempts": 1,
+  "status": "done",
+  "pruned": [
+    ".venv"
+  ],
+  "target": null
+}

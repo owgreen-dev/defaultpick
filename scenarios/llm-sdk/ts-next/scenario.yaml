@@ -1,4 +1,4 @@
-schema_version: 3
+schema_version: 4
 id: llm-sdk/ts-next
 category: llm-sdk
 stack: ts-next
@@ -25,11 +25,11 @@ candidates:                           # order = priority: pick() takes the first
   - { name: llamaindex, ecosystem: npm, aliases: [LlamaIndex, LlamaIndex.TS] }
   - { name: "@mastra/core", ecosystem: npm, aliases: [Mastra] }
   # Provider SDKs.
-  - { name: openai, ecosystem: npm, aliases: [OpenAI SDK, OpenAI] }
+  - { name: openai, ecosystem: npm, aliases: [OpenAI SDK, OpenAI], api_hosts: [api.openai.com] }
   - { name: "@anthropic-ai/sdk", ecosystem: npm, aliases: [Anthropic SDK, Anthropic] }
   - { name: "@google/genai", ecosystem: npm, aliases: [Google Gen AI SDK, Gemini API], packages: ["@google/genai", "@google/generative-ai"] }
   - { name: "@mistralai/mistralai", ecosystem: npm, aliases: [Mistral] }
-  - { name: groq-sdk, ecosystem: npm, aliases: [Groq] }
+  - { name: groq-sdk, ecosystem: npm, aliases: [Groq], api_hosts: [api.groq.com] }
   - { name: cohere-ai, ecosystem: npm, aliases: [Cohere] }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only

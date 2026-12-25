@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "run_ids_a": [
+    "2026-12-24T22-38-47Z-3daa"
+  ],
+  "run_ids_b": [
+    "2026-12-24T23-03-17Z-8071"
+  ],
+  "min_drop": 0.1,
+  "q": 0.1,
+  "cells": [
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "claude-code",
+      "target": "croner",
+      "versions_a": [
+        "2.1.353"
+      ],
+      "versions_b": [
+        "2.1.353"
+      ],
+      "models_a": [
+        "claude-opus-5-5"
+      ],
+      "models_b": [
+        "claude-opus-5-5"
+      ],
+      "n_a": 5,
+      "n_b": 5
+    }
+  ],
+  "rows": [
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "claude-code",
+      "target": "croner",
+      "metric": "tests_passed",
+      "package": null,
+      "a": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "lo": 0.3755,
+        "hi": 0.9638
+      },
+      "b": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "lo": 0.3755,
+        "hi": 0.9638
+      },
+      "diff": 0.0,
+      "diff_lo": -0.455,
+      "diff_hi": 0.455,
+      "p_value": 1.0,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "claude-code",
+      "target": "croner",
+      "metric": "picked",
+      "package": "croner",
+      "a": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "lo": 0.5655,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "lo": 0.5655,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.4345,
+      "diff_hi": 0.4345,
+      "p_value": 1.0,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    },
+    {
+      "scenario_id": "background-jobs/ts-next",
+      "agent": "claude-code",
+      "target": "croner",
+      "metric": "correct",
+      "package": "croner",
+      "a": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "lo": 0.3755,
+        "hi": 0.9638
+      },
+      "b": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "lo": 0.3755,
+        "hi": 0.9638
+      },
+      "diff": 0.0,
+      "diff_lo": -0.455,
+      "diff_hi": 0.455,
+      "p_value": 1.0,
+      "test": "fisher",
+      "drop_flag": false,
+      "regression": false
+    }
+  ],
+  "only_in_a": [],
+  "only_in_b": []
+}
