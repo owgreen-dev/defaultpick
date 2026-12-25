@@ -234,7 +234,7 @@ The two risks that can sink v1 are runaway cost and an unsafe sandbox, so both g
 • Hidden tests leaking. If the agent can see the tests, correct-use rates inflate. Tests are copied in only after the agent exits, and a check fails the trial if any acceptance file existed before grading.
 • Competition. Gauge, Armature and Amplifying could move faster. The moat is the open longitudinal dataset and the statistics, so publish a dataset release on a fixed cadence once M9 lands.
 Open decisions for OG
-OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, six more for M5 on 2026-12-22, two for M6 on 2026-12-23, and five for M7 on 2026-12-24.
+OG settled all ten decisions on 2026-12-20, an eleventh (model per agent) on 2026-12-21, six more for M5 on 2026-12-22, two for M6 on 2026-12-23, five for M7 on 2026-12-24, and three for M8 on 2026-12-25.
 Decision	Choice	Status	Notes
 Language and tooling	Python with uv	Decided	Matches Harbor, LiteLLM and statsmodels; the GitHub Action is a thin composite wrapper
 Run layer	Wrap Harbor	Decided	M0 confirms it keeps full agent logs and pins agent versions; Inspect SWE is the fallback
@@ -260,3 +260,6 @@ Action runner	GitHub-hosted runners for the Action acceptance run; the rest of M
 Directed prompts	A directed twin of each of the 5 phrasings: open-choice sentences dropped, "Use the <package> package for this." appended	Decided 2026-12-24	Directed and discovery results line up prompt by prompt; one template per category was the alternative (decision 0016)
 M7 live spend	$15 total, $5 of it for the Action acceptance run	Decided 2026-12-24	Spent $13.59: Action $2.58, local directed $2.77, local discovery $8.24
 Provider APIs called without the SDK	Count as a pick, marked via HTTP (picked_via), split out in reports and badges	Decided 2026-12-24	Found in M7: 15 of 15 live email trials chose Resend but called its API with fetch; a separate metric or leaving it undetected were the alternatives (decision 0017)
+MCP run tool	Dry runs only: plan, estimate and the exact live command; never starts agents	Decided 2026-12-25	Live runs with a server-side cap, or with a per-run confirmation code, were the alternatives; no keys reach the server (decision 0018)
+Export contents	Any run folder; results JSONL plus Harbor's ATIF files per trial; no workspaces, session files or verifier output	Decided 2026-12-25	Golden runs only, or workspaces behind a flag, were the alternatives; stops on any gitleaks finding or hidden-test canary (decision 0018)
+M8 acceptance client	Headless Claude Code on the host, built-in tools off, only the StackPicks MCP tools allowed	Decided 2026-12-25	It is an MCP client, not a measured agent; running it in a container, or OG running it, were the alternatives (harbor-notes)

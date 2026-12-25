@@ -385,7 +385,61 @@ class CompareReport(_Strict):
     only_in_b: list[str]
 
 
+EXPORT_SCHEMA_VERSION = 1
+
+
+class ExportedTrajectory(_Strict):
+    trial_id: str
+    atif_v1: str
+    """Path in the export, e.g. trajectories/<trial_id>.json (Harbor's ATIF-v1.x file)."""
+    atif_v2: str | None
+    """trajectories/<trial_id>.atif.jsonl when Harbor wrote ATIF-v2."""
+    atif_version: str
+
+
+class MissingTrajectory(_Strict):
+    trial_id: str
+    reason: str
+    """'skipped', 'no trial dir', 'no trajectory' (e.g. oracle) or 'invalid ATIF: ...'."""
+
+
+class FileHash(_Strict):
+    path: str
+    sha256: str
+
+
+class GitleaksScan(_Strict):
+    version: str
+    findings: int
+
+
+class ExportManifest(_Strict):
+    """manifest.json of an exported dataset (decision 0018)."""
+
+    schema_version: Literal[1] = EXPORT_SCHEMA_VERSION
+    run_id: str
+    stackpicks_version: str
+    license: Literal["CC-BY-4.0"] = "CC-BY-4.0"
+    license_url: str = "https://creativecommons.org/licenses/by/4.0/"
+    attribution: str
+    scenarios: list[str]
+    agents: list[str]
+    n_results: int
+    result_schema_versions: list[int]
+    trajectories: list[ExportedTrajectory]
+    missing_trajectories: list[MissingTrajectory]
+    excluded: list[str]
+    """What a run holds that the export leaves out, in words."""
+    scrubbed_paths: int
+    """Local paths (repo root, home folder) replaced with <repo> and ~."""
+    gitleaks: GitleaksScan
+    files: list[FileHash]
+    """Every other file in the export with its SHA-256. A list of objects, not a path -> hash
+    map: a hash keyed by a name like orm-py-fastapi-... trips gitleaks' generic-api-key rule."""
+
+
 __all__ = [
+    "EXPORT_SCHEMA_VERSION",
     "REPORT_SCHEMA_VERSION",
     "Acceptance",
     "AgentSpec",
@@ -395,6 +449,11 @@ __all__ = [
     "CompareCell",
     "CompareReport",
     "CompareRow",
+    "ExportManifest",
+    "ExportedTrajectory",
+    "FileHash",
+    "GitleaksScan",
+    "MissingTrajectory",
     "Outcome",
     "PackageRow",
     "PickVia",

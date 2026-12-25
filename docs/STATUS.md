@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-24, after M7 (GitHub Action, directed mode, picks via HTTP).** This file is updated in place at the end of
+**As of 2026-12-25, after M8 (MCP server, skill, open-data export).** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -31,14 +31,15 @@ Two modes:
 | M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
 | M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, `43fd1d2` | $13.59 |
-| M8 | MCP server, skill, open-data export | Next | | $0 |
-| M9 | First public dataset | OG's call on budget and timing | | live |
+| M8 | MCP server, skill, open-data export | Done 2026-12-25 | final M8 commit | $0 |
+| M9 | First public dataset | Next; OG's call on budget and timing | | live |
 
 Live spend so far: about **$24.87** (M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
 trials $0.43, acceptance $7.17, Codex re-run $2.10, $0.50 test $0.38; M7 $13.59 of its $15
 cap: GitHub Haiku check $0.02, Action acceptance $2.57, local croner-directed Codex and
-OpenCode $2.77, local discovery $8.24). Figures come from
-LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
+OpenCode $2.77, local discovery $8.24; M8 $0). Figures come from
+LiteLLM key spend; see [harbor-notes.md](harbor-notes.md). M8's acceptance check used about
+$0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 ## What's built
 
@@ -151,19 +152,42 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
     ($1.35, summary includes the comparison, 0 regressions). Recorded in
     `traces/golden/m7/action-acceptance-1` and `-2`. Walkthrough:
     [walkthroughs/M7.md](walkthroughs/M7.md); choices: [prior-art/M7.md](prior-art/M7.md).
+- **Agent-native access and open data (M8, decision 0018).**
+  - *MCP server* ([src/stackpicks/mcp_server.py](../src/stackpicks/mcp_server.py)):
+    `uv run stackpicks mcp` serves `plan_run`, `estimate_cost`, `run` and `get_report` over
+    stdio with the official `mcp` SDK 2.4.1. All four are read-only and spend nothing;
+    `run` is a dry run that returns the exact live command. Scenario and run arguments are
+    confined to `scenarios/`, the runs folder and `traces/golden/`, and refusals come back
+    with the reason. Config for Claude Code:
+    [infra/mcp/claude-code.json](../infra/mcp/claude-code.json).
+  - *Skill:* [skills/stackpicks/SKILL.md](../skills/stackpicks/SKILL.md), Agent Skills
+    format, validated by the reference `agentskills validate` and by
+    `tests/test_skill.py`, which also checks that every command the skill shows exists.
+  - *Export* ([src/stackpicks/export.py](../src/stackpicks/export.py)):
+    `stackpicks export <run> --out <dir>` writes `results.jsonl`, each trial's ATIF-v1
+    (validated against Harbor's model) and ATIF-v2 files, a dataset card, a CC BY 4.0
+    notice and a manifest (`ExportManifest` v1). It builds in a staging folder, scrubs local
+    paths, stops on any hidden-test canary, and publishes only after `gitleaks dir` finds
+    nothing in the exact files.
+  - *Acceptance:* headless Claude Code 2.1.358, limited to the four StackPicks tools,
+    called `estimate_cost` and reported a $2.30 dry-run estimate for 10 trials of
+    background-jobs/ts-next, with $0 spent (recorded in
+    `traces/golden/m8/mcp-acceptance`). All 10 golden runs export with 0 gitleaks findings.
+    Walkthrough: [walkthroughs/M8.md](walkthroughs/M8.md); choices:
+    [prior-art/M8.md](prior-art/M8.md).
 
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1192 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1245 passed, 33 skipped |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
 | Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
 | Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 49 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
-| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M7.md`) | exit 0 each |
+| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M8.md`) | exit 0 each |
 | Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 53 passed |
 | M7 tests (Action, directed, benchmark, picks via HTTP) | `uv run pytest tests/test_action.py tests/test_directed.py tests/test_report_directed.py tests/test_benchmark.py tests/test_detect_http.py tests/test_report_http.py` | 172 passed |
 | Directed dry run, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 5 --package croner --dry-run` | `directed: croner (every prompt names it)`, an estimate within $5 (depends on `runs/`) |
@@ -178,6 +202,10 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
 | Re-check scenarios and update the record, $0 | `uv run stackpicks check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
 | One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
 | The untouched fixture fails, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
+| M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 65 passed |
+| MCP server over stdio, $0 | add `infra/mcp/claude-code.json` to an MCP client (Claude Code: `--mcp-config infra/mcp/claude-code.json`) and ask for a dry-run estimate | the client calls `estimate_cost`; `spent_usd: 0` |
+| Export a recorded run, $0 | `uv run stackpicks export traces/golden/m7/discovery-codex-opencode --out /tmp/sp-export` | `exported 20 results and 20 trajectories (0 trials without one) ...; 0 gitleaks findings (8.30.1)`; needs the gitleaks binary |
+| Skill validator | `uvx --from skills-ref@0.1.1 agentskills validate skills/stackpicks` | `Valid skill: skills/stackpicks` |
 | Free pipeline check | `uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
 | Budget stop | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 0.5` | 2 trials run, 3 `skipped`, exit 0. **Costs about $0.40**; needs Docker and the keys via `bws run`. |
 | Three agents | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 13 --concurrency 2` | 30 rows. **Costs about $7.** |
@@ -188,7 +216,13 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   `run --dry-run`.
 - **`run` still prints its short M1 table.** Use `stackpicks report <run>` for the full
   report.
-- **`export`** prints "arrives in M8".
+- **The MCP server can't start live runs** (decided with OG). Its `run` tool returns the
+  command for a person to run.
+- **Export publishes nothing by itself.** It writes a local folder; uploading it (Hugging
+  Face, Zenodo, a release) is a separate, public step for OG. The card names no repository
+  URL while the repo is private.
+- **Exports don't contain the agents' final code,** so a reader can't rerun the hidden
+  tests from an export alone (decided with OG: no workspaces).
 - **Live agents have run 3 of 45 scenarios:** background-jobs/ts-next, email/ts-next and
   orm/py-fastapi (all three agents on each). The other 42 have been run only by the oracle
   and nop agents. Python pick detection now works on real agent runs (orm/py-fastapi);
@@ -334,6 +368,33 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   M7 also rescored the M1 and M4 golden rows to result schema v5 (only version fields and
   `picked_via` changed), and ruff now skips `traces/` (recorded agent code).
 
+**M8: MCP server and export**
+- **Claude Code mixed its own budget into the answer.** With `--max-budget-usd 0.50` the
+  model called that session cap "your remaining budget" for the StackPicks run. The tool
+  result was right (`within_budget: null`). Leave the flag out when checking wording
+  (harbor-notes).
+- **Only ATIF-v1 is validated on export.** Harbor's pydantic model covers v1.x; the v2
+  `.atif.jsonl` files are copied as Harbor wrote them.
+- **The first real scan flagged our own manifest:** SHA-256 hashes keyed by file names such
+  as `orm-py-fastapi-…` match gitleaks' `generic-api-key` rule (the `api` in `fastapi`).
+  The manifest now lists `{path, sha256}` objects, and the real-gitleaks test exports the
+  run that triggered it. Other new names could still trip a generic rule; an export then
+  refuses with the file and line, which is the safe way to fail.
+- **Two exports to the same folder at once:** the later one now refuses ("appeared while
+  exporting") instead of overwriting; found while verifying.
+- **An explicit empty `agents` list** used to fall back to `claude-code` silently; it's now
+  an error (found while verifying).
+- **Export needs the gitleaks binary** (8.30.1 here). The real-scan test is skipped when it
+  isn't installed; every other export test uses a fake scanner.
+- **An existing test changed:** `tests/test_smoke.py` checked the `export` stub ("arrives
+  in M8"). M8 built `export` and no stubs are left, so it now checks that `export` without
+  arguments is a usage error.
+- **Fixed: `run` and `plan` crashed on a folder that isn't a scenario** (found writing
+  this file: `scenarios/*/*` also matches `scenarios/_shared/...`). They now exit 2 naming
+  the folders without a `scenario.yaml`.
+- **The MCP server trusts the repo it runs from.** It reads scenarios and golden runs from
+  the installed checkout, so it suits a local client, not a shared server.
+
 **Housekeeping**
 - `.claude/` and `docs/SETUP1.md` are untracked and kept out of commits on purpose.
 
@@ -366,27 +427,38 @@ LiteLLM key spend; see [harbor-notes.md](harbor-notes.md).
   count it as a pick, marked via HTTP (decision 0017).
 - **`host.docker.internal` is Docker Desktop only** (M7): harbor-notes assumed it; Linux
   needs the bridge gateway.
+- **The M8 acceptance check needs an agent CLI on the host** (M8): the spec asks for Claude
+  Code through the MCP server, while the project rule forbids agent CLIs on the host.
+  Decided with OG: allowed as an MCP client with built-in tools off and only the StackPicks
+  tools (harbor-notes).
+- **"Writes ATIF trajectories"** (M8): nothing needs writing. Harbor already writes ATIF v1
+  and v2 for every trial, so export collects and checks them.
 - **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
   them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: M8, agent-native access and open data
+## Next: M9, the first public dataset
 
-What it adds (spec): an MCP server (official Python SDK) with the tools `plan_run`,
-`estimate_cost`, `run` and `get_report`; a `skills/stackpicks/SKILL.md`; and
-`stackpicks export`, which writes ATIF trajectories plus results JSONL under CC-BY after a
-gitleaks scan.
+What it adds (spec): the full v1 matrix and a written data report for launch. Budget and
+timing are OG's call, not Claude Code's.
 
-Acceptance (spec): Claude Code, through the MCP server, produces a dry-run cost estimate for
-a scenario; the export passes gitleaks with zero findings.
+Acceptance (spec): none written yet beyond "the full v1 matrix and a written data report".
+Proposed: every scenario in the launch matrix has a report cell for each agent; the
+export of each run passes gitleaks with 0 findings; the data report cites only exported
+runs.
 
-Cost: **$0** for the acceptance (a dry run spends nothing). Running Claude Code against the
-MCP server happens on the host as an MCP client, not as a measured agent, so it needs a
-clear note in harbor-notes on how that squares with "never run an agent CLI on the host".
+Cost: the full matrix is 45 scenarios × 3 agents × 30 trials = 4,050 trials. The dry-run
+estimate from recorded spend is about **$1,041** (Claude Code $313, Codex $296, OpenCode
+$432), but 126 of its 135 cells borrow the mean cost of other scenarios, because live
+agents have run only 3 scenarios. The worst-case bound (every trial at its scenario's
+`max_usd`) is $8,100. Check with:
+`uv run stackpicks run scenarios/[a-z]*/* --agents claude-code,codex,opencode --trials 30 --dry-run`
+(the `[a-z]` skips `scenarios/_shared` and `_personas`).
 
 Open questions for OG:
-- Should the MCP `run` tool be allowed to start live runs at all, or only dry runs and
-  reports (live runs would need `--budget-usd` and keys inside the MCP server)?
-- Export scope: only golden runs, or any run directory? And should export strip agent
-  workspaces (they hold agent-written code under the agent's terms) or include them?
-- The acceptance step runs Claude Code on the host as the MCP client. OK, or should it run
-  in a container too?
+- Budget and timing for M9. A smaller launch (for example tier-1 scenarios only, or 10
+  trials per cell for a first look) would cost a fraction; the planner can price any
+  subset.
+- Where the dataset goes: Hugging Face, Zenodo (gives a DOI), a GitHub release, or
+  several. All are public posts, so outside weekday 8–5.
+- Whether the repo goes public at launch, so the dataset card and report can link to it.
+- Who to credit under CC BY ("StackPicks" by default; `--attribution` changes it).

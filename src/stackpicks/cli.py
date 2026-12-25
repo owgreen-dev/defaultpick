@@ -1,5 +1,5 @@
-"""Typer app: run, plan, rescore (M1), check-library (M5), report and compare (M6); export
-(M8) is still a stub."""
+"""Typer app: run, plan, rescore (M1), check-library (M5), report and compare (M6), export
+and mcp (M8)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ import typer
 from rich.console import Console
 
 from stackpicks import __version__
+from stackpicks.export import ExportError, export_run
+from stackpicks.mcp_server import Api, build_server
 from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report import render_summary, render_table
 from stackpicks.report.benchmark import to_benchmark
@@ -51,11 +53,6 @@ console = Console()
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _not_yet(milestone: str) -> None:
-    typer.echo(f"Not implemented yet (arrives in {milestone}). See docs/SPEC.md.", err=True)
-    raise typer.Exit(code=2)
-
-
 def _version(value: bool) -> None:
     if value:
         typer.echo(__version__)
@@ -87,8 +84,21 @@ def main(
     """StackPicks command line."""
 
 
+def _scenario_dirs(paths: list[Path]) -> list[Path]:
+    """Refuse folders without a scenario.yaml up front (a glob like scenarios/*/* also
+    matches scenarios/_shared/...), instead of failing with a traceback later."""
+    bad = [str(p) for p in paths if not (p / "scenario.yaml").is_file()]
+    if bad:
+        raise typer.BadParameter(
+            f"not a scenario folder (no scenario.yaml): {', '.join(bad)}. "
+            "Use scenarios/<category>/<stack>, e.g. scenarios/email/ts-next."
+        )
+    return paths
+
+
 ScenarioArgs = Annotated[
-    list[Path], typer.Argument(help="Scenario dirs (scenarios/<category>/<stack>).")
+    list[Path],
+    typer.Argument(help="Scenario dirs (scenarios/<category>/<stack>).", callback=_scenario_dirs),
 ]
 AgentsOpt = Annotated[str, typer.Option("--agents", help="Comma-separated agents.")]
 TrialsOpt = Annotated[
@@ -468,6 +478,37 @@ def compare(
 
 
 @app.command()
-def export() -> None:
-    """Export trajectories and results as a CC-BY dataset."""
-    _not_yet("M8")
+def export(
+    run: RunArg,
+    out: Annotated[Path, typer.Option("--out", help="Folder to write the dataset to.")],
+    runs_dir: RunsDirOpt = Path("runs"),
+    attribution: Annotated[str, typer.Option(help="Who to credit under CC BY 4.0.")] = "StackPicks",
+    gitleaks: Annotated[str, typer.Option(help="gitleaks binary to scan with.")] = "gitleaks",
+    force: Annotated[
+        bool, typer.Option(help="Replace --out if it exists (only after a clean scan).")
+    ] = False,
+) -> None:
+    """Export a run's ATIF trajectories and results as a CC-BY dataset, after a gitleaks
+    scan (decision 0018). Workspaces and raw agent logs are left out."""
+    run_dir = Path(run) if (Path(run) / "results.jsonl").is_file() else runs_dir / run
+    try:
+        m = export_run(
+            run_dir, out, REPO_ROOT, attribution=attribution, gitleaks=gitleaks, force=force
+        )
+    except ExportError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(code=1) from e
+    typer.echo(
+        f"exported {m.n_results} results and {len(m.trajectories)} trajectories "
+        f"({len(m.missing_trajectories)} trials without one) to {out}; "
+        f"{m.gitleaks.findings} gitleaks findings ({m.gitleaks.version})"
+    )
+
+
+@app.command()
+def mcp(
+    runs_dir: RunsDirOpt = Path("runs"),
+) -> None:
+    """Serve the MCP tools (plan_run, estimate_cost, run, get_report) over stdio. They only
+    plan, estimate and report: nothing here starts agents or spends money."""
+    build_server(Api(repo_root=REPO_ROOT, runs_dir=runs_dir.resolve())).run("stdio")

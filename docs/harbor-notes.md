@@ -491,3 +491,41 @@ Live smoke trials (one each, `--budget-usd 2`):
   the sidecar accepts IPs. The gateway IP is reachable from the host and its containers,
   not from the machine's other interfaces (checked in the same Docker-in-Docker test).
 - macOS keeps `host.docker.internal`; nothing changes there.
+
+## M8: Claude Code as an MCP client on the host (2026-12-25)
+
+The rule "never run an agent CLI on the host" exists because agents doing measured coding
+tasks run shell commands and edit files, and their runs must be repeatable. M8's acceptance
+check uses Claude Code differently: as the client of the StackPicks MCP server, asking it
+for a dry-run estimate. OG approved running it on the host, set up so it can't touch
+anything:
+
+```bash
+C=~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/native-binary/claude
+env -u CLAUDE_CODE_OAUTH_TOKEN -u CLAUDECODE "$C" -p "<question>" \
+  --tools "" \
+  --mcp-config infra/mcp/claude-code.json --strict-mcp-config \
+  --allowedTools mcp__stackpicks__plan_run mcp__stackpicks__estimate_cost \
+                 mcp__stackpicks__run mcp__stackpicks__get_report \
+  --permission-mode dontAsk --no-session-persistence --model haiku \
+  --output-format stream-json --verbose < /dev/null
+```
+
+- `--tools ""` turns off every built-in tool (no Bash, Read, Edit or web), and
+  `--strict-mcp-config` loads only the server in `infra/mcp/claude-code.json`
+  (`uv run --frozen --quiet stackpicks mcp`). The session's tool list was exactly the four
+  `mcp__stackpicks__*` tools, all read-only, none spending money.
+- Flags come from `claude --help` (2.1.358). The global npm `claude` on this Mac is broken
+  ("native binary not installed"), so the VS Code extension's binary is used.
+  `CLAUDE_CODE_OAUTH_TOKEN` must be unset because `~/.zshrc` sets it to the whole keychain
+  JSON, which gives a 401 in headless mode.
+- The recorded run is `traces/golden/m8/mcp-acceptance/claude-code.stream.jsonl` (local
+  paths replaced with `<repo>` and `~`). One call to `mcp__stackpicks__estimate_cost`, two
+  turns, about $0.003 of Claude usage.
+- Gotcha: with `--max-budget-usd 0.50` the model treated Claude Code's own session cap as
+  the user's budget for the StackPicks run ("this exceeds your $0.50 remaining budget"). To
+  check the estimate wording, leave that flag out or say in the prompt that no budget is
+  set.
+- In this headless mode Claude Code says it is "ignoring 46 permissions.allow entries from
+  .claude/settings.json" because the workspace hasn't been trusted. That doesn't matter
+  here, since `--allowedTools` covers the four tools.

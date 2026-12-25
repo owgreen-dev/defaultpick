@@ -1,4 +1,5 @@
 import importlib
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -31,9 +32,20 @@ def test_cli_version() -> None:
     assert result.stdout.strip() == __version__
 
 
-def test_cli_stub_exits_nonzero() -> None:
-    # export arrives in M8; stubs exit 2 with a pointer to the spec (compare was the stub
-    # here until M6 built it)
+def test_cli_export_without_arguments_is_a_usage_error() -> None:
+    # Until M8 this checked the export stub ("arrives in M8"); M8 built export, and no
+    # stubs are left. Missing arguments still exit 2 with usage help.
     result = CliRunner().invoke(app, ["export"])
     assert result.exit_code == 2
-    assert "M8" in result.output
+    assert "export [OPTIONS] {run}" in result.output and "Missing" in result.output
+
+
+@pytest.mark.parametrize("cmd", [["run", "--dry-run"], ["plan"], ["run", "--agents", "oracle"]])
+def test_a_folder_that_is_not_a_scenario_is_a_clean_error(cmd: list[str], tmp_path: Path) -> None:
+    # Found in M8: `stackpicks run scenarios/*/* --dry-run` also matches scenarios/_shared/...
+    # and crashed with a traceback.
+    (tmp_path / "not-a-scenario").mkdir()
+    result = CliRunner().invoke(app, [cmd[0], str(tmp_path / "not-a-scenario"), *cmd[1:]])
+    assert result.exit_code == 2, result.output
+    assert "scenario.yaml" in result.output
+    assert "Traceback" not in result.output
