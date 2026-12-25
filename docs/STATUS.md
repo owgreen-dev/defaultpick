@@ -30,7 +30,7 @@ Two modes:
 | M4 | Codex and OpenCode in the runner, scheduling, cost governor, `--dry-run` | Done 2026-12-21 | `46db4bd` | $10.08 |
 | M5 | Scenario library: 45 scenarios, 5 stacks, 19 categories | Done 2026-12-23 | `dff9f17` (tier 1), `147b478` | $0 |
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
-| M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, final M7 commit | $13.59 |
+| M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, `43fd1d2` | $13.59 |
 | M8 | MCP server, skill, open-data export | Next | | $0 |
 | M9 | First public dataset | OG's call on budget and timing | | live |
 
