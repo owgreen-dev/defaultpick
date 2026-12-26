@@ -140,4 +140,15 @@ Each is reported as supported or not, with its interval, whatever the outcome.
 
 ## Deviations
 
-None yet.
+- **2026-12-26, pilot (before any main-run data).** The pilot spent $5.46. 16 of its 24
+  Claude Code and OpenCode trials failed at $0 because the Anthropic account's own monthly
+  spend limit (then about $20) was reached; Codex ran all 12. Pilot costs therefore rest on
+  4 Claude Code trials ($0.294 mean), 4 OpenCode trials ($0.393) and 12 Codex trials
+  ($0.226). One round of Run A (12 scenarios × 2 agents) costs about $8.24, and one round of
+  Run B about $2.72. The runner now stops a provider's trials at its first usage-limit
+  error instead of retrying them (commit 41e7762).
+- **2026-12-26, Run A size.** The rule above gives N = 22 ($185 / $8.24). Run A uses
+  **N = 20** instead, with a hard cap of `--budget-usd 170`, to stay inside the account's
+  December limit with a margin. Decided by OG before any main-run data.
+- **2026-12-26, Run B size.** **N = 18** by the rule above ($50 / $2.72), hard cap
+  `--budget-usd 50`.
