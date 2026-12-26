@@ -39,6 +39,11 @@ AGENT_EXCEPTIONS = {
 }
 
 
+USAGE_LIMIT = "ApiUsageLimitError"
+"""The provider refused the call for the account's spend limit (seen 2026-12-26: "You have
+reached your specified API usage limits"). Every later call to that provider fails the same
+way until the limit resets or is raised, so retrying only wastes time."""
+
 ARTIFACT_COPY_FAILED = "ArtifactCopyFailed"
 """Harbor could not copy /app out of the sandbox (it logs this as best-effort and goes on,
 so the verifier grades a partial workspace). Seen with absolute symlinks in M5."""

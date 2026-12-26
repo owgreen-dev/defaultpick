@@ -47,6 +47,8 @@ from stackpicks.scenarios.library_check import (
 )
 from stackpicks.schemas import Scenario, TrialResult, load_scenario
 from stackpicks.stats import min_trials
+from stackpicks.study import StudyError, build_study, load_runs
+from stackpicks.study import to_markdown as study_markdown
 
 app = typer.Typer(help="Measure whether coding agents pick and correctly use libraries.")
 console = Console()
@@ -502,6 +504,48 @@ def export(
         f"exported {m.n_results} results and {len(m.trajectories)} trajectories "
         f"({len(m.missing_trajectories)} trials without one) to {out}; "
         f"{m.gitleaks.findings} gitleaks findings ({m.gitleaks.version})"
+    )
+
+
+@app.command()
+def study(
+    runs: Annotated[
+        list[str], typer.Argument(help="Run ids under --runs-dir, or run directories.")
+    ],
+    out: Annotated[Path, typer.Option("--out", help="Folder for study.md and study.json.")],
+    runs_dir: RunsDirOpt = Path("runs"),
+    harness: Annotated[
+        str, typer.Option(help="The two agents that share a model, compared in Q3: a,b.")
+    ] = "claude-code,opencode",
+    q: Annotated[float, typer.Option(min=0.001, max=0.5, help="Benjamini-Hochberg level.")] = 0.10,
+) -> None:
+    """Study 001 analysis over discovery runs: picked vs works, build paths, harness vs
+    model (docs/studies/001-picked-vs-works/plan.md, decision 0019)."""
+    pair = [a.strip() for a in harness.split(",") if a.strip()]
+    if len(pair) != 2 or pair[0] == pair[1]:
+        typer.echo("--harness must name two agents, e.g. claude-code,opencode", err=True)
+        raise typer.Exit(code=2)
+    dirs = [Path(r) if (Path(r) / "results.jsonl").is_file() else runs_dir / r for r in runs]
+    try:
+        rows = load_runs([d if d.exists() else Path(r) for d, r in zip(dirs, runs, strict=True)])
+        known = {
+            i: load_scenario(REPO_ROOT / "scenarios" / i)
+            for i in sorted({r.scenario_id for r in rows})
+            if (REPO_ROOT / "scenarios" / i / "scenario.yaml").is_file()
+        }
+        result = build_study(rows, known, harness=(pair[0], pair[1]), q=q)
+    except StudyError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(code=1) from e
+    if out.exists() and not out.is_dir():
+        typer.echo(f"--out {out} is not a folder", err=True)
+        raise typer.Exit(code=1)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "study.json").write_text(result.model_dump_json(indent=2) + "\n")
+    (out / "study.md").write_text(study_markdown(result))
+    typer.echo(
+        f"{len(result.cells)} cells, {result.n_rows} trials from {len(result.runs)} run(s); "
+        f"wrote {out / 'study.md'} and {out / 'study.json'}"
     )
 
 

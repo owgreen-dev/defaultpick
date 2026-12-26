@@ -438,12 +438,116 @@ class ExportManifest(_Strict):
     map: a hash keyed by a name like orm-py-fastapi-... trips gitleaks' generic-api-key rule."""
 
 
+# --- studies (M9, decision 0019) -----------------------------------------------------------
+
+STUDY_SCHEMA_VERSION = 1
+
+BuildPath = Literal["sdk", "http", "other_package", "own_code", "no_solution"]
+
+
+class StudyPackage(_Strict):
+    package: str
+    picked: Rate
+    works_given_picked: Rate
+    via_http: int
+    """Picks made by calling the provider's API hosts without its SDK (decision 0017)."""
+
+
+class StudyCell(_Strict):
+    """Q1: one scenario x agent."""
+
+    scenario_id: str
+    agent: str
+    models: list[str]
+    n_total: int
+    n_valid: int
+    n_excluded: int
+    top_pick: str | None
+    """Most common pick label among valid trials: a candidate, other_package, own_code or
+    no_solution (ties: alphabetical). None when there are no valid trials."""
+    top_pick_share: Rate
+    top_pick_works: Rate
+    """Works rate among the trials whose pick label is top_pick."""
+    works: Rate
+    paths: dict[str, int]
+    """Valid trials per build path."""
+    packages: list[StudyPackage]
+    usd_total: float
+    usd_per_working: float | None
+    """usd_total / working trials; None when nothing works."""
+
+
+class StudyPath(_Strict):
+    """Q2: one agent x build path, pooled over scenarios (scenario is the cluster)."""
+
+    agent: str
+    path: BuildPath
+    n_trials: int
+    n_scenarios: int
+    n_works: int
+    works: PooledRate
+    per_scenario: dict[str, Rate]
+
+
+class StudyHarness(_Strict):
+    """Q3: agent_a vs agent_b (same model) in one scenario; diff = b - a."""
+
+    scenario_id: str
+    metric: Literal["works", "top_pick"]
+    top_pick: str | None
+    agent_a: str
+    agent_b: str
+    a: Rate
+    b: Rate
+    diff: float
+    diff_lo: float
+    diff_hi: float
+    p_value: float
+    test: str
+    p_adjusted: float
+    bh_reject: bool
+    """Kept by Benjamini-Hochberg at q across this metric's rows."""
+
+
+class StudyAgent(_Strict):
+    """Q3 pooled rates and Q4 side measures for one agent."""
+
+    agent: str
+    models: list[str]
+    n_valid: int
+    n_works: int
+    works: PooledRate
+    searched_web: Rate
+    mean_turns: float
+    usd_mean_valid: float
+    usd_per_working: float | None
+    other_installed: list[str]
+
+
+class StudyReport(_Strict):
+    schema_version: Literal[1] = STUDY_SCHEMA_VERSION
+    runs: list[str]
+    scenarios: list[str]
+    harness_pair: tuple[str, str]
+    q: float
+    n_rows: int
+    n_excluded: dict[str, int]
+    """Excluded trials by outcome (infra_error, skipped, budget_exceeded)."""
+    cells: list[StudyCell]
+    paths: list[StudyPath]
+    harness: list[StudyHarness]
+    agents: list[StudyAgent]
+    notes: list[str]
+
+
 __all__ = [
     "EXPORT_SCHEMA_VERSION",
     "REPORT_SCHEMA_VERSION",
+    "STUDY_SCHEMA_VERSION",
     "Acceptance",
     "AgentSpec",
     "Bucket",
+    "BuildPath",
     "Candidate",
     "Cell",
     "CompareCell",
@@ -464,6 +568,12 @@ __all__ = [
     "RunManifest",
     "Scenario",
     "ScenarioBudget",
+    "StudyAgent",
+    "StudyCell",
+    "StudyHarness",
+    "StudyPackage",
+    "StudyPath",
+    "StudyReport",
     "Target",
     "TrialRecord",
     "TrialResult",

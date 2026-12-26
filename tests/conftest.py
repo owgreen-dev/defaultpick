@@ -39,6 +39,13 @@ if calls <= fail_first:
     res["exception_info"] = {{"exception_type": "RuntimeError", "exception_message": "docker",
                              "exception_traceback": "", "occurred_at": "2026-12-20T00:00:00Z"}}
     (dst / "result.json").write_text(json.dumps(res))
+if str(calls) in os.environ.get("FAKE_HARBOR_USAGE_LIMIT_CALLS", "").split(","):
+    res = json.loads((dst / "result.json").read_text())
+    res["exception_info"] = {{"exception_type": "ApiUsageLimitError",
+                             "exception_message": "You have reached your specified API usage "
+                             "limits.", "exception_traceback": "",
+                             "occurred_at": "2026-12-26T12:54:21Z"}}
+    (dst / "result.json").write_text(json.dumps(res))
 if str(calls) in os.environ.get("FAKE_HARBOR_BUDGET_CUT_CALLS", "").split(","):
     agent_log = dst / "agent" / "budget-cut.txt"
     agent_log.parent.mkdir(parents=True, exist_ok=True)

@@ -148,6 +148,23 @@ def test_every_api_host_is_served_by_the_scenarios_fake(sdir: Path) -> None:
         assert scenario.schema_version == SCENARIO_SCHEMA_VERSION == 4
 
 
+@pytest.mark.parametrize("sdir", SCENARIOS, ids=lambda p: f"{p.parent.name}/{p.name}")
+def test_a_category_claims_the_same_hosts_on_every_stack(sdir: Path) -> None:
+    """A host that counts as a pick on one stack must count on every stack whose fake
+    serves it, or the same raw call is a pick in Python and 'own code' in TypeScript."""
+    category = load_scenario(sdir).category
+    claimed_elsewhere = {
+        h
+        for other in SCENARIOS
+        if other.parent.name == sdir.parent.name and other != sdir
+        for c in load_scenario(other).candidates
+        for h in c.api_hosts
+    }
+    mine = {h for c in load_scenario(sdir).candidates for h in c.api_hosts}
+    missing = (claimed_elsewhere & _served_hosts(sdir)) - mine
+    assert not missing, f"{category}: served here but claimed by no candidate: {sorted(missing)}"
+
+
 @pytest.mark.parametrize(
     ("sid", "candidate", "host"),
     [

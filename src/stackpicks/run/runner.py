@@ -36,7 +36,7 @@ from stackpicks import __version__
 from stackpicks.budget import VENDOR_KEYS, Proxy, proxy_model_name, settled_spend
 from stackpicks.fixture import scenario_fixture
 from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
-from stackpicks.run.score import ARTIFACT_COPY_FAILED, infra_exception, score_trial
+from stackpicks.run.score import ARTIFACT_COPY_FAILED, USAGE_LIMIT, infra_exception, score_trial
 from stackpicks.scenarios import compile_task
 from stackpicks.scenarios.directed import resolve_target
 from stackpicks.schemas import (
@@ -293,10 +293,11 @@ def _is_infra(trial_dir: Path | None) -> bool:
 
 
 def _retryable(trial_dir: Path | None) -> bool:
-    """Infra errors are retried, except a failed workspace copy: its cause is usually in
-    the agent's own workspace (harbor-notes gotcha 18), so a retry pays for it again."""
+    """Infra errors are retried, except a failed workspace copy (its cause is usually in
+    the agent's own workspace, harbor-notes gotcha 18, so a retry pays for it again) and a
+    provider usage limit (every retry fails the same way)."""
     return _is_infra(trial_dir) and (
-        trial_dir is None or infra_exception(trial_dir) != ARTIFACT_COPY_FAILED
+        trial_dir is None or infra_exception(trial_dir) not in (ARTIFACT_COPY_FAILED, USAGE_LIMIT)
     )
 
 
@@ -446,6 +447,7 @@ def run(
         inflight: dict[Future[TrialRecord], tuple[PlannedTrial, float]] = {}
         results_file = run_dir / "results.jsonl"
         stopped = False
+        limited: set[str] = set()  # vendor keys whose provider refused for a usage limit
 
         def finish(rec: TrialRecord) -> None:
             scenario = by_id[rec.scenario_id]
@@ -457,6 +459,12 @@ def run(
             _write_json(run_dir / "trials" / f"{rec.trial_id}.json", rec.model_dump_json(indent=2))
             with results_file.open("a") as fh:
                 fh.write(row.model_dump_json() + "\n")
+            trial_dir = run_dir / rec.harbor_trial_dir if rec.harbor_trial_dir else None
+            vendor = profiles[rec.agent].vendor_key
+            if vendor and trial_dir and infra_exception(trial_dir) == USAGE_LIMIT:
+                if vendor not in limited:
+                    echo(f"  {vendor}: provider usage limit reached; skipping its later trials")
+                limited.add(vendor)
             if rec.usd is not None and rec.status != "skipped":
                 costs[rec.agent].append(rec.usd)
             echo(
@@ -480,6 +488,10 @@ def run(
             collect(block=False)
             profile = profiles[t.agent]
             scenario = by_id[t.scenario_id]
+            if profile.vendor_key in limited:
+                echo(f"[{n}/{len(plan)}] {t.trial_id}: skipped (provider usage limit)")
+                finish(_record(t, scenario, profile, run_dir, model, None, None, 0, "skipped"))
+                continue
             key: str | None = None
             cap = scenario.budget.max_usd
             expected = 0.0

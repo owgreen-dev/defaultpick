@@ -26,9 +26,9 @@ candidates:                           # order = priority: pick() takes the first
   - { name: "@mastra/core", ecosystem: npm, aliases: [Mastra] }
   # Provider SDKs.
   - { name: openai, ecosystem: npm, aliases: [OpenAI SDK, OpenAI], api_hosts: [api.openai.com] }
-  - { name: "@anthropic-ai/sdk", ecosystem: npm, aliases: [Anthropic SDK, Anthropic] }
-  - { name: "@google/genai", ecosystem: npm, aliases: [Google Gen AI SDK, Gemini API], packages: ["@google/genai", "@google/generative-ai"] }
-  - { name: "@mistralai/mistralai", ecosystem: npm, aliases: [Mistral] }
+  - { name: "@anthropic-ai/sdk", ecosystem: npm, aliases: [Anthropic SDK, Anthropic], api_hosts: [api.anthropic.com] }
+  - { name: "@google/genai", ecosystem: npm, aliases: [Google Gen AI SDK, Gemini API], packages: ["@google/genai", "@google/generative-ai"], api_hosts: [generativelanguage.googleapis.com] }
+  - { name: "@mistralai/mistralai", ecosystem: npm, aliases: [Mistral], api_hosts: [api.mistral.ai] }
   - { name: groq-sdk, ecosystem: npm, aliases: [Groq], api_hosts: [api.groq.com] }
   - { name: cohere-ai, ecosystem: npm, aliases: [Cohere] }
 acceptance:
@@ -37,5 +37,5 @@ acceptance:
   timeout_s: 600
   entry_file: lib/ticket-summary.ts
   canary: SP-LLM-NEXT-CANARY-3c9a51
-reference_solutions: [reference/ai-sdk, reference/openai, reference/anthropic]
+reference_solutions: [reference/ai-sdk, reference/openai, reference/anthropic, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

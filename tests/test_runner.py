@@ -799,3 +799,26 @@ def test_directed_run_rejects_a_non_candidate(tmp_path: Path, fake_harbor: Path)
             target="left-pad",
         )
     assert not (tmp_path / "harbor-calls.jsonl").exists()
+
+
+def test_provider_usage_limit_is_not_retried_and_stops_that_provider(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2026-12-26 pilot: the Anthropic org hit its monthly spend limit. Each later Claude
+    Code and OpenCode trial was retried 3 times at $0; Codex (OpenAI) was unaffected."""
+    monkeypatch.setenv("FAKE_HARBOR_USAGE_LIMIT_CALLS", "1")
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code", "codex", "opencode"], 2, concurrency=1)
+    calls = _calls(tmp_path)
+    agents = [c["argv"][c["argv"].index("-a") + 1] for c in calls]
+    assert agents == ["claude-code", "codex", "codex"]  # no retry, no later Anthropic trial
+    rows = _results(run_dir)
+    by_agent: dict[str, list[str]] = {}
+    for r in rows:
+        by_agent.setdefault(r.agent, []).append(r.outcome)
+    assert by_agent["claude-code"] == ["infra_error", "skipped"]
+    assert by_agent["opencode"] == ["skipped", "skipped"]
+    assert by_agent["codex"] == ["candidate", "candidate"]
+    recs = [
+        TrialRecord.model_validate_json(p.read_text()) for p in (run_dir / "trials").glob("*.json")
+    ]
+    assert [r.attempts for r in recs if r.status == "infra_error"] == [1]
