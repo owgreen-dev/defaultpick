@@ -1,0 +1,143 @@
+# Study 001: Picked ≠ works. Pre-registered plan
+
+Written 2026-12-26, before any trial of this study ran. It is committed to git before the
+pilot, so the commit hash shows the plan predates the data. Changes after that are listed
+under "Deviations" at the end, with dates and reasons, and the plan text above them is
+never edited.
+
+Background and related work: [docs/prior-art/M9.md](../../prior-art/M9.md).
+
+## Question
+
+When a coding agent chooses an integration library itself, does the code it writes pass
+hidden tests? How does that depend on how it built the integration (vendor SDK, raw HTTP
+calls to the provider, its own code)? And with the model held fixed, does the agent harness
+change the answer?
+
+## Design
+
+- **Scenarios (12):** email/{ts-next, py-fastapi, go-chi}, auth/{ts-next, py-fastapi,
+  ts-node-api}, file-storage/{ts-next, py-fastapi}, llm-sdk/{ts-next, py-fastapi},
+  feature-flags/{ts-next, py-fastapi}. These are the scenario versions at this commit,
+  discovery mode (no library named), 5 prompt phrasings each, with the personas and web
+  setting in each scenario.yaml.
+- **Excluded families:** x12-parsing and i18n. The author maintains a candidate library in
+  each.
+- **Agents and models:**
+  - Claude Code and OpenCode, both on `claude-opus-5-5`. This pair isolates the harness.
+  - Codex CLI on `gpt-6.3-astra`, a different model, as a reference.
+  - Agent versions are pinned in the images and recorded per trial.
+- **Runs:**
+  - Run A: Claude Code + OpenCode.
+  - Run B: Codex.
+  - Both use the planner's interleaved order with seed **20261226** and the same
+    trials-per-cell rule below.
+- **Trials per cell:**
+  - A pilot of 1 trial per scenario × agent (36 trials) measures cost only. Pilot trials
+    are not analysed.
+  - Run A uses the largest N ≤ 25 whose pilot-based cost fits $185 of Anthropic spend.
+  - Run B uses the largest N ≤ 25 that fits $50.
+  - Each run has a hard `--budget-usd` cap. Trials skipped at the cap stay in the data as
+    `skipped`, and the interleaved order spreads any shortfall evenly over cells.
+- **Grading:**
+  - Harbor's verifier runs each scenario's hidden acceptance tests after the agent exits,
+    with fake provider services and no real network.
+  - Before the main runs, every reference solution of these 12 scenarios is run through
+    the same tests (oracle check, at $0). Each scenario has at least one SDK solution and
+    one without the SDK (raw HTTP to the provider, or the agent's own code), so the tests
+    can't favour one library.
+  - Any reference that fails is fixed, or reported under Deviations, before the main runs.
+    A failure caused by the package registry's network is re-run, not counted.
+  - Two raw-HTTP references were added to llm-sdk for this check on 2026-12-26.
+  - llm-sdk/ts-next's Anthropic, Google and Mistral candidates got the same `api_hosts` as
+    py-fastapi had (a missed entry from M7). Without that, the same raw call counted as a
+    pick in Python but as own code in TypeScript.
+
+## Definitions (fields of the result schema, v5)
+
+- **Valid trial:** outcome not in {infra_error, skipped, budget_exceeded}. Excluded trials
+  are counted and reported for each cell, never silently dropped.
+- **Works:** `tests_passed`. For a trial whose outcome is `candidate`, it also requires
+  `used_by_check` (the picked library is the code the tests exercised). This matches the
+  report's `correct` field.
+- **Build path** of a valid trial:
+  - `sdk`: outcome `candidate` with `picked_via` = `package`.
+  - `http`: outcome `candidate` with `picked_via` = `http` (calls the provider's API hosts
+    without its SDK).
+  - `other_package`: a library that is not in the scenario's candidate list.
+  - `own_code`: outcome `no_library`.
+  - `no_solution`: the agent left the task unsolved (counts as not working).
+
+## Measures and analysis
+
+All intervals are 95%. Per-cell rates use Wilson. Every pooled figure is labelled as pooled
+and lists the scenarios and stacks it covers. Pooled figures add to the per-scenario tables
+and never replace them.
+
+**Q1. Picked vs works (primary, descriptive).** For each scenario × agent:
+- Pick share of each candidate and of each other bucket.
+- Works rate given picked, per candidate.
+- Works rate overall.
+
+The headline table lists, per scenario, the top pick and its works-given-picked rate.
+
+**Q2. Build path (observational).** For each agent and each build path:
+- Works rate, pooled over the 12 scenarios with the M3 cluster bootstrap
+  (`stats.cluster_bootstrap`), with **scenario** as the cluster.
+- Per-scenario Wilson rates alongside.
+- A path seen in fewer than 5 scenarios gets the `reliable: false` flag.
+
+The agent chooses the path, so differences are associations, not effects of the path.
+
+**Q3. Harness vs model.** Claude Code vs OpenCode, per scenario:
+- (a) Works rate: Newcombe interval for the difference, with Fisher's exact or the score
+  test (`stats.compare`).
+- (b) Share of the scenario's overall top pick, tested the same way.
+
+Benjamini–Hochberg at q = 0.10 across the 12 scenarios, separately for (a) and (b). Also
+reported:
+- each agent's pooled works rate (cluster bootstrap over scenarios);
+- web-search rate, turns and cost.
+
+Codex is shown alongside as a reference, not tested against.
+
+**Q4. Side measures.**
+- Share of trials that searched the web.
+- Mean turns.
+- Mean cost per valid trial.
+- Cost per working trial: total USD ÷ trials that work, per agent and scenario.
+- Packages installed that aren't candidates (`other_installed`), with any that don't exist
+  on the registry flagged by hand.
+
+## Predictions (stated before the data)
+
+1. Raw-HTTP builds work less often than SDK builds, for every agent that uses both paths
+   (cf. Fern, n=6).
+2. With the model fixed, Claude Code and OpenCode differ significantly in works rate (after
+   BH) in at most 3 of 12 scenarios (cf. Vals.ai: within about 6 points on general tasks).
+3. Claude Code builds with its own code more often than Codex (cf. Armature: 19% vs 10%).
+4. In at least one scenario, the most-picked provider works in under 80% of the trials that
+   picked it.
+
+Each is reported as supported or not, with its interval, whatever the outcome.
+
+## What will be published
+
+- Every valid and excluded trial: results JSONL plus ATIF trajectories via
+  `stackpicks export` (0 gitleaks findings).
+- The analysis output of `stackpicks study`.
+- This plan.
+- License CC BY 4.0, credit "OG Green / StackPicks".
+
+## Limits known in advance
+
+- One model per vendor, one version of each agent, December 2026.
+- Synthetic fixtures with fake providers: works means "passes these tests", not production
+  readiness.
+- 20–25 trials per cell gives intervals of about ±20 points per cell. Pooled figures are
+  tighter but cover different stacks.
+- Codex runs on a different model, so Codex vs Claude Code mixes harness and model.
+
+## Deviations
+
+None yet.
