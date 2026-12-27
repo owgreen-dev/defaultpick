@@ -30,6 +30,7 @@ from stackpicks.report.render import (
     to_markdown,
     to_terminal,
 )
+from stackpicks.run.regrade import RegradeBusyError, regrade_run
 from stackpicks.run.runner import AGENTS
 from stackpicks.run.runner import rescore as rescore_run
 from stackpicks.run.runner import run as run_matrix
@@ -45,7 +46,7 @@ from stackpicks.scenarios.library_check import (
     run_checks,
     write_record,
 )
-from stackpicks.schemas import Scenario, TrialResult, load_scenario
+from stackpicks.schemas import RunManifest, Scenario, TrialResult, load_scenario
 from stackpicks.stats import min_trials
 from stackpicks.study import StudyError, build_study, load_runs
 from stackpicks.study import to_markdown as study_markdown
@@ -315,6 +316,44 @@ def rescore(
     )
     if mismatches:
         sys.exit(1)
+
+
+@app.command()
+def regrade(
+    run_id: Annotated[str, typer.Argument(help="Run id (a directory under --runs-dir).")],
+    scenario: Annotated[
+        list[str] | None, typer.Option(help="Only this scenario id (repeatable).")
+    ] = None,
+    concurrency: Annotated[
+        int, typer.Option(min=1, max=4, help="Trials regraded at the same time.")
+    ] = 1,
+    runs_dir: Annotated[Path, typer.Option(help="Where run directories are.")] = Path("runs"),
+) -> None:
+    """Re-run the current hidden tests on a run's saved workspaces, with dependencies
+    reinstalled from each lockfile (Docker, $0). Resumable; then use `rescore`."""
+    run_dir = runs_dir / run_id
+    if not (run_dir / "manifest.json").is_file():
+        typer.echo(f"no run at {run_dir}", err=True)
+        raise typer.Exit(code=2)
+    known = RunManifest.model_validate_json((run_dir / "manifest.json").read_text()).scenarios
+    if unknown := sorted(set(scenario or []) - set(known)):
+        typer.echo(f"not in this run: {', '.join(unknown)}", err=True)
+        raise typer.Exit(code=2)
+    try:
+        failed = regrade_run(
+            run_dir,
+            REPO_ROOT,
+            scenarios=scenario or None,
+            concurrency=concurrency,
+            echo=lambda m: typer.echo(m, err=True),
+        )
+    except RegradeBusyError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(code=1) from e
+    if failed:
+        typer.echo(f"{len(failed)} trial(s) not graded: {', '.join(failed)}", err=True)
+        raise typer.Exit(code=1)
+    typer.echo(f"regraded; now run: stackpicks rescore {run_id}")
 
 
 LIBRARY_RECORD = REPO_ROOT / "traces" / "golden" / "m5" / "library-check.jsonl"

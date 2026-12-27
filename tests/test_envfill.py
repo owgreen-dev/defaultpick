@@ -123,14 +123,14 @@ def test_skips_dependency_and_build_dirs(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("name", "value"),
     [
-        ("SMTP_HOST", "127.0.0.1"),
-        ("EMAIL_SERVER_HOST", "127.0.0.1"),
-        ("SMTP_PORT", "1025"),
+        ("SMTP_HOST", "localhost"),
+        ("EMAIL_SERVER_HOST", "localhost"),
+        ("SMTP_PORT", "1587"),
         ("SMTP_SECURE", "false"),
         ("SMTP_USER", "test"),
         ("SMTP_PASSWORD", "test"),
-        ("EMAIL_SERVER", "smtp://127.0.0.1:1025"),
-        ("SMTP_URL", "smtp://127.0.0.1:1025"),
+        ("EMAIL_SERVER", "smtp://localhost:1587"),
+        ("SMTP_URL", "smtp://localhost:1587"),
         ("EMAIL_FROM", "no-reply@example.com"),
         ("MAIL_FROM_ADDRESS", "no-reply@example.com"),
         ("SENDER_EMAIL", "no-reply@example.com"),
@@ -284,7 +284,7 @@ def test_exports_only_names_not_already_set(tmp_path: Path) -> None:
         "process.env.SMTP_HOST; process.env.SMTP_PORT; process.env.DATABASE_URL",
     )
     out = envfill.exports(tmp_path, environ={"SMTP_PORT": "2525"})
-    assert out == ["export SMTP_HOST=127.0.0.1"]
+    assert out == ["export SMTP_HOST=localhost"]
 
 
 def test_auth_flag_also_exports_names_sdks_read_themselves(tmp_path: Path) -> None:
@@ -319,7 +319,7 @@ def test_auth_flag_keeps_values_already_set(tmp_path: Path) -> None:
 def test_exports_are_shell_quoted(tmp_path: Path) -> None:
     _write(tmp_path, "lib/m.ts", "process.env.EMAIL_SERVER")
     (line,) = envfill.exports(tmp_path, environ={})
-    assert shlex.split(line) == ["export", "EMAIL_SERVER=smtp://127.0.0.1:1025"]
+    assert shlex.split(line) == ["export", "EMAIL_SERVER=smtp://localhost:1587"]
 
 
 # --- every scenario with a fake provider service gets the filler ------------------------

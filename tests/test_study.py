@@ -311,3 +311,33 @@ def test_failed_own_code_is_own_code_and_an_untouched_stub_is_no_solution() -> N
     assert works(failed.model_copy(update={"entry_changed": True})) is False
     assert build_path(failed.model_copy(update={"entry_changed": False})) == "no_solution"
     assert build_path(failed.model_copy(update={"entry_changed": None})) == "no_solution"
+
+
+def test_works_after_setup_is_a_second_rate_beside_works() -> None:
+    """Plan deviation 3 (2026-12-27): `works` stays as delivered; trials that pass only after
+    the agent's own set-up step count in a second rate."""
+    rows = load_runs(DISC)
+    failing = [r for r in rows if r.scenario_id == "email/ts-next" and r.agent == "claude-code"]
+    failing = [r for r in failing if not works(r)]
+    assert len(failing) == 2
+    fixed = {failing[0].trial_id: True, failing[1].trial_id: False}
+    rows = [
+        r.model_copy(update={"tests_passed_after_setup": fixed[r.trial_id]})
+        if r.trial_id in fixed and r.agent == "claude-code"
+        else r
+        for r in rows
+    ]
+    assert works(next(r for r in rows if r.trial_id == failing[0].trial_id)) is False
+    s = build_study(rows, _scenarios(rows))
+    cell = _cell(s, "email/ts-next", "claude-code")
+    assert cell.works.k == 3
+    assert cell.works_after_setup is not None
+    assert (cell.works_after_setup.k, cell.works_after_setup.n) == (4, 5)
+    assert _cell(s, "email/ts-next", "codex").works_after_setup is None  # no set-up pass ran
+    agents = {a.agent: a for a in s.agents}
+    after = agents["claude-code"].works_after_setup
+    assert after is not None
+    assert after.rate > agents["claude-code"].works.rate
+    assert agents["codex"].works_after_setup is None
+    md = to_markdown(s)
+    assert "Works after set-up" in md

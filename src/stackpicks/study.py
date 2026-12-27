@@ -107,6 +107,15 @@ def works(r: TrialResult) -> bool:
     return r.tests_passed and r.outcome != "no_solution"
 
 
+def works_after_setup(r: TrialResult) -> bool:
+    """Works as delivered, or once the agent's own set-up step ran (plan, Deviations)."""
+    return works(r) or r.tests_passed_after_setup is True
+
+
+def _had_setup_pass(rows: Sequence[TrialResult]) -> bool:
+    return any(r.tests_passed_after_setup is not None for r in rows)
+
+
 def _label(r: TrialResult) -> str:
     """Pick label: the candidate, or the path for trials without a candidate."""
     if r.outcome == "candidate" and r.picked:
@@ -174,6 +183,9 @@ def _cell(scenario: Scenario, agent: str, rows: Sequence[TrialResult]) -> StudyC
         top_pick_share=rate(len(top_rows), n),
         top_pick_works=rate(_k(top_rows, works), len(top_rows)),
         works=rate(n_works, n),
+        works_after_setup=(
+            rate(_k(valid, works_after_setup), n) if _had_setup_pass(valid) else None
+        ),
         paths={p: _k(valid, lambda r, p=p: build_path(r) == p) for p in PATHS},
         packages=packages,
         usd_total=_round(usd),
@@ -272,6 +284,9 @@ def _agent(agent: str, rows: Sequence[TrialResult]) -> StudyAgent:
         n_valid=n,
         n_works=n_works,
         works=pooled(_per_scenario(valid, works)),
+        works_after_setup=(
+            pooled(_per_scenario(valid, works_after_setup)) if _had_setup_pass(valid) else None
+        ),
         searched_web=rate(_k(valid, lambda r: r.searched_web), n),
         mean_turns=_round(sum(r.turns for r in valid) / n) if n else 0.0,
         usd_mean_valid=_round(sum(r.usd for r in valid) / n) if n else 0.0,
@@ -384,6 +399,7 @@ def to_markdown(study: StudyReport) -> str:
             "Top pick share",
             "Works if top pick",
             "Works overall",
+            "Works after set-up",
             "$ per working",
         ],
         [
@@ -395,11 +411,17 @@ def to_markdown(study: StudyReport) -> str:
                 fmt_rate(c.top_pick_share),
                 fmt_rate(c.top_pick_works),
                 fmt_rate(c.works),
+                fmt_rate(c.works_after_setup) if c.works_after_setup else "—",
                 _usd(c.usd_per_working),
             ]
             for c in study.cells
         ],
     )
+    lines += [
+        "",
+        "Works is as delivered. Works after set-up also counts trials that pass once the "
+        "agent's own database set-up step has run; `—` where no trial had such a pass.",
+    ]
     lines += ["", "Per package (candidates picked at least once):", ""]
     lines += _table(
         ["Scenario", "Agent", "Package", "Picked", "Works if picked", "Picks via HTTP"],
@@ -469,8 +491,17 @@ def to_markdown(study: StudyReport) -> str:
         lines.append("Not computed (see Notes).")
     lines += ["", "Works rate per agent, pooled over scenarios:", ""]
     lines += _table(
-        ["Agent", "Models", "Valid", "Works (pooled)"],
-        [[a.agent, ", ".join(a.models), str(a.n_valid), fmt_pooled(a.works)] for a in study.agents],
+        ["Agent", "Models", "Valid", "Works (pooled)", "Works after set-up (pooled)"],
+        [
+            [
+                a.agent,
+                ", ".join(a.models),
+                str(a.n_valid),
+                fmt_pooled(a.works),
+                fmt_pooled(a.works_after_setup) if a.works_after_setup else "—",
+            ]
+            for a in study.agents
+        ],
     )
     lines += ["", "## Q4. Side measures", ""]
     lines += _table(

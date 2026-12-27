@@ -1,6 +1,6 @@
 # Sourced by a verifier's test.sh (as root, no network): fake email providers for the
-# hidden tests. MailDotNull catches SMTP on 127.0.0.1:1025 and the provider APIs on
-# :8025; Caddy answers for the providers' real hostnames with certificates from its own
+# hidden tests. MailDotNull catches SMTP (localhost:1587 with STARTTLS, :1025 without) and
+# the provider APIs on :8025; its self-signed STARTTLS certificate is trusted here. Caddy answers for the providers' real hostnames with certificates from its own
 # CA, which is trusted here, so SDKs work with their default URLs. Then envfill.py gives
 # the email settings the agent's code reads dummy values. See docs/prior-art/M5.md.
 FAKEMAIL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,8 +10,25 @@ maildotnull >/tmp/maildotnull.log 2>&1 &
 caddy start --config "$FAKEMAIL_DIR/Caddyfile" --adapter caddyfile >/tmp/caddy.log 2>&1
 for _ in $(seq 1 100); do [ -f /srv/caddy/pki/authorities/local/root.crt ] && break; sleep 0.1; done
 cp /srv/caddy/pki/authorities/local/root.crt /usr/local/share/ca-certificates/stackpicks-fakemail.crt
+python3 - /usr/local/share/ca-certificates/stackpicks-fakesmtp.crt <<'PY'
+import smtplib, ssl, sys, time
+deadline = time.time() + 20
+while True:
+    try:
+        with smtplib.SMTP("localhost", 1587, timeout=2) as s:
+            s.starttls(context=ssl._create_unverified_context())
+            cert = s.sock.getpeercert(True)
+        break
+    except Exception as e:
+        if time.time() > deadline:
+            sys.exit(f"fakemail: STARTTLS not ready: {e}")
+        time.sleep(0.2)
+with open(sys.argv[1], "w") as f:
+    f.write(ssl.DER_cert_to_PEM_cert(cert))
+PY
+cat /usr/local/share/ca-certificates/stackpicks-fake{mail,smtp}.crt > /srv/stackpicks-ca.pem
 update-ca-certificates >/dev/null 2>&1
-export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/stackpicks-fakemail.crt \
+export NODE_EXTRA_CA_CERTS=/srv/stackpicks-ca.pem \
   SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
   AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt AWS_REGION=us-east-1 AWS_DEFAULT_REGION=us-east-1 \
   AWS_ACCESS_KEY_ID=AKIASTACKPICKSTEST AWS_SECRET_ACCESS_KEY=stackpicks-test \

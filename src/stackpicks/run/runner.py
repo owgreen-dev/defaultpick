@@ -36,7 +36,13 @@ from stackpicks import __version__
 from stackpicks.budget import VENDOR_KEYS, Proxy, proxy_model_name, settled_spend
 from stackpicks.fixture import scenario_fixture
 from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
-from stackpicks.run.score import ARTIFACT_COPY_FAILED, USAGE_LIMIT, infra_exception, score_trial
+from stackpicks.run.score import (
+    ARTIFACT_COPY_FAILED,
+    USAGE_LIMIT,
+    infra_exception,
+    score_trial,
+    stored_regrade,
+)
 from stackpicks.scenarios import compile_task
 from stackpicks.scenarios.directed import resolve_target
 from stackpicks.schemas import (
@@ -734,8 +740,9 @@ def rescore(
     """Recompute results from saved artifacts; never runs an agent.
 
     With regrade=True, `harbor job regrade` first re-runs each trial's hidden tests on the
-    saved workspace (Docker, no model calls). Writes results.rescored.jsonl and returns
-    (rows, number of rows that differ from results.jsonl).
+    saved workspace (Docker, no model calls). Otherwise grades stored by `stackpicks
+    regrade` (stackpicks.run.regrade) replace the recorded ones. Writes
+    results.rescored.jsonl and returns (rows, number of rows that differ from results.jsonl).
     """
     run_dir = Path(run_dir)
     manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
@@ -754,15 +761,27 @@ def rescore(
             raise ValueError(
                 f"{len(pruned)} trial(s) had node_modules pruned after scoring (e.g. "
                 f"{pruned[0]}), so their hidden tests can't be re-run on the saved workspace. "
-                "Run with --keep-workspaces to keep them for a later --regrade."
+                "Use `stackpicks regrade`, which reinstalls them from the lockfile, or run "
+                "with --keep-workspaces."
             )
-    for rec in records:
-        verifier_dir = (
-            _regrade(rec, run_dir, harbor, echo) if regrade and rec.harbor_trial_dir else None
+    stored = sum(stored_regrade(run_dir, r.trial_id)[0] is not None for r in records)
+    if 0 < stored < len(records) and not regrade:
+        echo(
+            f"{stored} of {len(records)} trials have a stored regrade; the rest keep their "
+            "recorded grade"
         )
+    for rec in records:
+        verifier_dir, setup_dir = stored_regrade(run_dir, rec.trial_id)
+        if regrade and rec.harbor_trial_dir:
+            verifier_dir, setup_dir = _regrade(rec, run_dir, harbor, echo), None
         rows.append(
             score_trial(
-                rec, run_dir, scenarios[rec.scenario_id], repo_root, verifier_dir=verifier_dir
+                rec,
+                run_dir,
+                scenarios[rec.scenario_id],
+                repo_root,
+                verifier_dir=verifier_dir,
+                setup_dir=setup_dir,
             )
         )
     (run_dir / "results.rescored.jsonl").write_text(

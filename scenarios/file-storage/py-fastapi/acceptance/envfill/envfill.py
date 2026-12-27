@@ -164,7 +164,10 @@ MEILI_MASTER_KEY = "stackpicks-meili-test-master-key-0000"
 LAUNCHDARKLY_SDK_KEY = "sdk-stackpicks-test-0000"
 
 APP_URL = "http://localhost:3000"
-SMTP_URL = "smtp://127.0.0.1:1025"
+# MailDotNull's STARTTLS port, which also takes plaintext; its certificate names localhost.
+SMTP_HOST = "localhost"
+SMTP_PORT = "1587"
+SMTP_URL = f"smtp://{SMTP_HOST}:{SMTP_PORT}"
 FROM = "no-reply@example.com"
 TEST_SECRET = "stackpicks-test-secret-not-for-production-0123456789"
 CALLBACK_URL = APP_URL + "/callback"
@@ -420,9 +423,9 @@ def value_for(name: str) -> str | None:
     if "REGION" in s:
         return "us-east-1"
     if "HOST" in s:
-        return "127.0.0.1"
+        return SMTP_HOST
     if "PORT" in s:
-        return "1025"
+        return SMTP_PORT
     if s & {"SECURE", "TLS", "SSL", "STARTTLS"}:
         return "false"
     if s & {"USER", "USERNAME", "LOGIN"}:

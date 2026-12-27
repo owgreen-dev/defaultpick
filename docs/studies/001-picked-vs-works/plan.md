@@ -189,3 +189,21 @@ Each is reported as supported or not, with its interval, whatever the outcome.
 - **2026-12-27, Run B interrupted.** The Mac ran out of memory after 28 of Run B's 216
   trials ($6.13). The remaining trials are run by resuming the same run (same plan and
   seed, cap reduced by the spend so far), not by starting a new one.
+- **2026-12-27, two grading rules changed (decided by OG, before any regrade ran).** Both
+  come from checking the rules above against Run A's saved workspaces.
+  1. **`.env.example` values are not used** (replaces the second and third sentences of
+     item 2 above). The rule would rescue none of Run A's failing email trials: no failing
+     Python or Go trial has a `.env.example`, and the 7 failing Next.js trials that have
+     one set the transport to `console`, which only logs the email. It could also turn 2
+     passing Next.js trials into failures. `.env.example` holds local development values,
+     so it is not evidence of the production setting. A switch the verifier has no value
+     for stays unset, as in the original grading. The STARTTLS fix stays.
+  2. **A sixth setup step** (added after (e) in item 3): (f) the first
+     `python -m app.<module> [argument]` command in the agent's `README.md` whose line,
+     module or argument names a table, schema, migration or database set-up, run once from
+     the workspace. As before, only the first step that exists runs. Rules (a) to (e)
+     match npm scripts and SQL files, but 13 of the 19 failing auth/py-fastapi trials put
+     their set-up in a documented Python command instead, so without (f) Python would look
+     worse than TypeScript because of our rules.
+- **2026-12-27, Run B concurrency.** Run B resumes at `--concurrency 1` instead of 2,
+  because the Mac ran out of memory at 2. Trial order, seed and cap are unchanged.

@@ -446,7 +446,7 @@ class ExportManifest(_Strict):
 
 # --- studies (M9, decision 0019) -----------------------------------------------------------
 
-STUDY_SCHEMA_VERSION = 1
+STUDY_SCHEMA_VERSION = 2  # v2 works_after_setup (0020)
 
 BuildPath = Literal["sdk", "http", "other_package", "own_code", "no_solution"]
 
@@ -475,6 +475,9 @@ class StudyCell(_Strict):
     top_pick_works: Rate
     """Works rate among the trials whose pick label is top_pick."""
     works: Rate
+    works_after_setup: Rate | None = None
+    """Works as delivered, or after the agent's own set-up step (v2, decision 0020). None: no
+    trial in the cell had a set-up pass."""
     paths: dict[str, int]
     """Valid trials per build path."""
     packages: list[StudyPackage]
@@ -523,6 +526,8 @@ class StudyAgent(_Strict):
     n_valid: int
     n_works: int
     works: PooledRate
+    works_after_setup: PooledRate | None = None
+    """As StudyCell.works_after_setup, pooled (v2)."""
     searched_web: Rate
     mean_turns: float
     usd_mean_valid: float
@@ -531,7 +536,7 @@ class StudyAgent(_Strict):
 
 
 class StudyReport(_Strict):
-    schema_version: Literal[1] = STUDY_SCHEMA_VERSION
+    schema_version: Literal[2] = STUDY_SCHEMA_VERSION
     runs: list[str]
     scenarios: list[str]
     harness_pair: tuple[str, str]

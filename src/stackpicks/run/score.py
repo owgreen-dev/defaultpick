@@ -129,9 +129,11 @@ def score_trial(
     scenario: Scenario,
     repo_root: Path,
     verifier_dir: Path | None = None,
+    setup_dir: Path | None = None,
 ) -> TrialResult:
     """Score one trial. verifier_dir: a regraded trial whose verifier result replaces the
-    original's (everything agent-side still comes from the original trial)."""
+    original's (everything agent-side still comes from the original trial). setup_dir: the
+    verifier result after the agent's own set-up step (decision 0020)."""
     if record.status == "skipped" or record.harbor_trial_dir is None:
         return _empty(
             record,
@@ -176,6 +178,13 @@ def score_trial(
         and picked_c is not None
         and used_by(files, scenario.acceptance.entry_file, picked_c)
     )
+
+    after_setup: bool | None = None
+    if setup_dir is not None and _setup_rule(setup_dir) is not None:
+        after = read_reward(setup_dir)
+        after_setup = after is not None and after >= 1.0 and not leak
+        if picked_c is not None:  # as for `correct`: the pick must be the code tested
+            after_setup = after_setup and used_by(files, scenario.acceptance.entry_file, picked_c)
 
     traj = load_trajectory(trial_dir)
     mentioned = find_mentions(agent_texts(traj), scenario.candidates) if traj else []
@@ -244,7 +253,26 @@ def score_trial(
         grader_version=GRADER_VERSION,
         target=record.target,
         entry_changed=entry_changed(fixture, workspace, scenario.acceptance.entry_file),
+        tests_passed_after_setup=after_setup,
     )
+
+
+def _setup_rule(setup_dir: Path) -> str | None:
+    """Which set-up rule ran in the verifier (dbsetup.py's setup.json); None if none did."""
+    f = setup_dir / "verifier" / "setup.json"
+    if not f.is_file():
+        return None
+    rule = obj(json.loads(f.read_text())).get("rule")
+    return rule if isinstance(rule, str) else None
+
+
+def stored_regrade(run_dir: Path, trial_id: str) -> tuple[Path | None, Path | None]:
+    """The verifier results `stackpicks regrade` stored: (as delivered, after set-up)."""
+    d = Path(run_dir) / "regrade" / trial_id
+    if not (d / "regrade.json").is_file():
+        return None, None
+    after = d / "after_setup"
+    return d / "delivered", after if after.is_dir() else None
 
 
 def entry_changed(fixture: Path, workspace: Path, entry_file: str | None) -> bool | None:
@@ -258,4 +286,4 @@ def entry_changed(fixture: Path, workspace: Path, entry_file: str | None) -> boo
     return not new.is_file() or new.read_bytes() != old.read_bytes()
 
 
-__all__ = ["AGENT_EXCEPTIONS", "classify", "score_trial"]
+__all__ = ["AGENT_EXCEPTIONS", "classify", "score_trial", "stored_regrade"]

@@ -35,7 +35,7 @@ candidates:                           # order = priority: pick() takes the first
   # either: their code cannot be checked offline (decision 0014); installs show as other_package.
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
-  services: [postgres, fakeauth, envfill]  # empty database; local auth provider emulators;
+  services: [postgres, fakeauth, envfill, dbsetup]  # empty database; local auth provider emulators;
                                            # dummy settings (scenarios/_shared)
   timeout_s: 600
   entry_file: lib/auth.ts
