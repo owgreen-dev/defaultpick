@@ -852,6 +852,29 @@ def test_resume_runs_only_the_missing_trials_in_the_same_run(
     assert cap == pytest.approx(5.0 - 0.5 * 2)  # budget minus what the kept rows spent
 
 
+def test_resume_runs_trials_that_were_skipped_or_refused_for_quota(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2026-12-27: OpenAI's quota ran out at trial 44 of 216; the other 172 were skipped."""
+    FakeProxy.instances.clear()
+    monkeypatch.setenv("FAKE_HARBOR_USAGE_LIMIT_CALLS", "2")
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 4, budget=5.0)
+    before = _results(run_dir)
+    assert [r.outcome for r in before[1:]] == ["infra_error", "skipped", "skipped"]
+    old_text = (run_dir / "results.jsonl").read_text()
+
+    monkeypatch.delenv("FAKE_HARBOR_USAGE_LIMIT_CALLS")
+    _run(tmp_path, fake_harbor, ["claude-code"], 4, budget=5.0, resume=run_dir)
+    after = _results(run_dir)
+    assert len(_calls(tmp_path)) == 5  # 2 the first time, then the 3 that never ran properly
+    assert after[0] == before[0]  # the finished trial is kept as it was
+    assert sorted(r.trial_id for r in after) == sorted(r.trial_id for r in before)
+    assert not {r.outcome for r in after} & {"infra_error", "skipped"}
+    assert (run_dir / "logs" / "results-before-resume-1.jsonl").read_text() == old_text
+    _, cap = FakeProxy.instances[-1].teams[0]
+    assert cap == pytest.approx(5.0 - sum(r.usd for r in before))  # refused trials count too
+
+
 def test_resume_refuses_a_different_matrix(tmp_path: Path, fake_harbor: Path) -> None:
     run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 1, budget=5.0)
     with pytest.raises(ValueError, match="trials_per_cell"):

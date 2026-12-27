@@ -152,7 +152,7 @@ def run(
         str | None,
         typer.Option(
             help="Finish a stopped run (run id under --runs-dir). Give the same scenarios, "
-            "agents, trials, seed and budget; only trials without a result run."
+            "agents, trials, seed and budget; trials without a result, or skipped, run."
         ),
     ] = None,
 ) -> None:

@@ -349,8 +349,9 @@ def run(
 
     history: earlier result rows for expected costs (default: runs_dir and traces/golden).
     keep_workspaces: keep node_modules in saved workspaces (needed for a later --regrade).
-    resume: an earlier run directory to finish. The matrix must match its manifest; only
-    trials without a result row run, and the budget is cut by what the kept rows spent.
+    resume: an earlier run directory to finish. The matrix must match its manifest. Trials
+    without a result row run, and so do those skipped or refused for a provider usage limit
+    (the old rows are kept in logs/). The budget is cut by everything already spent.
     """
     if concurrency < 1:
         raise ValueError("concurrency must be at least 1")
@@ -389,14 +390,21 @@ def run(
     if resume is not None:
         run_dir = Path(resume)
         run_id = run_dir.name
-        done_rows = _check_resume(run_dir, scenarios, agents, trials, seed, target, budget_usd)
+        old_rows = _check_resume(run_dir, scenarios, agents, trials, seed, target, budget_usd)
+        done_rows = [r for r in old_rows if not _never_ran(r)]
         done = {r.trial_id for r in done_rows}
         plan = [t for t in plan if t.trial_id not in done]
-        spent = sum(r.usd for r in done_rows)
+        spent = sum(r.usd for r in old_rows)
         if budget_usd is not None:
             budget_left = round(budget_usd - spent, 4)
         n_resume = len(list((run_dir / "logs").glob("resume-*.txt"))) + 1
         alias = f"run-{run_id}-resume{n_resume}" if live else None
+        if len(done_rows) < len(old_rows):  # those trials get new rows; keep the old file
+            results = run_dir / "results.jsonl"
+            shutil.copy2(results, run_dir / "logs" / f"results-before-resume-{n_resume}.jsonl")
+            tmp = results.with_suffix(".tmp")
+            tmp.write_text("".join(r.model_dump_json() + "\n" for r in done_rows))
+            tmp.replace(results)
         (run_dir / "logs" / f"resume-{n_resume}.txt").write_text(
             f"resumed at {datetime.now(UTC).isoformat()}: {len(done)} trials kept "
             f"(${spent:.2f}), {len(plan)} to run, budget left ${budget_left}\n"
@@ -563,6 +571,11 @@ def run(
         while inflight:
             collect(block=True)
     return run_dir
+
+
+def _never_ran(row: TrialResult) -> bool:
+    """Skipped, or refused for the provider's usage limit: a resumed run tries it again."""
+    return row.outcome == "skipped" or row.exit_reason == USAGE_LIMIT
 
 
 def _check_resume(
