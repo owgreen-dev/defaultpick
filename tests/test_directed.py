@@ -158,7 +158,7 @@ def _result(**over: object) -> dict[str, object]:
 
 def test_result_v4_has_target_and_mode() -> None:
     r = TrialResult.model_validate(_result(target="croner"))
-    assert r.schema_version == 5  # v5: picked_via (decision 0017)
+    assert r.schema_version == 6  # v5: picked_via (0017); v6: entry_changed (0020)
     assert r.target == "croner"
     assert r.mode == "directed"
     old = TrialResult.model_validate({**_result(), "schema_version": 3})

@@ -339,8 +339,9 @@ def test_rescore_recorded_acceptance_run(tmp_path: Path) -> None:
 def test_v2_rescore_changes_only_detector_fields() -> None:
     """results.v1.jsonl holds the rows the live M1 run wrote (schema 1, detector 1).
     The rows in results.jsonl may differ from them only in the fields decision 0004 added,
-    plus `target`, which decision 0016 added (null for discovery runs), and `picked_via` and
-    the grader version, which decision 0017 added."""
+    plus `target`, which decision 0016 added (null for discovery runs), `picked_via` and
+    the grader version, which decision 0017 added, and `entry_changed` and
+    `tests_passed_after_setup`, which decision 0020 added."""
     run = GOLDEN_M1 / "acceptance-opus"
     v1 = [json.loads(line) for line in (run / "results.v1.jsonl").read_text().splitlines()]
     v2 = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
@@ -352,6 +353,8 @@ def test_v2_rescore_changes_only_detector_fields() -> None:
         "target",
         "picked_via",
         "grader_version",
+        "entry_changed",
+        "tests_passed_after_setup",
     }
     for old, new in zip(v1, v2, strict=True):
         assert {k: v for k, v in old.items() if k not in changed} == {
@@ -822,3 +825,65 @@ def test_provider_usage_limit_is_not_retried_and_stops_that_provider(
         TrialRecord.model_validate_json(p.read_text()) for p in (run_dir / "trials").glob("*.json")
     ]
     assert [r.attempts for r in recs if r.status == "infra_error"] == [1]
+
+
+def test_resume_runs_only_the_missing_trials_in_the_same_run(
+    tmp_path: Path, fake_harbor: Path
+) -> None:
+    """2026-12-27: Run B stopped at 28 of 216 trials when the Mac ran out of memory."""
+    FakeProxy.instances.clear()
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 3, budget=5.0)
+    rows = _results(run_dir)
+    lost = rows[-1].trial_id  # finished, but its result never got written
+    kept = [r for r in rows if r.trial_id != lost]
+    (run_dir / "results.jsonl").write_text("".join(r.model_dump_json() + "\n" for r in kept))
+    (run_dir / "trials" / f"{lost}.json").unlink()
+    manifest_before = (run_dir / "manifest.json").read_text()
+
+    again = _run(tmp_path, fake_harbor, ["claude-code"], 3, budget=5.0, resume=run_dir)
+    assert again == run_dir
+    assert (run_dir / "manifest.json").read_text() == manifest_before
+    calls = _calls(tmp_path)
+    assert len(calls) == 4  # 3 first time, then only the lost trial
+    assert calls[-1]["argv"][calls[-1]["argv"].index("--job-name") + 1] == f"{lost}-a2"
+    assert sorted(r.trial_id for r in _results(run_dir)) == sorted(r.trial_id for r in rows)
+    alias, cap = FakeProxy.instances[-1].teams[0]
+    assert alias.endswith("-resume1")
+    assert cap == pytest.approx(5.0 - 0.5 * 2)  # budget minus what the kept rows spent
+
+
+def test_resume_refuses_a_different_matrix(tmp_path: Path, fake_harbor: Path) -> None:
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 1, budget=5.0)
+    with pytest.raises(ValueError, match="trials_per_cell"):
+        _run(tmp_path, fake_harbor, ["claude-code"], 2, budget=5.0, resume=run_dir)
+
+
+def test_cli_resume_refuses_an_unknown_run_and_a_different_matrix(
+    tmp_path: Path, fake_harbor: Path
+) -> None:
+    from typer.testing import CliRunner
+
+    from stackpicks.cli import app
+
+    cli = CliRunner()
+    base = [str(SCENARIO_DIR), "--agents", "oracle", "--runs-dir", str(tmp_path / "runs")]
+    missing = cli.invoke(app, ["run", *base, "--trials", "1", "--seed", "7", "--resume", "nope"])
+    assert missing.exit_code == 2
+    assert "no run nope" in missing.output
+    run_dir = run(
+        [SCENARIO_DIR],
+        ["oracle"],
+        1,
+        None,
+        7,
+        tmp_path / "runs",
+        ROOT,
+        harbor_bin=fake_harbor,
+        env=dict(os.environ),
+        history=[],
+    )
+    other = cli.invoke(
+        app, ["run", *base, "--trials", "2", "--seed", "7", "--resume", run_dir.name]
+    )
+    assert other.exit_code == 2
+    assert "trials_per_cell" in other.output

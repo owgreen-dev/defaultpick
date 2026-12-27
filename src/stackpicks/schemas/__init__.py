@@ -16,9 +16,9 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 SCENARIO_SCHEMA_VERSION = 4  # 2: modules, ambiguous; 3: overlay; 4: api_hosts (0017)
 MANIFEST_SCHEMA_VERSION = 3  # v2 adds concurrency (docs/decisions/0008); v3 target (0016)
-RESULT_SCHEMA_VERSION = (
-    5  # v2 agent_files (0004); v3 budget_exceeded (0008); v4 target (0016); v5 picked_via (0017)
-)
+RESULT_SCHEMA_VERSION = 6
+# v2 agent_files (0004); v3 budget_exceeded (0008); v4 target (0016); v5 picked_via (0017);
+# v6 entry_changed, tests_passed_after_setup (0020)
 RECORD_SCHEMA_VERSION = 3  # v2: status budget_exceeded, pruned (0008); v3 target (0016)
 REPORT_SCHEMA_VERSION = 3  # report/compare JSON (0015); v2 target (0016); v3 picked_http (0017)
 
@@ -216,7 +216,7 @@ class TrialRecord(_Strict):
 
 
 class TrialResult(_Strict):
-    schema_version: Literal[1, 2, 3, 4, 5] = RESULT_SCHEMA_VERSION
+    schema_version: Literal[1, 2, 3, 4, 5, 6] = RESULT_SCHEMA_VERSION
     trial_id: str
     harbor_trial_id: str | None
     run_id: str
@@ -252,6 +252,12 @@ class TrialResult(_Strict):
     grader_version: str
     target: str | None = None
     """Directed mode: the candidate the prompt named (v4; None = discovery)."""
+    entry_changed: bool | None = None
+    """Did the agent change the scenario's entry file from the fixture? Tells failed own code
+    from an untouched stub (v6, decision 0020). None: no entry file, or rows before v6."""
+    tests_passed_after_setup: bool | None = None
+    """Hidden tests after the agent's own setup step (e.g. its migration) ran on the empty
+    database (v6, decision 0020). None: not run, e.g. the trial worked as delivered."""
 
     @property
     def mode(self) -> Literal["discovery", "directed"]:

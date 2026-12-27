@@ -127,7 +127,7 @@ def _row(**over: object) -> dict[str, object]:
 
 def test_result_row_roundtrip() -> None:
     r = TrialResult.model_validate(_row())
-    assert r.schema_version == 5  # v4: target (0016); v5: picked_via (0017)
+    assert r.schema_version == 6  # v4: target (0016); v5: picked_via (0017); v6: 0020
     assert r.agent_files == []
     assert r.leak is False
     again = TrialResult.model_validate_json(r.model_dump_json())
@@ -218,3 +218,9 @@ def test_manifest_minimal() -> None:
     )
     assert m.schema_version == 3  # v3: target (decision 0016)
     assert m.concurrency == 1  # v1 manifests had no concurrency; trials ran one at a time
+
+
+def test_result_v6_rows_before_v6_read_with_none() -> None:
+    r = TrialResult.model_validate({**_row(), "schema_version": 5})
+    assert r.entry_changed is None
+    assert r.tests_passed_after_setup is None

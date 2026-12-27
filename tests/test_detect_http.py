@@ -202,7 +202,7 @@ def _live_results() -> list[TrialResult]:
 
 
 def test_result_schema_v5_records_how_the_pick_was_made() -> None:
-    assert RESULT_SCHEMA_VERSION == 5
+    assert RESULT_SCHEMA_VERSION >= 5  # picked_via arrived in v5 (decision 0017)
     assert "picked_via" in TrialResult.model_fields
 
 

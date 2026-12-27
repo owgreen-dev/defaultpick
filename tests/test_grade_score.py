@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from stackpicks.detect import scan_workspace
+from stackpicks.fixture import scenario_fixture
 from stackpicks.grade import leak_check, read_reward, used_by
 from stackpicks.run.score import classify, infra_exception, score_trial
 from stackpicks.schemas import Candidate, TrialRecord, load_scenario
@@ -75,8 +76,23 @@ def test_leak_check_clean_and_dirty(tmp_path: Path) -> None:
     assert leak_check(dirty, SCENARIO) is True
     dirty2 = tmp_path / "trial2"
     shutil.copytree(ORACLE, dirty2)
-    (dirty2 / "artifacts" / "workspace" / "digest.test.mjs").write_text("copied")
-    assert leak_check(dirty2, SCENARIO) is True
+    hidden = SCENARIO.root / SCENARIO.acceptance.dir / "digest.test.mjs"
+    (dirty2 / "artifacts" / "workspace" / "digest.test.mjs").write_bytes(hidden.read_bytes())
+    assert leak_check(dirty2, SCENARIO) is True  # a real copy of a hidden test
+    moved = tmp_path / "trial3"
+    shutil.copytree(ORACLE, moved)
+    (moved / "artifacts" / "workspace" / "tests").mkdir(exist_ok=True)
+    (moved / "artifacts" / "workspace" / "tests" / "x.mjs").write_bytes(hidden.read_bytes())
+    assert leak_check(moved, SCENARIO) is True  # same content under another name
+
+
+def test_leak_check_ignores_an_agent_file_that_only_shares_a_hidden_name(tmp_path: Path) -> None:
+    """Run A 2026-12-26: agents named their own tests test_auth.py / test_attachments.py,
+    like the hidden ones, and 49 trials whose hidden tests passed were failed as leaks."""
+    own = tmp_path / "trial"
+    shutil.copytree(ORACLE, own)
+    (own / "artifacts" / "workspace" / "digest.test.mjs").write_text("// the agent's own test\n")
+    assert leak_check(own, SCENARIO) is False
 
 
 @pytest.mark.parametrize(
@@ -265,3 +281,20 @@ def test_infra_exception_none_for_clean_and_agent_failures(tmp_path: Path) -> No
     res["exception_info"] = {"exception_type": "ApiOverloadedError"}
     (run_dir / "t" / "result.json").write_text(json.dumps(res))
     assert infra_exception(run_dir / "t") == "ApiOverloadedError"
+
+
+def test_entry_changed_tells_own_code_from_an_untouched_stub(tmp_path: Path) -> None:
+    """Study 001 deviation 4: `no_solution` lumped failed own code with untouched stubs."""
+    run_dir = tmp_path / "run"
+    shutil.copytree(ORACLE, run_dir / "solved")
+    assert score_trial(_record("solved"), run_dir, SCENARIO, ROOT).entry_changed is True
+    shutil.copytree(ORACLE, run_dir / "stub")
+    entry = str(SCENARIO.acceptance.entry_file)
+    fixture = scenario_fixture(SCENARIO, ROOT)
+    (run_dir / "stub" / "artifacts" / "workspace" / entry).write_bytes(
+        (fixture / entry).read_bytes()
+    )
+    row = score_trial(_record("stub"), run_dir, SCENARIO, ROOT)
+    assert row.entry_changed is False
+    assert row.schema_version == 6
+    assert row.tests_passed_after_setup is None

@@ -152,3 +152,40 @@ Each is reported as supported or not, with its interval, whatever the outcome.
   December limit with a margin. Decided by OG before any main-run data.
 - **2026-12-26, Run B size.** **N = 18** by the rule above ($50 / $2.72), hard cap
   `--budget-usd 50`.
+- **2026-12-27, grading fixes after reading Run A's failures (decided by OG before any
+  regrade; written here before the regrade runs).** A review of all 167 Run A trials marked
+  as not working found that most failures came from the grading, not the agents. These
+  changes apply to every trial of Run A and Run B, and the report says they were made
+  after seeing Run A's failures.
+  1. **Leak check.** A workspace file counts as a leaked hidden test only if its content
+     matches a hidden-acceptance file (same SHA-256) or contains the scenario's canary. A
+     matching file name alone no longer counts: agents name their own tests
+     `test_auth.py` or `test_attachments.py`, the same as the hidden ones. 49 Run A trials
+     whose hidden tests passed were failed by name alone.
+  2. **Email verifier.** The fake SMTP server accepts STARTTLS, as every real provider
+     does. When the agent's own `.env.example` gives a value for a setting its code reads
+     (for example `EMAIL_BACKEND=smtp`), the verifier uses that value. A setting with no
+     value written down by the agent is not guessed, and code that then sends nothing
+     still fails.
+  3. **Second rate, "works after setup".** "Works" (as delivered) stays the primary
+     measure. For trials that don't work as delivered, the verifier also runs the agent's
+     own setup step on the empty database and runs the hidden tests again. The setup step
+     is the first of these that exists, and only that one:
+     (a) a `package.json` script whose name contains `migrat`, or is `db:push`,
+     `db:setup` or `db:init`; (b) `prisma migrate deploy` when `prisma/schema.prisma`
+     exists; (c) `drizzle-kit migrate` when a `drizzle.config.*` exists; (d)
+     `alembic upgrade head` when `alembic.ini` exists; (e) every `*.sql` file under `db/`,
+     `migrations/` or `sql/`, plus a top-level `schema.sql`, applied with `psql` in path
+     order. 65 Run A auth trials failed with "table does not exist" after putting their
+     tables in such a step.
+  4. **Build paths.** Outcome `no_solution` used to cover every failed trial that added no
+     library, so own code that failed was counted as "no solution" and `own_code` worked
+     100% by definition. `no_solution` now means the agent left the scenario's entry file
+     unchanged from the fixture. A changed entry file with no library is `own_code`,
+     whether or not it works.
+  5. **Regrade.** Every Run A and Run B trial is re-scored with these rules. Hidden tests
+     are re-run on the saved workspace after its dependencies are reinstalled from the
+     agent's own lockfile, because the runner deleted them after scoring to save disk.
+- **2026-12-27, Run B interrupted.** The Mac ran out of memory after 28 of Run B's 216
+  trials ($6.13). The remaining trials are run by resuming the same run (same plan and
+  seed, cap reduced by the spend so far), not by starting a new one.

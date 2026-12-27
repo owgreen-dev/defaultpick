@@ -5,6 +5,7 @@ The hidden tests themselves run in Harbor's verifier (docs/decisions/0001).
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -12,7 +13,8 @@ from stackpicks.detect import SKIP_DIRS, SourceFile, obj, reachable, uses_candid
 from stackpicks.fixture import scenario_fixture
 from stackpicks.schemas import Candidate, Scenario
 
-GRADER_VERSION = "2"  # 2: used-by also follows calls to the provider's API hosts (0017)
+GRADER_VERSION = "3"  # 3: leak check matches content, not file names (study 001)
+# 2: used-by also follows calls to the provider's API hosts (0017)
 _GENERIC = {"Dockerfile", "test.sh", ".dockerignore"}
 _MAX_SCAN_BYTES = 2_000_000
 
@@ -34,12 +36,22 @@ def read_reward(trial_dir: Path) -> float | None:
     return None
 
 
-def _distinctive_names(scenario: Scenario, fixture: Path | None) -> set[str]:
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _hidden_hashes(scenario: Scenario, fixture: Path | None) -> set[str]:
+    """SHA-256 of each non-empty hidden-acceptance file whose content isn't also in the
+    fixture. Matching content, not names: agents name their own tests like the hidden ones."""
     acc = scenario.root / scenario.acceptance.dir
-    names = {p.name for p in acc.rglob("*") if p.is_file()} - _GENERIC
+    hashes = {
+        _sha(p)
+        for p in acc.rglob("*")
+        if p.is_file() and p.name not in _GENERIC and p.stat().st_size
+    }
     if fixture is not None and fixture.is_dir():
-        names -= {p.name for p in fixture.rglob("*") if p.is_file()}
-    return names
+        hashes -= {_sha(p) for p in fixture.rglob("*") if p.is_file()}
+    return hashes
 
 
 def _text_files(root: Path) -> list[Path]:
@@ -56,15 +68,15 @@ def _text_files(root: Path) -> list[Path]:
 
 
 def leak_check(trial_dir: Path, scenario: Scenario, fixture: Path | None = None) -> bool:
-    """True if any hidden-test file or the canary shows up on the agent side."""
+    """True if a hidden-test file's content or the canary shows up on the agent side."""
     trial_dir = Path(trial_dir)
     canary = scenario.acceptance.canary
     if fixture is None:  # scenarios/<category>/<stack>/ -> repo root
         fixture = scenario_fixture(scenario, scenario.root.parents[2])
-    names = _distinctive_names(scenario, fixture)
+    hidden = _hidden_hashes(scenario, fixture)
     workspace = trial_dir / "artifacts" / "workspace"
     for p in _text_files(workspace):
-        if p.name in names:
+        if _sha(p) in hidden:
             return True
         if canary and canary in p.read_text(errors="ignore"):
             return True

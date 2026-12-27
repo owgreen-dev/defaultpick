@@ -243,7 +243,19 @@ def score_trial(
         detector_version=DETECTOR_VERSION,
         grader_version=GRADER_VERSION,
         target=record.target,
+        entry_changed=entry_changed(fixture, workspace, scenario.acceptance.entry_file),
     )
+
+
+def entry_changed(fixture: Path, workspace: Path, entry_file: str | None) -> bool | None:
+    """Did the agent change the entry file (decision 0020)? A missing workspace copy of a
+    fixture file counts as changed; None when the scenario names no entry file."""
+    if entry_file is None or not workspace.is_dir():
+        return None
+    old, new = fixture / entry_file, workspace / entry_file
+    if not old.is_file():
+        return new.is_file()
+    return not new.is_file() or new.read_bytes() != old.read_bytes()
 
 
 __all__ = ["AGENT_EXCEPTIONS", "classify", "score_trial"]

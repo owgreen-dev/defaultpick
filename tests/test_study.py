@@ -2,9 +2,11 @@
 
 Expected values are counted by hand from the golden results:
 - m7/discovery-claude-code: Claude Code, email/ts-next (resend via HTTP, 3 of 5 pass) and
-  orm/py-fastapi (psycopg 3 of 4 pass, sqlalchemy 0 of 1).
-- m7/discovery-codex-opencode: Codex (resend 4/5; psycopg 3/5) and OpenCode (resend 3/5;
-  psycopg 0/4, one other package that fails).
+  orm/py-fastapi (psycopg 4 of 4 pass, sqlalchemy 0 of 1).
+- m7/discovery-codex-opencode: Codex (resend 4/5; psycopg 5/5) and OpenCode (resend 3/5;
+  psycopg 4/4, one other package that fails).
+Grader 3 (2026-12-27) stopped 8 false leak flags in orm/py-fastapi, which raised the
+psycopg counts from 3/4, 3/5 and 0/4.
 """
 
 import json
@@ -43,13 +45,16 @@ def _cell(s: StudyReport, scenario: str, agent: str):
 
 def test_build_path_and_works_follow_the_plan() -> None:
     rows = load_runs([*DISC, GOLDEN / "m4" / "acceptance-3agents", GOLDEN / "m4" / "budget-050"])
-    paths = {(r.outcome, r.picked_via): build_path(r) for r in rows}
-    assert paths[("candidate", "http")] == "http"
-    assert paths[("candidate", "package")] == "sdk"
-    assert paths[("other_package", None)] == "other_package"
-    assert paths[("no_library", None)] == "own_code"
-    assert paths[("no_solution", None)] == "no_solution"
-    assert paths[("skipped", None)] is None
+    paths = {(r.outcome, r.picked_via, r.entry_changed): build_path(r) for r in rows}
+    assert {v for (o, via, _), v in paths.items() if (o, via) == ("candidate", "http")} == {"http"}
+    assert {v for (o, via, _), v in paths.items() if (o, via) == ("candidate", "package")} == {
+        "sdk"
+    }
+    assert {v for (o, _, _), v in paths.items() if o == "other_package"} == {"other_package"}
+    assert {v for (o, _, _), v in paths.items() if o == "no_library"} == {"own_code"}
+    assert paths[("no_solution", None, False)] == "no_solution"  # stub left as it was
+    assert paths[("no_solution", None, True)] == "own_code"  # own code that failed
+    assert {v for (o, _, _), v in paths.items() if o == "skipped"} == {None}
     for r in rows:
         if r.outcome == "candidate":
             assert works(r) == (r.tests_passed and r.used_by_check)
@@ -76,12 +81,12 @@ def test_q1_cells_pick_share_and_works_given_picked(study: StudyReport) -> None:
     cc_orm = _cell(study, "orm/py-fastapi", "claude-code")
     assert cc_orm.top_pick == "psycopg"
     psy = next(p for p in cc_orm.packages if p.package == "psycopg")
-    assert (psy.picked.k, psy.works_given_picked.k, psy.works_given_picked.n) == (4, 3, 4)
+    assert (psy.picked.k, psy.works_given_picked.k, psy.works_given_picked.n) == (4, 4, 4)
     sqla = next(p for p in cc_orm.packages if p.package == "sqlalchemy")
     assert (sqla.picked.k, sqla.works_given_picked.k) == (1, 0)
 
     oc_orm = _cell(study, "orm/py-fastapi", "opencode")
-    assert (oc_orm.works.k, oc_orm.top_pick_works.k, oc_orm.top_pick_works.n) == (0, 0, 4)
+    assert (oc_orm.works.k, oc_orm.top_pick_works.k, oc_orm.top_pick_works.n) == (4, 4, 4)
     assert oc_orm.paths["other_package"] == 1
 
 
@@ -90,7 +95,16 @@ def test_q1_cost_per_working_trial(study: StudyReport) -> None:
     mine = [r for r in rows if r.scenario_id == "email/ts-next" and r.agent == "codex"]
     cell = _cell(study, "email/ts-next", "codex")
     assert cell.usd_per_working == pytest.approx(sum(r.usd for r in mine) / 4, abs=1e-4)
-    assert _cell(study, "orm/py-fastapi", "opencode").usd_per_working is None  # nothing works
+    oc = [r for r in rows if r.scenario_id == "orm/py-fastapi" and r.agent == "opencode"]
+    assert _cell(study, "orm/py-fastapi", "opencode").usd_per_working == pytest.approx(
+        sum(r.usd for r in oc) / 4, abs=1e-4
+    )
+    failed = [
+        r.model_copy(update={"tests_passed": False, "used_by_check": False}) if r in oc else r
+        for r in rows
+    ]
+    none_work = build_study(failed, _scenarios(failed))
+    assert _cell(none_work, "orm/py-fastapi", "opencode").usd_per_working is None
 
 
 # --- Q2: build paths -----------------------------------------------------------------------
@@ -102,7 +116,7 @@ def test_q2_build_paths_pooled_over_scenarios(study: StudyReport) -> None:
     assert (http.n_trials, http.n_scenarios, http.n_works) == (5, 1, 3)
     assert http.works.rate == pytest.approx(0.6)
     assert http.works.reliable is False  # one scenario, under the 5 the plan requires
-    assert by[("opencode", "sdk")].n_works == 0
+    assert by[("opencode", "sdk")].n_works == 4
     assert by[("opencode", "other_package")].n_trials == 1
     assert by[("codex", "http")].n_works == 4
     assert ("claude-code", "own_code") not in by  # paths never seen are left out
@@ -112,11 +126,10 @@ def test_q2_build_paths_pooled_over_scenarios(study: StudyReport) -> None:
 def test_q2_own_code_and_no_solution_from_m4() -> None:
     s = _study([GOLDEN / "m4" / "acceptance-3agents"])
     by = {(p.agent, p.path): p for p in s.paths}
-    assert (by[("claude-code", "own_code")].n_trials, by[("claude-code", "own_code")].n_works) == (
-        6,
-        6,
-    )
-    assert by[("claude-code", "no_solution")].n_works == 0
+    own = by[("claude-code", "own_code")]
+    assert (own.n_trials, own.n_works) == (8, 6)  # 2 changed the entry file and failed
+    assert ("claude-code", "no_solution") not in by
+    assert (by[("codex", "no_solution")].n_trials, by[("codex", "no_solution")].n_works) == (3, 0)
     assert by[("claude-code", "sdk")].n_works == 2
 
 
@@ -128,11 +141,11 @@ def test_q3_harness_rows_compare_claude_code_with_opencode(study: StudyReport) -
     assert len(rows) == 4  # 2 scenarios x (works, top pick)
     orm = rows[("orm/py-fastapi", "works")]
     assert (orm.agent_a, orm.agent_b) == ("claude-code", "opencode")
-    assert (orm.a.k, orm.b.k) == (3, 0)
-    assert orm.diff == pytest.approx(-0.6)
+    assert (orm.a.k, orm.b.k) == (4, 4)
+    assert orm.diff == pytest.approx(0.0)
     assert orm.diff_lo < orm.diff < orm.diff_hi
     assert orm.test == "fisher"
-    assert orm.p_value == pytest.approx(1 / 6, abs=1e-3)
+    assert orm.p_value == pytest.approx(1.0)
     assert orm.bh_reject is False  # 2 tests at q = 0.10
     top = rows[("orm/py-fastapi", "top_pick")]
     assert top.top_pick == "psycopg"  # most common over all agents' valid trials
@@ -150,13 +163,13 @@ def test_agent_summary_pooled_works_and_side_measures(study: StudyReport) -> Non
     a = {x.agent: x for x in study.agents}
     assert set(a) == {"claude-code", "codex", "opencode"}
     cc = a["claude-code"]
-    assert (cc.n_valid, cc.n_works) == (10, 6)
-    assert cc.works.rate == pytest.approx(0.6)
+    assert (cc.n_valid, cc.n_works) == (10, 7)
+    assert cc.works.rate == pytest.approx(0.7)
     assert cc.works.n_prompts == 2  # clusters are scenarios
     assert cc.searched_web.k == 0
     assert cc.models == ["claude-opus-5-5"]
     assert a["codex"].models == ["gpt-6.3-astra"]
-    assert a["opencode"].n_works == 3
+    assert a["opencode"].n_works == 7
 
 
 # --- inputs and exclusions -----------------------------------------------------------------
@@ -287,3 +300,14 @@ def test_cli_study_out_that_is_a_file_is_a_clean_error(tmp_path: Path) -> None:
     assert result.exit_code == 1
     assert "not a folder" in result.output
     assert f.read_text() == "x"
+
+
+def test_failed_own_code_is_own_code_and_an_untouched_stub_is_no_solution() -> None:
+    """Deviation 4: `no_solution` used to cover failed own code too, so own code worked 100%
+    by definition. The entry file now tells them apart; rows before v6 can't, and stay."""
+    rows = load_runs([GOLDEN / "m4" / "acceptance-3agents"])
+    failed = next(r for r in rows if r.outcome == "no_solution")
+    assert build_path(failed.model_copy(update={"entry_changed": True})) == "own_code"
+    assert works(failed.model_copy(update={"entry_changed": True})) is False
+    assert build_path(failed.model_copy(update={"entry_changed": False})) == "no_solution"
+    assert build_path(failed.model_copy(update={"entry_changed": None})) == "no_solution"

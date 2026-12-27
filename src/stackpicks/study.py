@@ -92,6 +92,11 @@ def build_path(r: TrialResult) -> BuildPath | None:
         return "other_package"
     if r.outcome == "no_library":
         return "own_code"
+    # Outcome no_solution covers every failed trial without a library. A changed entry file
+    # means the agent wrote its own code and it failed (deviation 4, decision 0020); rows
+    # before v6 (entry_changed None) can't tell, so they stay no_solution.
+    if r.entry_changed:
+        return "own_code"
     return "no_solution"
 
 

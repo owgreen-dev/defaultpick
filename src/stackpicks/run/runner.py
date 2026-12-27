@@ -334,6 +334,7 @@ def run(
     history: list[TrialResult] | None = None,
     keep_workspaces: bool = False,
     target: str | None = None,
+    resume: Path | None = None,
 ) -> Path:
     """Run the matrix and return the run directory.
 
@@ -342,6 +343,8 @@ def run(
 
     history: earlier result rows for expected costs (default: runs_dir and traces/golden).
     keep_workspaces: keep node_modules in saved workspaces (needed for a later --regrade).
+    resume: an earlier run directory to finish. The matrix must match its manifest; only
+    trials without a result row run, and the budget is cut by what the kept rows spent.
     """
     if concurrency < 1:
         raise ValueError("concurrency must be at least 1")
@@ -375,15 +378,37 @@ def run(
         (c.scenario_id, c.agent): c.per_trial for c in estimate_cost(plan, by_id, history, models)
     }
 
-    run_id = new_run_id()
-    run_dir = Path(runs_dir) / run_id
-    for sub in ("tasks", "jobs", "trials", "logs"):
-        (run_dir / sub).mkdir(parents=True, exist_ok=True)
-    for s in scenarios:
-        snap = run_dir / "scenarios" / s.id / "scenario.yaml"
-        snap.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(s.root / "scenario.yaml", snap)
+    done_rows: list[TrialResult] = []
+    budget_left = budget_usd
+    if resume is not None:
+        run_dir = Path(resume)
+        run_id = run_dir.name
+        done_rows = _check_resume(run_dir, scenarios, agents, trials, seed, target, budget_usd)
+        done = {r.trial_id for r in done_rows}
+        plan = [t for t in plan if t.trial_id not in done]
+        spent = sum(r.usd for r in done_rows)
+        if budget_usd is not None:
+            budget_left = round(budget_usd - spent, 4)
+        n_resume = len(list((run_dir / "logs").glob("resume-*.txt"))) + 1
+        alias = f"run-{run_id}-resume{n_resume}" if live else None
+        (run_dir / "logs" / f"resume-{n_resume}.txt").write_text(
+            f"resumed at {datetime.now(UTC).isoformat()}: {len(done)} trials kept "
+            f"(${spent:.2f}), {len(plan)} to run, budget left ${budget_left}\n"
+        )
+        echo(f"resuming {run_id}: {len(done)} trials kept, {len(plan)} to run")
+    else:
+        run_id = new_run_id()
+        run_dir = Path(runs_dir) / run_id
+        for sub in ("tasks", "jobs", "trials", "logs"):
+            (run_dir / sub).mkdir(parents=True, exist_ok=True)
+        for s in scenarios:
+            snap = run_dir / "scenarios" / s.id / "scenario.yaml"
+            snap.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(s.root / "scenario.yaml", snap)
+        alias = f"run-{run_id}" if live else None
     for t in plan:
+        if (run_dir / "tasks" / t.trial_id).exists():
+            continue  # compiled when the run started (resume)
         s = by_id[t.scenario_id]
         ref = solution or _default_reference(s, target)
         compile_task(
@@ -393,33 +418,32 @@ def run(
             repo_root=repo_root,
             solution=ref if t.agent == "oracle" else None,
         )
-
-    alias = f"run-{run_id}" if live else None
-    manifest = RunManifest(
-        run_id=run_id,
-        stackpicks_version=__version__,
-        harbor_version=_harbor_version(),
-        git_sha=_git_sha(repo_root),
-        agents=[
-            AgentSpec(
-                id=p.id,
-                harbor_agent=p.harbor_agent,
-                agent_version=p.version or "builtin",
-                model=(model or p.model or "none") if p.live else "none",
-            )
-            for p in profiles.values()
-        ],
-        scenarios=[s.id for s in scenarios],
-        trials_per_cell=trials,
-        sampling_seed=seed,
-        images={s.stack: _inputs_digest(repo_root, s) for s in scenarios},
-        budget_usd=budget_usd,
-        litellm_key_alias=alias,
-        host={"os": platform.platform(), "docker": _docker_version()},
-        concurrency=concurrency,
-        target=target,
-    )
-    _write_json(run_dir / "manifest.json", manifest.model_dump_json(indent=2))
+    if resume is None:
+        manifest = RunManifest(
+            run_id=run_id,
+            stackpicks_version=__version__,
+            harbor_version=_harbor_version(),
+            git_sha=_git_sha(repo_root),
+            agents=[
+                AgentSpec(
+                    id=p.id,
+                    harbor_agent=p.harbor_agent,
+                    agent_version=p.version or "builtin",
+                    model=(model or p.model or "none") if p.live else "none",
+                )
+                for p in profiles.values()
+            ],
+            scenarios=[s.id for s in scenarios],
+            trials_per_cell=trials,
+            sampling_seed=seed,
+            images={s.stack: _inputs_digest(repo_root, s) for s in scenarios},
+            budget_usd=budget_usd,
+            litellm_key_alias=alias,
+            host={"os": platform.platform(), "docker": _docker_version()},
+            concurrency=concurrency,
+            target=target,
+        )
+        _write_json(run_dir / "manifest.json", manifest.model_dump_json(indent=2))
 
     def default_factory(project: str) -> Proxy:
         return Proxy(project, env=env, log_path=run_dir / "logs" / "litellm.log")
@@ -430,8 +454,8 @@ def run(
         proxy: Any = None
         team: str | None = None
         if live:
-            assert budget_usd is not None and alias is not None
-            echo(f"starting LiteLLM proxy, team {alias} with max_budget ${budget_usd:g}")
+            assert budget_left is not None and alias is not None
+            echo(f"starting LiteLLM proxy, team {alias} with max_budget ${budget_left:g}")
             proxy = stack.enter_context(factory("stackpicks-" + run_id.lower()[-4:]))
             used = sorted({proxy_model_name(models[p.id] or "") for p in live})
             missing = proxy.unpriced(used)
@@ -441,9 +465,12 @@ def run(
                     "recorded as $0 and the budget would never trip. Add prices to "
                     "infra/litellm/config.yaml."
                 )
-            team = proxy.create_team(alias, budget_usd)
+            team = proxy.create_team(alias, budget_left)
         pool = stack.enter_context(ThreadPoolExecutor(max_workers=concurrency))
         costs: dict[str, list[float]] = {a: [] for a in agents}
+        for r in done_rows:  # a resumed run's kept trials inform expected costs
+            if r.outcome != "skipped":
+                costs[r.agent].append(r.usd)
         inflight: dict[Future[TrialRecord], tuple[PlannedTrial, float]] = {}
         results_file = run_dir / "results.jsonl"
         stopped = False
@@ -495,10 +522,10 @@ def run(
             key: str | None = None
             cap = scenario.budget.max_usd
             expected = 0.0
-            if profile.live and proxy is not None and budget_usd is not None:
+            if profile.live and proxy is not None and budget_left is not None:
                 spent = proxy.team_spend(team)
                 reserved = sum(e for _, e in inflight.values())
-                remaining = budget_usd - spent - reserved
+                remaining = budget_left - spent - reserved
                 expected = (
                     mean(costs[t.agent]) if costs[t.agent] else prior[(t.scenario_id, t.agent)]
                 )
@@ -530,6 +557,31 @@ def run(
         while inflight:
             collect(block=True)
     return run_dir
+
+
+def _check_resume(
+    run_dir: Path,
+    scenarios: list[Scenario],
+    agents: list[str],
+    trials: int,
+    seed: int,
+    target: str | None,
+    budget_usd: float | None,
+) -> list[TrialResult]:
+    """The kept result rows of a run to resume; refuses a matrix that differs from it."""
+    old = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
+    pairs: list[tuple[str, object, object]] = [
+        ("scenarios", old.scenarios, [s.id for s in scenarios]),
+        ("agents", [a.id for a in old.agents], agents),
+        ("trials_per_cell", old.trials_per_cell, trials),
+        ("sampling_seed", old.sampling_seed, seed),
+        ("target", old.target, target),
+        ("budget_usd", old.budget_usd, budget_usd),
+    ]
+    bad = [name for name, a, b in pairs if a != b]
+    if bad:
+        raise ValueError(f"can't resume {run_dir.name}: {', '.join(bad)} differ from its manifest")
+    return _read_rows(run_dir / "results.jsonl")
 
 
 def _record(
@@ -620,8 +672,9 @@ def _run_one(
     trial_dir: Path | None = None
     attempts = 0
     cut = False
+    earlier = len(list((run_dir / "jobs").glob(f"{t.trial_id}-a*")))  # a resumed trial
     for attempts in range(1, MAX_ATTEMPTS + 1):
-        job_name = f"{t.trial_id}-a{attempts}"
+        job_name = f"{t.trial_id}-a{earlier + attempts}"
         cmd = build_harbor_cmd(
             harbor,
             run_dir / "tasks" / t.trial_id,

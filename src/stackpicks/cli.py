@@ -147,9 +147,20 @@ def run(
             "run measures correct use."
         ),
     ] = None,
+    resume: Annotated[
+        str | None,
+        typer.Option(
+            help="Finish a stopped run (run id under --runs-dir). Give the same scenarios, "
+            "agents, trials, seed and budget; only trials without a result run."
+        ),
+    ] = None,
 ) -> None:
     """Run a scenario matrix through Harbor (live agents require --budget-usd)."""
     agent_list = _agents(agents)
+    resume_dir = runs_dir / resume if resume else None
+    if resume_dir is not None and not (resume_dir / "manifest.json").is_file():
+        typer.echo(f"no run {resume} in {runs_dir}", err=True)
+        raise typer.Exit(code=2)
     if package is not None:
         try:
             names = {resolve_target(load_scenario(s), package).name for s in scenarios}
@@ -182,6 +193,7 @@ def run(
             concurrency=concurrency,
             keep_workspaces=keep_workspaces,
             target=package,
+            resume=resume_dir,
         )
     except ValueError as e:
         typer.echo(str(e), err=True)
