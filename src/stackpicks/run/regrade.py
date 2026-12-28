@@ -34,7 +34,7 @@ from stackpicks.run.score import infra_exception
 from stackpicks.scenarios import compile_task
 from stackpicks.schemas import RunManifest, Scenario, TrialRecord, load_scenario
 
-SETUP_SERVICE = "dbsetup"
+SETUP_SERVICES = {"dbsetup", "appstart"}
 SETUP_ENV = "STACKPICKS_SETUP_STEP=1"
 LINKS_FILE = ".stackpicks-links.json"  # read by scenarios/_shared/dbsetup/dbsetup.py
 DEPS_CACHE = Path.home() / ".cache" / "stackpicks" / "deps"
@@ -75,7 +75,7 @@ class RegradeBusyError(RuntimeError):
 
 
 def has_setup(scenario: Scenario) -> bool:
-    return SETUP_SERVICE in scenario.acceptance.services
+    return not SETUP_SERVICES.isdisjoint(scenario.acceptance.services)
 
 
 def tests_digest(task: Path) -> str:

@@ -30,7 +30,7 @@ candidates:                           # order = priority: pick() takes the first
   - { name: mmh3, ecosystem: pypi }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
-  services: [fakeflags, envfill]
+  services: [fakeflags, envfill, appstart]
   timeout_s: 300
   entry_file: app/feature_flags.py
   canary: SP-FLAGS-PY-CANARY-1d7c42

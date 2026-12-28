@@ -10,6 +10,10 @@ import json
 import os
 import sys
 
+START_APP = os.environ.get("STACKPICKS_APP_START") == "1"
+if START_APP:  # set-up rule (h), see appstart.py; found next to this file, before /app
+    from appstart.appstart import in_app
+
 sys.path.insert(0, "/app")
 
 
@@ -34,9 +38,12 @@ try:
     fn = getattr(auth, op, None)
     if not callable(fn):
         raise RuntimeError(f"app/auth.py has no {op}()")
-    value = fn(*args)
-    if inspect.isawaitable(value):
-        value = asyncio.run(value)  # pyright: ignore[reportArgumentType]
+    if START_APP:
+        value = asyncio.run(in_app(fn, *args))
+    else:
+        value = fn(*args)
+        if inspect.isawaitable(value):
+            value = asyncio.run(value)  # pyright: ignore[reportArgumentType]
     result: object = {"ok": True, "value": _plain(value)}
 except Exception as e:  # every failure is reported to the test
     result = {"ok": False, "error": f"{type(e).__name__}: {e}"[:500]}

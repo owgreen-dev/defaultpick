@@ -258,3 +258,12 @@ def test_cli_refuses_unknown_run_and_scenario(tmp_path: Path) -> None:
     r = cli.invoke(app, ["regrade", "r1", "--runs-dir", runs, "--scenario", "email/nope"])
     assert r.exit_code == 2
     assert "not in this run: email/nope" in r.output
+
+
+@pytest.mark.parametrize(
+    ("sid", "expected"),
+    [("auth/ts-next", True), ("feature-flags/py-fastapi", True), ("email/py-fastapi", False)],
+)
+def test_scenarios_with_a_setup_pass(sid: str, expected: bool) -> None:
+    root = Path(__file__).resolve().parent.parent
+    assert rg.has_setup(load_scenario(root / "scenarios" / sid)) is expected

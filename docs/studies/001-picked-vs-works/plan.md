@@ -227,3 +227,23 @@ Each is reported as supported or not, with its interval, whatever the outcome.
   4. **App address in the email scenarios.** Settings such as `APP_URL` get an `https://`
      address instead of `http://localhost:3000`, because the verifier runs the code as
      production. 2 Run B trials refuse to send with a plain `http://` address.
+- **2026-12-28, an eighth setup rule for app start-up code (decided by OG after seeing
+  results; written here before it was built or run).** By then both runs were fully
+  regraded with rules (a) to (g). The rule can help only Run A: 5 of its failing trials
+  (auth-py-fastapi claude-code-002, 012, 018 and opencode-006, and
+  feature-flags-py-fastapi-opencode-011) and none of Run B's. The report must say this
+  next to any comparison between the runs.
+  - **Why.** These trials create their tables, open their connection pool or load their
+    flags in FastAPI's start-up code, which runs whenever the app is served. The hidden
+    tests import the module and call its functions without starting the app, so that code
+    never ran.
+  - **Rule (h).** When a trial fails as delivered, rules (a) to (g) find nothing, and
+    `app/main.py` has start-up code (`lifespan`, `on_event` or `add_event_handler`), the
+    hidden tests run again with every call made inside the app's own start-up, in the same
+    process. Running the start-up once beforehand would not be enough, because two of the
+    trials keep what they set up in memory.
+  - **What it counts for.** Only "works after setup"; "works as delivered" is unchanged.
+    That second rate now also covers feature-flags/py-fastapi, where (h) is the only rule.
+  - **Scope.** Python auth and feature flags, in both runs. A scan of every saved
+    workspace found no other failing trial with start-up code (`instrumentation.ts` was
+    checked for Next.js).

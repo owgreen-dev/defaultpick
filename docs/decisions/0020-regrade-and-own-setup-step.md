@@ -82,3 +82,20 @@ Deviations, which also says whom the changes help).
   be fragile. Clients that wait for the greeting get it up to 1 second later.
 - **`envfill.py --email`** gives `APP_URL` and similar settings an https address. Only the
   email verifiers pass the flag, so the auth scenarios keep `http://localhost:3000`.
+
+## Addendum, 2026-12-28: rule (h), the app's own start-up code
+
+Approved by OG after seeing results; it can help only Run A (study 001, `plan.md`,
+Deviations).
+
+- **When.** In the second pass, if `dbsetup` finds no step and `app/main.py` has start-up
+  code. `appstart.py` records rule `h` in `setup.json`, and test.sh sets
+  `STACKPICKS_APP_START=1`.
+- **How.** The hidden-test runners make each call through `in_app`, which enters
+  `app.router.lifespan_context` first. Everything stays in one process, because some apps
+  keep a pool or their flags in memory. Sync functions run in a worker thread, as FastAPI
+  runs them. A start-up error fails the call; a shutdown error doesn't.
+- **Its own shared service.** `appstart` is separate from `dbsetup`, so only the Python
+  auth and feature-flags tests change and the TypeScript auth regrades stay valid.
+- `has_setup` is now true for a scenario with either service, which adds
+  feature-flags/py-fastapi to the "after setup" rate.

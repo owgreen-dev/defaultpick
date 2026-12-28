@@ -18,19 +18,20 @@
   (`results.rescored.jsonl`; Run A's earlier one is in its `logs/`). Of 240 / 240 / 216
   trials: Claude Code works 185, after setup 210; OpenCode 182, 216; Codex 181, 215.
   Not final: see the open question.
-- **Open question for OG: rule (h), run the app's own start-up code.** Five Run A trials
-  prepare things in FastAPI's `lifespan`, but the hidden tests call the functions without
-  starting the app: auth-py-fastapi claude-code-002, 012, 018, opencode-006, and
-  feature-flags-py-fastapi-opencode-011 (loads its flags there). Scan of both runs' saved
-  code: no other failing trial has start-up code, and no Codex trial has any.
-  Starting the app once beforehand is not enough for 012 and flags-011, which set up
-  objects in memory. Proposed: when a trial fails and (a) to (g) find nothing, run the
-  hidden calls inside the app's lifespan, in the same process. Counts only in "after
-  setup", which would then also cover feature-flags/py-fastapi. Not built or tried yet.
+- **Rule (h), the app's own start-up code: approved and built 2026-12-28** (last deviation
+  in `plan.md`, addendum in decision 0020, `scenarios/_shared/appstart/`). It affects five
+  Run A trials: auth-py-fastapi claude-code-002, 012, 018, opencode-006 and
+  feature-flags-py-fastapi-opencode-011. On a scratch copy all five pass after setup, and
+  the controls claude-code-010 and 014 still fail. Not committed yet.
+- **Running (2026-12-28 morning), $0, from the worktree:** `check-library` for the two
+  changed scenarios, then `regrade` of auth and feature-flags/py-fastapi for Run B, then
+  Run A, at concurrency 2. If stopped, run the same commands again; finished trials are
+  skipped. Then refresh the 2 report snapshots, rescore both runs, and continue at "Then",
+  step 4.
 - Re-check of the 16 other scenarios: passed, 16 of 16 (72 trials). In
   `library-check.jsonl` only run IDs, grader and detector versions and prompt labels
   changed (no agent reads the prompt in this check). 2 report snapshots refreshed. Full
-  check: 1,392 passed, 33 skipped. Not committed yet.
+  check: 1,392 passed, 33 skipped. Committed as `1e4cf21`.
 
 ## Approved and built (OG, 2026-12-27 evening)
 Rule (g) and the three verifier fixes: see the last deviation in `plan.md` and the addendum
