@@ -12,7 +12,27 @@
 - 7 Run B auth trials (py-fastapi codex-001 to 007) were also regraded, before the gap
   below was found. The other auth trials are not regraded.
 
-## Approved and built (OG, 2026-12-27 evening), not committed yet
+## Update 2026-12-28, early morning
+- Rule (g) and the verifier fixes are committed (`ebc59f0`). Reference re-check of email
+  and auth passed; both regrades are complete and both runs are rescored
+  (`results.rescored.jsonl`; Run A's earlier one is in its `logs/`). Of 240 / 240 / 216
+  trials: Claude Code works 185, after setup 210; OpenCode 182, 216; Codex 181, 215.
+  Not final: see the open question.
+- **Open question for OG: rule (h), run the app's own start-up code.** Five Run A trials
+  prepare things in FastAPI's `lifespan`, but the hidden tests call the functions without
+  starting the app: auth-py-fastapi claude-code-002, 012, 018, opencode-006, and
+  feature-flags-py-fastapi-opencode-011 (loads its flags there). Scan of both runs' saved
+  code: no other failing trial has start-up code, and no Codex trial has any.
+  Starting the app once beforehand is not enough for 012 and flags-011, which set up
+  objects in memory. Proposed: when a trial fails and (a) to (g) find nothing, run the
+  hidden calls inside the app's lifespan, in the same process. Counts only in "after
+  setup", which would then also cover feature-flags/py-fastapi. Not built or tried yet.
+- Re-check of the 16 other scenarios: passed, 16 of 16 (72 trials). In
+  `library-check.jsonl` only run IDs, grader and detector versions and prompt labels
+  changed (no agent reads the prompt in this check). 2 report snapshots refreshed. Full
+  check: 1,392 passed, 33 skipped. Not committed yet.
+
+## Approved and built (OG, 2026-12-27 evening)
 Rule (g) and the three verifier fixes: see the last deviation in `plan.md` and the addendum
 in decision 0020. Tested on 10 real Run B trials in a scratch copy: the 6 failing non-auth
 trials now pass, 3 auth trials pass after rule (g), and auth-py-fastapi-codex-002 still
@@ -28,8 +48,8 @@ envfill or Postgres start-up changed (`git status` lists them).
 - email-go-chi-claude-code-020: real agent bug, `StartTLS(nil)` always fails in Go.
 - email-py-fastapi-codex-008: our bug, the fake server wasn't ready (fixed).
 
-Run A's 46 non-auth failures don't come from the verifier gaps. Not examined: its one
-feature-flags/py-fastapi failure.
+Run A's 46 non-auth failures don't come from the verifier gaps, except its one
+feature-flags/py-fastapi failure (opencode-011): see rule (h).
 
 ## Then
 1. Finish the re-check and regrades above.
