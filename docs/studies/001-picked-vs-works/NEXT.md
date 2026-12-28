@@ -1,4 +1,26 @@
-# Study 001: where we are (saved 2026-12-27, evening, before a Mac restart)
+# Study 001: where we are (saved 2026-12-28)
+
+**This section is current. Everything under "Older handoff" is history.**
+
+- Runs, regrades (rules (a) to (h)) and rescoring are complete. The regraded rows are now
+  `results.jsonl` in both `runs/` folders; the first grading is `results.original.jsonl`.
+  Copies of both are in `results/run-a` and `results/run-b`.
+- Final, works / after set-up: Claude Code 185 / 213 of 240, OpenCode 182 / 218 of 240,
+  Codex 181 / 215 of 216.
+- Drafted: [report.md](report.md), tables in `results/`, `docs/walkthroughs/M9.md`,
+  `docs/STATUS.md`.
+- Correction: auth-py-fastapi-codex-002 does document its command in the README (wrapped
+  over two lines, so rule (f) misses it). Earlier notes said it was only in chat.
+
+## Open
+1. **Export:** `stackpicks export` refuses both runs: 38 gitleaks findings in Run A, 1 in
+   Run B, all false positives when checked with values masked. OG decides how to handle them.
+2. OG reviews the report; then publish (OG's step, outside weekday 8am to 5pm).
+3. Remove the worktree `../stackpicks-runb` (`git worktree remove --force`).
+
+---
+
+# Older handoff (2026-12-27 and 28)
 
 **This section is current. Everything under "Older handoff" is history.**
 
@@ -62,9 +84,10 @@ feature-flags/py-fastapi failure (opencode-011): see rule (h).
    then study tables, report, export, M9 walkthrough, `docs/STATUS.md`.
 5. Remove the worktree `../stackpicks-runb` (frozen at `089beea`, used for the regrades).
 
+
 ---
 
-# Older handoff
+# Older handoff (before that)
 
 # Study 001: where work stands (2026-12-27)
 

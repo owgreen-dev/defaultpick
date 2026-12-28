@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-25, after M8 (MCP server, skill, open-data export).** This file is updated in place at the end of
+**As of 2026-12-28, M9 nearly done: study 001 is run, graded and drafted, not published.** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -32,9 +32,10 @@ Two modes:
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
 | M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, `43fd1d2` | $13.59 |
 | M8 | MCP server, skill, open-data export | Done 2026-12-25 | `eb90bf8` | $0 |
-| M9 | First public dataset | Next; OG's call on budget and timing | | live |
+| M9 | First public dataset: study 001, 12 scenarios, 696 trials | Drafted 2026-12-28; export blocked by the leak scan, not published | `41e7762` to `25728b8`, more to come | $172.30 |
 
-Live spend so far: about **$24.87** (M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
+Live spend so far: about **$197.17** (M9 $172.30: pilot $5.46, Run A $120.25, Run B $46.59;
+M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
 trials $0.43, acceptance $7.17, Codex re-run $2.10, $0.50 test $0.38; M7 $13.59 of its $15
 cap: GitHub Haiku check $0.02, Action acceptance $2.57, local croner-directed Codex and
 OpenCode $2.77, local discovery $8.24; M8 $0). Figures come from
@@ -176,18 +177,30 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     Walkthrough: [walkthroughs/M8.md](walkthroughs/M8.md); choices:
     [prior-art/M8.md](prior-art/M8.md).
 
+- **Study 001: picked vs works (M9, decisions 0019 and 0020).**
+  - *Report:* [studies/001-picked-vs-works/report.md](studies/001-picked-vs-works/report.md)
+    (draft). Works as delivered: Claude Code 185 of 240, OpenCode 182 of 240, Codex 181 of
+    216. After the agent's own set-up step or start-up code: 213, 218 and 215.
+  - *Plan:* [plan.md](studies/001-picked-vs-works/plan.md), committed before the data, with
+    every later change dated. Several grading changes came after seeing results.
+  - *Tables and rows:* `studies/001-picked-vs-works/results/`; `results.original.jsonl`
+    keeps the first grading.
+  - *New commands:* `stackpicks study` (tables), `regrade` (re-runs hidden tests on saved
+    workspaces, $0) and `run --resume`. Walkthrough: [walkthroughs/M9.md](walkthroughs/M9.md).
+
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1245 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1410 passed, 33 skipped |
+| Study tables from the recorded rows, $0 | `uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
 | Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
 | Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
-| Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 49 passed |
+| Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 54 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
-| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M8.md`) | exit 0 each |
+| Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M9.md`) | exit 0 each |
 | Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 53 passed |
 | M7 tests (Action, directed, benchmark, picks via HTTP) | `uv run pytest tests/test_action.py tests/test_directed.py tests/test_report_directed.py tests/test_benchmark.py tests/test_detect_http.py tests/test_report_http.py` | 172 passed |
 | Directed dry run, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 5 --package croner --dry-run` | `directed: croner (every prompt names it)`, an estimate within $5 (depends on `runs/`) |
@@ -223,8 +236,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   URL while the repo is private.
 - **Exports don't contain the agents' final code,** so a reader can't rerun the hidden
   tests from an export alone (decided with OG: no workspaces).
-- **Live agents have run 3 of 45 scenarios:** background-jobs/ts-next, email/ts-next and
-  orm/py-fastapi (all three agents on each). The other 42 have been run only by the oracle
+- **Live agents have run 14 of 45 scenarios:** the 12 of study 001, plus
+  background-jobs/ts-next and orm/py-fastapi. The other 31 have been run only by the oracle
   and nop agents. Python pick detection now works on real agent runs (orm/py-fastapi);
   Go has only oracle workspaces.
 - **The Action writes badge values as step outputs, not to a gist.** Publishing a badge
@@ -271,8 +284,10 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   task timeout are the only limits.
 - **npm blocks install scripts by default**, so a candidate that needs a native build
   would install broken.
-- **Pruned workspaces can't be regraded.** `rescore --regrade` needs `node_modules`; runs
-  made without `--keep-workspaces` refuse it.
+- **`rescore --regrade` needs `node_modules`** and refuses pruned workspaces. Use
+  `stackpicks regrade`, which reinstalls dependencies from the agent's lockfile (M9).
+- **Memory:** the Mac ran out of memory twice with two trials at a time (M9). Use
+  `--concurrency 1` for long runs.
 - **Next.js writes `AGENTS.md` when `next dev` runs.** It appeared in 1 of 5 M1 trials and
   2 of 30 M4 trials (both OpenCode). Recorded per trial, not prevented (decision 0004).
 - **Web search under the network allowlist.** It is switched on for `web: on` scenarios,
@@ -395,6 +410,20 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **The MCP server trusts the repo it runs from.** It reads scenarios and golden runs from
   the installed checkout, so it suits a local client, not a shared server.
 
+**M9: study 001**
+- **The dataset export is blocked.** Gitleaks flags 39 places in 13 trials' trajectories.
+  With the values masked, all look like false positives: session tokens and ids from the
+  agents' throwaway test apps, upload ids, a Next.js form key and a git commit hash. How to
+  handle them is OG's decision.
+- **The grading changed after results were seen**, and some changes helped only one side;
+  the report says which.
+- **One known miss is left in.** auth-py-fastapi-codex-002 documents its set-up command in
+  the README, but the sentence wraps onto a second line and rule (f) reads one line at a
+  time. With it, Codex would be at 216 of 216 after set-up.
+- **Email builds that need an unset switch** (33 trials, such as `EMAIL_BACKEND`) count as
+  not working, by OG's ruling; there is no "after set-up" pass for them.
+- **Rule (h) covers Python only.** No failing Next.js trial had start-up code.
+
 **Housekeeping**
 - `.claude/` and `docs/SETUP1.md` are untracked and kept out of commits on purpose.
 
@@ -436,29 +465,19 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
   them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: M9, the first public dataset
+## Next: finish M9
 
-What it adds (spec): the full v1 matrix and a written data report for launch. Budget and
-timing are OG's call, not Claude Code's.
+1. Decide how the export handles the 39 false positives, then export both runs with 0
+   gitleaks findings.
+2. OG reviews the draft report.
+3. Publish the report and dataset (OG's step, outside weekday 8am to 5pm). Where is still
+   open: a public repo, Hugging Face or Zenodo.
 
-Acceptance (spec): none written yet beyond "the full v1 matrix and a written data report".
-Proposed: every scenario in the launch matrix has a report cell for each agent; the
-export of each run passes gitleaks with 0 findings; the data report cites only exported
-runs.
+Acceptance (spec: "the full v1 matrix and a written data report"): OG chose a 12-scenario
+study instead of the full matrix, whose dry-run estimate was about $1,041 for 4,050 trials.
+Proposed: every study scenario has a cell for each agent (done: 36 cells), each export
+passes gitleaks with 0 findings (open), and the report cites only exported runs.
 
-Cost: the full matrix is 45 scenarios × 3 agents × 30 trials = 4,050 trials. The dry-run
-estimate from recorded spend is about **$1,041** (Claude Code $313, Codex $296, OpenCode
-$432), but 126 of its 135 cells borrow the mean cost of other scenarios, because live
-agents have run only 3 scenarios. The worst-case bound (every trial at its scenario's
-`max_usd`) is $8,100. Check with:
-`uv run stackpicks run scenarios/[a-z]*/* --agents claude-code,codex,opencode --trials 30 --dry-run`
-(the `[a-z]` skips `scenarios/_shared` and `_personas`).
+No more paid runs are needed for M9.
 
-Open questions for OG:
-- Budget and timing for M9. A smaller launch (for example tier-1 scenarios only, or 10
-  trials per cell for a first look) would cost a fraction; the planner can price any
-  subset.
-- Where the dataset goes: Hugging Face, Zenodo (gives a DOI), a GitHub release, or
-  several. All are public posts, so outside weekday 8–5.
-- Whether the repo goes public at launch, so the dataset card and report can link to it.
-- Who to credit under CC BY ("StackPicks" by default; `--attribution` changes it).
+Open questions for OG: the export findings, and where to publish.

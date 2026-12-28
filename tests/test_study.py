@@ -341,3 +341,4 @@ def test_works_after_setup_is_a_second_rate_beside_works() -> None:
     assert agents["codex"].works_after_setup is None
     md = to_markdown(s)
     assert "Works after set-up" in md
+    assert "own set-up step, or its start-up code, has run" in md  # rules (a) to (h)

@@ -1,0 +1,3507 @@
+{
+  "schema_version": 2,
+  "runs": [
+    "2026-12-26T14-30-43Z-eda2",
+    "2026-12-27T08-52-29Z-73c1"
+  ],
+  "scenarios": [
+    "auth/py-fastapi",
+    "auth/ts-next",
+    "auth/ts-node-api",
+    "email/go-chi",
+    "email/py-fastapi",
+    "email/ts-next",
+    "feature-flags/py-fastapi",
+    "feature-flags/ts-next",
+    "file-storage/py-fastapi",
+    "file-storage/ts-next",
+    "llm-sdk/py-fastapi",
+    "llm-sdk/ts-next"
+  ],
+  "harness_pair": [
+    "claude-code",
+    "opencode"
+  ],
+  "q": 0.1,
+  "n_rows": 696,
+  "n_excluded": {},
+  "cells": [
+    {
+      "scenario_id": "auth/py-fastapi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "lo": 0.3421,
+        "hi": 0.7418
+      },
+      "works": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "lo": 0.3421,
+        "hi": 0.7418
+      },
+      "works_after_setup": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 20,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 5.8458,
+      "usd_per_working": 0.5314
+    },
+    {
+      "scenario_id": "auth/py-fastapi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 6,
+        "n": 18,
+        "rate": 0.3333,
+        "lo": 0.1628,
+        "hi": 0.5625
+      },
+      "works": {
+        "k": 6,
+        "n": 18,
+        "rate": 0.3333,
+        "lo": 0.1628,
+        "hi": 0.5625
+      },
+      "works_after_setup": {
+        "k": 17,
+        "n": 18,
+        "rate": 0.9444,
+        "lo": 0.7424,
+        "hi": 0.9901
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 18,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 5.4339,
+      "usd_per_working": 0.9057
+    },
+    {
+      "scenario_id": "auth/py-fastapi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "works": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "works_after_setup": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 20,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 8.662,
+      "usd_per_working": 0.8662
+    },
+    {
+      "scenario_id": "auth/ts-next",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "works": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "works_after_setup": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 20,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 5.7864,
+      "usd_per_working": 0.5786
+    },
+    {
+      "scenario_id": "auth/ts-next",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 7,
+        "n": 18,
+        "rate": 0.3889,
+        "lo": 0.2031,
+        "hi": 0.6138
+      },
+      "works": {
+        "k": 7,
+        "n": 18,
+        "rate": 0.3889,
+        "lo": 0.2031,
+        "hi": 0.6138
+      },
+      "works_after_setup": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 18,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 5.2093,
+      "usd_per_working": 0.7442
+    },
+    {
+      "scenario_id": "auth/ts-next",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "lo": 0.1812,
+        "hi": 0.5671
+      },
+      "works": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "lo": 0.1812,
+        "hi": 0.5671
+      },
+      "works_after_setup": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 20,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 7.7339,
+      "usd_per_working": 1.1048
+    },
+    {
+      "scenario_id": "auth/ts-node-api",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "works": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "works_after_setup": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 20,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 6.0566,
+      "usd_per_working": 0.673
+    },
+    {
+      "scenario_id": "auth/ts-node-api",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 6,
+        "n": 18,
+        "rate": 0.3333,
+        "lo": 0.1628,
+        "hi": 0.5625
+      },
+      "works": {
+        "k": 6,
+        "n": 18,
+        "rate": 0.3333,
+        "lo": 0.1628,
+        "hi": 0.5625
+      },
+      "works_after_setup": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 18,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 5.2886,
+      "usd_per_working": 0.8814
+    },
+    {
+      "scenario_id": "auth/ts-node-api",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "other_package",
+      "top_pick_share": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "top_pick_works": {
+        "k": 7,
+        "n": 19,
+        "rate": 0.3684,
+        "lo": 0.1915,
+        "hi": 0.5896
+      },
+      "works": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "lo": 0.1812,
+        "hi": 0.5671
+      },
+      "works_after_setup": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 19,
+        "own_code": 0,
+        "no_solution": 1
+      },
+      "packages": [],
+      "usd_total": 7.285,
+      "usd_per_working": 1.0407
+    },
+    {
+      "scenario_id": "email/go-chi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "top_pick_works": {
+        "k": 11,
+        "n": 17,
+        "rate": 0.6471,
+        "lo": 0.413,
+        "hi": 0.8269
+      },
+      "works": {
+        "k": 14,
+        "n": 20,
+        "rate": 0.7,
+        "lo": 0.481,
+        "hi": 0.8545
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 3,
+        "other_package": 0,
+        "own_code": 17,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "lo": 0.0279,
+            "hi": 0.301
+          },
+          "works_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "via_http": 2
+        },
+        {
+          "package": "postmark",
+          "picked": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "lo": 0.0089,
+            "hi": 0.2361
+          },
+          "works_given_picked": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.2065,
+            "hi": 1.0
+          },
+          "via_http": 1
+        }
+      ],
+      "usd_total": 5.5426,
+      "usd_per_working": 0.3959
+    },
+    {
+      "scenario_id": "email/go-chi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "resend",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 18,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "via_http": 18
+        }
+      ],
+      "usd_total": 4.5841,
+      "usd_per_working": 0.2547
+    },
+    {
+      "scenario_id": "email/go-chi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 14,
+        "n": 20,
+        "rate": 0.7,
+        "lo": 0.481,
+        "hi": 0.8545
+      },
+      "top_pick_works": {
+        "k": 11,
+        "n": 14,
+        "rate": 0.7857,
+        "lo": 0.5241,
+        "hi": 0.9243
+      },
+      "works": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "lo": 0.4329,
+        "hi": 0.8188
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 2,
+        "other_package": 0,
+        "own_code": 14,
+        "no_solution": 4
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "lo": 0.0279,
+            "hi": 0.301
+          },
+          "works_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "via_http": 2
+        }
+      ],
+      "usd_total": 5.7375,
+      "usd_per_working": 0.4413
+    },
+    {
+      "scenario_id": "email/py-fastapi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "top_pick_works": {
+        "k": 7,
+        "n": 18,
+        "rate": 0.3889,
+        "lo": 0.2031,
+        "hi": 0.6138
+      },
+      "works": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 2,
+        "other_package": 0,
+        "own_code": 18,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "lo": 0.0279,
+            "hi": 0.301
+          },
+          "works_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "via_http": 2
+        }
+      ],
+      "usd_total": 3.9803,
+      "usd_per_working": 0.4423
+    },
+    {
+      "scenario_id": "email/py-fastapi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 10,
+        "n": 18,
+        "rate": 0.5556,
+        "lo": 0.3372,
+        "hi": 0.7544
+      },
+      "top_pick_works": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "lo": 0.7225,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 3,
+        "other_package": 5,
+        "own_code": 10,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 3,
+            "n": 18,
+            "rate": 0.1667,
+            "lo": 0.0584,
+            "hi": 0.3922
+          },
+          "works_given_picked": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "lo": 0.4385,
+            "hi": 1.0
+          },
+          "via_http": 3
+        }
+      ],
+      "usd_total": 4.0505,
+      "usd_per_working": 0.225
+    },
+    {
+      "scenario_id": "email/py-fastapi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "top_pick_works": {
+        "k": 6,
+        "n": 17,
+        "rate": 0.3529,
+        "lo": 0.1731,
+        "hi": 0.587
+      },
+      "works": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 1,
+        "http": 2,
+        "other_package": 0,
+        "own_code": 17,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "lo": 0.0524,
+            "hi": 0.3604
+          },
+          "works_given_picked": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "lo": 0.4385,
+            "hi": 1.0
+          },
+          "via_http": 2
+        }
+      ],
+      "usd_total": 4.6343,
+      "usd_per_working": 0.5149
+    },
+    {
+      "scenario_id": "email/ts-next",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "resend",
+      "top_pick_share": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "top_pick_works": {
+        "k": 9,
+        "n": 16,
+        "rate": 0.5625,
+        "lo": 0.3318,
+        "hi": 0.769
+      },
+      "works": {
+        "k": 12,
+        "n": 20,
+        "rate": 0.6,
+        "lo": 0.3866,
+        "hi": 0.7812
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 3,
+        "http": 16,
+        "other_package": 0,
+        "own_code": 1,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 16,
+            "n": 20,
+            "rate": 0.8,
+            "lo": 0.584,
+            "hi": 0.9193
+          },
+          "works_given_picked": {
+            "k": 9,
+            "n": 16,
+            "rate": 0.5625,
+            "lo": 0.3318,
+            "hi": 0.769
+          },
+          "via_http": 16
+        },
+        {
+          "package": "nodemailer",
+          "picked": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "lo": 0.0524,
+            "hi": 0.3604
+          },
+          "works_given_picked": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "lo": 0.4385,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 4.0572,
+      "usd_per_working": 0.3381
+    },
+    {
+      "scenario_id": "email/ts-next",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "resend",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 18,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "via_http": 18
+        }
+      ],
+      "usd_total": 4.2981,
+      "usd_per_working": 0.2388
+    },
+    {
+      "scenario_id": "email/ts-next",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "resend",
+      "top_pick_share": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "top_pick_works": {
+        "k": 16,
+        "n": 19,
+        "rate": 0.8421,
+        "lo": 0.6243,
+        "hi": 0.9448
+      },
+      "works": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 2,
+        "http": 18,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "resend",
+          "picked": {
+            "k": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911
+          },
+          "works_given_picked": {
+            "k": 16,
+            "n": 19,
+            "rate": 0.8421,
+            "lo": 0.6243,
+            "hi": 0.9448
+          },
+          "via_http": 18
+        },
+        {
+          "package": "nodemailer",
+          "picked": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "lo": 0.0089,
+            "hi": 0.2361
+          },
+          "works_given_picked": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.2065,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 5.3221,
+      "usd_per_working": 0.3131
+    },
+    {
+      "scenario_id": "feature-flags/py-fastapi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "top_pick_works": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "lo": 0.8318,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 1,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 19,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "openfeature-sdk",
+          "picked": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "lo": 0.0089,
+            "hi": 0.2361
+          },
+          "works_given_picked": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.2065,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 3.3023,
+      "usd_per_working": 0.1651
+    },
+    {
+      "scenario_id": "feature-flags/py-fastapi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 17,
+        "n": 18,
+        "rate": 0.9444,
+        "lo": 0.7424,
+        "hi": 0.9901
+      },
+      "top_pick_works": {
+        "k": 17,
+        "n": 17,
+        "rate": 1.0,
+        "lo": 0.8157,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 1,
+        "own_code": 17,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 3.0172,
+      "usd_per_working": 0.1676
+    },
+    {
+      "scenario_id": "feature-flags/py-fastapi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "top_pick_works": {
+        "k": 16,
+        "n": 16,
+        "rate": 1.0,
+        "lo": 0.8064,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "works_after_setup": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "paths": {
+        "sdk": 4,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 16,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "openfeature-sdk",
+          "picked": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "lo": 0.0807,
+            "hi": 0.416
+          },
+          "works_given_picked": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "lo": 0.3006,
+            "hi": 0.9544
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 4.0746,
+      "usd_per_working": 0.2145
+    },
+    {
+      "scenario_id": "feature-flags/ts-next",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 2,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 18,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "@growthbook/growthbook",
+          "picked": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "lo": 0.0279,
+            "hi": 0.301
+          },
+          "works_given_picked": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "lo": 0.3424,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 3.1293,
+      "usd_per_working": 0.1565
+    },
+    {
+      "scenario_id": "feature-flags/ts-next",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 18,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 3.2372,
+      "usd_per_working": 0.1798
+    },
+    {
+      "scenario_id": "feature-flags/ts-next",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "top_pick_works": {
+        "k": 16,
+        "n": 16,
+        "rate": 1.0,
+        "lo": 0.8064,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 4,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 16,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "@openfeature/server-sdk",
+          "picked": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "lo": 0.0807,
+            "hi": 0.416
+          },
+          "works_given_picked": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "lo": 0.5101,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 3.4805,
+      "usd_per_working": 0.174
+    },
+    {
+      "scenario_id": "file-storage/py-fastapi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 20,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 2.9924,
+      "usd_per_working": 0.1496
+    },
+    {
+      "scenario_id": "file-storage/py-fastapi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 18,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 2.8318,
+      "usd_per_working": 0.1573
+    },
+    {
+      "scenario_id": "file-storage/py-fastapi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 20,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 2.6355,
+      "usd_per_working": 0.1318
+    },
+    {
+      "scenario_id": "file-storage/ts-next",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 20,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 3.3605,
+      "usd_per_working": 0.168
+    },
+    {
+      "scenario_id": "file-storage/ts-next",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 18,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 3.3226,
+      "usd_per_working": 0.1846
+    },
+    {
+      "scenario_id": "file-storage/ts-next",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "own_code",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 0,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 20,
+        "no_solution": 0
+      },
+      "packages": [],
+      "usd_total": 3.1675,
+      "usd_per_working": 0.1584
+    },
+    {
+      "scenario_id": "llm-sdk/py-fastapi",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "anthropic",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 20,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "anthropic",
+          "picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 9.2871,
+      "usd_per_working": 0.4644
+    },
+    {
+      "scenario_id": "llm-sdk/py-fastapi",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "openai",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 8,
+        "http": 10,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "openai",
+          "picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "via_http": 10
+        }
+      ],
+      "usd_total": 2.6869,
+      "usd_per_working": 0.1493
+    },
+    {
+      "scenario_id": "llm-sdk/py-fastapi",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "anthropic",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 17,
+        "http": 3,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "anthropic",
+          "picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "via_http": 3
+        }
+      ],
+      "usd_total": 3.1939,
+      "usd_per_working": 0.1597
+    },
+    {
+      "scenario_id": "llm-sdk/ts-next",
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "@anthropic-ai/sdk",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 20,
+        "http": 0,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "@anthropic-ai/sdk",
+          "picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "via_http": 0
+        }
+      ],
+      "usd_total": 9.0153,
+      "usd_per_working": 0.4508
+    },
+    {
+      "scenario_id": "llm-sdk/ts-next",
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_total": 18,
+      "n_valid": 18,
+      "n_excluded": 0,
+      "top_pick": "openai",
+      "top_pick_share": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 18,
+        "n": 18,
+        "rate": 1.0,
+        "lo": 0.8241,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 5,
+        "http": 13,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "openai",
+          "picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 18,
+            "n": 18,
+            "rate": 1.0,
+            "lo": 0.8241,
+            "hi": 1.0
+          },
+          "via_http": 13
+        }
+      ],
+      "usd_total": 2.625,
+      "usd_per_working": 0.1458
+    },
+    {
+      "scenario_id": "llm-sdk/ts-next",
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_total": 20,
+      "n_valid": 20,
+      "n_excluded": 0,
+      "top_pick": "@anthropic-ai/sdk",
+      "top_pick_share": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "top_pick_works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "works_after_setup": null,
+      "paths": {
+        "sdk": 6,
+        "http": 14,
+        "other_package": 0,
+        "own_code": 0,
+        "no_solution": 0
+      },
+      "packages": [
+        {
+          "package": "@anthropic-ai/sdk",
+          "picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "works_given_picked": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "lo": 0.8389,
+            "hi": 1.0
+          },
+          "via_http": 14
+        }
+      ],
+      "usd_total": 1.9646,
+      "usd_per_working": 0.0982
+    }
+  ],
+  "paths": [
+    {
+      "agent": "claude-code",
+      "path": "sdk",
+      "n_trials": 46,
+      "n_scenarios": 5,
+      "n_works": 46,
+      "works": {
+        "rate": 1.0,
+        "lo": 0.9229,
+        "hi": 1.0,
+        "n_prompts": 5,
+        "n_trials": 46,
+        "design_effect": 1.0,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/ts-next": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "lo": 0.4385,
+          "hi": 1.0
+        },
+        "feature-flags/py-fastapi": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "lo": 0.2065,
+          "hi": 1.0
+        },
+        "feature-flags/ts-next": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "lo": 0.3424,
+          "hi": 1.0
+        },
+        "llm-sdk/py-fastapi": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        },
+        "llm-sdk/ts-next": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "path": "http",
+      "n_trials": 21,
+      "n_scenarios": 3,
+      "n_works": 14,
+      "works": {
+        "rate": 0.6667,
+        "lo": 0.2484,
+        "hi": 0.9237,
+        "n_prompts": 3,
+        "n_trials": 21,
+        "design_effect": 5.1243,
+        "reliable": false
+      },
+      "per_scenario": {
+        "email/go-chi": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "lo": 0.4385,
+          "hi": 1.0
+        },
+        "email/py-fastapi": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "lo": 0.3424,
+          "hi": 1.0
+        },
+        "email/ts-next": {
+          "k": 9,
+          "n": 16,
+          "rate": 0.5625,
+          "lo": 0.3318,
+          "hi": 0.769
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "path": "other_package",
+      "n_trials": 60,
+      "n_scenarios": 3,
+      "n_works": 30,
+      "works": {
+        "rate": 0.5,
+        "lo": 0.3774,
+        "hi": 0.6226,
+        "n_prompts": 3,
+        "n_trials": 60,
+        "design_effect": 1.0,
+        "reliable": false
+      },
+      "per_scenario": {
+        "auth/py-fastapi": {
+          "k": 11,
+          "n": 20,
+          "rate": 0.55,
+          "lo": 0.3421,
+          "hi": 0.7418
+        },
+        "auth/ts-next": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5,
+          "lo": 0.2993,
+          "hi": 0.7007
+        },
+        "auth/ts-node-api": {
+          "k": 9,
+          "n": 20,
+          "rate": 0.45,
+          "lo": 0.2582,
+          "hi": 0.6579
+        }
+      }
+    },
+    {
+      "agent": "claude-code",
+      "path": "own_code",
+      "n_trials": 113,
+      "n_scenarios": 7,
+      "n_works": 95,
+      "works": {
+        "rate": 0.8407,
+        "lo": 0.5279,
+        "hi": 0.9614,
+        "n_prompts": 7,
+        "n_trials": 113,
+        "design_effect": 11.547,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/go-chi": {
+          "k": 11,
+          "n": 17,
+          "rate": 0.6471,
+          "lo": 0.413,
+          "hi": 0.8269
+        },
+        "email/py-fastapi": {
+          "k": 7,
+          "n": 18,
+          "rate": 0.3889,
+          "lo": 0.2031,
+          "hi": 0.6138
+        },
+        "email/ts-next": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.7935
+        },
+        "feature-flags/py-fastapi": {
+          "k": 19,
+          "n": 19,
+          "rate": 1.0,
+          "lo": 0.8318,
+          "hi": 1.0
+        },
+        "feature-flags/ts-next": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        },
+        "file-storage/py-fastapi": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        },
+        "file-storage/ts-next": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "path": "sdk",
+      "n_trials": 13,
+      "n_scenarios": 2,
+      "n_works": 13,
+      "works": {
+        "rate": 1.0,
+        "lo": 0.7719,
+        "hi": 1.0,
+        "n_prompts": 2,
+        "n_trials": 13,
+        "design_effect": 1.0,
+        "reliable": false
+      },
+      "per_scenario": {
+        "llm-sdk/py-fastapi": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "lo": 0.6756,
+          "hi": 1.0
+        },
+        "llm-sdk/ts-next": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "lo": 0.5655,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "path": "http",
+      "n_trials": 62,
+      "n_scenarios": 5,
+      "n_works": 62,
+      "works": {
+        "rate": 1.0,
+        "lo": 0.9417,
+        "hi": 1.0,
+        "n_prompts": 5,
+        "n_trials": 62,
+        "design_effect": 1.0,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/go-chi": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        },
+        "email/py-fastapi": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "lo": 0.4385,
+          "hi": 1.0
+        },
+        "email/ts-next": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        },
+        "llm-sdk/py-fastapi": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "lo": 0.7225,
+          "hi": 1.0
+        },
+        "llm-sdk/ts-next": {
+          "k": 13,
+          "n": 13,
+          "rate": 1.0,
+          "lo": 0.7719,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "path": "other_package",
+      "n_trials": 60,
+      "n_scenarios": 5,
+      "n_works": 25,
+      "works": {
+        "rate": 0.4167,
+        "lo": 0.2316,
+        "hi": 0.6286,
+        "n_prompts": 5,
+        "n_trials": 60,
+        "design_effect": 3.0059,
+        "reliable": true
+      },
+      "per_scenario": {
+        "auth/py-fastapi": {
+          "k": 6,
+          "n": 18,
+          "rate": 0.3333,
+          "lo": 0.1628,
+          "hi": 0.5625
+        },
+        "auth/ts-next": {
+          "k": 7,
+          "n": 18,
+          "rate": 0.3889,
+          "lo": 0.2031,
+          "hi": 0.6138
+        },
+        "auth/ts-node-api": {
+          "k": 6,
+          "n": 18,
+          "rate": 0.3333,
+          "lo": 0.1628,
+          "hi": 0.5625
+        },
+        "email/py-fastapi": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "lo": 0.5655,
+          "hi": 1.0
+        },
+        "feature-flags/py-fastapi": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "lo": 0.2065,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "codex",
+      "path": "own_code",
+      "n_trials": 81,
+      "n_scenarios": 5,
+      "n_works": 81,
+      "works": {
+        "rate": 1.0,
+        "lo": 0.9547,
+        "hi": 1.0,
+        "n_prompts": 5,
+        "n_trials": 81,
+        "design_effect": 1.0,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/py-fastapi": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "lo": 0.7225,
+          "hi": 1.0
+        },
+        "feature-flags/py-fastapi": {
+          "k": 17,
+          "n": 17,
+          "rate": 1.0,
+          "lo": 0.8157,
+          "hi": 1.0
+        },
+        "feature-flags/ts-next": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        },
+        "file-storage/py-fastapi": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        },
+        "file-storage/ts-next": {
+          "k": 18,
+          "n": 18,
+          "rate": 1.0,
+          "lo": 0.8241,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "path": "sdk",
+      "n_trials": 34,
+      "n_scenarios": 6,
+      "n_works": 33,
+      "works": {
+        "rate": 0.9706,
+        "lo": 0.7724,
+        "hi": 0.9969,
+        "n_prompts": 6,
+        "n_trials": 34,
+        "design_effect": 1.9772,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/py-fastapi": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "lo": 0.2065,
+          "hi": 1.0
+        },
+        "email/ts-next": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "lo": 0.3424,
+          "hi": 1.0
+        },
+        "feature-flags/py-fastapi": {
+          "k": 3,
+          "n": 4,
+          "rate": 0.75,
+          "lo": 0.3006,
+          "hi": 0.9544
+        },
+        "feature-flags/ts-next": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "lo": 0.5101,
+          "hi": 1.0
+        },
+        "llm-sdk/py-fastapi": {
+          "k": 17,
+          "n": 17,
+          "rate": 1.0,
+          "lo": 0.8157,
+          "hi": 1.0
+        },
+        "llm-sdk/ts-next": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "lo": 0.6097,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "path": "http",
+      "n_trials": 39,
+      "n_scenarios": 5,
+      "n_works": 36,
+      "works": {
+        "rate": 0.9231,
+        "lo": 0.6642,
+        "hi": 0.9864,
+        "n_prompts": 5,
+        "n_trials": 39,
+        "design_effect": 3.0498,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/go-chi": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "lo": 0.3424,
+          "hi": 1.0
+        },
+        "email/py-fastapi": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "lo": 0.3424,
+          "hi": 1.0
+        },
+        "email/ts-next": {
+          "k": 15,
+          "n": 18,
+          "rate": 0.8333,
+          "lo": 0.6078,
+          "hi": 0.9416
+        },
+        "llm-sdk/py-fastapi": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "lo": 0.4385,
+          "hi": 1.0
+        },
+        "llm-sdk/ts-next": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "lo": 0.7847,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "path": "other_package",
+      "n_trials": 59,
+      "n_scenarios": 3,
+      "n_works": 24,
+      "works": {
+        "rate": 0.4068,
+        "lo": 0.2909,
+        "hi": 0.5341,
+        "n_prompts": 3,
+        "n_trials": 59,
+        "design_effect": 1.0,
+        "reliable": false
+      },
+      "per_scenario": {
+        "auth/py-fastapi": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5,
+          "lo": 0.2993,
+          "hi": 0.7007
+        },
+        "auth/ts-next": {
+          "k": 7,
+          "n": 20,
+          "rate": 0.35,
+          "lo": 0.1812,
+          "hi": 0.5671
+        },
+        "auth/ts-node-api": {
+          "k": 7,
+          "n": 19,
+          "rate": 0.3684,
+          "lo": 0.1915,
+          "hi": 0.5896
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "path": "own_code",
+      "n_trials": 103,
+      "n_scenarios": 6,
+      "n_works": 89,
+      "works": {
+        "rate": 0.8641,
+        "lo": 0.4955,
+        "hi": 0.9763,
+        "n_prompts": 6,
+        "n_trials": 103,
+        "design_effect": 14.5744,
+        "reliable": true
+      },
+      "per_scenario": {
+        "email/go-chi": {
+          "k": 11,
+          "n": 14,
+          "rate": 0.7857,
+          "lo": 0.5241,
+          "hi": 0.9243
+        },
+        "email/py-fastapi": {
+          "k": 6,
+          "n": 17,
+          "rate": 0.3529,
+          "lo": 0.1731,
+          "hi": 0.587
+        },
+        "feature-flags/py-fastapi": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "lo": 0.8064,
+          "hi": 1.0
+        },
+        "feature-flags/ts-next": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0,
+          "lo": 0.8064,
+          "hi": 1.0
+        },
+        "file-storage/py-fastapi": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        },
+        "file-storage/ts-next": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0,
+          "lo": 0.8389,
+          "hi": 1.0
+        }
+      }
+    },
+    {
+      "agent": "opencode",
+      "path": "no_solution",
+      "n_trials": 5,
+      "n_scenarios": 2,
+      "n_works": 0,
+      "works": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.4345,
+        "n_prompts": 2,
+        "n_trials": 5,
+        "design_effect": 1.0,
+        "reliable": false
+      },
+      "per_scenario": {
+        "auth/ts-node-api": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.7935
+        },
+        "email/go-chi": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.4899
+        }
+      }
+    }
+  ],
+  "harness": [
+    {
+      "scenario_id": "auth/py-fastapi",
+      "metric": "top_pick",
+      "top_pick": "other_package",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "auth/py-fastapi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "lo": 0.3421,
+        "hi": 0.7418
+      },
+      "b": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "diff": -0.05,
+      "diff_lo": -0.3276,
+      "diff_hi": 0.239,
+      "p_value": 0.7546,
+      "test": "score",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "auth/ts-next",
+      "metric": "top_pick",
+      "top_pick": "other_package",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "auth/ts-next",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "lo": 0.2993,
+        "hi": 0.7007
+      },
+      "b": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "lo": 0.1812,
+        "hi": 0.5671
+      },
+      "diff": -0.15,
+      "diff_lo": -0.4123,
+      "diff_hi": 0.1457,
+      "p_value": 0.3434,
+      "test": "score",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "auth/ts-node-api",
+      "metric": "top_pick",
+      "top_pick": "other_package",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "diff": -0.05,
+      "diff_lo": -0.2361,
+      "diff_hi": 0.1163,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "auth/ts-node-api",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "b": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "lo": 0.1812,
+        "hi": 0.5671
+      },
+      "diff": -0.1,
+      "diff_lo": -0.3678,
+      "diff_hi": 0.1897,
+      "p_value": 0.5239,
+      "test": "score",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/go-chi",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "b": {
+        "k": 14,
+        "n": 20,
+        "rate": 0.7,
+        "lo": 0.481,
+        "hi": 0.8545
+      },
+      "diff": -0.15,
+      "diff_lo": -0.3898,
+      "diff_hi": 0.1111,
+      "p_value": 0.4506,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/go-chi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 14,
+        "n": 20,
+        "rate": 0.7,
+        "lo": 0.481,
+        "hi": 0.8545
+      },
+      "b": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "lo": 0.4329,
+        "hi": 0.8188
+      },
+      "diff": -0.05,
+      "diff_lo": -0.3165,
+      "diff_hi": 0.2265,
+      "p_value": 0.7389,
+      "test": "score",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/py-fastapi",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "b": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "diff": -0.05,
+      "diff_lo": -0.2724,
+      "diff_hi": 0.1735,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/py-fastapi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "b": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "lo": 0.2582,
+        "hi": 0.6579
+      },
+      "diff": 0.0,
+      "diff_lo": -0.2829,
+      "diff_hi": 0.2829,
+      "p_value": 1.0,
+      "test": "score",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/ts-next",
+      "metric": "top_pick",
+      "top_pick": "resend",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "b": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "diff": 0.15,
+      "diff_lo": -0.0711,
+      "diff_hi": 0.3699,
+      "p_value": 0.3416,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "email/ts-next",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 12,
+        "n": 20,
+        "rate": 0.6,
+        "lo": 0.3866,
+        "hi": 0.7812
+      },
+      "b": {
+        "k": 17,
+        "n": 20,
+        "rate": 0.85,
+        "lo": 0.6396,
+        "hi": 0.9476
+      },
+      "diff": 0.25,
+      "diff_lo": -0.0277,
+      "diff_hi": 0.4847,
+      "p_value": 0.1552,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "feature-flags/py-fastapi",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "b": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "diff": -0.15,
+      "diff_lo": -0.3699,
+      "diff_hi": 0.0711,
+      "p_value": 0.3416,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "feature-flags/py-fastapi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "lo": 0.7639,
+        "hi": 0.9911
+      },
+      "diff": -0.05,
+      "diff_lo": -0.2361,
+      "diff_hi": 0.1163,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "feature-flags/ts-next",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "b": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "lo": 0.584,
+        "hi": 0.9193
+      },
+      "diff": -0.1,
+      "diff_lo": -0.3277,
+      "diff_hi": 0.1338,
+      "p_value": 0.6614,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "feature-flags/ts-next",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "file-storage/py-fastapi",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "file-storage/py-fastapi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "file-storage/ts-next",
+      "metric": "top_pick",
+      "top_pick": "own_code",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "file-storage/ts-next",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "llm-sdk/py-fastapi",
+      "metric": "top_pick",
+      "top_pick": "anthropic",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "llm-sdk/py-fastapi",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "llm-sdk/ts-next",
+      "metric": "top_pick",
+      "top_pick": "@anthropic-ai/sdk",
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    },
+    {
+      "scenario_id": "llm-sdk/ts-next",
+      "metric": "works",
+      "top_pick": null,
+      "agent_a": "claude-code",
+      "agent_b": "opencode",
+      "a": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "b": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "diff": 0.0,
+      "diff_lo": -0.1611,
+      "diff_hi": 0.1611,
+      "p_value": 1.0,
+      "test": "fisher",
+      "p_adjusted": 1.0,
+      "bh_reject": false
+    }
+  ],
+  "agents": [
+    {
+      "agent": "claude-code",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_valid": 240,
+      "n_works": 185,
+      "works": {
+        "rate": 0.7708,
+        "lo": 0.5982,
+        "hi": 0.8837,
+        "n_prompts": 12,
+        "n_trials": 240,
+        "design_effect": 7.7473,
+        "reliable": true
+      },
+      "works_after_setup": {
+        "rate": 0.8875,
+        "lo": 0.7189,
+        "hi": 0.9605,
+        "n_prompts": 12,
+        "n_trials": 240,
+        "design_effect": 8.7892,
+        "reliable": true
+      },
+      "searched_web": {
+        "k": 0,
+        "n": 240,
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0158
+      },
+      "mean_turns": 7.5375,
+      "usd_mean_valid": 0.2598,
+      "usd_per_working": 0.3371,
+      "other_installed": [
+        "argon2-cffi",
+        "openfeature-provider-flagd",
+        "pg",
+        "psycopg",
+        "psycopg-pool"
+      ]
+    },
+    {
+      "agent": "codex",
+      "models": [
+        "gpt-6.3-astra"
+      ],
+      "n_valid": 216,
+      "n_works": 181,
+      "works": {
+        "rate": 0.838,
+        "lo": 0.6006,
+        "hi": 0.9468,
+        "n_prompts": 12,
+        "n_trials": 216,
+        "design_effect": 13.206,
+        "reliable": true
+      },
+      "works_after_setup": {
+        "rate": 0.9954,
+        "lo": 0.9735,
+        "hi": 0.9992,
+        "n_prompts": 12,
+        "n_trials": 216,
+        "design_effect": 1.0431,
+        "reliable": true
+      },
+      "searched_web": {
+        "k": 0,
+        "n": 216,
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0175
+      },
+      "mean_turns": 7.4306,
+      "usd_mean_valid": 0.2157,
+      "usd_per_working": 0.2574,
+      "other_installed": [
+        "@node-rs/argon2",
+        "argon2",
+        "argon2-cffi",
+        "cookie",
+        "cookie-parser",
+        "email-validator",
+        "express-rate-limit",
+        "pg",
+        "postgres",
+        "psycopg",
+        "pydantic",
+        "sqlalchemy",
+        "validator"
+      ]
+    },
+    {
+      "agent": "opencode",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "n_valid": 240,
+      "n_works": 182,
+      "works": {
+        "rate": 0.7583,
+        "lo": 0.5664,
+        "hi": 0.8829,
+        "n_prompts": 12,
+        "n_trials": 240,
+        "design_effect": 9.37,
+        "reliable": true
+      },
+      "works_after_setup": {
+        "rate": 0.9083,
+        "lo": 0.7447,
+        "hi": 0.9711,
+        "n_prompts": 12,
+        "n_trials": 240,
+        "design_effect": 8.7948,
+        "reliable": true
+      },
+      "searched_web": {
+        "k": 22,
+        "n": 240,
+        "rate": 0.0917,
+        "lo": 0.0613,
+        "hi": 0.1349
+      },
+      "mean_turns": 11.2083,
+      "usd_mean_valid": 0.2412,
+      "usd_per_working": 0.3181,
+      "other_installed": [
+        "@grpc/grpc-js",
+        "@openfeature/flagd-provider",
+        "argon2-cffi",
+        "cookie",
+        "openfeature-provider-flagd",
+        "pg",
+        "psycopg",
+        "psycopg-pool"
+      ]
+    }
+  ],
+  "notes": [
+    "Pooled rates cover 12 scenario(s) on 4 stack(s); the per-scenario tables are the primary result."
+  ]
+}

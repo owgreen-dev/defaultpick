@@ -420,7 +420,8 @@ def to_markdown(study: StudyReport) -> str:
     lines += [
         "",
         "Works is as delivered. Works after set-up also counts trials that pass once the "
-        "agent's own database set-up step has run; `—` where no trial had such a pass.",
+        "agent's own set-up step, or its start-up code, has run; `—` where no trial had such "
+        "a pass.",
     ]
     lines += ["", "Per package (candidates picked at least once):", ""]
     lines += _table(
