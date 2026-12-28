@@ -11,7 +11,7 @@ MEILI_START_KEY="$(python3 -c "import sys; sys.path.insert(0, '$MEILI_START_DIR/
 (cd /tmp && exec "$(ls /lib/ld-musl-*.so.1)" --library-path /opt/meilisearch/lib \
   /opt/meilisearch/meilisearch --http-addr 127.0.0.1:7700 --master-key "$MEILI_START_KEY" \
   --env production --no-analytics --db-path /tmp/meili-data) >/logs/verifier/meilisearch.log 2>&1 &
-python3 - <<'PY'
+python3 - <<'PY' || exit 1
 import sys, time, urllib.request
 deadline = time.time() + 60
 while True:

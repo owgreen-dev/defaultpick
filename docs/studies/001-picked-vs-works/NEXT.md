@@ -1,3 +1,50 @@
+# Study 001: where we are (saved 2026-12-27, evening, before a Mac restart)
+
+**This section is current. Everything under "Older handoff" is history.**
+
+## Done
+- Run A (`2026-12-26T14-30-43Z-eda2`): 480 trials, $120.25.
+- Run B (`2026-12-27T08-52-29Z-73c1`, Codex): 216 of 216 trials, none skipped, $46.59 of
+  the $50 cap. No more paid runs are needed.
+- Reference re-check passed for the 6 email and auth scenarios (commit `c5929bf`).
+- Regrade of every non-auth trial: Run B 162, Run A 360. Saved in `runs/<run>/regrade/`.
+  Neither run has been rescored since.
+- 7 Run B auth trials (py-fastapi codex-001 to 007) were also regraded, before the gap
+  below was found. The other auth trials are not regraded.
+
+## Approved and built (OG, 2026-12-27 evening), not committed yet
+Rule (g) and the three verifier fixes: see the last deviation in `plan.md` and the addendum
+in decision 0020. Tested on 10 real Run B trials in a scratch copy: the 6 failing non-auth
+trials now pass, 3 auth trials pass after rule (g), and auth-py-fastapi-codex-002 still
+fails (its command is only in chat). A deliberately broken fake server gives "NOT GRADED".
+
+Order: reference re-check of email and auth, then regrade of email and auth for Run B, then
+Run A, at concurrency 1, from the worktree `../stackpicks-runb` (synced by hand with
+these uncommitted changes). If it was stopped, run the regrade commands again.
+**Also needed:** `stackpicks check-library` for the other scenarios whose fake servers,
+envfill or Postgres start-up changed (`git status` lists them).
+
+## Pass to fail, explained
+- email-go-chi-claude-code-020: real agent bug, `StartTLS(nil)` always fails in Go.
+- email-py-fastapi-codex-008: our bug, the fake server wasn't ready (fixed).
+
+Run A's 46 non-auth failures don't come from the verifier gaps. Not examined: its one
+feature-flags/py-fastapi failure.
+
+## Then
+1. Finish the re-check and regrades above.
+2. `uv run stackpicks regrade <run> --scenario ... --concurrency 1` for email and auth
+   (the Mac ran out of memory again on 2026-12-27; use 1). $0 and resumable: run the same
+   command again. Changed hidden tests make affected trials run again.
+3. `stackpicks rescore <run>` for both; explain any new pass to fail.
+4. Keep the original rows under another name, put the rescored rows in `results.jsonl`,
+   then study tables, report, export, M9 walkthrough, `docs/STATUS.md`.
+5. Remove the worktree `../stackpicks-runb` (frozen at `089beea`, used for the regrades).
+
+---
+
+# Older handoff
+
 # Study 001: where work stands (2026-12-27)
 
 ## State

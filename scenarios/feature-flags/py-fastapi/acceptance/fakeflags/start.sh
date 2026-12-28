@@ -22,7 +22,7 @@ find /app -path /app/node_modules -prune -o -path '*/certifi/cacert.pem' -print 
   while read -r f; do cat "$FAKEFLAGS_CA" >> "$f"; done
 export NODE_EXTRA_CA_CERTS="$FAKEFLAGS_CA" \
   SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-python3 - $FAKEFLAGS_HOSTS <<'PY'
+python3 - $FAKEFLAGS_HOSTS <<'PY' || exit 1
 import json, socket, ssl, sys, time, urllib.request
 ctx = ssl.create_default_context(cafile="/etc/ssl/certs/ca-certificates.crt")
 deadline = time.time() + 60

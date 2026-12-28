@@ -57,7 +57,7 @@ export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/stackpicks-fakeauth.
   SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
 # Ready when every emulator answers and every fake host serves a trusted certificate.
-python3 - $FAKEAUTH_HOSTS <<'PY'
+python3 - $FAKEAUTH_HOSTS <<'PY' || exit 1
 import socket, ssl, sys, time, urllib.request
 ctx = ssl.create_default_context(cafile="/etc/ssl/certs/ca-certificates.crt")
 insecure = ssl._create_unverified_context()

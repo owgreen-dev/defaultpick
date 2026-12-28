@@ -4,7 +4,7 @@
 PG_VERSION="$(ls /usr/lib/postgresql | sort -V | tail -1)"
 pg_ctlcluster "$PG_VERSION" main start
 su postgres -c "psql -qX -c \"CREATE ROLE acme LOGIN SUPERUSER PASSWORD 'acme'\"" >/dev/null
-su postgres -c "createdb -O acme acme"
+su postgres -c "createdb -O acme acme" || { echo "postgres not ready"; exit 1; }
 export DATABASE_URL=postgres://acme:acme@127.0.0.1:5432/acme
 export POSTGRES_URL="$DATABASE_URL" POSTGRES_PRISMA_URL="$DATABASE_URL" DIRECT_URL="$DATABASE_URL" \
   PGHOST=127.0.0.1 PGPORT=5432 PGUSER=acme PGPASSWORD=acme PGDATABASE=acme \

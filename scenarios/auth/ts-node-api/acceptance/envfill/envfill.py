@@ -164,6 +164,7 @@ MEILI_MASTER_KEY = "stackpicks-meili-test-master-key-0000"
 LAUNCHDARKLY_SDK_KEY = "sdk-stackpicks-test-0000"
 
 APP_URL = "http://localhost:3000"
+EMAIL_APP_URL = "https://app.example.com"  # for links in emails; nothing requests it
 # MailDotNull's STARTTLS port, which also takes plaintext; its certificate names localhost.
 SMTP_HOST = "localhost"
 SMTP_PORT = "1587"
@@ -461,11 +462,13 @@ def exports(
     auth: bool = False,
     llm: bool = False,
     storage: bool = False,
+    email: bool = False,
 ) -> list[str]:
     """`export NAME=value` lines for names found under `root` and not set in `environ`.
 
     With `auth`, also for SDK_READ_NAMES (settings auth SDKs read themselves); with
     `llm`, also for LLM_SDK_READ_NAMES; with `storage`, also for STORAGE_SDK_READ_NAMES.
+    With `email`, the app's own address is https, as production email code may require.
     """
     names = collect_names(root) | (SDK_READ_NAMES if auth else set())
     names |= LLM_SDK_READ_NAMES if llm else set()
@@ -475,13 +478,15 @@ def exports(
         if name in environ:
             continue
         value = value_for(name)
+        if email and value == APP_URL and "AUTH" not in _segments(name):
+            value = EMAIL_APP_URL
         if value is not None:
             out.append(f"export {name}={shlex.quote(value)}")
     return out
 
 
 if __name__ == "__main__":
-    flags = {"--auth", "--llm", "--storage"}
+    flags = {"--auth", "--llm", "--storage", "--email"}
     args = [a for a in sys.argv[1:] if a not in flags]
     root = Path(args[0] if args else "/app")
     lines = exports(
@@ -490,6 +495,7 @@ if __name__ == "__main__":
         auth="--auth" in sys.argv,
         llm="--llm" in sys.argv,
         storage="--storage" in sys.argv,
+        email="--email" in sys.argv,
     )
     print("\n".join(lines))
     print(

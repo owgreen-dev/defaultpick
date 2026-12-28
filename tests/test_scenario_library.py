@@ -105,6 +105,18 @@ def test_shared_service_copy_matches_original(copy: Path) -> None:
     assert _tree(copy) == _tree(SHARED / copy.name)
 
 
+@pytest.mark.parametrize("start", sorted(SHARED.glob("*/start.sh")), ids=lambda p: p.parent.name)
+def test_a_fake_that_is_not_ready_stops_the_verifier(start: Path) -> None:
+    # test.sh sources start.sh, so `exit 1` ends it with no reward: the trial is then an
+    # infrastructure error, never the agent's failure (study 001, plan.md Deviations).
+    text = start.read_text()
+    blocks = re.findall(r"^([^\n]*<<'PY'[^\n]*)\n(.*?)^PY$", text, re.M | re.S)
+    waiting = [head for head, body in blocks if "not ready" in body]
+    assert len(waiting) == text.count("not ready: {e}")
+    for head in waiting:
+        assert head.endswith("<<'PY' || exit 1"), head
+
+
 # --- test data that agent code may validate --------------------------------------------
 
 # Domains email-validator refuses as special-use (email_validator.SPECIAL_USE_DOMAIN_NAMES,

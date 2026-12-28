@@ -207,3 +207,23 @@ Each is reported as supported or not, with its interval, whatever the outcome.
      worse than TypeScript because of our rules.
 - **2026-12-27, Run B concurrency.** Run B resumes at `--concurrency 1` instead of 2,
   because the Mac ran out of memory at 2. Trial order, seed and cap are unchanged.
+- **2026-12-27, one more setup rule and three verifier fixes (decided by OG after seeing
+  results; written here before any of them was built or run).** By then every non-auth
+  trial of both runs had been regraded, and 7 of Run B's 54 auth trials. Among trials that
+  were failing, all four changes help only Run B (Codex): Run A's remaining non-auth
+  failures don't come from these gaps, and rule (g) matches none of its trials. The report
+  must say this next to any comparison between the runs. The changes apply to both runs,
+  and all email and auth trials of both are regraded with them.
+  1. **A seventh setup step** (after (f)): (g) the first `psql ... -f <file>.sql` command
+     in the agent's `README.md`, applied once. As before, only the first step that exists
+     runs. 9 failing Run B auth trials document this command for a file outside the folders
+     of rule (e), such as `app/auth.sql`.
+  2. **A fake server that isn't ready.** The start-up scripts printed "not ready" and the
+     hidden tests ran anyway, so the agent was blamed for our server. Such a trial is now
+     not graded and is run again. It hit 1 regraded trial (email-py-fastapi-codex-008).
+  3. **Mail over direct TLS.** The fake mail server also accepts connections that start
+     with TLS (what providers offer on port 465), on the same port as STARTTLS. 3 Run B
+     trials failed only because of this.
+  4. **App address in the email scenarios.** Settings such as `APP_URL` get an `https://`
+     address instead of `http://localhost:3000`, because the verifier runs the code as
+     production. 2 Run B trials refuse to send with a plain `http://` address.

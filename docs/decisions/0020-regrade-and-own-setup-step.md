@@ -63,3 +63,22 @@ refused), only trials without a result, and the budget cut by what the kept tria
   as a Prisma client), would be missing. No Run A workspace uses Prisma.
 - `envfill` never uses `.env.example` values (plan.md, second 2026-12-27 entry).
 - A normal `run` does not do the set-up pass; the second rate needs a `regrade`.
+
+## Addendum, 2026-12-27: rule (g) and three verifier fixes
+
+Found while regrading and approved by OG after seeing results (study 001, `plan.md`,
+Deviations, which also says whom the changes help).
+
+- **Rule (g):** `dbsetup.py` runs the first README command of the form
+  `psql ... -f <file>.sql` when rules (a) to (f) find nothing. Only the file names are
+  taken from the README; the flags are ours, and paths outside the workspace are ignored.
+- **A fake that isn't ready ends the verifier with no reward.** Harbor then reports a
+  missing reward, which the runner treats as an infrastructure error and `regrade` as
+  "NOT GRADED". This covers the fakes that wait for readiness with a "not ready" message,
+  and Postgres.
+- **Direct TLS and STARTTLS on one port.** `fakemail/smtpmux.py` looks at the first byte of
+  a connection and passes it on unchanged to MailDotNull's direct-TLS or STARTTLS port. The
+  agent's code reads one `SMTP_PORT`, and guessing from the code which kind it wants would
+  be fragile. Clients that wait for the greeting get it up to 1 second later.
+- **`envfill.py --email`** gives `APP_URL` and similar settings an https address. Only the
+  email verifiers pass the flag, so the auth scenarios keep `http://localhost:3000`.

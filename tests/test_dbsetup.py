@@ -117,6 +117,45 @@ def test_f_never_passes_shell_text(tmp_path: Path) -> None:
     assert dbsetup.find_step(tmp_path).commands[0][2:] == ["app.migrate"]
 
 
+@pytest.mark.parametrize(
+    ("readme", "files"),
+    [
+        ('```bash\npsql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f app/auth.sql\n```', ["app/auth.sql"]),
+        ('with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f src/auth.sql`.', ["src/auth.sql"]),
+        ('`psql "$DATABASE_URL" -f auth.sql` before starting the API', ["auth.sql"]),
+        ('psql "$DATABASE_URL" \\\n  -f ./app/auth.sql', ["./app/auth.sql"]),
+        ("psql -f a.sql -f b.sql\npsql -f later.sql", ["a.sql", "b.sql"]),
+    ],
+)
+def test_g_readme_psql_command(tmp_path: Path, readme: str, files: list[str]) -> None:
+    _write(tmp_path, "README.md", f"# API\n\n{readme}\n")
+    step = dbsetup.find_step(tmp_path)
+    assert step.rule == "g"
+    assert step.commands == [["psql", "-X", "-v", "ON_ERROR_STOP=1", "-f", f] for f in files]
+
+
+def test_g_comes_after_the_other_rules(tmp_path: Path) -> None:
+    _write(tmp_path, "README.md", "psql -f app/auth.sql\ntables: `python -m app.migrate`\n")
+    assert dbsetup.find_step(tmp_path).rule == "f"
+    _write(tmp_path, "db/001.sql")
+    assert dbsetup.find_step(tmp_path).rule == "e"
+
+
+@pytest.mark.parametrize(
+    "readme",
+    [
+        "psql -f /etc/x.sql",  # outside the workspace
+        "psql -f ../x.sql",
+        "psql -c 'select 1' && tool -f app/auth.sql",  # another program's -f
+        "`psql` is needed; see -f app/auth.sql",
+        "psql $DATABASE_URL",
+    ],
+)
+def test_g_ignores_other_text(tmp_path: Path, readme: str) -> None:
+    _write(tmp_path, "README.md", readme + "\n")
+    assert dbsetup.find_step(tmp_path) is None
+
+
 def _run(root: Path, out: Path) -> tuple[int, dict[str, object]]:
     p = subprocess.run([sys.executable, str(SCRIPT), str(root), str(out)], check=False)
     return p.returncode, json.loads(out.read_text())

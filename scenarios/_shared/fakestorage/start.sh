@@ -37,7 +37,7 @@ export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/stackpicks-fakestora
   AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
   FAKESTORAGE_S3=http://127.0.0.1:4566 FAKESTORAGE_BLOB=http://127.0.0.1:4101 \
   FAKESTORAGE_SUPABASE=http://127.0.0.1:5000
-FAKESTORAGE_SB_SERVICE="$FAKESTORAGE_SB_SERVICE" python3 - $FAKESTORAGE_HOSTS <<'PY'
+FAKESTORAGE_SB_SERVICE="$FAKESTORAGE_SB_SERVICE" python3 - $FAKESTORAGE_HOSTS <<'PY' || exit 1
 import json, os, socket, ssl, sys, time, urllib.error, urllib.request
 hosts = sys.argv[1:]
 ctx = ssl.create_default_context(cafile="/etc/ssl/certs/ca-certificates.crt")

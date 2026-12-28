@@ -17,7 +17,7 @@ update-ca-certificates >/dev/null 2>&1
 export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/stackpicks-fakellm.crt \
   SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
   FAKELLM_API=http://127.0.0.1:4014
-python3 - $FAKELLM_HOSTS <<'PY'
+python3 - $FAKELLM_HOSTS <<'PY' || exit 1
 import socket, ssl, sys, time, urllib.request
 hosts = sys.argv[1:]
 ctx = ssl.create_default_context(cafile="/etc/ssl/certs/ca-certificates.crt")

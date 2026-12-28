@@ -311,6 +311,26 @@ def test_auth_flag_also_exports_names_sdks_read_themselves(tmp_path: Path) -> No
     assert all(envfill.value_for(n) is not None for n in envfill.SDK_READ_NAMES)
 
 
+def test_email_flag_gives_an_https_app_address(tmp_path: Path) -> None:
+    # Email verifiers run the code as production, where links must be https (plan.md).
+    _write(tmp_path, "lib/m.ts", "process.env.APP_URL; process.env.NEXT_PUBLIC_SITE_URL")
+    assert envfill.exports(tmp_path, {}, email=True) == [
+        "export APP_URL=https://app.example.com",
+        "export NEXT_PUBLIC_SITE_URL=https://app.example.com",
+    ]
+    assert envfill.exports(tmp_path, {})[0] == "export APP_URL=http://localhost:3000"
+
+
+def test_email_flag_changes_nothing_else(tmp_path: Path) -> None:
+    _write(tmp_path, "lib/m.ts", "process.env.SMTP_URL; process.env.AUTH_URL")
+    assert envfill.exports(tmp_path, {}, email=True) == envfill.exports(tmp_path, {})
+
+
+def test_fakemail_passes_the_email_flag() -> None:
+    text = (REPO / "scenarios/_shared/fakemail/start.sh").read_text()
+    assert 'envfill.py" --email /app' in text
+
+
 def test_auth_flag_keeps_values_already_set(tmp_path: Path) -> None:
     out = envfill.exports(tmp_path, {"AUTH_SECRET": "mine"}, auth=True)
     assert not any(line.startswith("export AUTH_SECRET=") for line in out)

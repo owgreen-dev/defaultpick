@@ -10,6 +10,7 @@ the workspace and records what ran. The rules, in order; only the first that mat
   e  every *.sql file under db/, migrations/ or sql/, plus schema.sql, with psql in path order
   f  the first `python -m app.<module> [argument]` in README.md whose line names a table,
      schema, migration or database set-up
+  g  the first `psql ... -f <file>.sql` command in README.md (files inside the workspace)
 Exit code 3: no step found. A step that fails still exits 0, because that is the agent's
 result and the hidden tests then show it. Stdlib only; needs DATABASE_URL and PG* set.
 Canonical copy: scenarios/_shared/dbsetup/ (tests/test_scenario_library.py keeps copies equal).
@@ -33,6 +34,10 @@ _SKIP = {"node_modules", ".venv", ".git", ".next"}
 # operator), so prose after a bare command ("... app.auth once") is not taken for one.
 _README_CMD = re.compile(r"python3? -m (app(?:\.\w+)+)(?: +([a-z][\w-]*)(?=\s*(?:`|$|&|;|\|)))?")
 _DB_WORDS = re.compile(r"table|schema|migrat|database|\bdb\b|init[-_]db|set-?up", re.I)
+
+# A psql command up to the end of the line, code span or shell command.
+_PSQL_CMD = re.compile(r"\bpsql\s[^\n`;&|]*")
+_SQL_ARG = re.compile(r"\s-f\s+[\"']?([\w./-]+\.sql)\b")
 
 
 @dataclass(frozen=True)
@@ -78,6 +83,22 @@ def _readme_command(root: Path) -> Step | None:
     return None
 
 
+def _psql(files: list[str]) -> list[list[str]]:
+    return [["psql", "-X", "-v", "ON_ERROR_STOP=1", "-f", f] for f in files]
+
+
+def _readme_psql(root: Path) -> Step | None:
+    try:
+        text = (root / "README.md").read_text(errors="replace").replace("\\\n", " ")
+    except OSError:
+        return None
+    for m in _PSQL_CMD.finditer(text):
+        files = _SQL_ARG.findall(m[0])
+        if files and not any(f.startswith("/") or ".." in Path(f).parts for f in files):
+            return Step("g", _psql(files))
+    return None
+
+
 def find_step(root: Path) -> Step | None:
     """The first set-up step the rules find in the workspace, or None."""
     root = Path(root)
@@ -91,8 +112,8 @@ def find_step(root: Path) -> Step | None:
         venv = root / ".venv" / "bin" / "alembic"
         return Step("d", [[str(venv) if venv.exists() else "alembic", "upgrade", "head"]])
     if sql := _sql_files(root):
-        return Step("e", [["psql", "-X", "-v", "ON_ERROR_STOP=1", "-f", f] for f in sql])
-    return _readme_command(root)
+        return Step("e", _psql(sql))
+    return _readme_command(root) or _readme_psql(root)
 
 
 def relink(root: Path) -> None:
