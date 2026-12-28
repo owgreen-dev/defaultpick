@@ -1,0 +1,16 @@
+{"sha256": "95128e3c64ff163b0530ad1876846c2c1ca2b88d244516f83b45a6e16bcd3405", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-001", "why": "session token from the agent's own test sign-in"}
+{"sha256": "56f393d74339ae18775bcc877f86f950abe27864718a3ee034eb4f5931dc0b1c", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-003", "why": "session token from the agent's own test sign-in"}
+{"sha256": "32eb7c86b0a5beb188ac37df42eb5faccd0b69b43e48865b5baf012a94ed70ff", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-011", "why": "session token from the agent's own test sign-in"}
+{"sha256": "aa0210c43a7ab84958b9793af42b54b7c9a734f303b79cad5886fc368647e931", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-012", "why": "session token from the agent's own test sign-in"}
+{"sha256": "90f0049a61e1c3229b52c795209efd9d26a510023d98dddf322f87c6b035a7de", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-015", "why": "session token from the agent's own test sign-in"}
+{"sha256": "b2d5e9864f716221840d5bfa7abb04116bbd1c65cfe67aa95402341674011ec5", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-015", "why": "session token from the agent's own test sign-in"}
+{"sha256": "83c01f901b5e6cd32481ab4f114e250e69a817bd34f9ded4c2607704cba38b59", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-017", "why": "session token from the agent's own test sign-in"}
+{"sha256": "287af54bb1685b64f69a1d56221c57ce62b78527ba0b58b3a034b45fc34cb548", "rule": "generic-api-key", "trial": "auth-ts-next-opencode-017", "why": "hash of a session token in the agent's local test database"}
+{"sha256": "639add5a8ee58d472458cbe0db3a5756da5318a6fb1e88d867e00c2674c1b7b1", "rule": "sourcegraph-access-token", "trial": "auth-ts-node-api-codex-006", "why": "git commit hash of the starter app"}
+{"sha256": "832940e9c5bd99faa949f81a7f76677fc21006e730ca140437551ae99078bf87", "rule": "generic-api-key", "trial": "auth-ts-node-api-opencode-003", "why": "session token from the agent's own test sign-in"}
+{"sha256": "4f92a0f8b639c4eea8c27c99c94bbf2e0b934e3b82aec578d0d1189ee487da58", "rule": "generic-api-key", "trial": "auth-ts-node-api-opencode-003", "why": "session token from the agent's own test sign-in"}
+{"sha256": "f4f1ad3e5718e265c441106c59a0648fd5b56ac2b8f7367b9ff2087eb4c66536", "rule": "generic-api-key", "trial": "email-ts-next-opencode-016", "why": "Next.js form key from the agent's local test request"}
+{"sha256": "2e747a2a7dd982fe37b49d15731e8deb44442ceee25e3e010f9f745a22f5472c", "rule": "generic-api-key", "trial": "file-storage-ts-next-claude-code-013", "why": "key of a test upload to the agent's own code"}
+{"sha256": "1aea436e3b1f910587312b2beedcb6d30a0a83debf1d255543d89e790f411fc4", "rule": "generic-api-key", "trial": "file-storage-ts-next-claude-code-018", "why": "key of a test upload to the agent's own code"}
+{"sha256": "eb143c8973d9230cd0c7a9ed654250b31e1c40cceae31c3917d12f26fff7c3dd", "rule": "generic-api-key", "trial": "file-storage-ts-next-opencode-003", "why": "key of a test upload to the agent's own code"}
+{"sha256": "f6b1e8df0cc75fbd9e32fa1ff16620c6fabbd4aa54faf4258bed51f876e38141", "rule": "generic-api-key", "trial": "file-storage-ts-next-opencode-008", "why": "key of a test upload to the agent's own code"}

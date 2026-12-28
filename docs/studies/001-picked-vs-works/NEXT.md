@@ -13,10 +13,11 @@
   over two lines, so rule (f) misses it). Earlier notes said it was only in chat.
 
 ## Open
-1. **Export:** `stackpicks export` refuses both runs: 38 gitleaks findings in Run A, 1 in
-   Run B, all false positives when checked with values masked. OG decides how to handle them.
-2. OG reviews the report; then publish (OG's step, outside weekday 8am to 5pm).
-3. Remove the worktree `../stackpicks-runb` (`git worktree remove --force`).
+1. OG reviews the report; then publish (OG's step, outside weekday 8am to 5pm). Where is open.
+
+Done 2026-12-28: both runs exported to `dist/study-001/` (local, ignored by git) with 0
+gitleaks findings, after redacting 16 reviewed values (`reviewed-findings.jsonl`, decision
+0021). The worktree `../stackpicks-runb` is removed.
 
 ---
 

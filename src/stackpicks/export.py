@@ -9,13 +9,15 @@ logs and verifier output (decided with OG on 2026-12-25).
 Nothing is written to the output unless every check passes. The export is built in a
 staging folder next to it; local paths are scrubbed; a hidden-test canary anywhere stops
 it; then gitleaks scans exactly the staged files, and only a clean scan moves the staging
-folder into place.
+folder into place. Findings a person has reviewed (listed by SHA-256, never by value) are
+replaced with [redacted] before that scan; anything else still stops the export (0021).
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -37,6 +39,8 @@ from stackpicks.schemas import (
     TrialResult,
     load_scenario,
 )
+
+REDACTED = "[redacted]"
 
 EXCLUDED = [
     "agent workspaces (the code agents wrote) and their dependency folders",
@@ -124,12 +128,16 @@ def _gitleaks_version(binary: str) -> str:
     return done.stdout.strip()
 
 
-def gitleaks_scan(binary: str, folder: Path) -> list[dict[str, object]]:
+def gitleaks_scan(
+    binary: str, folder: Path, *, show_values: bool = False
+) -> list[dict[str, object]]:
     """Findings in `folder`. Runs with an empty ignore path so a .gitleaksignore in the
-    current folder can't hide anything."""
+    current folder can't hide anything. show_values is for `_values` only: the found values
+    then pass through a private temporary file that is deleted at once."""
     with tempfile.TemporaryDirectory(prefix="stackpicks-gitleaks-") as tmp:
         report = Path(tmp) / "report.json"
-        cmd = [binary, "dir", str(folder), "--no-banner", "--redact"]
+        cmd = [binary, "dir", str(folder), "--no-banner"]
+        cmd += [] if show_values else ["--redact"]
         cmd += ["--report-format", "json", "--report-path", str(report), "--exit-code", "0"]
         cmd += ["--log-level", "error", "--gitleaks-ignore-path", tmp]
         try:
@@ -140,6 +148,54 @@ def gitleaks_scan(binary: str, folder: Path) -> list[dict[str, object]]:
             tail = (done.stderr or done.stdout).strip()[-400:]
             raise ExportError(f"gitleaks failed (exit {done.returncode}): {tail}")
         return json.loads(report.read_text() or "[]")
+
+
+def _hash(value: str) -> str:
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def _values(binary: str, folder: Path) -> dict[tuple[str, object, object], list[str]]:
+    """Found values by (file name, line, rule). Never print or store them, only hashes."""
+    out: dict[tuple[str, object, object], list[str]] = {}
+    for f in gitleaks_scan(binary, folder, show_values=True):
+        if value := str(f.get("Secret") or ""):
+            key = (Path(str(f.get("File", "?"))).name, f.get("StartLine"), f.get("RuleID"))
+            out.setdefault(key, []).append(value)
+    return out
+
+
+def read_reviewed(path: Path) -> set[str]:
+    """SHA-256 hashes from a review file: JSON lines of {"sha256", "why", ...}."""
+    try:
+        lines = Path(path).read_text().splitlines()
+    except OSError as e:
+        raise ExportError(f"can't read the review file {path}: {e}") from e
+    hashes: set[str] = set()
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            entry = json.loads(line)
+            digest, why = entry["sha256"], entry["why"]
+        except (ValueError, KeyError, TypeError) as e:
+            raise ExportError(f"{path}:{n} needs a JSON object with sha256 and why") from e
+        if not re.fullmatch(r"[0-9a-f]{64}", str(digest)) or not why:
+            raise ExportError(f"{path}:{n} needs a full SHA-256 and a reason")
+        hashes.add(digest)
+    return hashes
+
+
+def _redact_reviewed(binary: str, stage: Path, reviewed: set[str]) -> int:
+    """Replace every reviewed value in the staged files; returns how many distinct values."""
+    found = {v for vs in _values(binary, stage).values() for v in vs if _hash(v) in reviewed}
+    for p in sorted(stage.rglob("*")) if found else []:
+        if p.is_file():
+            old = text = p.read_text()
+            for v in sorted(found, key=len, reverse=True):
+                text = text.replace(v, REDACTED)
+            if text != old:
+                p.write_text(text)
+    return len(found)
 
 
 def _card(m: ExportManifest) -> str:
@@ -153,6 +209,13 @@ def _card(m: ExportManifest) -> str:
     )
     excluded = "\n".join(f"- {x}" for x in m.excluded)
     versions = ", ".join(f"v{v}" for v in m.result_schema_versions)
+    plural, was = ("", "was") if m.redacted_values == 1 else ("s", "were")
+    redacted = (
+        f"\n{m.redacted_values} value{plural} that a secret scanner flagged, such as session "
+        f"tokens from the agents' own\ntest apps, {was} replaced with `{REDACTED}`.\n"
+        if m.redacted_values
+        else ""
+    )
     return f"""\
 # StackPicks run `{m.run_id}`
 
@@ -184,7 +247,7 @@ agents mention, pick, install and correctly use libraries.
 
 Local paths in trajectories were replaced with `<repo>` and `~` ({m.scrubbed_paths}
 replacements).
-"""
+{redacted}"""
 
 
 def export_run(
@@ -195,9 +258,13 @@ def export_run(
     attribution: str = "StackPicks",
     gitleaks: str = "gitleaks",
     force: bool = False,
+    reviewed: Path | None = None,
 ) -> ExportManifest:
-    """Export one run as a CC-BY dataset in `out`. Raises ExportError, writing nothing."""
+    """Export one run as a CC-BY dataset in `out`. Raises ExportError, writing nothing.
+
+    reviewed: a review file (`read_reviewed`); only the values it lists are redacted."""
     run_dir, out = Path(run_dir), Path(out)
+    allowed = read_reviewed(reviewed) if reviewed is not None else set[str]()
     results = run_dir / "results.jsonl"
     if not results.is_file():
         raise ExportError(f"no results.jsonl in {run_dir}")
@@ -263,6 +330,10 @@ def export_run(
                         "tests would leak, so nothing was exported"
                     )
 
+        n_redacted = _redact_reviewed(gitleaks, stage, allowed) if allowed else 0
+        for t in got if n_redacted else []:  # redacting must leave valid ATIF
+            Trajectory.model_validate_json((stage / t.atif_v1).read_text())
+
         def manifest(scan: GitleaksScan, files: list[FileHash]) -> ExportManifest:
             return ExportManifest(
                 run_id=rows[0].run_id,
@@ -276,6 +347,7 @@ def export_run(
                 missing_trajectories=missing,
                 excluded=EXCLUDED,
                 scrubbed_paths=scrub.count,
+                redacted_values=n_redacted,
                 gitleaks=scan,
                 files=files,
             )
@@ -295,13 +367,16 @@ def export_run(
         findings = gitleaks_scan(gitleaks, stage)
         if findings:
             where: list[str] = []
+            values = _values(gitleaks, stage)
             for f in findings:
                 path = str(f.get("File", "?"))
                 try:
                     path = Path(path).resolve().relative_to(stage.resolve()).as_posix()
                 except ValueError:
                     path = Path(path).name
-                where.append(f"  {path}:{f.get('StartLine', '?')} {f.get('RuleID', '?')}")
+                key = (Path(path).name, f.get("StartLine"), f.get("RuleID"))
+                digest = f" sha256:{_hash(values[key].pop(0))}" if values.get(key) else ""
+                where.append(f"  {path}:{f.get('StartLine', '?')} {f.get('RuleID', '?')}{digest}")
             raise ExportError(
                 f"gitleaks: {len(findings)} finding(s) in the export, so nothing was "
                 "written:\n" + "\n".join(where)
@@ -324,4 +399,4 @@ def export_run(
         raise
 
 
-__all__ = ["EXCLUDED", "ExportError", "export_run", "gitleaks_scan"]
+__all__ = ["EXCLUDED", "ExportError", "export_run", "gitleaks_scan", "read_reviewed"]

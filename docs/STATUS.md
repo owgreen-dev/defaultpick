@@ -32,7 +32,7 @@ Two modes:
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
 | M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, `43fd1d2` | $13.59 |
 | M8 | MCP server, skill, open-data export | Done 2026-12-25 | `eb90bf8` | $0 |
-| M9 | First public dataset: study 001, 12 scenarios, 696 trials | Drafted 2026-12-28; export blocked by the leak scan, not published | `41e7762` to `25728b8`, more to come | $172.30 |
+| M9 | First public dataset: study 001, 12 scenarios, 696 trials | Drafted and exported locally 2026-12-28, not published | `41e7762` to `68bdc71`, export step next | $172.30 |
 
 Live spend so far: about **$197.17** (M9 $172.30: pilot $5.46, Run A $120.25, Run B $46.59;
 M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
@@ -192,7 +192,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1410 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1417 passed, 33 skipped |
 | Study tables from the recorded rows, $0 | `uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
@@ -215,9 +215,10 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 | Re-check scenarios and update the record, $0 | `uv run stackpicks check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
 | One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
 | The untouched fixture fails, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
-| M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 65 passed |
+| M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 72 passed |
 | MCP server over stdio, $0 | add `infra/mcp/claude-code.json` to an MCP client (Claude Code: `--mcp-config infra/mcp/claude-code.json`) and ask for a dry-run estimate | the client calls `estimate_cost`; `spent_usd: 0` |
 | Export a recorded run, $0 | `uv run stackpicks export traces/golden/m7/discovery-codex-opencode --out /tmp/sp-export` | `exported 20 results and 20 trajectories (0 trials without one) ...; 0 gitleaks findings (8.30.1)`; needs the gitleaks binary |
+| Export study 001, $0 (needs the local `runs/`) | `uv run stackpicks export 2026-12-27T08-52-29Z-73c1 --out /tmp/sp-b --reviewed docs/studies/001-picked-vs-works/reviewed-findings.jsonl` | `exported 216 results and 216 trajectories ...; 0 gitleaks findings (8.30.1), 1 reviewed values redacted` |
 | Skill validator | `uvx --from skills-ref@0.1.1 agentskills validate skills/stackpicks` | `Valid skill: skills/stackpicks` |
 | Free pipeline check | `uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
 | Budget stop | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 0.5` | 2 trials run, 3 `skipped`, exit 0. **Costs about $0.40**; needs Docker and the keys via `bws run`. |
@@ -411,10 +412,10 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   the installed checkout, so it suits a local client, not a shared server.
 
 **M9: study 001**
-- **The dataset export is blocked.** Gitleaks flags 39 places in 13 trials' trajectories.
-  With the values masked, all look like false positives: session tokens and ids from the
-  agents' throwaway test apps, upload ids, a Next.js form key and a git commit hash. How to
-  handle them is OG's decision.
+- **The export redacts 16 reviewed values.** Gitleaks flagged 39 places in 13 trials'
+  trajectories, all test data (session tokens, upload keys, a form key, a commit hash).
+  `studies/001-picked-vs-works/reviewed-findings.jsonl` lists them by hash; anything not
+  listed still stops the export ([decision 0021](decisions/0021-export-redacts-reviewed-findings.md)).
 - **The grading changed after results were seen**, and some changes helped only one side;
   the report says which.
 - **One known miss is left in.** auth-py-fastapi-codex-002 documents its set-up command in
@@ -467,17 +468,15 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 ## Next: finish M9
 
-1. Decide how the export handles the 39 false positives, then export both runs with 0
-   gitleaks findings.
-2. OG reviews the draft report.
-3. Publish the report and dataset (OG's step, outside weekday 8am to 5pm). Where is still
+1. OG reviews the draft report.
+2. Publish the report and dataset (OG's step, outside weekday 8am to 5pm). Where is still
    open: a public repo, Hugging Face or Zenodo.
 
 Acceptance (spec: "the full v1 matrix and a written data report"): OG chose a 12-scenario
 study instead of the full matrix, whose dry-run estimate was about $1,041 for 4,050 trials.
 Proposed: every study scenario has a cell for each agent (done: 36 cells), each export
-passes gitleaks with 0 findings (open), and the report cites only exported runs.
+passes gitleaks with 0 findings (done, in `dist/study-001/`, not in git), and the report cites only exported runs.
 
 No more paid runs are needed for M9.
 
-Open questions for OG: the export findings, and where to publish.
+Open question for OG: where to publish.

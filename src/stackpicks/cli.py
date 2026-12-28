@@ -540,13 +540,26 @@ def export(
     force: Annotated[
         bool, typer.Option(help="Replace --out if it exists (only after a clean scan).")
     ] = False,
+    reviewed: Annotated[
+        Path | None,
+        typer.Option(
+            help="JSON lines of reviewed gitleaks findings (sha256 and why): these values are "
+            "replaced with [redacted]. Any other finding still stops the export."
+        ),
+    ] = None,
 ) -> None:
     """Export a run's ATIF trajectories and results as a CC-BY dataset, after a gitleaks
     scan (decision 0018). Workspaces and raw agent logs are left out."""
     run_dir = Path(run) if (Path(run) / "results.jsonl").is_file() else runs_dir / run
     try:
         m = export_run(
-            run_dir, out, REPO_ROOT, attribution=attribution, gitleaks=gitleaks, force=force
+            run_dir,
+            out,
+            REPO_ROOT,
+            attribution=attribution,
+            gitleaks=gitleaks,
+            force=force,
+            reviewed=reviewed,
         )
     except ExportError as e:
         typer.echo(str(e), err=True)
@@ -555,6 +568,7 @@ def export(
         f"exported {m.n_results} results and {len(m.trajectories)} trajectories "
         f"({len(m.missing_trajectories)} trials without one) to {out}; "
         f"{m.gitleaks.findings} gitleaks findings ({m.gitleaks.version})"
+        + (f", {m.redacted_values} reviewed values redacted" if m.redacted_values else "")
     )
 
 

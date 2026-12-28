@@ -4,6 +4,7 @@ Most tests use a fake gitleaks (a script that writes the JSON report gitleaks wo
 don't depend on the binary; one test runs the real one on a golden run.
 """
 
+import hashlib
 import json
 import shutil
 import sys
@@ -52,7 +53,7 @@ def test_export_writes_the_dataset_layout(tmp_path: Path) -> None:
     out = tmp_path / "out"
     m = export_run(M1, out, ROOT, gitleaks=_fake_gitleaks(tmp_path))
     assert isinstance(m, ExportManifest)
-    assert m.schema_version == EXPORT_SCHEMA_VERSION == 1
+    assert m.schema_version == EXPORT_SCHEMA_VERSION == 2
     assert m.license == "CC-BY-4.0"
     names = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
     assert names[:4] == ["LICENSE.md", "README.md", "manifest.json", "results.jsonl"]
@@ -246,3 +247,119 @@ def test_output_that_appears_during_the_export_is_not_replaced_without_force(
         export_run(M1, out, ROOT, gitleaks=_fake_gitleaks(tmp_path))
     assert (out / "theirs.txt").read_text() == "other export"
     assert not any(p.name.startswith(".out.") for p in tmp_path.iterdir())
+
+
+# --- reviewed findings are redacted (decision 0021) ---------------------------------------
+
+VALUE = "Zq7Xw2Lm9Rt4Vb6Np1Kd8Hs3"  # stands for a session token from an agent's test app
+OTHER = "Hf5Jc8Yx3Gw6Td1Qe9Ma2Ub7"
+
+
+def _finding_gitleaks(tmp_path: Path) -> str:
+    """Like gitleaks: reports VALUE and OTHER wherever they are; --redact hides the value."""
+    script = tmp_path / "finding-gitleaks"
+    script.write_text(
+        f"#!{sys.executable}\n"
+        "import json, pathlib, sys\n"
+        "a = sys.argv[1:]\n"
+        "if a[:1] == ['version']:\n"
+        "    print('8.30.1-fake'); sys.exit(0)\n"
+        "out = []\n"
+        "for p in sorted(pathlib.Path(a[1]).rglob('*')):\n"
+        "    if not p.is_file(): continue\n"
+        "    for i, line in enumerate(p.read_text().splitlines(), 1):\n"
+        f"        for v in {[VALUE, OTHER]!r}:\n"
+        "            if v in line:\n"
+        "                s = 'REDACTED' if '--redact' in a else v\n"
+        "                out.append({'File': str(p), 'StartLine': i, 'RuleID': 'generic-api-key',"
+        " 'Secret': s})\n"
+        "open(a[a.index('--report-path') + 1], 'w').write(json.dumps(out))\n"
+    )
+    script.chmod(0o755)
+    return str(script)
+
+
+def _run_with_values(tmp_path: Path, *values: str) -> Path:
+    run = _copy_run(M1, tmp_path / "run")
+    traj = sorted(run.rglob("trajectory.json"))[0]
+    d = json.loads(traj.read_text())
+    d["steps"][0]["message"] = "token: " + " ".join(values)
+    traj.write_text(json.dumps(d))
+    return run
+
+
+def _review(tmp_path: Path, *values: str) -> Path:
+    f = tmp_path / "reviewed.jsonl"
+    f.write_text(
+        "".join(
+            json.dumps({"sha256": hashlib.sha256(v.encode()).hexdigest(), "why": "test token"})
+            + "\n"
+            for v in values
+        )
+    )
+    return f
+
+
+def _all_text(out: Path) -> str:
+    return "".join(p.read_text() for p in out.rglob("*") if p.is_file())
+
+
+def test_reviewed_values_are_redacted_and_counted(tmp_path: Path) -> None:
+    run, out = _run_with_values(tmp_path, VALUE), tmp_path / "out"
+    m = export_run(
+        run, out, ROOT, gitleaks=_finding_gitleaks(tmp_path), reviewed=_review(tmp_path, VALUE)
+    )
+    text = _all_text(out)
+    assert VALUE not in text
+    assert "token: [redacted]" in text
+    assert (m.redacted_values, m.gitleaks.findings) == (1, 0)
+    assert "1 value that a secret scanner flagged" in (out / "README.md").read_text()
+
+
+def test_a_finding_nobody_reviewed_still_stops_the_export(tmp_path: Path) -> None:
+    run, out = _run_with_values(tmp_path, VALUE, OTHER), tmp_path / "out"
+    with pytest.raises(ExportError) as e:
+        export_run(
+            run, out, ROOT, gitleaks=_finding_gitleaks(tmp_path), reviewed=_review(tmp_path, VALUE)
+        )
+    assert not out.exists()
+    # The hash identifies the value for a review; neither value is ever shown.
+    assert hashlib.sha256(OTHER.encode()).hexdigest() in str(e.value)
+    assert OTHER not in str(e.value) and VALUE not in str(e.value)
+    assert hashlib.sha256(VALUE.encode()).hexdigest() not in str(e.value)
+
+
+def test_without_a_review_file_nothing_is_redacted(tmp_path: Path) -> None:
+    run, out = _run_with_values(tmp_path, VALUE), tmp_path / "out"
+    with pytest.raises(ExportError, match="1 finding"):
+        export_run(run, out, ROOT, gitleaks=_finding_gitleaks(tmp_path))
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(
+    "text", ["not json\n", '{"sha256": "abc", "why": "x"}\n', '{"why": "x"}\n']
+)
+def test_a_bad_review_file_is_refused(tmp_path: Path, text: str) -> None:
+    f = tmp_path / "reviewed.jsonl"
+    f.write_text(text)
+    with pytest.raises(ExportError, match=r"reviewed\.jsonl:1"):
+        export_run(M1, tmp_path / "out", ROOT, gitleaks=_fake_gitleaks(tmp_path), reviewed=f)
+    assert not (tmp_path / "out").exists()
+
+
+def test_a_missing_review_file_is_refused(tmp_path: Path) -> None:
+    r = CliRunner().invoke(
+        app,
+        [
+            "export",
+            str(M1),
+            "--out",
+            str(tmp_path / "o"),
+            "--gitleaks",
+            _fake_gitleaks(tmp_path),
+            "--reviewed",
+            str(tmp_path / "none.jsonl"),
+        ],
+    )
+    assert r.exit_code == 1
+    assert "none.jsonl" in r.output

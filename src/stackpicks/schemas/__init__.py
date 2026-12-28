@@ -391,7 +391,7 @@ class CompareReport(_Strict):
     only_in_b: list[str]
 
 
-EXPORT_SCHEMA_VERSION = 1
+EXPORT_SCHEMA_VERSION = 2  # v2 redacted_values (0021)
 
 
 class ExportedTrajectory(_Strict):
@@ -422,7 +422,7 @@ class GitleaksScan(_Strict):
 class ExportManifest(_Strict):
     """manifest.json of an exported dataset (decision 0018)."""
 
-    schema_version: Literal[1] = EXPORT_SCHEMA_VERSION
+    schema_version: Literal[2] = EXPORT_SCHEMA_VERSION
     run_id: str
     stackpicks_version: str
     license: Literal["CC-BY-4.0"] = "CC-BY-4.0"
@@ -438,6 +438,8 @@ class ExportManifest(_Strict):
     """What a run holds that the export leaves out, in words."""
     scrubbed_paths: int
     """Local paths (repo root, home folder) replaced with <repo> and ~."""
+    redacted_values: int = 0
+    """Distinct reviewed gitleaks findings replaced with [redacted] (v2, decision 0021)."""
     gitleaks: GitleaksScan
     files: list[FileHash]
     """Every other file in the export with its SHA-256. A list of objects, not a path -> hash
