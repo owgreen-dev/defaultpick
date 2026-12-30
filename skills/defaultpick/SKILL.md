@@ -19,7 +19,7 @@ A scenario id is `<category>/<stack>`, for example `email/ts-next`,
 
 ## Two ways in
 
-- **MCP server** (for AI clients): `uv run defaultpick mcp` serves four tools over stdio.
+- **MCP server** (for AI clients): `uv run defaultpick mcp` serves five tools over stdio.
   They only plan, estimate and report. They never start agents or spend money.
   - `plan_run`: the trials a run would contain, plus a worst-case cost bound.
   - `estimate_cost`: expected cost from recorded spend of earlier runs, per cell and in
@@ -28,6 +28,9 @@ A scenario id is `<category>/<stack>`, for example `email/ts-next`,
     the user to run themselves.
   - `get_report`: the report of a finished run (`golden/<milestone>/<name>` for recorded
     runs), as markdown or JSON.
+  - `study_results`: what agents picked in the published study and whether it worked, by
+    area (`email`, `auth`, `file-storage`, `feature-flags`, `llm-sdk`), task or agent. Start
+    here for "which library do agents choose for X?". Pass on the notes it returns.
 - **CLI** (for people and shell-capable agents): the commands below.
 
 ## Rules

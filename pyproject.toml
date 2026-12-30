@@ -1,6 +1,6 @@
 [project]
 name = "defaultpick"
-version = "0.2.0"
+version = "0.3.0"
 description = "Measures which libraries coding agents (Claude Code, Codex, OpenCode) pick, and whether the code they write with them works."
 readme = "README.md"
 authors = [{ name = "OG Green" }]
@@ -62,6 +62,7 @@ include = [
     "/images",
     "/infra/litellm",
     "/traces/golden/*/*/results.jsonl",
+    "/docs/studies/001-picked-vs-works/results/study.json",
     "/LICENSE",
     "/README.md",
 ]
@@ -74,6 +75,7 @@ packages = ["src/defaultpick"]
 "fixtures" = "defaultpick/_data/fixtures"
 "images" = "defaultpick/_data/images"
 "infra/litellm" = "defaultpick/_data/infra/litellm"
+"docs/studies/001-picked-vs-works/results/study.json" = "defaultpick/_data/docs/studies/001-picked-vs-works/results/study.json"
 # File by file: a wheel built straight from a checkout would otherwise take all 100 MB of traces.
 "traces/golden/m1/acceptance-opus/results.jsonl" = "defaultpick/_data/traces/golden/m1/acceptance-opus/results.jsonl"
 "traces/golden/m4/acceptance-3agents/results.jsonl" = "defaultpick/_data/traces/golden/m4/acceptance-3agents/results.jsonl"

@@ -155,8 +155,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     [walkthroughs/M7.md](walkthroughs/M7.md); choices: [prior-art/M7.md](prior-art/M7.md).
 - **Agent-native access and open data (M8, decision 0018).**
   - *MCP server* ([src/defaultpick/mcp_server.py](../src/defaultpick/mcp_server.py)):
-    `uv run defaultpick mcp` serves `plan_run`, `estimate_cost`, `run` and `get_report` over
-    stdio with the official `mcp` SDK 2.4.1. All four are read-only and spend nothing;
+    `uv run defaultpick mcp` serves `plan_run`, `estimate_cost`, `run`, `get_report` and
+    `study_results` over stdio with the official `mcp` SDK 2.4.1. All are read-only and spend nothing;
     `run` is a dry run that returns the exact live command. Scenario and run arguments are
     confined to `scenarios/`, the runs folder and `traces/golden/`, and refusals come back
     with the reason. Config for Claude Code:
@@ -196,6 +196,14 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
   pushed, through PyPI Trusted Publishing.
 
+- **Study results over MCP ([decision 0024](decisions/0024-study-results-over-mcp.md)).** The
+  `study_results` tool answers "which library do agents pick for X, and does it work?" from
+  study 001, with its caveats. Names and counts are shared with the results page
+  ([src/defaultpick/published.py](../src/defaultpick/published.py)). Walkthrough:
+  [walkthroughs/study-results-mcp.md](walkthroughs/study-results-mcp.md).
+- **MCP Registry listing** ([server.json](../server.json)): prepared for 0.3.0, not published.
+  It needs defaultpick 0.3.0 on PyPI first.
+
 - **Results page** ([web/](../web/)). One static page built from study 001's `study.json`, with
   no trackers or outside files. [pages.yml](../.github/workflows/pages.yml) publishes it to
   https://owgreen-dev.github.io/defaultpick/ when `web/` or the results change on `main`, once
@@ -205,7 +213,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1464 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1499 passed, 33 skipped |
 | Results page, $0 | `uv run python web/build.py --out dist/web` | writes `dist/web/index.html`; open it in a browser |
 | Package contents | `uv run pytest tests/test_package.py` | 16 passed |
 | Study tables from the recorded rows, $0 | `uv run defaultpick study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
@@ -230,8 +238,9 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 | Re-check scenarios and update the record, $0 | `uv run defaultpick check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
 | One reference through the verifier, $0 | `uv run defaultpick run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
 | The untouched fixture fails, $0 | `uv run defaultpick run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
-| M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 72 passed |
+| M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 73 passed |
 | MCP server over stdio, $0 | add `infra/mcp/claude-code.json` to an MCP client (Claude Code: `--mcp-config infra/mcp/claude-code.json`) and ask for a dry-run estimate | the client calls `estimate_cost`; `spent_usd: 0` |
+| Study results over MCP, $0 | `uv run pytest tests/test_study_results.py tests/test_registry.py`, or ask an MCP client which email library agents pick | all pass; Resend: 83 of 174 builds, 73 of those worked |
 | Export a recorded run, $0 | `uv run defaultpick export traces/golden/m7/discovery-codex-opencode --out /tmp/sp-export` | `exported 20 results and 20 trajectories (0 trials without one) ...; 0 gitleaks findings (8.30.1)`; needs the gitleaks binary |
 | Export study 001, $0 (needs the local `runs/`) | `uv run defaultpick export 2026-12-27T08-52-29Z-73c1 --out /tmp/sp-b --reviewed docs/studies/001-picked-vs-works/reviewed-findings.jsonl` | `exported 216 results and 216 trajectories ...; 0 gitleaks findings (8.30.1), 1 reviewed values redacted` |
 | Skill validator | `uvx --from skills-ref@0.1.1 agentskills validate skills/defaultpick` | `Valid skill: skills/defaultpick` |

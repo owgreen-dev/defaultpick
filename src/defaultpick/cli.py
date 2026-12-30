@@ -667,6 +667,6 @@ def study(
 def mcp(
     runs_dir: RunsDirOpt = Path("runs"),
 ) -> None:
-    """Serve the MCP tools (plan_run, estimate_cost, run, get_report) over stdio. They only
-    plan, estimate and report: nothing here starts agents or spends money."""
+    """Serve the MCP tools (plan_run, estimate_cost, run, get_report, study_results)
+    over stdio. They only plan, estimate and report: nothing here starts agents or spends money."""
     build_server(Api(repo_root=REPO_ROOT, runs_dir=runs_dir.resolve())).run("stdio")

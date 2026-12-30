@@ -16,7 +16,8 @@ from defaultpick import paths
 from defaultpick.cli import app
 
 ROOT = Path(__file__).resolve().parent.parent
-BUNDLED = ("scenarios", "fixtures", "images", "infra/litellm")
+STUDY = "docs/studies/001-picked-vs-works/results/study.json"
+BUNDLED = ("scenarios", "fixtures", "images", "infra/litellm", STUDY)
 
 
 # --- where the data is ----------------------------------------------------------------------

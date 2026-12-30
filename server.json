@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.owgreen-dev/defaultpick",
+  "title": "DefaultPick",
+  "description": "Which libraries coding agents pick, and whether the code works, from a 696-trial study",
+  "websiteUrl": "https://owgreen-dev.github.io/defaultpick/",
+  "repository": {
+    "url": "https://github.com/owgreen-dev/defaultpick",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "defaultpick",
+      "version": "0.3.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

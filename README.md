@@ -2,6 +2,8 @@
 
 *Formerly StackPicks.*
 
+<!-- mcp-name: io.github.owgreen-dev/defaultpick -->
+
 **When you ask a coding agent to "add email" or "add sign-in", what does it pick, and does it work?**
 
 DefaultPick runs coding agents on small, realistic app tasks inside containers, records which
@@ -55,6 +57,41 @@ project's environment.
 **Live runs cost real money.** They also need Docker and your own model API keys, and refuse
 to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github.com/owgreen-dev/defaultpick/blob/main/docs/harbor-notes.md).
 
+## Ask from your AI client (MCP)
+
+DefaultPick includes an MCP server. In Claude Code, add it with:
+
+```bash
+claude mcp add --scope user defaultpick -- uvx defaultpick mcp
+```
+
+In Cursor, Claude Desktop and most other clients, add this to the MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "defaultpick": { "command": "uvx", "args": ["defaultpick", "mcp"] }
+  }
+}
+```
+
+Then ask, for example:
+
+- "Which email library do coding agents pick, and does it work?"
+- "What would it cost to test email/ts-next with Claude Code, 5 trials?"
+
+| Tool | What it does |
+|---|---|
+| `study_results` | What agents picked in the published study, and whether it worked |
+| `plan_run` | Lists the trials a run would include |
+| `estimate_cost` | Estimates a run's cost from earlier runs |
+| `run` | Gives you the command for a live run; it doesn't start one |
+| `get_report` | Shows the results of a finished run |
+
+The server never starts agents or spends money. It needs [uv](https://docs.astral.sh/uv/). The
+first start downloads about 550 MB; if your client times out, run `uvx defaultpick --version`
+once and try again. To read your own runs, add `--runs-dir /full/path/to/runs` after `mcp`.
+
 ## How it works
 
 1. A scenario (`scenarios/<category>/<stack>/`) holds a starter app, five phrasings of the
@@ -66,7 +103,7 @@ to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github
 4. Detectors record what was mentioned, picked and installed, and the stats engine adds
    intervals.
 
-There is also a [GitHub Action](https://github.com/owgreen-dev/defaultpick/blob/main/action/action.yml), an MCP server (`defaultpick mcp`)
+There is also a [GitHub Action](https://github.com/owgreen-dev/defaultpick/blob/main/action/action.yml), an [MCP server](https://github.com/owgreen-dev/defaultpick#ask-from-your-ai-client-mcp)
 and an [agent skill](https://github.com/owgreen-dev/defaultpick/blob/main/skills/defaultpick/SKILL.md).
 
 ## Limits

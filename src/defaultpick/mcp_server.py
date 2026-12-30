@@ -1,7 +1,8 @@
 """MCP server (M8): DefaultPick for AI clients, over stdio.
 
-Four tools, as the spec names them: plan_run, estimate_cost, run and get_report. All four
-are read-only and spend nothing. `run` is always a dry run (decided with OG on 2026-12-25):
+Five tools: plan_run, estimate_cost, run and get_report, as the spec names them, and
+study_results, which answers from the published study (decision 0024). All are read-only and
+spend nothing. `run` is always a dry run (decided with OG on 2026-12-25):
 it returns the plan, the cost estimate and the exact CLI command, and never starts agents.
 Live runs stay on the CLI, where a person types --budget-usd and the keys are in their own
 environment, so no API key ever reaches this server.
@@ -24,6 +25,7 @@ from mcp_types import ToolAnnotations
 
 from defaultpick.paths import from_source
 from defaultpick.plan import estimate_cost, expand, load_history
+from defaultpick.published import study_results
 from defaultpick.report.model import build_report
 from defaultpick.report.render import to_json, to_markdown
 from defaultpick.run.runner import AGENTS
@@ -40,6 +42,8 @@ READ_ONLY = ToolAnnotations(
 )
 INSTRUCTIONS = (
     "DefaultPick measures whether coding agents pick, install and correctly use libraries. "
+    "To answer which library or service agents pick for something (email, sign-in, file "
+    "storage, feature flags, LLM calls) and whether it works, use study_results. "
     "Scenarios are '<category>/<stack>' ids such as 'email/ts-next'. These tools only plan, "
     "estimate and report; they never start agents or spend money. For a live run, show the "
     "user the `live_command` from the run tool; they run it themselves with a --budget-usd."
@@ -251,6 +255,9 @@ class Api:
         text = to_markdown(rep) if format == "markdown" else to_json(rep)
         return {"run_id": run_id, "format": format, "report": text}
 
+    def study_results(self, area: str | None = None, agent: str | None = None) -> dict[str, Any]:
+        return study_results(self.repo_root, area, agent)
+
 
 def _default_agents(agents: list[str] | None) -> list[str]:
     """Omitted means claude-code; an explicit empty list is an error (Api._agents)."""
@@ -326,6 +333,15 @@ def build_server(api: Api) -> MCPServer:
         per scenario and agent. run_id: a run name from the runs folder or
         'golden/<milestone>/<name>' for recorded runs. format: 'markdown' or 'json'."""
         return _told(lambda: api.get_report(run_id, format))
+
+    @server.tool(annotations=READ_ONLY)
+    def study_results(area: str | None = None, agent: str | None = None) -> dict[str, Any]:
+        """Which libraries and services coding agents picked when nobody named one, and whether
+        the code worked, from DefaultPick's published study (696 trials, December 2026). Free
+        and instant. area: 'auth', 'file-storage', 'feature-flags', 'email' or 'llm-sdk', or one
+        task like 'email/ts-next'; omit it for an overview. agent: 'claude-code', 'codex' or
+        'opencode'; omit it for all three. Pass on the notes that affect your answer."""
+        return _told(lambda: api.study_results(area, agent))
 
     return server
 

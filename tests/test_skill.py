@@ -54,7 +54,9 @@ def test_commands_named_in_the_skill_exist() -> None:
     assert named <= real, named - real
 
 
-@pytest.mark.parametrize("tool", ["plan_run", "estimate_cost", "run", "get_report"])
+@pytest.mark.parametrize(
+    "tool", ["plan_run", "estimate_cost", "run", "get_report", "study_results"]
+)
 def test_skill_names_each_mcp_tool(tool: str) -> None:
     _, body = _parts()
     assert f"`{tool}`" in body

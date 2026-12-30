@@ -45,9 +45,9 @@ def api(tmp_path: Path) -> Api:
     return Api(repo_root=ROOT, runs_dir=tmp_path / "runs")
 
 
-def test_server_lists_the_four_spec_tools(api: Api) -> None:
+def test_server_lists_the_spec_tools_and_study_results(api: Api) -> None:
     tools = _tools(api)
-    assert set(tools) == {"plan_run", "estimate_cost", "run", "get_report"}
+    assert set(tools) == {"plan_run", "estimate_cost", "run", "get_report", "study_results"}
     for t in tools.values():
         assert t.description and len(t.description) > 40
     assert "scenarios" in tools["estimate_cost"].input_schema["properties"]
@@ -218,7 +218,7 @@ def test_stdio_server_from_the_cli(tmp_path: Path) -> None:
             return names, r.structured_content
 
     names, est = anyio.run(go)
-    assert names == {"plan_run", "estimate_cost", "run", "get_report"}
+    assert names == {"plan_run", "estimate_cost", "run", "get_report", "study_results"}
     assert est["spent_usd"] == 0 and est["cells"][0]["trials"] == 5
 
 

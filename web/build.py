@@ -15,36 +15,26 @@ from typing import TypedDict
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from defaultpick.published import (
+    AGENTS,
+    AREAS,
+    LINKS,
+    PRODUCTS,
+    REPO_URL,
+    STUDY_DIR,
+    category,
+    load_study,
+    percent,
+)
 from defaultpick.schemas import PooledRate, Rate, StudyReport
 
 HERE = Path(__file__).resolve().parent
-STUDY_JSON = HERE.parent / "docs/studies/001-picked-vs-works/results/study.json"
 
-# In the order the page tells the story. A category or package missing here is a KeyError.
-AREAS = {
-    "auth": "Sign-in",
-    "file-storage": "File storage",
-    "feature-flags": "Feature flags",
-    "email": "Email",
-    "llm-sdk": "LLM calls",
-}
 STACKS = {
     "ts-next": "Next.js",
     "ts-node-api": "Node API",
     "py-fastapi": "Python FastAPI",
     "go-chi": "Go",
-}
-AGENTS = {"claude-code": "Claude Code", "opencode": "OpenCode", "codex": "Codex CLI"}
-PRODUCTS = {
-    "resend": ("Resend", "Email"),
-    "nodemailer": ("Nodemailer", "Email"),
-    "postmark": ("Postmark", "Email"),
-    "anthropic": ("Anthropic", "LLM calls"),
-    "@anthropic-ai/sdk": ("Anthropic", "LLM calls"),
-    "openai": ("OpenAI", "LLM calls"),
-    "openfeature-sdk": ("OpenFeature", "Feature flags"),
-    "@openfeature/server-sdk": ("OpenFeature", "Feature flags"),
-    "@growthbook/growthbook": ("GrowthBook", "Feature flags"),
 }
 
 
@@ -74,16 +64,12 @@ class Task(TypedDict):
     cells: list[TaskCell]
 
 
-def _category(scenario_id: str) -> str:
-    return scenario_id.split("/")[0]
-
-
 def areas(study: StudyReport) -> list[Area]:
     """How often a build used a library or service from the candidate list, by area."""
     picked: Counter[str] = Counter()
     trials: Counter[str] = Counter()
     for c in study.cells:
-        name = AREAS[_category(c.scenario_id)]
+        name = AREAS[category(c.scenario_id)]
         picked[name] += sum(p.picked.k for p in c.packages)
         trials[name] += c.n_valid
     return [
@@ -99,12 +85,6 @@ def products(study: StudyReport) -> list[Product]:
             picks[PRODUCTS[p.package]] += p.picked.k
     ranked = sorted(picks.items(), key=lambda kv: (-kv[1], kv[0]))
     return [{"name": name, "area": area, "picks": n} for (name, area), n in ranked]
-
-
-def _percent(k: int, n: int) -> str:
-    """Whole percent, with a decimal where rounding would claim 0% or 100%."""
-    whole = round(100 * k / n)
-    return f"{100 * k / n:.1f}%" if whole in (0, 100) and k not in (0, n) else f"{whole}%"
 
 
 def _interval(r: Rate | PooledRate) -> str:
@@ -151,9 +131,9 @@ def _agents(study: StudyReport) -> list[dict[str, object]]:
             {
                 "name": label,
                 "model": ", ".join(a.models),
-                "works": _percent(a.n_works, a.n_valid),
+                "works": percent(a.n_works, a.n_valid),
                 "works_ci": _interval(a.works),
-                "after": _percent(after, a.n_valid),
+                "after": percent(after, a.n_valid),
                 "after_ci": _interval(a.works_after_setup or a.works),
             }
         )
@@ -180,15 +160,14 @@ def render(study: StudyReport) -> str:
         auth_trials=sum(c["trials"] for c in auth),
         auth_failed=sum(c["trials"] - c["works"] for c in auth),
         auth_fixed=sum(c["after"] - c["works"] for c in auth),
-        repo="https://github.com/owgreen-dev/defaultpick",
-        study_path="docs/studies/001-picked-vs-works",
-        dataset="https://huggingface.co/datasets/owgreen-dev/defaultpick-picked-vs-works",
+        repo=REPO_URL,
+        study_path=STUDY_DIR,
+        dataset=LINKS["data"],
     )
 
 
 def main(out: Path) -> Path:
-    study = StudyReport.model_validate_json(STUDY_JSON.read_text())
-    html = render(study)
+    html = render(load_study(HERE.parent))
     out.mkdir(parents=True, exist_ok=True)
     page = out / "index.html"
     page.write_text(html)
