@@ -201,8 +201,10 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   study 001, with its caveats. Names and counts are shared with the results page
   ([src/defaultpick/published.py](../src/defaultpick/published.py)). Walkthrough:
   [walkthroughs/study-results-mcp.md](walkthroughs/study-results-mcp.md).
-- **MCP Registry listing** ([server.json](../server.json)): prepared for 0.3.0, not published.
-  It needs defaultpick 0.3.0 on PyPI first.
+- **MCP Registry listing** ([server.json](../server.json)): `io.github.owgreen-dev/defaultpick`
+  0.3.0 went live on 2026-12-30, after defaultpick 0.3.0 reached PyPI, and is active in the
+  [registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=defaultpick). A
+  listed version can't be edited, so each release needs its own listing.
 
 - **Results page** ([web/](../web/)). One static page built from study 001's `study.json`, with
   no trackers or outside files. [pages.yml](../.github/workflows/pages.yml) publishes it to
