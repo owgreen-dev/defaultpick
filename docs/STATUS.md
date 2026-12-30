@@ -196,11 +196,17 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
   pushed, through PyPI Trusted Publishing.
 
+- **Results page** ([web/](../web/)). One static page built from study 001's `study.json`, with
+  no trackers or outside files. [pages.yml](../.github/workflows/pages.yml) publishes it to
+  https://owgreen-dev.github.io/defaultpick/ when `web/` or the results change on `main`, once
+  GitHub Pages is switched on.
+
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1453 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1464 passed, 33 skipped |
+| Results page, $0 | `uv run python web/build.py --out dist/web` | writes `dist/web/index.html`; open it in a browser |
 | Package contents | `uv run pytest tests/test_package.py` | 16 passed |
 | Study tables from the recorded rows, $0 | `uv run defaultpick study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
@@ -249,7 +255,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **Live agents have run 14 of 45 scenarios:** the 12 of study 001, plus
   background-jobs/ts-next and orm/py-fastapi. The other 31 have been run only by the oracle
   and nop agents. Python pick detection now works on real agent runs (orm/py-fastapi);
-  Go has only oracle workspaces.
+  Go has live runs for email only (study 001).
 - **The Action writes badge values as step outputs, not to a gist.** Publishing a badge
   needs a token, and the Action takes no secrets as inputs; a workflow can pass the outputs
   to a gist step itself.

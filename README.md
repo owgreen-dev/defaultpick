@@ -13,6 +13,8 @@ Express, Go and React.
 
 ## First study: picked ≠ works
 
+**[See the results page](https://owgreen-dev.github.io/defaultpick/)**
+
 We gave three agents 12 integration tasks without naming a library: 696 trials, December 2026.
 
 | Agent | Model | Works as delivered | Works after the agent's own setup step |

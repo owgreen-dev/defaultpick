@@ -39,6 +39,7 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://owgreen-dev.github.io/defaultpick/"
 Repository = "https://github.com/owgreen-dev/defaultpick"
 Issues = "https://github.com/owgreen-dev/defaultpick/issues"
 "First study" = "https://github.com/owgreen-dev/defaultpick/blob/main/docs/studies/001-picked-vs-works/report.md"
@@ -99,7 +100,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 known-first-party = ["defaultpick", "app"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "web"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 

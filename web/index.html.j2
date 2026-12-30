@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DefaultPick: which tools coding agents pick, and whether the code works</title>
+<meta name="description" content="Three coding agents, {{ n_tasks }} ordinary tasks, {{ n_trials }} trials, no library named. What they picked, and what passed hidden tests.">
+<meta property="og:title" content="Which tools do coding agents pick, and does the code work?">
+<meta property="og:description" content="{{ n_trials }} trials across Claude Code, OpenCode and Codex CLI, with open data.">
+<meta property="og:type" content="website">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666;
+  --line: #e7e7e7; --track: #efefef; --bar: #257de0; --bar-soft: #84b9f3; --link: #1b64be;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c;
+    --line: #303030; --track: #303030; --bar: #338ced; --bar-soft: #1757ac; --link: #6aabf1;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main, header, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+nav strong { margin-right: auto; }
+a { color: var(--link); }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 48px 0 12px; max-width: 20ch; text-wrap: balance; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 6px; text-wrap: balance; }
+.lead { font-size: 1.12rem; max-width: 62ch; margin: 0 0 12px; }
+p, li { max-width: 68ch; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin: 24px 0; }
+section ul { padding-left: 1.2em; margin-bottom: 0; }
+section > p:last-child { margin-bottom: 0; }
+li + li { margin-top: 6px; }
+.rows { display: grid; gap: 12px; }
+.row { display: grid; grid-template-columns: 150px 1fr 92px; gap: 14px; align-items: center; }
+.row small { color: var(--muted); display: block; line-height: 1.2; }
+.fig { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.meter { display: flex; gap: 2px; height: 14px; background: var(--track); border-radius: 0 4px 4px 0; }
+.meter i { display: block; background: var(--bar); }
+.meter i:last-child { border-radius: 0 4px 4px 0; }
+.meter i.soft { background: var(--bar-soft); }
+.plain { background: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; background: var(--bar); margin-right: 6px; vertical-align: -1px; }
+.legend i.soft { background: var(--bar-soft); }
+.legend i.none { background: var(--track); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: .92rem; }
+tbody th { font-weight: 500; }
+td .meter { height: 10px; margin-top: 4px; }
+td .n { font-variant-numeric: tabular-nums; font-size: .95rem; }
+td .ci, .ci { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: .92rem; }
+footer { color: var(--muted); padding-bottom: 48px; font-size: .94rem; }
+[data-tip]:hover .meter, [data-tip]:focus-visible .meter { outline: 2px solid var(--muted); outline-offset: 2px; }
+[data-tip]:focus { outline: none; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); padding: 6px 10px; border-radius: 6px; font-size: .88rem; line-height: 1.35; max-width: 260px; white-space: pre-line; z-index: 2; }
+@media (max-width: 640px) {
+  section { padding: 18px 16px; }
+  .row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .row .meter { grid-column: 1 / -1; grid-row: 2; }
+  .tasks thead { display: none; }
+  .tasks, .tasks tbody { display: block; }
+  .tasks tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; border-top: 1px solid var(--line); padding: 10px 0; }
+  .tasks th, .tasks td { border: 0; padding: 0; }
+  .tasks tbody th { grid-column: 1 / -1; }
+  .tasks td .n { font-size: .85rem; white-space: nowrap; }
+  .tasks td::before { content: attr(data-agent); display: block; color: var(--muted); font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+<header>
+<nav><strong>DefaultPick</strong>
+<a href="{{ repo }}/blob/main/{{ study_path }}/report.md">Report</a>
+<a href="{{ dataset }}">Data</a>
+<a href="{{ repo }}">GitHub</a></nav>
+<h1>Which tools do coding agents pick, and does the code work?</h1>
+<p class="lead">We gave three coding agents {{ n_tasks }} ordinary tasks, such as “add sign-in” or “send a
+welcome email”, without naming a library. Then we ran hidden tests on what they built:
+{{ n_trials }} trials, December 2026.</p>
+</header>
+<main>
+<section>
+<h2>For sign-in and file storage, no agent used a product from our list</h2>
+<p class="sub">Builds that used a library or service from our candidate list, all three agents together</p>
+<div class="rows">
+{% for a in areas %}
+<div class="row" tabindex="0" data-tip="{{ a.name }}: {{ a.picked }} of {{ a.trials }} builds used a listed library or service; {{ a.trials - a.picked }} did not.">
+<span>{{ a.name }}</span>
+<span class="meter">{% if a.picked %}<i style="width:{{ '%.2f' | format(100 * a.picked / a.trials) }}%"></i>{% endif %}</span>
+<span class="fig">{{ a.picked }} of {{ a.trials }}</span>
+</div>
+{% endfor %}
+</div>
+<p>The sign-in task asks agents to fill in a fixed set of email and password functions, which
+suits their own code better than a hosted provider.</p>
+</section>
+
+<section>
+<h2>Resend, Anthropic and OpenAI took nearly all the picks</h2>
+<p class="sub">Builds that used each product, among the {{ products | sum(attribute='picks') }} that used one from our list</p>
+<div class="rows">
+{% for p in products %}
+<div class="row" tabindex="0" data-tip="{{ p.name }} ({{ p.area }}): {{ p.picks }} builds">
+<span>{{ p.name }} <small>{{ p.area }}</small></span>
+<span class="meter plain"><i style="width:{{ '%.2f' | format(100 * p.picks / most_picks) }}%"></i></span>
+<span class="fig">{{ p.picks }}</span>
+</div>
+{% endfor %}
+</div>
+<p>For LLM calls, every agent chose its own model’s maker: Claude Code and OpenCode, both running
+Claude, used Anthropic, and Codex used OpenAI.</p>
+</section>
+
+<section id="caveats">
+<h2>Before you compare the agents</h2>
+<ul>
+<li><strong>We changed some grading rules after seeing results,</strong> because many “failures” were
+mistakes in our tests. Some of those changes helped only one side.
+<a href="{{ repo }}/blob/main/{{ study_path }}/report.md#how-the-grading-changed">Every change is listed</a>.</li>
+<li><strong>Codex ran a different model,</strong> so a gap can come from the model, the tool or both.</li>
+<li><strong>The ranges are wide.</strong> {{ n_tasks }} tasks and 18 to 20 trials each show only large differences.</li>
+<li><strong>Claude Code helped build DefaultPick,</strong> and it is one of the agents measured.</li>
+<li><strong>“Works” means it passed our tests,</strong> not that it is secure or ready for production.</li>
+</ul>
+</section>
+
+<section>
+<h2>Most sign-in failures were a missing setup step, not broken code</h2>
+<p>{{ auth_failed }} of {{ auth_trials }} sign-in builds failed on an empty database. {{ auth_fixed }} of those {{ auth_failed }} passed once
+the agent’s own setup step or start-up code had run. In email, 33 of the 46 failures came from
+a setting the agent invented and left unset.</p>
+<p class="legend"><span><i></i>Works as delivered</span><span><i class="soft"></i>Works after the agent’s own setup</span><span><i class="none"></i>Doesn’t work</span></p>
+<table class="tasks">
+<thead><tr><th scope="col">Task</th>{% for a in agent_names %}<th scope="col">{{ a }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for t in tasks %}
+<tr><th scope="row">{{ t.name }}</th>
+{% for c in t.cells %}
+<td data-agent="{{ c.agent }}" tabindex="0" data-tip="{{ c.agent }}, {{ t.name }}&#10;{{ c.works }} of {{ c.trials }} work as delivered (95% interval {{ c.interval }}%){% if c.after > c.works %}&#10;{{ c.after }} of {{ c.trials }} after setup{% endif %}">
+<span class="n">{{ c.works }}{% if c.after > c.works %} → {{ c.after }}{% endif %} of {{ c.trials }}</span>
+<span class="meter">{% if c.works %}<i style="width:{{ '%.2f' | format(100 * c.works / c.trials) }}%"></i>{% endif %}{% if c.after > c.works %}<i class="soft" style="width:{{ '%.2f' | format(100 * (c.after - c.works) / c.trials) }}%"></i>{% endif %}</span>
+</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Overall, about one build in five didn’t work as delivered</h2>
+<p class="sub">Share of builds that passed the hidden tests, with 95% intervals. This is not a ranking.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th scope="col">Agent</th><th scope="col">Model</th><th scope="col">As delivered</th><th scope="col">After setup</th></tr></thead>
+<tbody>
+{% for a in agents %}
+<tr><th scope="row">{{ a.name }}</th><td>{{ a.model }}</td>
+<td>{{ a.works }} <span class="ci">{{ a.works_ci }}</span></td><td>{{ a.after }} <span class="ci">{{ a.after_ci }}</span></td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+<p>Claude Code and OpenCode ran the same model and showed no detectable difference in any task.
+The <a href="{{ repo }}/blob/main/{{ study_path }}/results/study.md">full tables</a> have every interval.</p>
+</section>
+
+<section>
+<h2>Try it yourself</h2>
+<p>DefaultPick is open source. This lists the built-in tasks and shows a recorded run, with no API
+keys and no cost:</p>
+<pre><code>uv tool install defaultpick
+defaultpick scenarios
+defaultpick report golden/m7/discovery-claude-code</code></pre>
+<p>Live runs need Docker and your own model keys, and won’t start without a spending cap.
+<a href="{{ repo }}/blob/main/README.md">How to run it</a> ·
+<a href="{{ repo }}/issues/new">Suggest a task, or tell us where a test is unfair</a></p>
+</section>
+</main>
+<footer>
+<p>Formerly StackPicks. Code: Apache-2.0. Data: CC BY 4.0, credit “OG Green / DefaultPick”.
+This page sets no cookies and loads nothing from other sites.</p>
+</footer>
+<script>
+(() => {
+  const tip = document.createElement("div");
+  tip.id = "tip"; tip.hidden = true; document.body.append(tip);
+  const show = (el, x, y) => {
+    tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(x + 12, innerWidth - r.width - 8)) + "px";
+    tip.style.top = (y + r.height + 20 > innerHeight ? y - r.height - 12 : y + 16) + "px";
+  };
+  const hide = () => { tip.hidden = true; };
+  for (const el of document.querySelectorAll("[data-tip]")) {
+    el.addEventListener("pointermove", (e) => show(el, e.clientX, e.clientY));
+    el.addEventListener("pointerleave", hide);
+    el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); show(el, b.left, b.bottom - 12); });
+    el.addEventListener("blur", hide);
+  }
+  addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+</body>
+</html>
