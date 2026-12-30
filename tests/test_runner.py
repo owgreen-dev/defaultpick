@@ -9,7 +9,7 @@ from typing import Any, ClassVar, cast
 
 import pytest
 
-from stackpicks.run.runner import (
+from defaultpick.run.runner import (
     AGENTS,
     build_harbor_cmd,
     child_env,
@@ -19,7 +19,7 @@ from stackpicks.run.runner import (
     run,
     trial_allowed,
 )
-from stackpicks.schemas import RunManifest, TrialRecord, TrialResult, load_scenario
+from defaultpick.schemas import RunManifest, TrialRecord, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO_DIR = ROOT / "scenarios" / "background-jobs" / "ts-next"
@@ -695,7 +695,7 @@ def test_child_env_sets_the_builder() -> None:
 def test_run_builds_with_the_context_builder(
     tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("stackpicks.run.runner.docker_builder", lambda: "ctx-builder")
+    monkeypatch.setattr("defaultpick.run.runner.docker_builder", lambda: "ctx-builder")
     run(
         [SCENARIO_DIR],
         ["oracle"],
@@ -886,7 +886,7 @@ def test_cli_resume_refuses_an_unknown_run_and_a_different_matrix(
 ) -> None:
     from typer.testing import CliRunner
 
-    from stackpicks.cli import app
+    from defaultpick.cli import app
 
     cli = CliRunner()
     base = [str(SCENARIO_DIR), "--agents", "oracle", "--runs-dir", str(tmp_path / "runs")]

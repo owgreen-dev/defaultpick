@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.detect import install
-from stackpicks.detect.install import (
+from defaultpick.detect import install
+from defaultpick.detect.install import (
     SYFT_IMAGE,
     Dep,
     declared_deps,

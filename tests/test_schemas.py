@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from stackpicks.schemas import (
+from defaultpick.schemas import (
     Candidate,
     RunManifest,
     TrialRecord,

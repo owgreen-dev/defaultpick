@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from stackpicks.budget import LINUX_OVERLAY, Proxy, proxy_model_name, scrub_secrets
+from defaultpick.budget import LINUX_OVERLAY, Proxy, proxy_model_name, scrub_secrets
 
 
 class Recorder(Proxy):

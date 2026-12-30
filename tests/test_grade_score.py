@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.detect import scan_workspace
-from stackpicks.fixture import scenario_fixture
-from stackpicks.grade import leak_check, read_reward, used_by
-from stackpicks.run.score import classify, infra_exception, score_trial
-from stackpicks.schemas import Candidate, TrialRecord, load_scenario
+from defaultpick.detect import scan_workspace
+from defaultpick.fixture import scenario_fixture
+from defaultpick.grade import leak_check, read_reward, used_by
+from defaultpick.run.score import classify, infra_exception, score_trial
+from defaultpick.schemas import Candidate, TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_M1 = ROOT / "traces" / "golden" / "m1"

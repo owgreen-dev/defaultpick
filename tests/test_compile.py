@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.plan import expand
-from stackpicks.scenarios import compile_task
-from stackpicks.schemas import load_scenario
+from defaultpick.plan import expand
+from defaultpick.scenarios import compile_task
+from defaultpick.schemas import load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")
@@ -58,7 +58,7 @@ def test_task_toml(task: Path) -> None:
     assert cfg["agent"]["user"] == "node"
     assert cfg["agent"]["network_mode"] == "allowlist"
     assert "registry.npmjs.org" in cfg["agent"]["allowed_hosts"]
-    assert cfg["task"]["name"].startswith("stackpicks/")
+    assert cfg["task"]["name"].startswith("defaultpick/")
 
 
 def test_hidden_tests_never_in_agent_side(task: Path) -> None:

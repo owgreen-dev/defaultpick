@@ -1,4 +1,4 @@
-# Linux only (stackpicks adds it with -f when platform.system() == "Linux").
+# Linux only (defaultpick adds it with -f when platform.system() == "Linux").
 # Docker on Linux has no host.docker.internal, and containers cannot reach a port published
 # on the host's 127.0.0.1. So the proxy is also published on the default bridge's gateway IP,
 # which only the host and its containers can reach (not other interfaces), and agents get

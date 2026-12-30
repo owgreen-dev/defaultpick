@@ -8,8 +8,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
-from stackpicks.schemas import TrialResult, load_scenario
+from defaultpick.plan import PlannedTrial, estimate_cost, expand, load_history
+from defaultpick.schemas import TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")

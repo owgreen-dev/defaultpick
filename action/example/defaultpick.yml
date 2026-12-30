@@ -1,0 +1,71 @@
+# Example workflow for a repo that uses the DefaultPick Action (the M7 sample repo runs this).
+#
+# Setup, once per repo:
+#   - secret BWS_ACCESS_TOKEN: a Bitwarden Secrets Manager machine-account token with
+#     read-only access to the project holding the model keys;
+#   - variables BWS_ANTHROPIC_KEY_ID and BWS_OPENAI_KEY_ID: the secret IDs (UUIDs, not values).
+# Any other secret store works too: the Action only needs ANTHROPIC_API_KEY and/or
+# OPENAI_API_KEY in the job's env.
+#
+# DEFAULTPICK_SHA is replaced with a defaultpick commit when the file is copied.
+name: DefaultPick
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: Scenario paths in the DefaultPick repo, one per line
+        default: scenarios/background-jobs/ts-next
+      agents:
+        description: Comma-separated agents (claude-code, codex, opencode, oracle)
+        default: claude-code
+      trials:
+        description: Trials per scenario and agent
+        default: "5"
+      budget-usd:
+        description: Hard USD cap for this run
+        default: "5"
+      package:
+        description: Directed mode, the package every prompt names (empty for discovery)
+        default: ""
+      model:
+        description: Model override (provider/name), empty for each agent's default
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: defaultpick
+  cancel-in-progress: false
+
+jobs:
+  defaultpick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Model keys from Bitwarden Secrets Manager
+        if: inputs.agents != 'oracle' && inputs.agents != 'nop'
+        uses: bitwarden/sm-action@1238aae8fc64b212641190a9227c8a734ab1a793 # v3.0.1
+        with:
+          access_token: ${{ secrets.BWS_ACCESS_TOKEN }}
+          secrets: |
+            ${{ vars.BWS_ANTHROPIC_KEY_ID }} > ANTHROPIC_API_KEY
+            ${{ vars.BWS_OPENAI_KEY_ID }} > OPENAI_API_KEY
+
+      - name: DefaultPick
+        id: defaultpick
+        uses: owgreen-dev/defaultpick/action@DEFAULTPICK_SHA # main
+        with:
+          scenarios: ${{ inputs.scenarios }}
+          agents: ${{ inputs.agents }}
+          trials: ${{ inputs.trials }}
+          budget-usd: ${{ inputs.budget-usd }}
+          package: ${{ inputs.package }}
+          model: ${{ inputs.model }}
+          badge-scenario: background-jobs/ts-next
+          badge-package: ${{ inputs.package || 'croner' }}
+
+      - name: Spend
+        if: always()
+        run: echo "run ${{ steps.defaultpick.outputs.run-id }} spent \$${{ steps.defaultpick.outputs.usd-spent }}"

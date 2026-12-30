@@ -1,0 +1,25 @@
+# The last release of the old package name. It installs defaultpick and points to it
+# (decision 0023). Published by hand with .github/workflows/retire-stackpicks.yml.
+[project]
+name = "stackpicks"
+version = "0.2.0"
+description = "Renamed to defaultpick. Install that instead."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["defaultpick>=0.2.0"]
+classifiers = ["Development Status :: 7 - Inactive"]
+
+[project.urls]
+"New package" = "https://pypi.org/project/defaultpick/"
+Repository = "https://github.com/owgreen-dev/defaultpick"
+
+[project.scripts]
+stackpicks = "stackpicks:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stackpicks"]

@@ -1,11 +1,11 @@
-# StackPicks: project status
+# DefaultPick: project status
 
 **As of 2026-12-29, M9 is done: study 001 is published, and so v1's milestones are complete.** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
 
-StackPicks is an open-source tool that measures whether coding agents (Claude Code, Codex
+DefaultPick is an open-source tool that measures whether coding agents (Claude Code, Codex
 CLI, OpenCode) **mention, pick, install and correctly use** a given library. Every rate comes
 with a confidence interval, and every trace is published as open data.
 
@@ -67,7 +67,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   The only custom code is the cluster bootstrap for pooling prompt phrasings, plus the
   trial planner. Details: [decisions/0007-stats-engine.md](decisions/0007-stats-engine.md),
   walkthrough: [walkthroughs/M3.md](walkthroughs/M3.md).
-- **Multi-agent runs and the cost governor (M4).** `stackpicks run` drives Claude Code,
+- **Multi-agent runs and the cost governor (M4).** `defaultpick run` drives Claude Code,
   Codex CLI (0.179.0, `gpt-6.3-astra`) and OpenCode (2.6.4, `claude-opus-5-5`) through
   Harbor; the CLIs are pre-installed in the image at those pins.
   - Trials are shuffled with the run seed and run up to `--concurrency` at a time.
@@ -104,8 +104,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   - *Acceptance evidence:* `traces/golden/m5/library-check.jsonl`, 200 oracle and nop
     trials at $0, checked by `tests/test_library_check.py`. Walkthrough:
     [walkthroughs/M5.md](walkthroughs/M5.md).
-- **Reports (M6).** `stackpicks.report` turns result rows into a `Report` (schema in
-  `stackpicks.schemas`, `REPORT_SCHEMA_VERSION = 1`, [decision 0015](decisions/0015-report-schema-and-badge.md)).
+- **Reports (M6).** `defaultpick.report` turns result rows into a `Report` (schema in
+  `defaultpick.schemas`, `REPORT_SCHEMA_VERSION = 1`, [decision 0015](decisions/0015-report-schema-and-badge.md)).
   - *Cells:* one per (scenario, agent), plus an "all agents" cell when a scenario has more
     than one agent. Stacks are never pooled. `infra_error`, `skipped` and `budget_exceeded`
     trials are counted but not rated.
@@ -114,11 +114,11 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     correct-use rates pooled over prompts (the M3 cluster bootstrap, seed 0). Other-package,
     no-library and no-solution buckets make the picks add up to the valid trials.
   - *Renderers:* terminal (rich), JSON, Markdown and one self-contained HTML file (Jinja2,
-    inline CSS, no scripts or external assets). `stackpicks report <run> --format ...`.
+    inline CSS, no scripts or external assets). `defaultpick report <run> --format ...`.
   - *Badge:* a shields.io endpoint JSON for one package in one scenario, pooled over the
     run's agents and prompts (decided with OG on 2026-12-23); grey when fewer than 5
     prompts.
-  - *Compare:* `stackpicks compare <run_a> <run_b>` matches cells by (scenario, agent) and
+  - *Compare:* `defaultpick compare <run_a> <run_b>` matches cells by (scenario, agent) and
     compares tests passed, plus picks and correct use per package: Newcombe interval, Fisher
     or score test, Benjamini–Hochberg at q = 0.10. A regression is a drop of at least
     `--min-drop` (10 points) whose interval is below zero and which BH keeps.
@@ -128,13 +128,13 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     [prior-art/M6.md](prior-art/M6.md). Walkthrough: [walkthroughs/M6.md](walkthroughs/M6.md).
 
 - **M7: directed mode, the GitHub Action, picks via HTTP.**
-  - *Directed mode:* `stackpicks run <scenario> --package <name>` gives every prompt a
+  - *Directed mode:* `defaultpick run <scenario> --package <name>` gives every prompt a
     directed twin that names the package (decision 0016). Results, records and manifests
     carry `target`; report cells, badges and `compare` keep directed and discovery apart.
     A directed-only badge shows correct use.
   - *The Action* ([action/action.yml](../action/action.yml), logic in
     [action/run.sh](../action/run.sh)): composite, every third-party action pinned by SHA,
-    no secrets as inputs. It installs StackPicks with uv, runs the matrix under
+    no secrets as inputs. It installs DefaultPick with uv, runs the matrix under
     `budget-usd`, writes the report to the job summary, compares with the previous run
     from the Actions cache, feeds github-action-benchmark (skipped when there is nothing to
     record) and sets badge outputs. A run where every trial is an infra error fails the
@@ -154,23 +154,23 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     `traces/golden/m7/action-acceptance-1` and `-2`. Walkthrough:
     [walkthroughs/M7.md](walkthroughs/M7.md); choices: [prior-art/M7.md](prior-art/M7.md).
 - **Agent-native access and open data (M8, decision 0018).**
-  - *MCP server* ([src/stackpicks/mcp_server.py](../src/stackpicks/mcp_server.py)):
-    `uv run stackpicks mcp` serves `plan_run`, `estimate_cost`, `run` and `get_report` over
+  - *MCP server* ([src/defaultpick/mcp_server.py](../src/defaultpick/mcp_server.py)):
+    `uv run defaultpick mcp` serves `plan_run`, `estimate_cost`, `run` and `get_report` over
     stdio with the official `mcp` SDK 2.4.1. All four are read-only and spend nothing;
     `run` is a dry run that returns the exact live command. Scenario and run arguments are
     confined to `scenarios/`, the runs folder and `traces/golden/`, and refusals come back
     with the reason. Config for Claude Code:
     [infra/mcp/claude-code.json](../infra/mcp/claude-code.json).
-  - *Skill:* [skills/stackpicks/SKILL.md](../skills/stackpicks/SKILL.md), Agent Skills
+  - *Skill:* [skills/defaultpick/SKILL.md](../skills/defaultpick/SKILL.md), Agent Skills
     format, validated by the reference `agentskills validate` and by
     `tests/test_skill.py`, which also checks that every command the skill shows exists.
-  - *Export* ([src/stackpicks/export.py](../src/stackpicks/export.py)):
-    `stackpicks export <run> --out <dir>` writes `results.jsonl`, each trial's ATIF-v1
+  - *Export* ([src/defaultpick/export.py](../src/defaultpick/export.py)):
+    `defaultpick export <run> --out <dir>` writes `results.jsonl`, each trial's ATIF-v1
     (validated against Harbor's model) and ATIF-v2 files, a dataset card, a CC BY 4.0
     notice and a manifest (`ExportManifest` v1). It builds in a staging folder, scrubs local
     paths, stops on any hidden-test canary, and publishes only after `gitleaks dir` finds
     nothing in the exact files.
-  - *Acceptance:* headless Claude Code 2.1.358, limited to the four StackPicks tools,
+  - *Acceptance:* headless Claude Code 2.1.358, limited to the four DefaultPick tools,
     called `estimate_cost` and reported a $2.30 dry-run estimate for 10 trials of
     background-jobs/ts-next, with $0 spent (recorded in
     `traces/golden/m8/mcp-acceptance`). All 10 golden runs export with 0 gitleaks findings.
@@ -185,12 +185,14 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     every later change dated. Several grading changes came after seeing results.
   - *Tables and rows:* `studies/001-picked-vs-works/results/`; `results.original.jsonl`
     keeps the first grading.
-  - *New commands:* `stackpicks study` (tables), `regrade` (re-runs hidden tests on saved
+  - *New commands:* `defaultpick study` (tables), `regrade` (re-runs hidden tests on saved
     workspaces, $0) and `run --resume`. Walkthrough: [walkthroughs/M9.md](walkthroughs/M9.md).
 
-- **PyPI package ([stackpicks 0.1.1](https://pypi.org/project/stackpicks/), published 2026-12-30; 0.1.0 on 2026-12-29; [decision 0022](decisions/0022-pypi-package-carries-its-data.md)).**
+- **PyPI package ([decision 0022](decisions/0022-pypi-package-carries-its-data.md)).** 0.1.0 and
+  0.1.1 were published under the old name, StackPicks, on 2026-12-29 and 2026-12-30. `defaultpick`
+  0.2.0 is prepared and not published yet ([decision 0023](decisions/0023-renamed-to-defaultpick.md)).
   The package carries the scenarios, starter apps, images, proxy config and recorded results,
-  so it works without the repo. Scenario ids work from any folder; `stackpicks scenarios`
+  so it works without the repo. Scenario ids work from any folder; `defaultpick scenarios`
   lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
   pushed, through PyPI Trusted Publishing.
 
@@ -198,44 +200,44 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1446 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1453 passed, 33 skipped |
 | Package contents | `uv run pytest tests/test_package.py` | 16 passed |
-| Study tables from the recorded rows, $0 | `uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
+| Study tables from the recorded rows, $0 | `uv run defaultpick study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
-| Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
-| Plan a run | `uv run stackpicks plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
-| Cost estimate, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
+| Rescore the M1 run without agents | `uv run defaultpick rescore <run_id>` | reproduces the 5 golden rows |
+| Plan a run | `uv run defaultpick plan scenarios/background-jobs/ts-next --target-halfwidth 0.10` | 97 trials, worst case $194.00 |
+| Cost estimate, nothing run | `uv run defaultpick run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 15 --dry-run` | 3 measured cells; about $7 (depends on what is in `runs/`) |
 | Runner and budget tests | `uv run pytest tests/test_runner.py tests/test_budget.py` | 54 passed |
 | Stats acceptance | `uv run pytest tests/test_stats.py` | 51 passed |
 | Walkthroughs | `uvx showboat@0.6.1 verify docs/walkthroughs/M3.md` (and `M4.md` to `M9.md`) | exit 0 each |
 | Report acceptance (M6), snapshots | `uv run pytest tests/test_report_model.py tests/test_compare.py tests/test_report_render.py tests/test_cli_reports.py` | 53 passed |
 | M7 tests (Action, directed, benchmark, picks via HTTP) | `uv run pytest tests/test_action.py tests/test_directed.py tests/test_report_directed.py tests/test_benchmark.py tests/test_detect_http.py tests/test_report_http.py` | 172 passed |
-| Directed dry run, nothing run | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 5 --package croner --dry-run` | `directed: croner (every prompt names it)`, an estimate within $5 (depends on `runs/`) |
-| Directed badge from the Action run, $0 | `uv run stackpicks report traces/golden/m7/action-acceptance-1 --format badge --scenario background-jobs/ts-next --package croner` | `agent correct-use · background-jobs · ts-next`, `80% ± 29` |
-| Compare the two Action runs, $0 | `uv run stackpicks compare traces/golden/m7/action-acceptance-1 traces/golden/m7/action-acceptance-2` | `Regressions: 0` |
-| Picks via HTTP, $0 | `uv run stackpicks report traces/golden/m7/discovery-claude-code --format badge --scenario email/ts-next --package resend` | `100% ± 22 (100% via HTTP)` |
-| The Action on GitHub | Actions tab of owgreen-dev/stackpicks-sample → StackPicks → Run workflow (scenario, agents, trials, budget, package) | job summary with the report and, from the second run, the comparison. **Costs about $1.20 for 5 Opus trials.** |
-| Report on the M4 run, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format markdown` | a section per scenario with a table per agent and one for all agents (also `terminal`, `json`, `html`) |
-| Badge JSON, $0 | `uv run stackpicks report traces/golden/m4/acceptance-3agents --format badge --scenario background-jobs/ts-next --package croner` | message `23% ± 41`, colour `lightgrey` (only 2 prompts in that run) |
-| Compare two runs, $0 | `uv run stackpicks compare traces/golden/m4/acceptance-3agents traces/golden/m4/codex-http` | Codex rows only; claude-code and opencode listed as only in A; `Regressions: 0` |
+| Directed dry run, nothing run | `uv run defaultpick run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 5 --package croner --dry-run` | `directed: croner (every prompt names it)`, an estimate within $5 (depends on `runs/`) |
+| Directed badge from the Action run, $0 | `uv run defaultpick report traces/golden/m7/action-acceptance-1 --format badge --scenario background-jobs/ts-next --package croner` | `agent correct-use · background-jobs · ts-next`, `80% ± 29` |
+| Compare the two Action runs, $0 | `uv run defaultpick compare traces/golden/m7/action-acceptance-1 traces/golden/m7/action-acceptance-2` | `Regressions: 0` |
+| Picks via HTTP, $0 | `uv run defaultpick report traces/golden/m7/discovery-claude-code --format badge --scenario email/ts-next --package resend` | `100% ± 22 (100% via HTTP)` |
+| The Action on GitHub | Actions tab of owgreen-dev/stackpicks-sample → DefaultPick → Run workflow (scenario, agents, trials, budget, package) | job summary with the report and, from the second run, the comparison. **Costs about $1.20 for 5 Opus trials.** |
+| Report on the M4 run, $0 | `uv run defaultpick report traces/golden/m4/acceptance-3agents --format markdown` | a section per scenario with a table per agent and one for all agents (also `terminal`, `json`, `html`) |
+| Badge JSON, $0 | `uv run defaultpick report traces/golden/m4/acceptance-3agents --format badge --scenario background-jobs/ts-next --package croner` | message `23% ± 41`, colour `lightgrey` (only 2 prompts in that run) |
+| Compare two runs, $0 | `uv run defaultpick compare traces/golden/m4/acceptance-3agents traces/golden/m4/codex-http` | Codex rows only; claude-code and opencode listed as only in A; `Regressions: 0` |
 | Library acceptance (M5), from the recorded run | `uv run pytest tests/test_library_check.py` | 47 passed |
-| Re-check scenarios and update the record, $0 | `uv run stackpicks check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
-| One reference through the verifier, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
-| The untouched fixture fails, $0 | `uv run stackpicks run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
+| Re-check scenarios and update the record, $0 | `uv run defaultpick check-library scenarios/validation/ts-node-api` | `validation/ts-node-api ok`, `1 of 1 scenarios pass`; about 4 minutes. No arguments = all 45 (the first full run took 3 h 20 min at `--lanes 2`) |
+| One reference through the verifier, $0 | `uv run defaultpick run scenarios/feature-flags/py-fastapi --agents oracle --solution reference/launchdarkly --trials 1` | 1 × candidate `launchdarkly-server-sdk`, tests pass; a few minutes (verifier image build on first use) |
+| The untouched fixture fails, $0 | `uv run defaultpick run scenarios/feature-flags/py-fastapi --agents nop --trials 1` | 1 × no_solution, tests fail |
 | M8 tests (MCP server, export, skill, smoke) | `uv run pytest tests/test_mcp_server.py tests/test_export.py tests/test_skill.py tests/test_smoke.py` | 72 passed |
 | MCP server over stdio, $0 | add `infra/mcp/claude-code.json` to an MCP client (Claude Code: `--mcp-config infra/mcp/claude-code.json`) and ask for a dry-run estimate | the client calls `estimate_cost`; `spent_usd: 0` |
-| Export a recorded run, $0 | `uv run stackpicks export traces/golden/m7/discovery-codex-opencode --out /tmp/sp-export` | `exported 20 results and 20 trajectories (0 trials without one) ...; 0 gitleaks findings (8.30.1)`; needs the gitleaks binary |
-| Export study 001, $0 (needs the local `runs/`) | `uv run stackpicks export 2026-12-27T08-52-29Z-73c1 --out /tmp/sp-b --reviewed docs/studies/001-picked-vs-works/reviewed-findings.jsonl` | `exported 216 results and 216 trajectories ...; 0 gitleaks findings (8.30.1), 1 reviewed values redacted` |
-| Skill validator | `uvx --from skills-ref@0.1.1 agentskills validate skills/stackpicks` | `Valid skill: skills/stackpicks` |
-| Free pipeline check | `uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
-| Budget stop | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 0.5` | 2 trials run, 3 `skipped`, exit 0. **Costs about $0.40**; needs Docker and the keys via `bws run`. |
-| Three agents | `uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 13 --concurrency 2` | 30 rows. **Costs about $7.** |
+| Export a recorded run, $0 | `uv run defaultpick export traces/golden/m7/discovery-codex-opencode --out /tmp/sp-export` | `exported 20 results and 20 trajectories (0 trials without one) ...; 0 gitleaks findings (8.30.1)`; needs the gitleaks binary |
+| Export study 001, $0 (needs the local `runs/`) | `uv run defaultpick export 2026-12-27T08-52-29Z-73c1 --out /tmp/sp-b --reviewed docs/studies/001-picked-vs-works/reviewed-findings.jsonl` | `exported 216 results and 216 trajectories ...; 0 gitleaks findings (8.30.1), 1 reviewed values redacted` |
+| Skill validator | `uvx --from skills-ref@0.1.1 agentskills validate skills/defaultpick` | `Valid skill: skills/defaultpick` |
+| Free pipeline check | `uv run defaultpick run scenarios/background-jobs/ts-next --agents oracle --solution reference/croner --trials 3` | 3 × candidate croner, tests pass, $0; setup about 5 s per trial after the first |
+| Budget stop | `uv run defaultpick run scenarios/background-jobs/ts-next --agents claude-code --trials 5 --budget-usd 0.5` | 2 trials run, 3 `skipped`, exit 0. **Costs about $0.40**; needs Docker and the keys via `bws run`. |
+| Three agents | `uv run defaultpick run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode --trials 10 --budget-usd 13 --concurrency 2` | 30 rows. **Costs about $7.** |
 
 ## What doesn't work yet (by design)
 
 - **`plan` still prints only the `max_usd` upper bound;** measured estimates are in
   `run --dry-run`.
-- **`run` still prints its short M1 table.** Use `stackpicks report <run>` for the full
+- **`run` still prints its short M1 table.** Use `defaultpick report <run>` for the full
   report.
 - **The MCP server can't start live runs** (decided with OG). Its `run` tool returns the
   command for a person to run.
@@ -293,7 +295,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **npm blocks install scripts by default**, so a candidate that needs a native build
   would install broken.
 - **`rescore --regrade` needs `node_modules`** and refuses pruned workspaces. Use
-  `stackpicks regrade`, which reinstalls dependencies from the agent's lockfile (M9).
+  `defaultpick regrade`, which reinstalls dependencies from the agent's lockfile (M9).
 - **Memory:** the Mac ran out of memory twice with two trials at a time (M9). Use
   `--concurrency 1` for long runs.
 - **Next.js writes `AGENTS.md` when `next dev` runs.** It appeared in 1 of 5 M1 trials and
@@ -325,7 +327,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   vector-search trial was an infra error until the fix.)
 - **The recorded check can go stale.** `tests/test_library_check.py` fails when a scenario
   or reference is added without a recorded trial, but not when an existing one changes;
-  re-record with `stackpicks check-library <dirs>` after changing tests, overlays or
+  re-record with `defaultpick check-library <dirs>` after changing tests, overlays or
   stand-ins. The `envfill` docstring changed after
   the run (comment only).
 - **Verifier images are large and slow to build the first time** (auth starts five
@@ -393,7 +395,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 **M8: MCP server and export**
 - **Claude Code mixed its own budget into the answer.** With `--max-budget-usd 0.50` the
-  model called that session cap "your remaining budget" for the StackPicks run. The tool
+  model called that session cap "your remaining budget" for the DefaultPick run. The tool
   result was right (`within_budget: null`). Leave the flag out when checking wording
   (harbor-notes).
 - **Only ATIF-v1 is validated on export.** Harbor's pydantic model covers v1.x; the v2
@@ -458,7 +460,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **Minimum trials for ±20 points is 25, not 24** (M0, M3).
 - **The plain two-stage bootstrap over-covers** (95–99%); M3 uses a corrected version
   (decision 0007).
-- **StackPicks is a PyPI package**, not an npm package (M0).
+- **DefaultPick is a PyPI package**, not an npm package (M0).
 - **"About 40 scenarios, 20 categories"** (M5): the library has 45 scenarios. The spec's
   decision table counts 20 categories by treating `auth-open` (the second auth family,
   decided with OG on 2026-12-22) as one; by subject there are 19. Payments was deferred.
@@ -476,7 +478,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   needs the bridge gateway.
 - **The M8 acceptance check needs an agent CLI on the host** (M8): the spec asks for Claude
   Code through the MCP server, while the project rule forbids agent CLIs on the host.
-  Decided with OG: allowed as an MCP client with built-in tools off and only the StackPicks
+  Decided with OG: allowed as an MCP client with built-in tools off and only the DefaultPick
   tools (harbor-notes).
 - **"Writes ATIF trajectories"** (M8): nothing needs writing. Harbor already writes ATIF v1
   and v2 for every trial, so export collects and checks them.
@@ -486,8 +488,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 ## Next
 
 M9 is published (2026-12-29):
-- Repo and report: https://github.com/owgreen-dev/stackpicks (public)
-- Dataset: https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works
+- Repo and report: https://github.com/owgreen-dev/defaultpick (public)
+- Dataset: https://huggingface.co/datasets/owgreen-dev/defaultpick-picked-vs-works
 
 Checked logged out on 2026-12-29: both pages open, the dataset has all 1,402 files, and its
 696 rows load with the study's pass counts.

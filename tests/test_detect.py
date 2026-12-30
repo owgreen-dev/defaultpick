@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from atif.v1 import Trajectory
 
-from stackpicks.detect import (
+from defaultpick.detect import (
     agent_files_appeared,
     agent_texts,
     find_mentions,
@@ -16,7 +16,7 @@ from stackpicks.detect import (
     scan_workspace,
     searched_web,
 )
-from stackpicks.schemas import Candidate, load_scenario
+from defaultpick.schemas import Candidate, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "traces" / "golden"

@@ -17,7 +17,7 @@ from statsmodels.stats.proportion import (
 )
 from statsmodels.stats.proportion import test_proportions_2indep as score_test
 
-from stackpicks.stats import (
+from defaultpick.stats import (
     benjamini_hochberg,
     cluster_bootstrap,
     compare,

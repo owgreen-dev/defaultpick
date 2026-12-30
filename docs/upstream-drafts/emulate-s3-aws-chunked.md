@@ -2,7 +2,7 @@
 
 Status: posted 2026-12-23 07:26 as https://github.com/vercel-labs/emulate/issues/567
 Where: https://github.com/vercel-labs/emulate/issues/new
-When fixed: StackPicks could serve S3 from emulate instead of moto
+When fixed: DefaultPick could serve S3 from emulate instead of moto
 (`scenarios/_shared/fakestorage`). Nothing depends on the fix today.
 
 ---

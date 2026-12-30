@@ -1,4 +1,4 @@
-"""skills/stackpicks/SKILL.md (M8) follows the Agent Skills spec (agentskills.io/specification)
+"""skills/defaultpick/SKILL.md (M8) follows the Agent Skills spec (agentskills.io/specification)
 and only names commands the CLI has."""
 
 import re
@@ -9,10 +9,10 @@ import pytest
 import yaml
 from typer.main import get_command
 
-from stackpicks.cli import app
+from defaultpick.cli import app
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "stackpicks" / "SKILL.md"
+SKILL = ROOT / "skills" / "defaultpick" / "SKILL.md"
 
 
 def _parts() -> tuple[dict[str, object], str]:
@@ -49,7 +49,7 @@ def test_body_is_short() -> None:
 def test_commands_named_in_the_skill_exist() -> None:
     _, body = _parts()
     real = set(get_command(app).commands)  # type: ignore[attr-defined]
-    named = set(re.findall(r"stackpicks ([a-z][a-z-]+)", body))
+    named = set(re.findall(r"defaultpick ([a-z][a-z-]+)", body))
     assert named, "the skill should show the commands it relies on"
     assert named <= real, named - real
 

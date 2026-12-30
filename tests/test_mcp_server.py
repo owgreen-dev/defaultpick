@@ -13,7 +13,7 @@ import anyio
 import pytest
 from mcp import Client
 
-from stackpicks.mcp_server import Api, build_server
+from defaultpick.mcp_server import Api, build_server
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_RUN = "golden/m7/action-acceptance-1"
@@ -148,7 +148,7 @@ def test_run_is_always_a_dry_run(api: Api, tmp_path: Path) -> None:
     assert out["spent_usd"] == 0
     assert out["estimate"]["cells"][0]["trials"] == 5
     cmd = out["live_command"]
-    assert cmd.startswith("uv run stackpicks run scenarios/background-jobs/ts-next")
+    assert cmd.startswith("uv run defaultpick run scenarios/background-jobs/ts-next")
     assert "--budget-usd 3" in cmd and "--trials 5" in cmd
     assert "never starts live runs" in out["note"]
     assert not (tmp_path / "runs").exists()  # nothing was run or written
@@ -199,12 +199,12 @@ def test_get_report_bad_format(api: Api) -> None:
 
 
 def test_stdio_server_from_the_cli(tmp_path: Path) -> None:
-    """The real entry point: `stackpicks mcp` as a subprocess, spoken to over stdio."""
+    """The real entry point: `defaultpick mcp` as a subprocess, spoken to over stdio."""
     import sys
 
     from mcp import StdioServerParameters
 
-    exe = Path(sys.executable).parent / "stackpicks"
+    exe = Path(sys.executable).parent / "defaultpick"
     params = StdioServerParameters(
         command=str(exe), args=["mcp", "--runs-dir", str(tmp_path / "runs")], cwd=str(tmp_path)
     )

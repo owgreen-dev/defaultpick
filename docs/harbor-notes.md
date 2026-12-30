@@ -1,6 +1,6 @@
 # Harbor notes (M0, 2026-12-20)
 
-How StackPicks drives Claude Code, Codex CLI and OpenCode through Harbor. Everything
+How DefaultPick drives Claude Code, Codex CLI and OpenCode through Harbor. Everything
 here was checked against Harbor 0.30.0's `--help`, its installed source and
 docs.harborframework.com on 2026-12-20, then run live. Per CLAUDE.md, agent and Harbor
 flags come from this file or `--help`, never from memory.
@@ -34,7 +34,7 @@ Command used for the live run (Bitwarden Secrets Manager; secret names become en
 
 ```bash
 BWS_ACCESS_TOKEN="$(security find-generic-password -s bws-stackpicks -w)" \
-  bws run --project-id <stackpicks project id> -- infra/harbor/m0_spike.sh
+  bws run --project-id <defaultpick project id> -- infra/harbor/m0_spike.sh
 ```
 
 The script runs this once per agent ([infra/harbor/m0_spike.sh](../infra/harbor/m0_spike.sh)):
@@ -112,7 +112,7 @@ m0-hello/
     └── test_outputs.py
 ```
 
-The parts of `task.toml` that matter to StackPicks:
+The parts of `task.toml` that matter to DefaultPick:
 
 ```toml
 artifacts = [{ source = "/app", destination = "workspace" }]  # workspace snapshot → verifier + host
@@ -141,7 +141,7 @@ verifier runs only after the agent exits. Live check: the canary string in
 `test_outputs.py` appears in none of the three trajectories, native logs or workspace
 snapshots, and no agent referenced `/tests`.
 
-Not yet set and needed by StackPicks: `[agent] user = "<non-root>"`. With the stock
+Not yet set and needed by DefaultPick: `[agent] user = "<non-root>"`. With the stock
 `ubuntu:24.04` image the agents ran as root.
 
 ## Output layout (one trial)
@@ -245,7 +245,7 @@ PASSED ../tests/test_outputs.py::test_hello_txt
 
 # M1 additions (2026-12-20)
 
-## How `stackpicks run` drives Harbor
+## How `defaultpick run` drives Harbor
 
 Each run compiles one Harbor task per trial (`runs/<run_id>/tasks/<trial_id>/`) and runs
 one Harbor job per trial attempt, one trial at a time:
@@ -262,7 +262,7 @@ harbor run -p runs/<run_id>/tasks/<trial_id> -e docker -n 1 -a claude-code \
 
 The environment Harbor runs in holds no vendor keys. Only `SP_VKEY` (the run's virtual
 key) and `HARBOR_TELEMETRY=off` are set. The LiteLLM proxy is started and stopped by
-`stackpicks.budget.Proxy` (`docker compose -p stackpicks-<id>`).
+`defaultpick.budget.Proxy` (`docker compose -p defaultpick-<id>`).
 
 ## Compiled task (what M0 left open, now settled)
 
@@ -277,12 +277,12 @@ key) and `HARBOR_TELEMETRY=off` are set. The LiteLLM proxy is started and stoppe
 
 ## $0 pipeline checks
 
-- `-a oracle` runs the task's `solution/solve.sh` (`stackpicks run --agents oracle`, which
+- `-a oracle` runs the task's `solution/solve.sh` (`defaultpick run --agents oracle`, which
   defaults to the scenario's first reference solution).
 - `-a nop` leaves the fixture untouched.
 - `harbor job regrade <job_dir> -p <task_dir> -o <jobs_dir> --job-name <name>` re-runs only
-  the verifier on the saved artifacts (`stackpicks rescore --regrade`, about 80 s per trial).
-  The new trial has no agent timings, so StackPicks takes only the verifier result from it.
+  the verifier on the saved artifacts (`defaultpick rescore --regrade`, about 80 s per trial).
+  The new trial has no agent timings, so DefaultPick takes only the verifier result from it.
 
 ## Cost and time (acceptance run 2026-12-20T23-09-25Z-6f4b, Claude Code 2.1.353, claude-opus-5-5)
 
@@ -324,7 +324,7 @@ Haiku smoke trial cost $0.0104.
 Nine reference and label-case solutions ran through Harbor's oracle agent, one run each:
 
 ```bash
-uv run stackpicks run scenarios/background-jobs/ts-next --agents oracle --trials 1 --seed 2 \
+uv run defaultpick run scenarios/background-jobs/ts-next --agents oracle --trials 1 --seed 2 \
   --solution reference/node-cron        # or label-cases/<name>; path is relative to the scenario
 ```
 
@@ -359,7 +359,7 @@ Measured 1.4–1.9 s per workspace once the image is pulled. Results are cached 
 How a live run is wired now (decision 0008):
 
 ```
-stackpicks run --agents claude-code,codex,opencode --budget-usd B --concurrency N
+defaultpick run --agents claude-code,codex,opencode --budget-usd B --concurrency N
   ├─ docker compose up: LiteLLM proxy (+ Postgres), real vendor keys only in the proxy
   ├─ GET /model/info → refuse to start if a model has no price
   ├─ POST /team/new {max_budget: B}            the run's hard cap
@@ -373,7 +373,7 @@ stackpicks run --agents claude-code,codex,opencode --budget-usd B --concurrency 
 Dry run (no agents, no keys, nothing written):
 
 ```bash
-uv run stackpicks run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode \
+uv run defaultpick run scenarios/background-jobs/ts-next --agents claude-code,codex,opencode \
   --trials 10 --budget-usd 15 --dry-run
 ```
 
@@ -403,7 +403,7 @@ Live smoke trials (one each, `--budget-usd 2`):
 - Acceptance 2: with $0.12 left, less than one expected trial, the last 3 trials were
   marked `skipped` (status `skipped` in their records, rows in `results.jsonl`), exit 0.
   LiteLLM refused no call.
-- `stackpicks rescore` on copies of the golden folders: 30/30, 10/10 and 5/5 rows identical.
+- `defaultpick rescore` on copies of the golden folders: 30/30, 10/10 and 5/5 rows identical.
 - Agent instruction files (`AGENTS.md`) appeared in 2/30 acceptance trials, both OpenCode.
 - Web search was used in 0 trials.
 - After the builder fix, setup was 41–61 s per live Codex trial at concurrency 2, against
@@ -482,7 +482,7 @@ Live smoke trials (one each, `--budget-usd 2`):
   is published on `127.0.0.1:4000`, which containers on Linux cannot reach even with
   `--add-host host.docker.internal:host-gateway`. Both reproduced on a real Linux daemon
   (Docker-in-Docker, $0).
-- **Fix (`stackpicks.budget.Proxy`, Linux only):** read the default bridge's gateway IP
+- **Fix (`defaultpick.budget.Proxy`, Linux only):** read the default bridge's gateway IP
   (`docker network inspect bridge`), also publish the proxy there
   ([infra/litellm/compose.linux.yaml](../infra/litellm/compose.linux.yaml)), and give agents
   `http://<gateway>:4000` as `--base-url`. A plain IP needs no name lookup, so it works both
@@ -496,7 +496,7 @@ Live smoke trials (one each, `--budget-usd 2`):
 
 The rule "never run an agent CLI on the host" exists because agents doing measured coding
 tasks run shell commands and edit files, and their runs must be repeatable. M8's acceptance
-check uses Claude Code differently: as the client of the StackPicks MCP server, asking it
+check uses Claude Code differently: as the client of the DefaultPick MCP server, asking it
 for a dry-run estimate. OG approved running it on the host, set up so it can't touch
 anything:
 
@@ -505,25 +505,25 @@ C=~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/nati
 env -u CLAUDE_CODE_OAUTH_TOKEN -u CLAUDECODE "$C" -p "<question>" \
   --tools "" \
   --mcp-config infra/mcp/claude-code.json --strict-mcp-config \
-  --allowedTools mcp__stackpicks__plan_run mcp__stackpicks__estimate_cost \
-                 mcp__stackpicks__run mcp__stackpicks__get_report \
+  --allowedTools mcp__defaultpick__plan_run mcp__defaultpick__estimate_cost \
+                 mcp__defaultpick__run mcp__defaultpick__get_report \
   --permission-mode dontAsk --no-session-persistence --model haiku \
   --output-format stream-json --verbose < /dev/null
 ```
 
 - `--tools ""` turns off every built-in tool (no Bash, Read, Edit or web), and
   `--strict-mcp-config` loads only the server in `infra/mcp/claude-code.json`
-  (`uv run --frozen --quiet stackpicks mcp`). The session's tool list was exactly the four
-  `mcp__stackpicks__*` tools, all read-only, none spending money.
+  (`uv run --frozen --quiet defaultpick mcp`). The session's tool list was exactly the four
+  `mcp__defaultpick__*` tools, all read-only, none spending money.
 - Flags come from `claude --help` (2.1.358). The global npm `claude` on this Mac is broken
   ("native binary not installed"), so the VS Code extension's binary is used.
   `CLAUDE_CODE_OAUTH_TOKEN` must be unset because `~/.zshrc` sets it to the whole keychain
   JSON, which gives a 401 in headless mode.
 - The recorded run is `traces/golden/m8/mcp-acceptance/claude-code.stream.jsonl` (local
-  paths replaced with `<repo>` and `~`). One call to `mcp__stackpicks__estimate_cost`, two
+  paths replaced with `<repo>` and `~`). One call to `mcp__defaultpick__estimate_cost`, two
   turns, about $0.003 of Claude usage.
 - Gotcha: with `--max-budget-usd 0.50` the model treated Claude Code's own session cap as
-  the user's budget for the StackPicks run ("this exceeds your $0.50 remaining budget"). To
+  the user's budget for the DefaultPick run ("this exceeds your $0.50 remaining budget"). To
   check the estimate wording, leave that flag out or say in the prompt that no budget is
   set.
 - In this headless mode Claude Code says it is "ignoring 46 permissions.allow entries from

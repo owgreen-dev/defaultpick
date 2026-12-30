@@ -3,8 +3,8 @@
 Spec, M5: "at least two reference solutions using different libraries pass the hidden
 tests, and the untouched fixture fails them." The recorded rows come from Harbor's oracle
 agent (each reference's solve.sh) and nop agent (the untouched fixture), $0, through the
-same runner and grader as live trials. Re-record with `stackpicks check-library [dirs]`
-after changing a scenario. The rules live in stackpicks.scenarios.library_check.evaluate.
+same runner and grader as live trials. Re-record with `defaultpick check-library [dirs]`
+after changing a scenario. The rules live in defaultpick.scenarios.library_check.evaluate.
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.scenarios.library_check import evaluate, read_record
-from stackpicks.schemas import load_scenario
+from defaultpick.scenarios.library_check import evaluate, read_record
+from defaultpick.schemas import load_scenario
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "traces/golden/m5/library-check.jsonl"

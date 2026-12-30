@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from stackpicks import __version__
-from stackpicks.cli import app
+from defaultpick import __version__
+from defaultpick.cli import app
 
 MODULES = [
     "schemas",
@@ -23,7 +23,7 @@ MODULES = [
 
 @pytest.mark.parametrize("name", MODULES)
 def test_module_imports(name: str) -> None:
-    assert importlib.import_module(f"stackpicks.{name}").__doc__
+    assert importlib.import_module(f"defaultpick.{name}").__doc__
 
 
 def test_cli_version() -> None:
@@ -42,7 +42,7 @@ def test_cli_export_without_arguments_is_a_usage_error() -> None:
 
 @pytest.mark.parametrize("cmd", [["run", "--dry-run"], ["plan"], ["run", "--agents", "oracle"]])
 def test_a_folder_that_is_not_a_scenario_is_a_clean_error(cmd: list[str], tmp_path: Path) -> None:
-    # Found in M8: `stackpicks run scenarios/*/* --dry-run` also matches scenarios/_shared/...
+    # Found in M8: `defaultpick run scenarios/*/* --dry-run` also matches scenarios/_shared/...
     # and crashed with a traceback.
     (tmp_path / "not-a-scenario").mkdir()
     result = CliRunner().invoke(app, [cmd[0], str(tmp_path / "not-a-scenario"), *cmd[1:]])

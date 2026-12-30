@@ -16,9 +16,9 @@ import pytest
 from syrupy.assertion import SnapshotAssertion
 from syrupy.extensions.single_file import SingleFileSnapshotExtension, WriteMode
 
-from stackpicks.report.compare import compare_runs
-from stackpicks.report.model import badge, build_report
-from stackpicks.report.render import (
+from defaultpick.report.compare import compare_runs
+from defaultpick.report.model import badge, build_report
+from defaultpick.report.render import (
     badge_to_json,
     compare_to_json,
     compare_to_markdown,
@@ -28,8 +28,8 @@ from stackpicks.report.render import (
     to_markdown,
     to_terminal,
 )
-from stackpicks.scenarios.library_check import read_record
-from stackpicks.schemas import CompareReport, Report, Scenario, TrialResult, load_scenario
+from defaultpick.scenarios.library_check import read_record
+from defaultpick.schemas import CompareReport, Report, Scenario, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "traces" / "golden"

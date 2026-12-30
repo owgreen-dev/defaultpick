@@ -11,10 +11,10 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from stackpicks.cli import app
-from stackpicks.report.benchmark import to_benchmark
-from stackpicks.report.model import build_report
-from stackpicks.schemas import TrialResult, load_scenario
+from defaultpick.cli import app
+from defaultpick.report.benchmark import to_benchmark
+from defaultpick.report.model import build_report
+from defaultpick.schemas import TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 M4 = ROOT / "traces" / "golden" / "m4" / "acceptance-3agents"

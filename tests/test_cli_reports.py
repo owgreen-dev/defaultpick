@@ -1,4 +1,4 @@
-"""CLI for M6: `stackpicks report` and `stackpicks compare` on golden runs (no Docker)."""
+"""CLI for M6: `defaultpick report` and `defaultpick compare` on golden runs (no Docker)."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from stackpicks.cli import app
-from stackpicks.report.compare import compare_runs
-from stackpicks.report.model import build_report
-from stackpicks.report.render import compare_to_markdown, to_markdown
-from stackpicks.schemas import TrialResult, load_scenario
+from defaultpick.cli import app
+from defaultpick.report.compare import compare_runs
+from defaultpick.report.model import build_report
+from defaultpick.report.render import compare_to_markdown, to_markdown
+from defaultpick.schemas import TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 M4 = ROOT / "traces" / "golden" / "m4" / "acceptance-3agents"

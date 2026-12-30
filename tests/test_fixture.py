@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from stackpicks.fixture import scenario_fixture
-from stackpicks.plan import expand
-from stackpicks.scenarios import compile_task
-from stackpicks.schemas import Scenario, load_scenario
+from defaultpick.fixture import scenario_fixture
+from defaultpick.plan import expand
+from defaultpick.scenarios import compile_task
+from defaultpick.schemas import Scenario, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 

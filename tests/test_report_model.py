@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.report.model import badge, build_report
-from stackpicks.schemas import REPORT_SCHEMA_VERSION, Report, TrialResult, load_scenario
+from defaultpick.report.model import badge, build_report
+from defaultpick.schemas import REPORT_SCHEMA_VERSION, Report, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 # candidates include croner and bullmq

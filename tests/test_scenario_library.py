@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.schemas import Scenario, load_scenario
+from defaultpick.schemas import Scenario, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO_FILES = sorted((ROOT / "scenarios").glob("*/*/scenario.yaml"))

@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from stackpicks.cli import app
-from stackpicks.run import regrade as rg
-from stackpicks.run.runner import rescore
-from stackpicks.schemas import RunManifest, TrialRecord, load_scenario
+from defaultpick.cli import app
+from defaultpick.run import regrade as rg
+from defaultpick.run.runner import rescore
+from defaultpick.schemas import RunManifest, TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_M1 = ROOT / "traces" / "golden" / "m1"

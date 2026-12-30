@@ -1,7 +1,7 @@
 """The verifiers' env filler: dummy values for the email and auth settings agent code reads.
 
 The module lives in scenarios/_shared/envfill/ because it runs inside verifier images,
-not in the stackpicks package. Each scenario that uses fakemail or fakeauth lists envfill
+not in the defaultpick package. Each scenario that uses fakemail or fakeauth lists envfill
 as a service too and holds a copy, which tests/test_scenario_library.py keeps equal to
 the shared original.
 """

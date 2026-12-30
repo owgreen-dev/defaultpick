@@ -1,4 +1,4 @@
-"""stackpicks export (M8): ATIF trajectories plus results JSONL under CC-BY, after gitleaks.
+"""defaultpick export (M8): ATIF trajectories plus results JSONL under CC-BY, after gitleaks.
 
 Most tests use a fake gitleaks (a script that writes the JSON report gitleaks would) so they
 don't depend on the binary; one test runs the real one on a golden run.
@@ -13,9 +13,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from stackpicks.cli import app
-from stackpicks.export import ExportError, export_run
-from stackpicks.schemas import EXPORT_SCHEMA_VERSION, ExportManifest
+from defaultpick.cli import app
+from defaultpick.export import ExportError, export_run
+from defaultpick.schemas import EXPORT_SCHEMA_VERSION, ExportManifest
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "traces" / "golden"
@@ -162,7 +162,7 @@ def test_missing_gitleaks_stops_the_export(tmp_path: Path) -> None:
 
 
 def test_a_hidden_test_canary_stops_the_export(tmp_path: Path) -> None:
-    from stackpicks.schemas import load_scenario
+    from defaultpick.schemas import load_scenario
 
     canary = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next").acceptance.canary
     assert canary
@@ -231,7 +231,7 @@ def test_dataset_card_links_no_private_repo_and_nests_scenarios(tmp_path: Path) 
 def test_output_that_appears_during_the_export_is_not_replaced_without_force(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import stackpicks.export as ex
+    import defaultpick.export as ex
 
     out = tmp_path / "out"
     real_scan = ex.gitleaks_scan

@@ -11,15 +11,15 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.plan import expand
-from stackpicks.scenarios import render_instruction
-from stackpicks.scenarios.directed import (
+from defaultpick.plan import expand
+from defaultpick.scenarios import render_instruction
+from defaultpick.scenarios.directed import (
     OPEN_CHOICE,
     directed_prompt,
     directed_sentence,
     resolve_target,
 )
-from stackpicks.schemas import (
+from defaultpick.schemas import (
     Candidate,
     RunManifest,
     TrialRecord,
@@ -212,13 +212,13 @@ def test_manifest_v3_has_target() -> None:
     assert m.target == "croner"
 
 
-# --- CLI: stackpicks run --package --------------------------------------------------------
+# --- CLI: defaultpick run --package --------------------------------------------------------
 
 
 def test_cli_run_passes_the_target(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     from typer.testing import CliRunner
 
-    from stackpicks import cli
+    from defaultpick import cli
 
     seen: dict[str, object] = {}
 
@@ -249,7 +249,7 @@ def test_cli_run_passes_the_target(monkeypatch: pytest.MonkeyPatch, tmp_path: Pa
 def test_cli_run_rejects_a_non_candidate_before_running(tmp_path: Path) -> None:
     from typer.testing import CliRunner
 
-    from stackpicks import cli
+    from defaultpick import cli
 
     res = CliRunner().invoke(
         cli.app,
@@ -271,7 +271,7 @@ def test_cli_run_rejects_a_non_candidate_before_running(tmp_path: Path) -> None:
 def test_cli_dry_run_says_directed() -> None:
     from typer.testing import CliRunner
 
-    from stackpicks import cli
+    from defaultpick import cli
 
     res = CliRunner().invoke(
         cli.app,
@@ -285,7 +285,7 @@ def test_cli_dry_run_names_the_candidate_for_a_package_name() -> None:
     """Found by verifying (2026-12-24): --package @trigger.dev/sdk echoed the raw name."""
     from typer.testing import CliRunner
 
-    from stackpicks import cli
+    from defaultpick import cli
 
     res = CliRunner().invoke(
         cli.app,

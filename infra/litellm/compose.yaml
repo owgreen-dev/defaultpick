@@ -1,6 +1,6 @@
 # Local LiteLLM proxy + throwaway Postgres (needed for virtual keys).
 # All secrets come from the environment at `up` time; nothing is stored on disk.
-# Started by `stackpicks run` (stackpicks.budget.Proxy); vendor keys are optional here
+# Started by `defaultpick run` (defaultpick.budget.Proxy); vendor keys are optional here
 # and checked per agent by the runner.
 services:
   db:

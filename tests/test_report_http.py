@@ -3,10 +3,10 @@
 
 from pathlib import Path
 
-from stackpicks.report.model import badge, build_report
-from stackpicks.report.render import cell_notes, to_markdown
-from stackpicks.run.score import score_trial
-from stackpicks.schemas import (
+from defaultpick.report.model import badge, build_report
+from defaultpick.report.render import cell_notes, to_markdown
+from defaultpick.run.score import score_trial
+from defaultpick.schemas import (
     REPORT_SCHEMA_VERSION,
     Report,
     Scenario,

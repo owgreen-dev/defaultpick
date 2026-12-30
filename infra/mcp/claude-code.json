@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "stackpicks": {
+    "defaultpick": {
       "command": "uv",
-      "args": ["run", "--frozen", "--quiet", "stackpicks", "mcp"]
+      "args": ["run", "--frozen", "--quiet", "defaultpick", "mcp"]
     }
   }
 }

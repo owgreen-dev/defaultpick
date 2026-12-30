@@ -2,7 +2,7 @@
 license: cc-by-4.0
 language:
 - en
-pretty_name: "StackPicks 001: picked vs works"
+pretty_name: "DefaultPick 001: picked vs works"
 tags:
 - coding-agents
 - benchmark
@@ -20,14 +20,17 @@ configs:
     - run-b/results.jsonl
 ---
 
-# StackPicks 001: picked vs works
+# DefaultPick 001: picked vs works
+
+*DefaultPick was called StackPicks when these runs were made and exported, so the run folders
+still use that name.*
 
 What three coding agents built when asked to add an integration **without being told which
 library to use**, and whether it passed hidden tests. 696 trials on 12 tasks (email, sign-in,
 file storage, LLM calls, feature flags) in Next.js, FastAPI, Express and Go, December 2026.
 
-- **Report:** https://github.com/owgreen-dev/stackpicks/blob/main/docs/studies/001-picked-vs-works/report.md
-- **Code, tasks and tests:** https://github.com/owgreen-dev/stackpicks
+- **Report:** https://github.com/owgreen-dev/defaultpick/blob/main/docs/studies/001-picked-vs-works/report.md
+- **Code, tasks and tests:** https://github.com/owgreen-dev/defaultpick
 
 | Folder | Agents | Model | Trials |
 |---|---|---|---|
@@ -39,7 +42,7 @@ file storage, LLM calls, feature flags) in Next.js, FastAPI, Express and Go, Dec
 ```python
 from datasets import load_dataset
 
-rows = load_dataset("owgreen-dev/stackpicks-picked-vs-works", split="train")
+rows = load_dataset("owgreen-dev/defaultpick-picked-vs-works", split="train")
 ```
 
 The table holds one row per trial. The agents' full step-by-step records are in
@@ -77,9 +80,9 @@ candidate library, `used_by_check` is true too.
 - 16 values that a secret scanner flagged, all test data such as session tokens from the
   agents' own trial runs, are replaced with `[redacted]`. The agents' final code is not
   included, apart from what appears in the trajectories.
-- StackPicks was built with the help of Claude Code, one of the agents measured.
+- DefaultPick was built with the help of Claude Code, one of the agents measured.
 
 ## License
 
-CC BY 4.0, credit "OG Green / StackPicks". Trajectories contain output from third-party agents
+CC BY 4.0, credit "OG Green / DefaultPick". Trajectories contain output from third-party agents
 and models, whose own terms may also apply.

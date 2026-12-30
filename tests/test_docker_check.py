@@ -9,8 +9,8 @@ import pytest
 from click import unstyle
 from typer.testing import CliRunner
 
-from stackpicks import cli
-from stackpicks.docker import docker_problem
+from defaultpick import cli
+from defaultpick.docker import docker_problem
 
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = str(ROOT / "scenarios" / "feature-flags" / "py-fastapi")
@@ -124,4 +124,4 @@ def test_check_library_accepts_ids_from_any_folder(
     assert "Docker isn't running." in unstyle(known.output)  # got past finding the scenario
     unknown = CliRunner().invoke(cli.app, ["check-library", "email/nope"])
     assert unknown.exit_code == 2
-    assert "stackpicks scenarios" in " ".join(unstyle(unknown.output).replace("│", " ").split())
+    assert "defaultpick scenarios" in " ".join(unstyle(unknown.output).replace("│", " ").split())

@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.detect import pick_with_via, scan_workspace, url_hosts
-from stackpicks.grade import used_by
-from stackpicks.schemas import Candidate
+from defaultpick.detect import pick_with_via, scan_workspace, url_hosts
+from defaultpick.grade import used_by
+from defaultpick.schemas import Candidate
 
 RESEND = Candidate(name="resend", ecosystem="npm", api_hosts=["api.resend.com"])
 POSTMARK = Candidate(name="postmark", ecosystem="npm", api_hosts=["api.postmarkapp.com"])
@@ -123,7 +123,7 @@ def test_python_http_pick(tmp_path: Path) -> None:
 # --- the scenario library ------------------------------------------------------------------
 import re  # noqa: E402
 
-from stackpicks.schemas import SCENARIO_SCHEMA_VERSION, load_scenario  # noqa: E402
+from defaultpick.schemas import SCENARIO_SCHEMA_VERSION, load_scenario  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIOS = sorted(p.parent for p in (ROOT / "scenarios").glob("*/*/scenario.yaml"))
@@ -186,8 +186,8 @@ def test_hosted_providers_list_their_api_hosts(sid: str, candidate: str, host: s
 
 
 # --- scoring the live M7 email run ---------------------------------------------------------
-from stackpicks.run.score import score_trial  # noqa: E402
-from stackpicks.schemas import RESULT_SCHEMA_VERSION, TrialRecord, TrialResult  # noqa: E402
+from defaultpick.run.score import score_trial  # noqa: E402
+from defaultpick.schemas import RESULT_SCHEMA_VERSION, TrialRecord, TrialResult  # noqa: E402
 
 LIVE = ROOT / "traces" / "golden" / "m7" / "discovery-claude-code"
 

@@ -1,6 +1,6 @@
 # Picked ≠ works: what coding agents build when you don't name a library
 
-Study 001 of StackPicks, December 2026.
+Study 001 of DefaultPick (formerly StackPicks), December 2026.
 
 We gave three coding agents 12 ordinary integration tasks (email, sign-in, file storage, LLM
 calls, feature flags) without naming a library, then ran hidden tests on what they built:
@@ -163,7 +163,7 @@ gaps between agents as real.
 - 18 to 20 trials per agent and task: enough to see large differences only.
 - We left out XML/EDI parsing and translation tasks, because the author maintains a library
   in each area.
-- StackPicks itself, including these grading changes, was built with the help of Claude Code,
+- DefaultPick itself, including these grading changes, was built with the help of Claude Code,
   one of the agents measured. The tests, rules and data are open so others can check them.
 
 ## Data and method
@@ -173,7 +173,7 @@ gaps between agents as real.
 - Method: Wilson intervals per task, cluster bootstrap for pooled rates, Newcombe intervals
   and Benjamini–Hochberg at 0.10 for Claude Code vs OpenCode
 - Cost of the 696 trials: $166.83
-- [Full dataset on Hugging Face](https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works): one row per trial, plus the agents' step-by-step
+- [Full dataset on Hugging Face](https://huggingface.co/datasets/owgreen-dev/defaultpick-picked-vs-works): one row per trial, plus the agents' step-by-step
   records. 16 values a secret scanner flagged, all test data such
   as session tokens from the agents' own trial runs, are replaced with `[redacted]`
-- License: CC BY 4.0, OG Green / StackPicks
+- License: CC BY 4.0, OG Green / DefaultPick

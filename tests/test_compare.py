@@ -1,11 +1,11 @@
-"""stackpicks compare (M6): version regressions between two runs. Rules: decision 0015."""
+"""defaultpick compare (M6): version regressions between two runs. Rules: decision 0015."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from stackpicks.report.compare import compare_runs
-from stackpicks.schemas import CompareReport, CompareRow, TrialResult, load_scenario
+from defaultpick.report.compare import compare_runs
+from defaultpick.schemas import CompareReport, CompareRow, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 JOBS = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")

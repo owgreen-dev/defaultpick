@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from stackpicks.report.compare import compare_runs
-from stackpicks.report.model import ALL_AGENTS, badge, build_report
-from stackpicks.report.render import cell_title, to_markdown
-from stackpicks.schemas import REPORT_SCHEMA_VERSION, TrialResult, load_scenario
+from defaultpick.report.compare import compare_runs
+from defaultpick.report.model import ALL_AGENTS, badge, build_report
+from defaultpick.report.render import cell_title, to_markdown
+from defaultpick.schemas import REPORT_SCHEMA_VERSION, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 JOBS = load_scenario(ROOT / "scenarios" / "background-jobs" / "ts-next")

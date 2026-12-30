@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from stackpicks.run.score import score_trial
-from stackpicks.schemas import TrialRecord, load_scenario
+from defaultpick.run.score import score_trial
+from defaultpick.schemas import TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = ROOT / "traces" / "golden" / "labels.jsonl"

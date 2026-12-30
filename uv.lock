@@ -685,6 +685,71 @@ wheels = [
 ]
 
 [[package]]
+name = "defaultpick"
+version = "0.2.0"
+source = { editable = "." }
+dependencies = [
+    { name = "harbor" },
+    { name = "jinja2" },
+    { name = "litellm" },
+    { name = "mcp" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "scipy" },
+    { name = "statsmodels" },
+    { name = "tree-sitter" },
+    { name = "tree-sitter-go" },
+    { name = "tree-sitter-typescript" },
+    { name = "typer" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "actionlint-py" },
+    { name = "hypothesis" },
+    { name = "pyright" },
+    { name = "pytest" },
+    { name = "ruff" },
+    { name = "shellcheck-py" },
+    { name = "syrupy" },
+    { name = "types-pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "harbor", specifier = "==0.30.0" },
+    { name = "jinja2", specifier = "==3.1.6" },
+    { name = "litellm", specifier = "==1.112.2" },
+    { name = "mcp", specifier = "==2.4.1" },
+    { name = "numpy", specifier = "==2.5.5" },
+    { name = "packaging", specifier = "==26.4" },
+    { name = "pydantic", specifier = "==2.14.4" },
+    { name = "pyyaml", specifier = "==6.0.5" },
+    { name = "rich", specifier = "==15.0.0" },
+    { name = "scipy", specifier = "==1.18.1" },
+    { name = "statsmodels", specifier = "==0.15.0" },
+    { name = "tree-sitter", specifier = "==0.27.0" },
+    { name = "tree-sitter-go", specifier = "==0.25.0" },
+    { name = "tree-sitter-typescript", specifier = "==0.23.2" },
+    { name = "typer", specifier = ">=0.29.5" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "actionlint-py", specifier = "==1.7.12.25" },
+    { name = "hypothesis", specifier = ">=6.177.1" },
+    { name = "pyright", specifier = ">=1.1.414" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
+    { name = "shellcheck-py", specifier = "==0.12.0.1" },
+    { name = "syrupy", specifier = "==7.0.4" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261220" },
+]
+
+[[package]]
 name = "dirhash"
 version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3028,71 +3093,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/e5/74/65d52700401033bd2a0f230f92d909c66e08057a8adbe910acf5ad77bce0/sse_starlette-4.0.1.tar.gz", hash = "sha256:9c17694696fc98f91a5bf2b358c9e2d6c9269e44ad452f4f8feb5c124dcc9e38", size = 58971, upload-time = "2026-12-15T19:35:03.417Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl", hash = "sha256:6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5", size = 23372, upload-time = "2026-12-15T19:35:02.269Z" },
-]
-
-[[package]]
-name = "stackpicks"
-version = "0.1.1"
-source = { editable = "." }
-dependencies = [
-    { name = "harbor" },
-    { name = "jinja2" },
-    { name = "litellm" },
-    { name = "mcp" },
-    { name = "numpy" },
-    { name = "packaging" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "scipy" },
-    { name = "statsmodels" },
-    { name = "tree-sitter" },
-    { name = "tree-sitter-go" },
-    { name = "tree-sitter-typescript" },
-    { name = "typer" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "actionlint-py" },
-    { name = "hypothesis" },
-    { name = "pyright" },
-    { name = "pytest" },
-    { name = "ruff" },
-    { name = "shellcheck-py" },
-    { name = "syrupy" },
-    { name = "types-pyyaml" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "harbor", specifier = "==0.30.0" },
-    { name = "jinja2", specifier = "==3.1.6" },
-    { name = "litellm", specifier = "==1.112.2" },
-    { name = "mcp", specifier = "==2.4.1" },
-    { name = "numpy", specifier = "==2.5.5" },
-    { name = "packaging", specifier = "==26.4" },
-    { name = "pydantic", specifier = "==2.14.4" },
-    { name = "pyyaml", specifier = "==6.0.5" },
-    { name = "rich", specifier = "==15.0.0" },
-    { name = "scipy", specifier = "==1.18.1" },
-    { name = "statsmodels", specifier = "==0.15.0" },
-    { name = "tree-sitter", specifier = "==0.27.0" },
-    { name = "tree-sitter-go", specifier = "==0.25.0" },
-    { name = "tree-sitter-typescript", specifier = "==0.23.2" },
-    { name = "typer", specifier = ">=0.29.5" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "actionlint-py", specifier = "==1.7.12.25" },
-    { name = "hypothesis", specifier = ">=6.177.1" },
-    { name = "pyright", specifier = ">=1.1.414" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.8" },
-    { name = "shellcheck-py", specifier = "==0.12.0.1" },
-    { name = "syrupy", specifier = "==7.0.4" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261220" },
 ]
 
 [[package]]

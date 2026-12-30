@@ -1,4 +1,4 @@
-# LiteLLM proxy for StackPicks runs. Real vendor keys live only in this
+# LiteLLM proxy for DefaultPick runs. Real vendor keys live only in this
 # container's env; agents get budget-capped virtual keys.
 model_list:
   - model_name: claude-opus-5-5

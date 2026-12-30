@@ -1,4 +1,4 @@
-"""The library re-check tool (stackpicks check-library): plan, run, record, evaluate.
+"""The library re-check tool (defaultpick check-library): plan, run, record, evaluate.
 
 No Docker and no agents: the run function is a fake that returns result rows.
 """
@@ -12,9 +12,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from stackpicks import cli
-from stackpicks.cli import app
-from stackpicks.scenarios.library_check import (
+from defaultpick import cli
+from defaultpick.cli import app
+from defaultpick.scenarios.library_check import (
     Check,
     RunFn,
     evaluate,
@@ -25,7 +25,7 @@ from stackpicks.scenarios.library_check import (
     run_checks,
     write_record,
 )
-from stackpicks.schemas import TrialResult, load_scenario
+from defaultpick.schemas import TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = (

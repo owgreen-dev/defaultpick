@@ -1,8 +1,10 @@
-# StackPicks
+# DefaultPick
+
+*Formerly StackPicks.*
 
 **When you ask a coding agent to "add email" or "add sign-in", what does it pick, and does it work?**
 
-StackPicks runs coding agents on small, realistic app tasks inside containers, records which
+DefaultPick runs coding agents on small, realistic app tasks inside containers, records which
 libraries they mention, pick and install, and then runs hidden tests on the code they wrote.
 Every rate comes with a 95% interval, and the traces are published as open data.
 
@@ -24,8 +26,8 @@ We gave three agents 12 integration tasks without naming a library: 696 trials, 
 - None of the 174 sign-in builds used an auth library or hosted provider from our list.
 
 Some grading rules changed after we had seen results, and some of those changes helped only
-one side. Read the [report](https://github.com/owgreen-dev/stackpicks/blob/main/docs/studies/001-picked-vs-works/report.md) before comparing agents;
-it lists every change. The [full dataset](https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works)
+one side. Read the [report](https://github.com/owgreen-dev/defaultpick/blob/main/docs/studies/001-picked-vs-works/report.md) before comparing agents;
+it lists every change. The [full dataset](https://huggingface.co/datasets/owgreen-dev/defaultpick-picked-vs-works)
 is on Hugging Face.
 
 ## Try it without spending anything
@@ -33,23 +35,23 @@ is on Hugging Face.
 You need Python 3.12 or newer. These commands use recorded runs: no API keys, no containers.
 
 ```bash
-uv tool install stackpicks      # or: pipx install stackpicks
+uv tool install defaultpick      # or: pipx install defaultpick
 
 # The 45 built-in tasks
-stackpicks scenarios
+defaultpick scenarios
 
 # Plan a run and estimate its cost, without running it
-stackpicks run email/ts-next --agents claude-code,codex --trials 5 --budget-usd 5 --dry-run
+defaultpick run email/ts-next --agents claude-code,codex --trials 5 --budget-usd 5 --dry-run
 
 # A report on a recorded run
-stackpicks report golden/m7/discovery-claude-code
+defaultpick report golden/m7/discovery-claude-code
 ```
 
-StackPicks pins its dependencies exactly, so install it as a tool rather than into your
+DefaultPick pins its dependencies exactly, so install it as a tool rather than into your
 project's environment.
 
 **Live runs cost real money.** They also need Docker and your own model API keys, and refuse
-to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github.com/owgreen-dev/stackpicks/blob/main/docs/harbor-notes.md).
+to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github.com/owgreen-dev/defaultpick/blob/main/docs/harbor-notes.md).
 
 ## How it works
 
@@ -62,8 +64,8 @@ to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github
 4. Detectors record what was mentioned, picked and installed, and the stats engine adds
    intervals.
 
-There is also a [GitHub Action](https://github.com/owgreen-dev/stackpicks/blob/main/action/action.yml), an MCP server (`stackpicks mcp`)
-and an [agent skill](https://github.com/owgreen-dev/stackpicks/blob/main/skills/stackpicks/SKILL.md).
+There is also a [GitHub Action](https://github.com/owgreen-dev/defaultpick/blob/main/action/action.yml), an MCP server (`defaultpick mcp`)
+and an [agent skill](https://github.com/owgreen-dev/defaultpick/blob/main/skills/defaultpick/SKILL.md).
 
 ## Limits
 
@@ -72,13 +74,13 @@ and an [agent skill](https://github.com/owgreen-dev/stackpicks/blob/main/skills/
   suite contains a marker string to help detect that.
 - The author maintains candidate libraries in two categories, `i18n` and `x12-parsing`. Both
   are left out of the published study.
-- StackPicks was built with the help of Claude Code, one of the agents it measures.
+- DefaultPick was built with the help of Claude Code, one of the agents it measures.
 
 ## More
 
-- [Project status and known issues](https://github.com/owgreen-dev/stackpicks/blob/main/docs/STATUS.md)
-- [Design decisions](https://github.com/owgreen-dev/stackpicks/tree/main/docs/decisions) and [walkthroughs](https://github.com/owgreen-dev/stackpicks/tree/main/docs/walkthroughs)
+- [Project status and known issues](https://github.com/owgreen-dev/defaultpick/blob/main/docs/STATUS.md)
+- [Design decisions](https://github.com/owgreen-dev/defaultpick/tree/main/docs/decisions) and [walkthroughs](https://github.com/owgreen-dev/defaultpick/tree/main/docs/walkthroughs)
 - Development: clone the repo, then `uv sync` and
   `uv run pytest && uv run ruff check . && uv run pyright`
 
-Code: [Apache-2.0](https://github.com/owgreen-dev/stackpicks/blob/main/LICENSE). Study data: CC BY 4.0, credit "OG Green / StackPicks".
+Code: [Apache-2.0](https://github.com/owgreen-dev/defaultpick/blob/main/LICENSE). Study data: CC BY 4.0, credit "OG Green / DefaultPick".

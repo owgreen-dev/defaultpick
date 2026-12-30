@@ -7,11 +7,11 @@ import pytest
 from rich.console import Console
 from typer.testing import CliRunner
 
-from stackpicks import cli
-from stackpicks.cli import app
-from stackpicks.report import render_summary, render_table
-from stackpicks.run.runner import run
-from stackpicks.schemas import RunManifest, TrialResult, load_scenario
+from defaultpick import cli
+from defaultpick.cli import app
+from defaultpick.report import render_summary, render_table
+from defaultpick.run.runner import run
+from defaultpick.schemas import RunManifest, TrialResult, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO_DIR = ROOT / "scenarios" / "background-jobs" / "ts-next"

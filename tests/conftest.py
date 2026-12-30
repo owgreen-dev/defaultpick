@@ -80,7 +80,7 @@ RECORDED_SYFT = Path(__file__).parent / "data" / "syft" / "recorded"
 def _recorded_syft(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests never run Syft: they get real Syft output recorded for the same manifests and
     lockfiles (scripts/record_syft.py). A missing recording fails the test."""
-    from stackpicks.detect.install import inputs_digest
+    from defaultpick.detect.install import inputs_digest
 
     def recorded(project: Path) -> dict[str, object]:
         f = RECORDED_SYFT / f"{inputs_digest(project)}.json"
@@ -91,11 +91,11 @@ def _recorded_syft(monkeypatch: pytest.MonkeyPatch) -> None:
             )
         return json.loads(f.read_text())
 
-    monkeypatch.setattr("stackpicks.detect.install.run_syft", recorded)
+    monkeypatch.setattr("defaultpick.detect.install.run_syft", recorded)
 
 
 @pytest.fixture(autouse=True)
 def docker_answers(monkeypatch: pytest.MonkeyPatch) -> None:
     """CLI tests use a fake harbor, so they must pass with Docker off. test_docker_check.py
     covers the check itself."""
-    monkeypatch.setattr("stackpicks.cli.docker_problem", lambda: None)
+    monkeypatch.setattr("defaultpick.cli.docker_problem", lambda: None)

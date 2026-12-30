@@ -26,15 +26,15 @@ Recommended: make this repo public, history unchanged.
    in everywhere. The README and report already link the dataset page.
 2. OG runs, before 8am or after 5pm on weekdays:
    - `git push origin main`
-   - `gh repo edit owgreen-dev/stackpicks --visibility public --accept-visibility-change-consequences`
+   - `gh repo edit owgreen-dev/defaultpick --visibility public --accept-visibility-change-consequences`
    - `uvx --from huggingface_hub hf auth login`
-   - `uvx --from huggingface_hub hf upload owgreen-dev/stackpicks-picked-vs-works dist/huggingface . --type dataset`
+   - `uvx --from huggingface_hub hf upload owgreen-dev/defaultpick-picked-vs-works dist/huggingface . --type dataset`
 3. Afterwards: check both pages logged out, and
    mark M9 done in STATUS.
 
 Done 2026-12-28: both runs exported to `dist/study-001/` (local, ignored by git) with 0
 gitleaks findings, after redacting 16 reviewed values (`reviewed-findings.jsonl`, decision
-0021). The worktree `../stackpicks-runb` is removed.
+0021). The worktree `../defaultpick-runb` is removed.
 
 ---
 
@@ -80,9 +80,9 @@ trials now pass, 3 auth trials pass after rule (g), and auth-py-fastapi-codex-00
 fails (its command is only in chat). A deliberately broken fake server gives "NOT GRADED".
 
 Order: reference re-check of email and auth, then regrade of email and auth for Run B, then
-Run A, at concurrency 1, from the worktree `../stackpicks-runb` (synced by hand with
+Run A, at concurrency 1, from the worktree `../defaultpick-runb` (synced by hand with
 these uncommitted changes). If it was stopped, run the regrade commands again.
-**Also needed:** `stackpicks check-library` for the other scenarios whose fake servers,
+**Also needed:** `defaultpick check-library` for the other scenarios whose fake servers,
 envfill or Postgres start-up changed (`git status` lists them).
 
 ## Pass to fail, explained
@@ -94,13 +94,13 @@ feature-flags/py-fastapi failure (opencode-011): see rule (h).
 
 ## Then
 1. Finish the re-check and regrades above.
-2. `uv run stackpicks regrade <run> --scenario ... --concurrency 1` for email and auth
+2. `uv run defaultpick regrade <run> --scenario ... --concurrency 1` for email and auth
    (the Mac ran out of memory again on 2026-12-27; use 1). $0 and resumable: run the same
    command again. Changed hidden tests make affected trials run again.
-3. `stackpicks rescore <run>` for both; explain any new pass to fail.
+3. `defaultpick rescore <run>` for both; explain any new pass to fail.
 4. Keep the original rows under another name, put the rescored rows in `results.jsonl`,
    then study tables, report, export, M9 walkthrough, `docs/STATUS.md`.
-5. Remove the worktree `../stackpicks-runb` (frozen at `089beea`, used for the regrades).
+5. Remove the worktree `../defaultpick-runb` (frozen at `089beea`, used for the regrades).
 
 
 ---
@@ -118,26 +118,26 @@ feature-flags/py-fastapi failure (opencode-011): see rule (h).
   billing details", and the runner skipped the other 172. OG has to raise the OpenAI quota.
   Then resume at concurrency 1 with the same arguments. `--resume` now re-runs skipped and
   quota-refused trials (it used to count them as done), so the frozen checkout
-  `../stackpicks-runb` (at `7adf498`) must first be moved to a commit with that fix.
+  `../defaultpick-runb` (at `7adf498`) must first be moved to a commit with that fix.
 - OG's decisions are in plan.md, Deviations. The latest two (2026-12-27): `.env.example`
   values are not used, and a README `python -m app.<module>` command counts as a set-up step.
 
 ## Done in code (decision 0020)
 - Leak check by content, `entry_changed`, `run --resume`.
-- STARTTLS in the email verifiers, the `dbsetup` verifier step, `stackpicks regrade`, and
-  `works_after_setup` in `stackpicks study` (study schema v2).
+- STARTTLS in the email verifiers, the `dbsetup` verifier step, `defaultpick regrade`, and
+  `works_after_setup` in `defaultpick study` (study schema v2).
 - Tried on 7 real Run A trials: email 2 of 3 now pass (the third changed the function's
   signature), auth 4 of 4 pass after set-up and none as delivered.
 
 ## Next, in order
 1. Library re-check of the 6 email and auth scenarios (31 trials, $0) must pass:
-   `stackpicks check-library --lanes 1 scenarios/email/* scenarios/auth/*`. It updates
+   `defaultpick check-library --lanes 1 scenarios/email/* scenarios/auth/*`. It updates
    `traces/golden/m5/library-check.jsonl`.
 2. While no live run is going (the Mac ran out of memory with two trials at once):
-   `stackpicks regrade <run> --concurrency 2`, then `stackpicks rescore <run>`, for Run A
+   `defaultpick regrade <run> --concurrency 2`, then `defaultpick rescore <run>`, for Run A
    and Run B. About 1 minute per trial, 2 for failing auth trials. Resumable.
 3. Compare the regrade with the recorded grades. Any trial that passed before and fails now
    needs a reason (restored dependencies, or a changed verifier) before the results are used.
 4. Keep the original rows as `results.v5.jsonl` or similar, put the rescored rows in
-   `results.jsonl`, then `stackpicks study` on both runs, report draft, export, walkthrough,
+   `results.jsonl`, then `defaultpick study` on both runs, report draft, export, walkthrough,
    STATUS.

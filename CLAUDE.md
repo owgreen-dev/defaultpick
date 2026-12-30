@@ -1,4 +1,4 @@
-# StackPicks
+# DefaultPick
 
 Measures whether coding agents mention, pick, install and correctly use libraries.
 Spec and source of truth: docs/SPEC.md. Work one milestone at a time; a milestone
@@ -9,7 +9,7 @@ is done only when its acceptance check passes.
 - uv run pytest
 - uv run ruff check . && uv run ruff format --check .
 - uv run pyright
-- uv run stackpicks <args>    # run the CLI from source
+- uv run defaultpick <args>    # run the CLI from source
 
 ## Rules
 - Agents run only through Harbor, inside containers. Never run an agent CLI on the host.
@@ -17,7 +17,7 @@ is done only when its acceptance check passes.
   Tests use recorded trajectories in traces/golden, never live agents.
 - Read API keys from env only. Never write a key into a trace, log or fixture.
 - Hidden acceptance tests enter the sandbox only after the agent exits.
-- Schemas live in src/stackpicks/schemas. A schema change bumps schema_version
+- Schemas live in src/defaultpick/schemas. A schema change bumps schema_version
   and gets a note in docs/decisions/.
 - Use statsmodels or scipy for any method they provide; custom stats code needs
   a coverage or property test.

@@ -1,6 +1,6 @@
 """The composite GitHub Action (M7): action/action.yml plus action/run.sh.
 
-Offline and $0: run.sh is driven with a fake `stackpicks run` that replays the recorded M4
+Offline and $0: run.sh is driven with a fake `defaultpick run` that replays the recorded M4
 run; reports and compare go through the real CLI.
 """
 
@@ -80,10 +80,10 @@ def test_outputs_come_from_the_run_step() -> None:
         assert "steps.run.outputs." + name in a["outputs"][name]["value"]
 
 
-# --- run.sh with a fake `stackpicks run` ---------------------------------------------------
+# --- run.sh with a fake `defaultpick run` ---------------------------------------------------
 
 FAKE = r'''#!{python}
-"""Fake stackpicks: `run` replays the M4 golden run; everything else is the real CLI."""
+"""Fake defaultpick: `run` replays the M4 golden run; everything else is the real CLI."""
 import json, os, shutil, sys
 from pathlib import Path
 args = sys.argv[1:]
@@ -113,15 +113,15 @@ if args and args[0] == "run":
     (dst / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"run_id: {{run_id}}  ({{dst}})")
     sys.exit(0)
-from stackpicks.cli import app
-sys.argv = ["stackpicks", *args]
+from defaultpick.cli import app
+sys.argv = ["defaultpick", *args]
 app()
 '''
 
 
 @pytest.fixture
 def env(tmp_path: Path) -> dict[str, str]:
-    fake = tmp_path / "bin" / "stackpicks"
+    fake = tmp_path / "bin" / "defaultpick"
     fake.parent.mkdir()
     fake.write_text(FAKE.format(python=sys.executable, m4=M4))
     fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
@@ -129,7 +129,7 @@ def env(tmp_path: Path) -> dict[str, str]:
     return {
         "PATH": os.environ["PATH"],
         "HOME": os.environ.get("HOME", str(tmp_path)),
-        "STACKPICKS_CMD": str(fake),
+        "DEFAULTPICK_CMD": str(fake),
         "FAKE_SP_LOG": str(tmp_path / "calls.jsonl"),
         "RUNNER_TEMP": str(tmp_path / "temp"),
         "GITHUB_STEP_SUMMARY": str(tmp_path / "summary.md"),
@@ -185,7 +185,7 @@ def test_run_sh_maps_inputs_to_the_cli(env: dict[str, str]) -> None:
 def test_run_sh_writes_summary_reports_and_outputs(env: dict[str, str]) -> None:
     assert _run_sh(env).returncode == 0
     summary = Path(env["GITHUB_STEP_SUMMARY"]).read_text()
-    assert "# StackPicks report" in summary
+    assert "# DefaultPick report" in summary
     assert "No earlier run in the cache" in summary
     out = _outputs(env)
     assert out["run-id"] == "2027-01-01T00-00-00Z-fake"
@@ -194,7 +194,7 @@ def test_run_sh_writes_summary_reports_and_outputs(env: dict[str, str]) -> None:
     report_dir = Path(out["report-dir"])
     for name in ("report.md", "report.json", "report.html", "benchmark.json"):
         assert (report_dir / name).is_file(), name
-    hist = Path(env["RUNNER_TEMP"]) / "stackpicks-history" / "last" / "results.jsonl"
+    hist = Path(env["RUNNER_TEMP"]) / "defaultpick-history" / "last" / "results.jsonl"
     assert hist.is_file()
 
 
@@ -224,10 +224,10 @@ def test_second_run_compares_with_the_cached_one(env: dict[str, str]) -> None:
     res = _run_sh(env)
     assert res.returncode == 0, res.stderr
     summary = Path(env["GITHUB_STEP_SUMMARY"]).read_text()
-    assert "# StackPicks compare" in summary
+    assert "# DefaultPick compare" in summary
     assert _outputs(env)["regressions"] == "0"
     compare = [c for c in _calls(env) if c[0] == "compare"]
-    assert compare and compare[0][1].endswith("stackpicks-history/last")
+    assert compare and compare[0][1].endswith("defaultpick-history/last")
 
 
 def test_regression_fails_only_when_asked(env: dict[str, str]) -> None:
@@ -279,16 +279,16 @@ def test_run_sh_is_shellcheck_clean() -> None:
 
 # --- the example workflow the sample repo runs ---------------------------------------------
 
-EXAMPLE = ROOT / "action" / "example" / "stackpicks.yml"
+EXAMPLE = ROOT / "action" / "example" / "defaultpick.yml"
 
 
 def test_example_workflow_passes_actionlint(tmp_path: Path) -> None:
     lint = shutil.which("actionlint")
     if lint is None:
         pytest.skip("actionlint not installed")
-    wf = tmp_path / ".github" / "workflows" / "stackpicks.yml"
+    wf = tmp_path / ".github" / "workflows" / "defaultpick.yml"
     wf.parent.mkdir(parents=True)
-    wf.write_text(EXAMPLE.read_text().replace("STACKPICKS_SHA", "0" * 40))
+    wf.write_text(EXAMPLE.read_text().replace("DEFAULTPICK_SHA", "0" * 40))
     res = subprocess.run(
         [lint, "-shellcheck=", "-pyflakes=", str(wf)], capture_output=True, text=True, cwd=tmp_path
     )
@@ -298,15 +298,15 @@ def test_example_workflow_passes_actionlint(tmp_path: Path) -> None:
 def test_example_workflow_pins_actions_and_takes_keys_from_secrets() -> None:
     text = EXAMPLE.read_text()
     wf = yaml.safe_load(text)
-    steps = wf["jobs"]["stackpicks"]["steps"]
+    steps = wf["jobs"]["defaultpick"]["steps"]
     for s in steps:
         if "uses" in s:
-            ref = s["uses"].replace("STACKPICKS_SHA", "0" * 40)
+            ref = s["uses"].replace("DEFAULTPICK_SHA", "0" * 40)
             assert PINNED.match(ref), ref
     assert "secrets.BWS_ACCESS_TOKEN" in text
     assert "pull_request_target" not in text
     assert wf["permissions"] == {"contents": "read"}
-    [sp] = [s for s in steps if "stackpicks/action@" in s.get("uses", "")]
+    [sp] = [s for s in steps if "defaultpick/action@" in s.get("uses", "")]
     assert set(sp["with"]) <= set(_action()["inputs"])
 
 

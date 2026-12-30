@@ -1,4 +1,4 @@
-# StackPicks compare
+# DefaultPick compare
 
 A: `2026-12-21T14-39-25Z-49cd` · B: `2026-12-21T23-25-14Z-6ad6`
 

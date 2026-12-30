@@ -1,42 +1,42 @@
 #!/usr/bin/env bash
-# StackPicks GitHub Action, main step (action.yml runs this; tests/test_action.py drives it).
+# DefaultPick GitHub Action, main step (action.yml runs this; tests/test_action.py drives it).
 #
 # Inputs arrive as INPUT_* env vars. Vendor keys (ANTHROPIC_API_KEY, OPENAI_API_KEY) come
-# from the job's env and go only to the LiteLLM proxy that `stackpicks run` starts; this
+# from the job's env and go only to the LiteLLM proxy that `defaultpick run` starts; this
 # script never reads or prints them.
 #
-# Writes: the report to $GITHUB_STEP_SUMMARY, report files to $RUNNER_TEMP/stackpicks-report,
+# Writes: the report to $GITHUB_STEP_SUMMARY, report files to $RUNNER_TEMP/defaultpick-report,
 # step outputs to $GITHUB_OUTPUT, and this run's results to
-# $RUNNER_TEMP/stackpicks-history/last (cached between runs by action.yml) so the next run
+# $RUNNER_TEMP/defaultpick-history/last (cached between runs by action.yml) so the next run
 # can compare against it.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMP="${RUNNER_TEMP:-/tmp}"
-RUNS="$TEMP/stackpicks-runs"
-HISTORY="$TEMP/stackpicks-history"
-REPORT="$TEMP/stackpicks-report"
+RUNS="$TEMP/defaultpick-runs"
+HISTORY="$TEMP/defaultpick-history"
+REPORT="$TEMP/defaultpick-report"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
-if [ -n "${STACKPICKS_CMD:-}" ]; then
-  sp() { "$STACKPICKS_CMD" "$@"; }
+if [ -n "${DEFAULTPICK_CMD:-}" ]; then
+  sp() { "$DEFAULTPICK_CMD" "$@"; }
 else
-  sp() { uv run --project "$ROOT" --frozen --quiet stackpicks "$@"; }
+  sp() { uv run --project "$ROOT" --frozen --quiet defaultpick "$@"; }
 fi
 
 die() {
-  echo "stackpicks action: $2" >&2
+  echo "defaultpick action: $2" >&2
   exit "$1"
 }
 
 [ -n "${INPUT_BUDGET_USD:-}" ] || die 2 "budget-usd is required (a hard USD cap for model calls)"
 
-# Scenarios: one per line (or space-separated), relative to the StackPicks repo.
+# Scenarios: one per line (or space-separated), relative to the DefaultPick repo.
 scenarios=()
 for s in ${INPUT_SCENARIOS:-}; do
   case "$s" in
-    /* | *..*) die 2 "scenario '$s' must be a path inside the StackPicks repo, e.g. scenarios/email/ts-next" ;;
+    /* | *..*) die 2 "scenario '$s' must be a path inside the DefaultPick repo, e.g. scenarios/email/ts-next" ;;
   esac
   s="${s%/}"
   # Accept the scenario id (email/ts-next, as badge-scenario takes it) or the repo path.
@@ -62,7 +62,7 @@ mkdir -p "$RUNS" "$REPORT" "$HISTORY"
 log="$REPORT/run.log"
 sp "${args[@]}" | tee "$log"
 run_id="$(sed -n 's/^run_id: \([^ ]*\).*/\1/p' "$log" | tail -n 1)"
-[ -n "$run_id" ] || die 1 "stackpicks run printed no run_id"
+[ -n "$run_id" ] || die 1 "defaultpick run printed no run_id"
 run_dir="$RUNS/$run_id"
 
 sp report "$run_dir" --format markdown --out "$REPORT/report.md"
@@ -87,7 +87,7 @@ if rows and all(r["outcome"] in bad for r in rows):
               "budget-usd (it stays a hard cap).")
     if "infra_error" in outcomes:
         print("Infra errors mean a trial could not run at all (container, network or agent "
-              "start-up); the job logs are in the uploaded artifact under stackpicks-runs.")
+              "start-up); the job logs are in the uploaded artifact under defaultpick-runs.")
 PY
 all_infra="$(python3 -c 'import json,sys; o=[json.loads(x)["outcome"] for x in open(sys.argv[1]) if x.strip()]; print(int(bool(o) and set(o)=={"infra_error"}))' "$run_dir/results.jsonl")"
 

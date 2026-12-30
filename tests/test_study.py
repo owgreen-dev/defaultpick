@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from stackpicks.schemas import STUDY_SCHEMA_VERSION, StudyReport, TrialResult, load_scenario
-from stackpicks.study import StudyError, build_path, build_study, load_runs, to_markdown, works
+from defaultpick.schemas import STUDY_SCHEMA_VERSION, StudyReport, TrialResult, load_scenario
+from defaultpick.study import StudyError, build_path, build_study, load_runs, to_markdown, works
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "traces" / "golden"
@@ -225,7 +225,7 @@ def test_markdown_has_each_question_and_the_labels(study: StudyReport) -> None:
 # --- CLI -----------------------------------------------------------------------------------
 from typer.testing import CliRunner  # noqa: E402
 
-from stackpicks.cli import app  # noqa: E402
+from defaultpick.cli import app  # noqa: E402
 
 
 def test_cli_study_writes_markdown_and_json(tmp_path: Path) -> None:

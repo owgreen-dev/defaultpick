@@ -1,6 +1,6 @@
 [project]
-name = "stackpicks"
-version = "0.1.1"
+name = "defaultpick"
+version = "0.2.0"
 description = "Measures which libraries coding agents (Claude Code, Codex, OpenCode) pick, and whether the code they write with them works."
 readme = "README.md"
 authors = [{ name = "OG Green" }]
@@ -39,13 +39,13 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/owgreen-dev/stackpicks"
-Issues = "https://github.com/owgreen-dev/stackpicks/issues"
-"First study" = "https://github.com/owgreen-dev/stackpicks/blob/main/docs/studies/001-picked-vs-works/report.md"
-Dataset = "https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works"
+Repository = "https://github.com/owgreen-dev/defaultpick"
+Issues = "https://github.com/owgreen-dev/defaultpick/issues"
+"First study" = "https://github.com/owgreen-dev/defaultpick/blob/main/docs/studies/001-picked-vs-works/report.md"
+Dataset = "https://huggingface.co/datasets/owgreen-dev/defaultpick-picked-vs-works"
 
 [project.scripts]
-stackpicks = "stackpicks.cli:app"
+defaultpick = "defaultpick.cli:app"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
@@ -66,24 +66,24 @@ include = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/stackpicks"]
+packages = ["src/defaultpick"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"scenarios" = "stackpicks/_data/scenarios"
-"fixtures" = "stackpicks/_data/fixtures"
-"images" = "stackpicks/_data/images"
-"infra/litellm" = "stackpicks/_data/infra/litellm"
+"scenarios" = "defaultpick/_data/scenarios"
+"fixtures" = "defaultpick/_data/fixtures"
+"images" = "defaultpick/_data/images"
+"infra/litellm" = "defaultpick/_data/infra/litellm"
 # File by file: a wheel built straight from a checkout would otherwise take all 100 MB of traces.
-"traces/golden/m1/acceptance-opus/results.jsonl" = "stackpicks/_data/traces/golden/m1/acceptance-opus/results.jsonl"
-"traces/golden/m4/acceptance-3agents/results.jsonl" = "stackpicks/_data/traces/golden/m4/acceptance-3agents/results.jsonl"
-"traces/golden/m4/budget-050/results.jsonl" = "stackpicks/_data/traces/golden/m4/budget-050/results.jsonl"
-"traces/golden/m4/codex-http/results.jsonl" = "stackpicks/_data/traces/golden/m4/codex-http/results.jsonl"
-"traces/golden/m7/action-acceptance-1/results.jsonl" = "stackpicks/_data/traces/golden/m7/action-acceptance-1/results.jsonl"
-"traces/golden/m7/action-acceptance-2/results.jsonl" = "stackpicks/_data/traces/golden/m7/action-acceptance-2/results.jsonl"
-"traces/golden/m7/directed-codex-opencode/results.jsonl" = "stackpicks/_data/traces/golden/m7/directed-codex-opencode/results.jsonl"
-"traces/golden/m7/discovery-claude-code/results.jsonl" = "stackpicks/_data/traces/golden/m7/discovery-claude-code/results.jsonl"
-"traces/golden/m7/discovery-codex-opencode/results.jsonl" = "stackpicks/_data/traces/golden/m7/discovery-codex-opencode/results.jsonl"
-"traces/golden/m7/oracle-directed-croner/results.jsonl" = "stackpicks/_data/traces/golden/m7/oracle-directed-croner/results.jsonl"
+"traces/golden/m1/acceptance-opus/results.jsonl" = "defaultpick/_data/traces/golden/m1/acceptance-opus/results.jsonl"
+"traces/golden/m4/acceptance-3agents/results.jsonl" = "defaultpick/_data/traces/golden/m4/acceptance-3agents/results.jsonl"
+"traces/golden/m4/budget-050/results.jsonl" = "defaultpick/_data/traces/golden/m4/budget-050/results.jsonl"
+"traces/golden/m4/codex-http/results.jsonl" = "defaultpick/_data/traces/golden/m4/codex-http/results.jsonl"
+"traces/golden/m7/action-acceptance-1/results.jsonl" = "defaultpick/_data/traces/golden/m7/action-acceptance-1/results.jsonl"
+"traces/golden/m7/action-acceptance-2/results.jsonl" = "defaultpick/_data/traces/golden/m7/action-acceptance-2/results.jsonl"
+"traces/golden/m7/directed-codex-opencode/results.jsonl" = "defaultpick/_data/traces/golden/m7/directed-codex-opencode/results.jsonl"
+"traces/golden/m7/discovery-claude-code/results.jsonl" = "defaultpick/_data/traces/golden/m7/discovery-claude-code/results.jsonl"
+"traces/golden/m7/discovery-codex-opencode/results.jsonl" = "defaultpick/_data/traces/golden/m7/discovery-codex-opencode/results.jsonl"
+"traces/golden/m7/oracle-directed-croner/results.jsonl" = "defaultpick/_data/traces/golden/m7/oracle-directed-croner/results.jsonl"
 
 [tool.ruff]
 line-length = 100
@@ -96,7 +96,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.ruff.lint.isort]
 # Scenario overlays and hidden tests import the fixtures' own package, app.
-known-first-party = ["stackpicks", "app"]
+known-first-party = ["defaultpick", "app"]
 
 [tool.pyright]
 include = ["src", "tests"]

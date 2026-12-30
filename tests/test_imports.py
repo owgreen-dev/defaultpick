@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from stackpicks.detect import pick, scan_workspace
-from stackpicks.schemas import Candidate
+from defaultpick.detect import pick, scan_workspace
+from defaultpick.schemas import Candidate
 
 
 def _write(root: Path, rel: str, text: str) -> None:

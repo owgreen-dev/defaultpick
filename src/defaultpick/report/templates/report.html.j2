@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DefaultPick report</title>
+<style>
+  :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --head: #f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --muted: #9ca3af; --line: #374151; --head: #1f2937; } }
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 1400px; padding: 0 1rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  .meta, .summary, .note { color: var(--muted); }
+  .summary { margin: 0 0 .5rem; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin-bottom: .5rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: .3rem .5rem; text-align: right; white-space: nowrap; }
+  th { background: var(--head); font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; }
+  .wrap { overflow-x: auto; }
+  td.bucket { font-style: italic; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>DefaultPick report</h1>
+<p class="meta">Runs: {{ report.run_ids | join(", ") }} · {{ report.n_rows }} trials · report schema v{{ report.schema_version }}</p>
+{% for title, cells in scenario_groups(report) %}
+<h2>{{ title }}</h2>
+{% for c in cells %}
+<h3>{{ cell_title(c) }}</h3>
+<p class="summary">{{ cell_summary(c) }}</p>
+{% set rows = package_cells(c) %}
+{% if rows %}
+<div class="wrap"><table>
+<thead><tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>{% for v in row %}<td{% if loop.first and v.startswith("(") %} class="bucket"{% endif %}>{{ v }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table></div>
+{% else %}
+<p class="note">No valid trials.</p>
+{% endif %}
+{% for n in cell_notes(c) %}
+<p class="note">{{ n }}.</p>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+<h2>Methods</h2>
+<ul>
+{% for m in methods %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+</body>
+</html>

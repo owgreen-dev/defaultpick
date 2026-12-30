@@ -1,4 +1,4 @@
-# StackPicks report
+# DefaultPick report
 
 Runs: `2026-12-24T11-03-03Z-f8fb` · 5 trials · report schema v3
 

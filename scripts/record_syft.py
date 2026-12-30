@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from stackpicks.detect.install import SYFT_IMAGE, inputs_digest, run_syft
+from defaultpick.detect.install import SYFT_IMAGE, inputs_digest, run_syft
 
 OUT = Path(__file__).resolve().parent.parent / "tests" / "data" / "syft" / "recorded"
 

@@ -1,0 +1,42 @@
+name: Retire stackpicks
+
+# Publishes the last release of the old package name, which points to defaultpick (decision
+# 0023). Run it once by hand, after defaultpick is on PyPI. It needs a trusted publisher on the
+# `stackpicks` project (owner owgreen-dev, repository defaultpick, workflow
+# retire-stackpicks.yml, environment release).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build -o dist legacy/stackpicks
+      - run: uvx twine@7.0.0 check --strict dist/*
+      - name: Install it with the published defaultpick and run the old command
+        run: |
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean/bin/python dist/*.whl
+          cd /tmp && clean/bin/stackpicks scenarios
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write # required for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
