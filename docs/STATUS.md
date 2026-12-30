@@ -189,8 +189,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     workspaces, $0) and `run --resume`. Walkthrough: [walkthroughs/M9.md](walkthroughs/M9.md).
 
 - **PyPI package ([decision 0022](decisions/0022-pypi-package-carries-its-data.md)).** 0.1.0 and
-  0.1.1 were published under the old name, StackPicks, on 2026-12-29 and 2026-12-30. `defaultpick`
-  0.2.0 is prepared and not published yet ([decision 0023](decisions/0023-renamed-to-defaultpick.md)).
+  0.1.1 were published under the old name, StackPicks, on 2026-12-29 and 2026-12-30. [defaultpick
+  0.2.0](https://pypi.org/project/defaultpick/) followed on 2026-12-30 ([decision 0023](decisions/0023-renamed-to-defaultpick.md)).
   The package carries the scenarios, starter apps, images, proxy config and recorded results,
   so it works without the repo. Scenario ids work from any folder; `defaultpick scenarios`
   lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
