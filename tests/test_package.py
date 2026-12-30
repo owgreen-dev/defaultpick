@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+from click import unstyle
 from typer.testing import CliRunner
 
 from stackpicks import paths
@@ -72,7 +73,7 @@ def test_scenarios_are_found_by_id_from_any_folder(elsewhere: Path, ref: str) ->
 def test_unknown_scenarios_are_refused_with_a_pointer(elsewhere: Path, ref: str) -> None:
     r = CliRunner().invoke(app, ["plan", ref])
     assert r.exit_code == 2
-    assert "stackpicks scenarios" in " ".join(r.output.replace("│", " ").split())
+    assert "stackpicks scenarios" in " ".join(unstyle(r.output).replace("│", " ").split())
 
 
 def test_scenarios_lists_every_id(elsewhere: Path) -> None:
