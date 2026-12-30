@@ -1,6 +1,6 @@
 [project]
 name = "stackpicks"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measures which libraries coding agents (Claude Code, Codex, OpenCode) pick, and whether the code they write with them works."
 readme = "README.md"
 authors = [{ name = "OG Green" }]

@@ -13,6 +13,7 @@ import typer
 from rich.console import Console
 
 from stackpicks import __version__
+from stackpicks.docker import docker_problem
 from stackpicks.export import ExportError, export_run
 from stackpicks.mcp_server import Api, build_server
 from stackpicks.paths import data_root, from_source
@@ -86,6 +87,12 @@ def main(
     ] = False,
 ) -> None:
     """StackPicks command line."""
+
+
+def _need_docker() -> None:
+    if problem := docker_problem():
+        typer.echo(problem, err=True)
+        raise typer.Exit(code=2)
 
 
 def _scenario_dir(ref: Path) -> Path | None:
@@ -204,6 +211,7 @@ def run(
     if any(AGENTS[a].live for a in agent_list) and budget_usd is None:
         typer.echo("--budget-usd is required when running a live agent.", err=True)
         raise typer.Exit(code=2)
+    _need_docker()
     seed = seed if seed is not None else secrets.randbelow(2**31)
     try:
         run_dir = run_matrix(
@@ -365,6 +373,7 @@ def regrade(
     if unknown := sorted(set(scenario or []) - set(known)):
         typer.echo(f"not in this run: {', '.join(unknown)}", err=True)
         raise typer.Exit(code=2)
+    _need_docker()
     try:
         failed = regrade_run(
             run_dir,
@@ -414,7 +423,10 @@ def library_run_fn(runs_dir: Path, seed: int) -> RunFn:
 def check_library(
     scenarios: Annotated[
         list[Path] | None,
-        typer.Argument(help="Scenario dirs to re-check (default: every scenario)."),
+        typer.Argument(
+            help="Scenario ids or folders to re-check (default: every scenario).",
+            callback=lambda paths: _scenario_dirs(paths or []),  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+        ),
     ] = None,
     record: Annotated[
         Path,
@@ -432,6 +444,7 @@ def check_library(
         p.parent for p in (REPO_ROOT / "scenarios").glob("*/*/scenario.yaml")
     )
     checks = plan_checks(dirs)
+    _need_docker()
     typer.echo(f"{len(checks)} trials in {len(dirs)} scenarios, {lanes} at a time", err=True)
     pairs = run_checks(checks, library_run_fn(runs_dir, LIBRARY_SEED), lanes)
     rows = merge_rows(read_record(record), record_rows(pairs))

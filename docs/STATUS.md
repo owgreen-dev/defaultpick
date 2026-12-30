@@ -198,7 +198,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1433 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1446 passed, 33 skipped |
 | Package contents | `uv run pytest tests/test_package.py` | 16 passed |
 | Study tables from the recorded rows, $0 | `uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
@@ -422,8 +422,10 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **Only the parts that cost nothing were run from the installed copy:** a reference trial, an
   empty trial and the budget proxy on macOS; install, dry run and report on Linux. No live
   agent run.
-- **Docker not running looks like a trial failure:** `run` reports infra errors and exits 0
-  instead of saying that Docker is down.
+- **0.1.0 doesn't notice that Docker is off:** `run` reports infra errors and exits 0, and
+  `check-library` crashes on a scenario id. Both are fixed in 0.1.1 (not published yet): `run`,
+  `regrade` and `check-library` say what is wrong with Docker and exit 2 before any work.
+- **Docker stopping during a run still counts as infra errors;** only the start is checked.
 - **Installed size is about 550 MB**, nearly all dependencies (Harbor, LiteLLM, scipy).
 
 **M9: study 001**

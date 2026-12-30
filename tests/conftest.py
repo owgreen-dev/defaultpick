@@ -92,3 +92,10 @@ def _recorded_syft(monkeypatch: pytest.MonkeyPatch) -> None:
         return json.loads(f.read_text())
 
     monkeypatch.setattr("stackpicks.detect.install.run_syft", recorded)
+
+
+@pytest.fixture(autouse=True)
+def docker_answers(monkeypatch: pytest.MonkeyPatch) -> None:
+    """CLI tests use a fake harbor, so they must pass with Docker off. test_docker_check.py
+    covers the check itself."""
+    monkeypatch.setattr("stackpicks.cli.docker_problem", lambda: None)
