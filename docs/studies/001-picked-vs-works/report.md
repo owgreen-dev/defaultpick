@@ -173,6 +173,7 @@ gaps between agents as real.
 - Method: Wilson intervals per task, cluster bootstrap for pooled rates, Newcombe intervals
   and Benjamini–Hochberg at 0.10 for Claude Code vs OpenCode
 - Cost of the 696 trials: $166.83
-- Agent trajectories: exported per run. 16 values a secret scanner flagged, all test data such
+- [Full dataset on Hugging Face](https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works): one row per trial, plus the agents' step-by-step
+  records. 16 values a secret scanner flagged, all test data such
   as session tokens from the agents' own trial runs, are replaced with `[redacted]`
 - License: CC BY 4.0, OG Green / StackPicks

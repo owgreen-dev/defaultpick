@@ -25,7 +25,8 @@ We gave three agents 12 integration tasks without naming a library: 696 trials, 
 
 Some grading rules changed after we had seen results, and some of those changes helped only
 one side. Read the [report](docs/studies/001-picked-vs-works/report.md) before comparing agents;
-it lists every change.
+it lists every change. The [full dataset](https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works)
+is on Hugging Face.
 
 ## Try it without spending anything
 

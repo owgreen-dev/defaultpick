@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-28, M9 nearly done: study 001 is finished and approved, not published.** This file is updated in place at the end of
+**As of 2026-12-29, M9 is done: study 001 is published, and so v1's milestones are complete.** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -32,7 +32,7 @@ Two modes:
 | M6 | Reports, badge and `compare` | Done 2026-12-23 | `38204c6` | $0 |
 | M7 | GitHub Action, directed mode, picks via HTTP | Done 2026-12-24 | `f228b34`, `c8b11b3`, `749e265`, `aa5f6e2`, `43fd1d2` | $13.59 |
 | M8 | MCP server, skill, open-data export | Done 2026-12-25 | `eb90bf8` | $0 |
-| M9 | First public dataset: study 001, 12 scenarios, 696 trials | Drafted and exported locally 2026-12-28, not published | `41e7762` to `68bdc71`, export step next | $172.30 |
+| M9 | First public dataset: study 001, 12 scenarios, 696 trials | Done 2026-12-29 | `4248e2d` to `ce9b639` | $172.30 |
 
 Live spend so far: about **$197.17** (M9 $172.30: pilot $5.46, Run A $120.25, Run B $46.59;
 M0 $0.238; M1 $0.958; M4 $10.08 of its $15 cap: smoke
@@ -233,8 +233,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **The MCP server can't start live runs** (decided with OG). Its `run` tool returns the
   command for a person to run.
 - **Export publishes nothing by itself.** It writes a local folder; uploading it (Hugging
-  Face, Zenodo, a release) is a separate, public step for OG. The card names no repository
-  URL while the repo is private.
+  Face, Zenodo, a release) is a separate, public step for OG. The generated card names no
+  repository URL yet; study 001's own card does.
 - **Exports don't contain the agents' final code,** so a reader can't rerun the hidden
   tests from an export alone (decided with OG: no workspaces).
 - **Live agents have run 14 of 45 scenarios:** the 12 of study 001, plus
@@ -466,18 +466,22 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **Offline grading of hosted SDKs needs stand-ins per provider.** The spec didn't plan for
   them; M5 built or adopted about a dozen (decisions 0011, 0013, 0014 and prior-art/M5.md).
 
-## Next: finish M9
+## Next
 
-1. Publish the report and dataset (OG's step, outside weekday 8am to 5pm).
-   Steps are in [NEXT.md](studies/001-picked-vs-works/NEXT.md).
+M9 is published (2026-12-29):
+- Repo and report: https://github.com/owgreen-dev/stackpicks (public)
+- Dataset: https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works
+
+Checked logged out on 2026-12-29: both pages open, the dataset has all 1,402 files, and its
+696 rows load with the study's pass counts.
 
 Acceptance (spec: "the full v1 matrix and a written data report"): OG chose a 12-scenario
 study instead of the full matrix, whose dry-run estimate was about $1,041 for 4,050 trials.
-Proposed: every study scenario has a cell for each agent (done: 36 cells), each export
-passes gitleaks with 0 findings (done, in `dist/study-001/`, not in git), and the report cites only exported runs.
+Every study scenario has a cell for each agent (36 cells), each export passed gitleaks with 0
+findings, and the report cites only exported runs.
 
-No more paid runs are needed for M9.
-
-Decided (OG, 2026-12-28): report on a public GitHub repo, dataset on Hugging Face.
-Both are prepared, and OG approved the report and this repo's history on 2026-12-29. Open:
-OG's Hugging Face name, then OG runs the publishing commands.
+No next phase is planned yet. Open questions for OG:
+- Whether to announce the study, and where.
+- What comes next: the other 31 scenarios, a repeat with newer agent versions, or a package
+  on PyPI (the name `stackpicks` was unused on 2026-12-29).
+- The three unposted upstream issues in `docs/upstream-drafts/`.

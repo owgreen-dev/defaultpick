@@ -39,7 +39,7 @@ file storage, LLM calls, feature flags) in Next.js, FastAPI, Express and Go, Dec
 ```python
 from datasets import load_dataset
 
-rows = load_dataset("HF_USER/stackpicks-picked-vs-works", split="train")
+rows = load_dataset("owgreen-dev/stackpicks-picked-vs-works", split="train")
 ```
 
 The table holds one row per trial. The agents' full step-by-step records are in
