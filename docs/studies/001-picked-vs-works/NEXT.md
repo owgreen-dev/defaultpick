@@ -13,7 +13,21 @@
   over two lines, so rule (f) misses it). Earlier notes said it was only in chat.
 
 ## Open
-1. OG reviews the report; then publish (OG's step, outside weekday 8am to 5pm). Where is open.
+Prepared 2026-12-29, nothing published: `README.md`, `dataset-card.md`, and the upload folder
+`dist/huggingface/` (82 MB, ignored by git). Repo check: gitleaks finds nothing in any commit;
+the commit email is already public in other repos; the M8 recording listed OG's other project
+folders and is cleaned in the current files, but the old version stays in the history.
+Recommended: make this repo public, history unchanged.
+
+1. Report and repo history approved by OG, 2026-12-29. Still needed: OG's Hugging Face name,
+   to replace `HF_USER` in `dataset-card.md` and `dist/huggingface/README.md`; commit.
+2. OG runs, before 8am or after 5pm on weekdays:
+   - `git push origin main`
+   - `gh repo edit owgreen-dev/stackpicks --visibility public --accept-visibility-change-consequences`
+   - `uvx --from huggingface_hub hf auth login`
+   - `uvx --from huggingface_hub hf upload HF_USER/stackpicks-picked-vs-works dist/huggingface . --type dataset`
+3. Afterwards: link the dataset from the report and README, check both pages logged out, and
+   mark M9 done in STATUS.
 
 Done 2026-12-28: both runs exported to `dist/study-001/` (local, ignored by git) with 0
 gitleaks findings, after redacting 16 reviewed values (`reviewed-findings.jsonl`, decision

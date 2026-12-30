@@ -1,0 +1,83 @@
+# StackPicks
+
+**When you ask a coding agent to "add email" or "add sign-in", what does it pick, and does it work?**
+
+StackPicks runs coding agents on small, realistic app tasks inside containers, records which
+libraries they mention, pick and install, and then runs hidden tests on the code they wrote.
+Every rate comes with a 95% interval, and the traces are published as open data.
+
+It drives Claude Code, Codex CLI and OpenCode today, on 45 tasks across Next.js, FastAPI,
+Express, Go and React.
+
+## First study: picked ≠ works
+
+We gave three agents 12 integration tasks without naming a library: 696 trials, December 2026.
+
+| Agent | Model | Works as delivered | Works after the agent's own setup step |
+|---|---|---|---|
+| Claude Code | claude-opus-5-5 | 77% [60–88] | 89% [72–96] |
+| OpenCode | claude-opus-5-5 | 76% [57–88] | 91% [74–97] |
+| Codex CLI | gpt-6.3-astra | 84% [60–95] | 99.5% [97–100] |
+
+- Most sign-in failures were a missing database setup step, not broken code.
+- The same model did about equally well in two different agents.
+- None of the 174 sign-in builds used an auth library or hosted provider from our list.
+
+Some grading rules changed after we had seen results, and some of those changes helped only
+one side. Read the [report](docs/studies/001-picked-vs-works/report.md) before comparing agents;
+it lists every change.
+
+## Try it without spending anything
+
+You need [uv](https://docs.astral.sh/uv/). These commands use recorded runs: no API keys, no
+containers.
+
+```bash
+git clone https://github.com/owgreen-dev/stackpicks && cd stackpicks
+uv sync
+
+# A report on a recorded run
+uv run stackpicks report traces/golden/m7/discovery-claude-code --format terminal
+
+# Rebuild the study's tables from its result rows
+uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a \
+  docs/studies/001-picked-vs-works/results/run-b --out /tmp/stackpicks-study
+
+# Plan a run and estimate its cost, without running it
+uv run stackpicks run scenarios/email/ts-next --agents claude-code,codex \
+  --trials 5 --budget-usd 5 --dry-run
+```
+
+**Live runs cost real money.** They also need Docker and your own model API keys, and refuse
+to start without a `--budget-usd` cap. See [docs/harbor-notes.md](docs/harbor-notes.md).
+
+## How it works
+
+1. A scenario (`scenarios/<category>/<stack>/`) holds a starter app, five phrasings of the
+   task and a list of candidate libraries.
+2. [Harbor](https://github.com/harbor-framework/harbor) runs the agent in a container with a
+   network allowlist.
+3. After the agent exits, hidden tests run in a separate container against fake providers
+   (email, auth, storage, LLM APIs), so code for a hosted service can pass offline.
+4. Detectors record what was mentioned, picked and installed, and the stats engine adds
+   intervals.
+
+There is also a [GitHub Action](action/action.yml), an MCP server (`uv run stackpicks mcp`)
+and an [agent skill](skills/stackpicks/SKILL.md).
+
+## Limits
+
+- "Works" means the code passes our tests. It doesn't mean it is secure or ready for production.
+- The hidden tests are in this repository, so a future agent could have seen them. Each test
+  suite contains a marker string to help detect that.
+- The author maintains candidate libraries in two categories, `i18n` and `x12-parsing`. Both
+  are left out of the published study.
+- StackPicks was built with the help of Claude Code, one of the agents it measures.
+
+## More
+
+- [Project status and known issues](docs/STATUS.md)
+- [Design decisions](docs/decisions/) and [walkthroughs](docs/walkthroughs/)
+- Development: `uv run pytest && uv run ruff check . && uv run pyright`
+
+Code: [Apache-2.0](LICENSE). Study data: CC BY 4.0, credit "OG Green / StackPicks".

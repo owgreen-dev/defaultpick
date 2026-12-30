@@ -1,6 +1,6 @@
 # Picked ≠ works: what coding agents build when you don't name a library
 
-**Draft, 2026-12-28. Not published yet.** Study 001 of StackPicks.
+Study 001 of StackPicks, December 2026.
 
 We gave three coding agents 12 ordinary integration tasks (email, sign-in, file storage, LLM
 calls, feature flags) without naming a library, then ran hidden tests on what they built:
@@ -125,9 +125,11 @@ show that using an SDK causes better results.
 
 ## How the grading changed
 
-The [plan](plan.md) was committed before any trial ran, and every later change is dated at
-the end of it. The changes below were made **after we had seen results**, because many of the
-"failures" were mistakes in our tests. No agent was re-run; the saved code was graded again.
+The [plan](plan.md) was committed before any trial ran, and every later change is dated at the
+end of it. Those commits were made on the author's computer and uploaded to GitHub only after
+the study, so their dates can't be checked independently. The changes below were made **after
+we had seen results**, because many of the "failures" were mistakes in our tests. No agent was
+re-run; the saved code was graded again.
 
 | Agent | Works as first graded | Final, as delivered |
 |---|---|---|

@@ -1,6 +1,6 @@
 # StackPicks: project status
 
-**As of 2026-12-28, M9 nearly done: study 001 is run, graded and drafted, not published.** This file is updated in place at the end of
+**As of 2026-12-28, M9 nearly done: study 001 is finished and approved, not published.** This file is updated in place at the end of
 every milestone. Its git history is the record of each milestone's state.
 
 ## Goal
@@ -178,8 +178,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
     [prior-art/M8.md](prior-art/M8.md).
 
 - **Study 001: picked vs works (M9, decisions 0019 and 0020).**
-  - *Report:* [studies/001-picked-vs-works/report.md](studies/001-picked-vs-works/report.md)
-    (draft). Works as delivered: Claude Code 185 of 240, OpenCode 182 of 240, Codex 181 of
+  - *Report:* [studies/001-picked-vs-works/report.md](studies/001-picked-vs-works/report.md).
+    Works as delivered: Claude Code 185 of 240, OpenCode 182 of 240, Codex 181 of
     216. After the agent's own set-up step or start-up code: 213, 218 and 215.
   - *Plan:* [plan.md](studies/001-picked-vs-works/plan.md), committed before the data, with
     every later change dated. Several grading changes came after seeing results.
@@ -468,9 +468,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 ## Next: finish M9
 
-1. OG reviews the draft report.
-2. Publish the report and dataset (OG's step, outside weekday 8am to 5pm). Where is still
-   open: a public repo, Hugging Face or Zenodo.
+1. Publish the report and dataset (OG's step, outside weekday 8am to 5pm).
+   Steps are in [NEXT.md](studies/001-picked-vs-works/NEXT.md).
 
 Acceptance (spec: "the full v1 matrix and a written data report"): OG chose a 12-scenario
 study instead of the full matrix, whose dry-run estimate was about $1,041 for 4,050 trials.
@@ -479,4 +478,6 @@ passes gitleaks with 0 findings (done, in `dist/study-001/`, not in git), and th
 
 No more paid runs are needed for M9.
 
-Open question for OG: where to publish.
+Decided (OG, 2026-12-28): report on a public GitHub repo, dataset on Hugging Face.
+Both are prepared, and OG approved the report and this repo's history on 2026-12-29. Open:
+OG's Hugging Face name, then OG runs the publishing commands.
