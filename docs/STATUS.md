@@ -188,7 +188,7 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   - *New commands:* `stackpicks study` (tables), `regrade` (re-runs hidden tests on saved
     workspaces, $0) and `run --resume`. Walkthrough: [walkthroughs/M9.md](walkthroughs/M9.md).
 
-- **PyPI package (prepared 2026-12-29, not published; [decision 0022](decisions/0022-pypi-package-carries-its-data.md)).**
+- **PyPI package ([stackpicks 0.1.0](https://pypi.org/project/stackpicks/), published 2026-12-29; [decision 0022](decisions/0022-pypi-package-carries-its-data.md)).**
   The package carries the scenarios, starter apps, images, proxy config and recorded results,
   so it works without the repo. Scenario ids work from any folder; `stackpicks scenarios`
   lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
@@ -420,7 +420,8 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 
 **PyPI package**
 - **Only the parts that cost nothing were run from the installed copy:** a reference trial, an
-  empty trial and the budget proxy, on macOS. No live agent run, and not on Linux.
+  empty trial and the budget proxy on macOS; install, dry run and report on Linux. No live
+  agent run.
 - **Docker not running looks like a trial failure:** `run` reports infra errors and exits 0
   instead of saying that Docker is down.
 - **Installed size is about 550 MB**, nearly all dependencies (Harbor, LiteLLM, scipy).
@@ -496,6 +497,5 @@ findings, and the report cites only exported runs.
 
 No next phase is planned yet. Open questions for OG:
 - Whether to announce the study, and where.
-- Publishing 0.1.0 to PyPI: register the trusted publisher, then push the tag `v0.1.0`.
 - What comes next: the other 31 scenarios, or a repeat with newer agent versions.
 - The three unposted upstream issues in `docs/upstream-drafts/`.
