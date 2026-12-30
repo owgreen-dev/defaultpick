@@ -21,7 +21,9 @@ from pathlib import Path
 from types import TracebackType
 from typing import Any, cast
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+from stackpicks.paths import data_root
+
+REPO_ROOT = data_root()
 COMPOSE_FILE = REPO_ROOT / "infra" / "litellm" / "compose.yaml"
 LINUX_OVERLAY = REPO_ROOT / "infra" / "litellm" / "compose.linux.yaml"
 VENDOR_KEYS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY")

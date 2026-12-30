@@ -188,11 +188,18 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
   - *New commands:* `stackpicks study` (tables), `regrade` (re-runs hidden tests on saved
     workspaces, $0) and `run --resume`. Walkthrough: [walkthroughs/M9.md](walkthroughs/M9.md).
 
+- **PyPI package (prepared 2026-12-29, not published; [decision 0022](decisions/0022-pypi-package-carries-its-data.md)).**
+  The package carries the scenarios, starter apps, images, proxy config and recorded results,
+  so it works without the repo. Scenario ids work from any folder; `stackpicks scenarios`
+  lists them. [release.yml](../.github/workflows/release.yml) publishes when a version tag is
+  pushed, through PyPI Trusted Publishing.
+
 ## What should work now
 
 | Check | Command | Expected |
 |---|---|---|
-| Test suite | `uv run pytest` | 1417 passed, 33 skipped |
+| Test suite | `uv run pytest` | 1433 passed, 33 skipped |
+| Package contents | `uv run pytest tests/test_package.py` | 16 passed |
 | Study tables from the recorded rows, $0 | `uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a docs/studies/001-picked-vs-works/results/run-b --out /tmp/sp-study` | `36 cells, 696 trials from 2 run(s)` |
 | Lint and types | `uv run ruff check . && uv run pyright` | clean, 0 errors |
 | Rescore the M1 run without agents | `uv run stackpicks rescore <run_id>` | reproduces the 5 golden rows |
@@ -411,6 +418,13 @@ $0.003 of Claude usage for the Claude Code client itself, outside LiteLLM.
 - **The MCP server trusts the repo it runs from.** It reads scenarios and golden runs from
   the installed checkout, so it suits a local client, not a shared server.
 
+**PyPI package**
+- **Only the parts that cost nothing were run from the installed copy:** a reference trial, an
+  empty trial and the budget proxy, on macOS. No live agent run, and not on Linux.
+- **Docker not running looks like a trial failure:** `run` reports infra errors and exits 0
+  instead of saying that Docker is down.
+- **Installed size is about 550 MB**, nearly all dependencies (Harbor, LiteLLM, scipy).
+
 **M9: study 001**
 - **The export redacts 16 reviewed values.** Gitleaks flagged 39 places in 13 trials'
   trajectories, all test data (session tokens, upload keys, a form key, a commit hash).
@@ -482,6 +496,6 @@ findings, and the report cites only exported runs.
 
 No next phase is planned yet. Open questions for OG:
 - Whether to announce the study, and where.
-- What comes next: the other 31 scenarios, a repeat with newer agent versions, or a package
-  on PyPI (the name `stackpicks` was unused on 2026-12-29).
+- Publishing 0.1.0 to PyPI: register the trusted publisher, then push the tag `v0.1.0`.
+- What comes next: the other 31 scenarios, or a repeat with newer agent versions.
 - The three unposted upstream issues in `docs/upstream-drafts/`.

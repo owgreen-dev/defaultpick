@@ -24,33 +24,32 @@ We gave three agents 12 integration tasks without naming a library: 696 trials, 
 - None of the 174 sign-in builds used an auth library or hosted provider from our list.
 
 Some grading rules changed after we had seen results, and some of those changes helped only
-one side. Read the [report](docs/studies/001-picked-vs-works/report.md) before comparing agents;
+one side. Read the [report](https://github.com/owgreen-dev/stackpicks/blob/main/docs/studies/001-picked-vs-works/report.md) before comparing agents;
 it lists every change. The [full dataset](https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works)
 is on Hugging Face.
 
 ## Try it without spending anything
 
-You need [uv](https://docs.astral.sh/uv/). These commands use recorded runs: no API keys, no
-containers.
+You need Python 3.12 or newer. These commands use recorded runs: no API keys, no containers.
 
 ```bash
-git clone https://github.com/owgreen-dev/stackpicks && cd stackpicks
-uv sync
+uv tool install stackpicks      # or: pipx install stackpicks
 
-# A report on a recorded run
-uv run stackpicks report traces/golden/m7/discovery-claude-code --format terminal
-
-# Rebuild the study's tables from its result rows
-uv run stackpicks study docs/studies/001-picked-vs-works/results/run-a \
-  docs/studies/001-picked-vs-works/results/run-b --out /tmp/stackpicks-study
+# The 45 built-in tasks
+stackpicks scenarios
 
 # Plan a run and estimate its cost, without running it
-uv run stackpicks run scenarios/email/ts-next --agents claude-code,codex \
-  --trials 5 --budget-usd 5 --dry-run
+stackpicks run email/ts-next --agents claude-code,codex --trials 5 --budget-usd 5 --dry-run
+
+# A report on a recorded run
+stackpicks report golden/m7/discovery-claude-code
 ```
 
+StackPicks pins its dependencies exactly, so install it as a tool rather than into your
+project's environment.
+
 **Live runs cost real money.** They also need Docker and your own model API keys, and refuse
-to start without a `--budget-usd` cap. See [docs/harbor-notes.md](docs/harbor-notes.md).
+to start without a `--budget-usd` cap. See [docs/harbor-notes.md](https://github.com/owgreen-dev/stackpicks/blob/main/docs/harbor-notes.md).
 
 ## How it works
 
@@ -63,8 +62,8 @@ to start without a `--budget-usd` cap. See [docs/harbor-notes.md](docs/harbor-no
 4. Detectors record what was mentioned, picked and installed, and the stats engine adds
    intervals.
 
-There is also a [GitHub Action](action/action.yml), an MCP server (`uv run stackpicks mcp`)
-and an [agent skill](skills/stackpicks/SKILL.md).
+There is also a [GitHub Action](https://github.com/owgreen-dev/stackpicks/blob/main/action/action.yml), an MCP server (`stackpicks mcp`)
+and an [agent skill](https://github.com/owgreen-dev/stackpicks/blob/main/skills/stackpicks/SKILL.md).
 
 ## Limits
 
@@ -77,8 +76,9 @@ and an [agent skill](skills/stackpicks/SKILL.md).
 
 ## More
 
-- [Project status and known issues](docs/STATUS.md)
-- [Design decisions](docs/decisions/) and [walkthroughs](docs/walkthroughs/)
-- Development: `uv run pytest && uv run ruff check . && uv run pyright`
+- [Project status and known issues](https://github.com/owgreen-dev/stackpicks/blob/main/docs/STATUS.md)
+- [Design decisions](https://github.com/owgreen-dev/stackpicks/tree/main/docs/decisions) and [walkthroughs](https://github.com/owgreen-dev/stackpicks/tree/main/docs/walkthroughs)
+- Development: clone the repo, then `uv sync` and
+  `uv run pytest && uv run ruff check . && uv run pyright`
 
-Code: [Apache-2.0](LICENSE). Study data: CC BY 4.0, credit "OG Green / StackPicks".
+Code: [Apache-2.0](https://github.com/owgreen-dev/stackpicks/blob/main/LICENSE). Study data: CC BY 4.0, credit "OG Green / StackPicks".

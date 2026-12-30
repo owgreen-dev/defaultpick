@@ -22,6 +22,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
+from stackpicks.paths import from_source
 from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report.model import build_report
 from stackpicks.report.render import to_json, to_markdown
@@ -186,7 +187,8 @@ class Api:
     ) -> dict[str, Any]:
         est = self.estimate_cost(scenarios, agents, trials, budget_usd, None, package)
         dirs = [self.scenario_dir(s).relative_to(self.repo_root.resolve()) for s in scenarios]
-        cmd = ["uv run stackpicks run", *(d.as_posix() for d in dirs)]
+        prefix = "uv run " if from_source() else ""
+        cmd = [f"{prefix}stackpicks run", *(d.as_posix() for d in dirs)]
         cmd += ["--agents", ",".join(self._agents(agents)), "--trials", str(trials)]
         cmd += ["--budget-usd", "<USD>" if budget_usd is None else format(budget_usd, "g")]
         if est["target"] is not None:
@@ -199,7 +201,7 @@ class Api:
             "estimate": est,
             "live_command": " ".join(cmd),
             "note": "This server never starts live runs. To run for real, the user runs "
-            "live_command in the StackPicks repo with LiteLLM and vendor keys in their own "
+            "live_command with Docker running and vendor keys in their own "
             "environment; --budget-usd is a hard cap enforced by the proxy.",
         }
 

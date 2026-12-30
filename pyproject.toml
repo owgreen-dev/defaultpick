@@ -1,11 +1,25 @@
 [project]
 name = "stackpicks"
 version = "0.1.0"
-description = "Measures whether coding agents mention, pick, install and correctly use libraries."
+description = "Measures which libraries coding agents (Claude Code, Codex, OpenCode) pick, and whether the code they write with them works."
+readme = "README.md"
 authors = [{ name = "OG Green" }]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
+keywords = ["ai-agents", "benchmark", "claude-code", "codex", "coding-agents", "developer-tools", "evaluation", "libraries", "mcp", "opencode"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "harbor==0.30.0",
     "jinja2==3.1.6",
@@ -24,12 +38,52 @@ dependencies = [
     "typer>=0.29.5",
 ]
 
+[project.urls]
+Repository = "https://github.com/owgreen-dev/stackpicks"
+Issues = "https://github.com/owgreen-dev/stackpicks/issues"
+"First study" = "https://github.com/owgreen-dev/stackpicks/blob/main/docs/studies/001-picked-vs-works/report.md"
+Dataset = "https://huggingface.co/datasets/owgreen-dev/stackpicks-picked-vs-works"
+
 [project.scripts]
 stackpicks = "stackpicks.cli:app"
 
 [build-system]
-requires = ["uv_build>=0.11.7,<0.12.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+# The package carries the data it needs to work without the repo (decision 0022). The wheel is
+# built from the source archive, so only files listed here can end up in it.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/scenarios",
+    "/fixtures",
+    "/images",
+    "/infra/litellm",
+    "/traces/golden/*/*/results.jsonl",
+    "/LICENSE",
+    "/README.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stackpicks"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"scenarios" = "stackpicks/_data/scenarios"
+"fixtures" = "stackpicks/_data/fixtures"
+"images" = "stackpicks/_data/images"
+"infra/litellm" = "stackpicks/_data/infra/litellm"
+# File by file: a wheel built straight from a checkout would otherwise take all 100 MB of traces.
+"traces/golden/m1/acceptance-opus/results.jsonl" = "stackpicks/_data/traces/golden/m1/acceptance-opus/results.jsonl"
+"traces/golden/m4/acceptance-3agents/results.jsonl" = "stackpicks/_data/traces/golden/m4/acceptance-3agents/results.jsonl"
+"traces/golden/m4/budget-050/results.jsonl" = "stackpicks/_data/traces/golden/m4/budget-050/results.jsonl"
+"traces/golden/m4/codex-http/results.jsonl" = "stackpicks/_data/traces/golden/m4/codex-http/results.jsonl"
+"traces/golden/m7/action-acceptance-1/results.jsonl" = "stackpicks/_data/traces/golden/m7/action-acceptance-1/results.jsonl"
+"traces/golden/m7/action-acceptance-2/results.jsonl" = "stackpicks/_data/traces/golden/m7/action-acceptance-2/results.jsonl"
+"traces/golden/m7/directed-codex-opencode/results.jsonl" = "stackpicks/_data/traces/golden/m7/directed-codex-opencode/results.jsonl"
+"traces/golden/m7/discovery-claude-code/results.jsonl" = "stackpicks/_data/traces/golden/m7/discovery-claude-code/results.jsonl"
+"traces/golden/m7/discovery-codex-opencode/results.jsonl" = "stackpicks/_data/traces/golden/m7/discovery-codex-opencode/results.jsonl"
+"traces/golden/m7/oracle-directed-croner/results.jsonl" = "stackpicks/_data/traces/golden/m7/oracle-directed-croner/results.jsonl"
 
 [tool.ruff]
 line-length = 100

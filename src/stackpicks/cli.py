@@ -15,6 +15,7 @@ from rich.console import Console
 from stackpicks import __version__
 from stackpicks.export import ExportError, export_run
 from stackpicks.mcp_server import Api, build_server
+from stackpicks.paths import data_root, from_source
 from stackpicks.plan import estimate_cost, expand, load_history
 from stackpicks.report import render_summary, render_table
 from stackpicks.report.benchmark import to_benchmark
@@ -53,7 +54,7 @@ from stackpicks.study import to_markdown as study_markdown
 
 app = typer.Typer(help="Measure whether coding agents pick and correctly use libraries.")
 console = Console()
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = data_root()  # the repo, or the data inside the installed package
 
 
 def _version(value: bool) -> None:
@@ -87,27 +88,52 @@ def main(
     """StackPicks command line."""
 
 
+def _scenario_dir(ref: Path) -> Path | None:
+    """A scenario folder, or the built-in scenario with that id ('email/ts-next')."""
+    if (ref / "scenario.yaml").is_file():
+        return ref
+    parts = ref.parts[1:] if ref.parts[:1] == ("scenarios",) else ref.parts
+    if len(parts) != 2 or ".." in parts:
+        return None
+    d = REPO_ROOT / "scenarios" / parts[0] / parts[1]
+    return d if (d / "scenario.yaml").is_file() else None
+
+
 def _scenario_dirs(paths: list[Path]) -> list[Path]:
-    """Refuse folders without a scenario.yaml up front (a glob like scenarios/*/* also
+    """Refuse anything that isn't a scenario up front (a glob like scenarios/*/* also
     matches scenarios/_shared/...), instead of failing with a traceback later."""
-    bad = [str(p) for p in paths if not (p / "scenario.yaml").is_file()]
+    dirs = [_scenario_dir(p) for p in paths]
+    bad = [str(p) for p, d in zip(paths, dirs, strict=True) if d is None]
     if bad:
         raise typer.BadParameter(
-            f"not a scenario folder (no scenario.yaml): {', '.join(bad)}. "
-            "Use scenarios/<category>/<stack>, e.g. scenarios/email/ts-next."
+            f"not a scenario folder (no scenario.yaml) or id: {', '.join(bad)}. "
+            "Use <category>/<stack>, e.g. email/ts-next; `stackpicks scenarios` lists them."
         )
-    return paths
+    return [d for d in dirs if d is not None]
 
 
 ScenarioArgs = Annotated[
     list[Path],
-    typer.Argument(help="Scenario dirs (scenarios/<category>/<stack>).", callback=_scenario_dirs),
+    typer.Argument(
+        help="Scenario ids (<category>/<stack>, see `stackpicks scenarios`) or folders.",
+        callback=_scenario_dirs,
+    ),
 ]
 AgentsOpt = Annotated[str, typer.Option("--agents", help="Comma-separated agents.")]
 TrialsOpt = Annotated[
     int, typer.Option("--trials", min=1, help="Trials per scenario x agent cell.")
 ]
 SeedOpt = Annotated[int | None, typer.Option("--seed", help="Sampling seed (random if omitted).")]
+
+
+@app.command("scenarios")
+def list_scenarios() -> None:
+    """List the built-in scenario ids."""
+    root = REPO_ROOT / "scenarios"
+    for ref in sorted(
+        p.parent.relative_to(root).as_posix() for p in root.glob("*/*/scenario.yaml")
+    ):
+        typer.echo(ref)
 
 
 @app.command()
@@ -356,7 +382,11 @@ def regrade(
     typer.echo(f"regraded; now run: stackpicks rescore {run_id}")
 
 
-LIBRARY_RECORD = REPO_ROOT / "traces" / "golden" / "m5" / "library-check.jsonl"
+LIBRARY_RECORD = (  # an installed package must not write into itself
+    REPO_ROOT / "traces" / "golden" / "m5" / "library-check.jsonl"
+    if from_source()
+    else Path("library-check.jsonl")
+)
 LIBRARY_SEED = 5
 
 
@@ -418,8 +448,12 @@ def check_library(
 
 
 def _load_run(run: str, runs_dir: Path) -> list[TrialResult]:
-    """Rows of a run given as a directory with results.jsonl, or a run id under runs_dir."""
-    for d in (Path(run), runs_dir / run):
+    """Rows of a run given as a directory with results.jsonl, a run id under runs_dir, or a
+    recorded run (golden/<milestone>/<name>)."""
+    places = [Path(run), runs_dir / run]
+    if run.startswith("golden/") and ".." not in Path(run).parts:
+        places.append(REPO_ROOT / "traces" / run)
+    for d in places:
         f = d / "results.jsonl"
         if f.is_file():
             return [

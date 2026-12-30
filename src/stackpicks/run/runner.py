@@ -35,6 +35,7 @@ from typing import Any
 from stackpicks import __version__
 from stackpicks.budget import VENDOR_KEYS, Proxy, proxy_model_name, settled_spend
 from stackpicks.fixture import scenario_fixture
+from stackpicks.paths import harbor_command
 from stackpicks.plan import PlannedTrial, estimate_cost, expand, load_history
 from stackpicks.run.score import (
     ARTIFACT_COPY_FAILED,
@@ -369,7 +370,7 @@ def run(
             raise ValueError(
                 f"{p.vendor_key} must be set in the environment (it goes only to the proxy)"
             )
-    harbor = harbor_bin or Path(shutil.which("harbor") or "harbor")
+    harbor = harbor_bin or harbor_command()
     scenarios = [load_scenario(Path(d)) for d in scenario_dirs]
     by_id = {s.id: s for s in scenarios}
     if target is not None:
@@ -766,7 +767,7 @@ def rescore(
         TrialRecord.model_validate_json(p.read_text()) for p in (run_dir / "trials").glob("*.json")
     ]
     records.sort(key=lambda r: (order.get(r.trial_id, len(order)), r.trial_id))
-    harbor = harbor_bin or Path(shutil.which("harbor") or "harbor")
+    harbor = harbor_bin or harbor_command()
     rows: list[TrialResult] = []
     if regrade:
         pruned = [r.trial_id for r in records if r.pruned]

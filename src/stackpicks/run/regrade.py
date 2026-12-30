@@ -28,6 +28,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from stackpicks.grade import read_reward
+from stackpicks.paths import harbor_command
 from stackpicks.plan import PlannedTrial
 from stackpicks.run.runner import child_env, docker_builder
 from stackpicks.run.score import infra_exception
@@ -328,9 +329,7 @@ def regrade_run(
         and (scenarios is None or r.scenario_id in scenarios)
     ]
     (run_dir / "logs").mkdir(exist_ok=True)
-    run_verifier = verifier or HarborVerifier(
-        Path(shutil.which("harbor") or "harbor"), run_dir / "logs"
-    )
+    run_verifier = verifier or HarborVerifier(harbor_command(), run_dir / "logs")
     run_restore = restore or DockerRestore(repo_root)
     failed: list[str] = []
 
