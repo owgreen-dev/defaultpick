@@ -77,12 +77,14 @@ class AgentProfile:
 # WebSockets off streams over SSE, which has an idle timeout (300 s) and retries (5).
 # Harbor fills base_url from --base-url and the key from --api-key-name into env_key.
 # Keys from the Codex config reference; `openai` is a reserved id (harbor-notes gotcha 14).
+# The display name must be "OpenAI": with any other name Codex hides its web search tool
+# (harbor-notes gotcha 19). Study 001 ran without it.
 CODEX_CONFIG = json.dumps(
     {
         "model_provider": "litellm",
         "model_providers": {
             "litellm": {
-                "name": "LiteLLM proxy",
+                "name": "OpenAI",
                 "env_key": "OPENAI_API_KEY",
                 "wire_api": "responses",
                 "supports_websockets": False,
@@ -100,7 +102,7 @@ AGENTS: dict[str, AgentProfile] = {
         "claude-code",
         "claude-code",
         "anthropic/claude-opus-5-5",
-        "2.1.353",
+        "2.1.358",
         "",
         True,
         "ANTHROPIC_API_KEY",
@@ -123,7 +125,7 @@ AGENTS: dict[str, AgentProfile] = {
         "opencode",
         "opencode-v2",
         "anthropic/claude-opus-5-5",
-        "2.6.4",
+        "2.7.0",
         "/v1",
         True,
         "ANTHROPIC_API_KEY",

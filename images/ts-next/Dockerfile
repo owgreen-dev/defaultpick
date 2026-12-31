@@ -8,7 +8,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git procps ripgrep \
  && rm -rf /var/lib/apt/lists/*
 RUN npm install -g --no-audit --no-fund \
-      @anthropic-ai/claude-code@2.1.353 @openai/codex@0.179.0 @opencode/cli@2.6.4 \
+      @anthropic-ai/claude-code@2.1.358 @openai/codex@0.179.0 @opencode/cli@2.7.0 \
  && claude --version && codex --version && opencode --version
 
 # Non-root agent user (the image's built-in "node", uid 1000).

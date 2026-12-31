@@ -127,7 +127,7 @@ def test_build_harbor_cmd_claude_code(tmp_path: Path) -> None:
     assert cmd[:2] == ["harbor", "run"]
     assert "-a claude-code" in s
     assert "-m anthropic/claude-opus-5-5" in s
-    assert "--ak version=2.1.353" in s
+    assert "--ak version=2.1.358" in s
     assert "--ak max_turns=40" in s
     assert "--ak max_budget_usd=1.5" in s
     assert "--ak disable_web_search=false" in s  # scenario has web: on
@@ -415,7 +415,7 @@ def test_codex_and_opencode_profiles(tmp_path: Path) -> None:
     opencode = cmd("opencode")
     assert "-a opencode-v2 " in opencode
     assert "-m anthropic/claude-opus-5-5" in opencode
-    assert "--ak version=2.6.4" in opencode
+    assert "--ak version=2.7.0" in opencode
     assert "--base-url http://host.docker.internal:4000/v1" in opencode
     assert "--atif-version 1" in opencode  # OpenCode emits ATIF v1 only
 
@@ -456,9 +456,9 @@ def test_three_agents_interleaved_one_key_per_trial(tmp_path: Path, fake_harbor:
     assert all(r.usd == 0.5 for r in rows)
     manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
     assert {a.id: a.agent_version for a in manifest.agents} == {
-        "claude-code": "2.1.353",
+        "claude-code": "2.1.358",
         "codex": "0.179.0",
-        "opencode": "2.6.4",
+        "opencode": "2.7.0",
     }
 
 

@@ -12,9 +12,9 @@ flags come from this file or `--help`, never from memory.
 | Harbor | 0.30.0 (latest stable; newer uploads are nightly `.dev` builds) | `harbor==0.30.0` in pyproject / uv.lock |
 | LiteLLM (proxy image and Python lib) | 1.112.2 (2026-12-04) | `ghcr.io/berriai/litellm:v1.112.2@sha256:3c60…ed6f`; `litellm==1.112.2` |
 | Postgres for LiteLLM keys | 17.12 | `postgres:17-alpine@sha256:8496…c325` |
-| Claude Code | 2.1.353 | `--ak version=2.1.353` |
+| Claude Code | 2.1.358 since 2026-12-31 (2.1.353 through study 001) | `--ak version=2.1.358` |
 | Codex CLI | 0.179.0 | `--ak version=0.179.0` |
-| OpenCode (v2, npm `@opencode/cli`) | 2.6.4 | `--ak version=2.6.4` on agent `opencode-v2` |
+| OpenCode (v2, npm `@opencode/cli`) | 2.7.0 since 2026-12-31 (2.6.4 through study 001) | `--ak version=2.7.0` on agent `opencode-v2` |
 
 LiteLLM is pinned two weeks back on purpose: it holds the real vendor keys, and it ships
 several releases a day. The three agent CLIs also release almost daily.
@@ -491,6 +491,24 @@ Live smoke trials (one each, `--budget-usd 2`):
   the sidecar accepts IPs. The gateway IP is reachable from the host and its containers,
   not from the machine's other interfaces (checked in the same Docker-in-Docker test).
 - macOS keeps `host.docker.internal`; nothing changes there.
+
+## Gotchas found preparing study 002 (2026-12-31, $0)
+
+Found by running each agent through Harbor against a local server that records the request
+and answers with an error, so no model was called.
+
+19. **Codex hid its web search tool from us.** Codex 0.179.0 offers `web__run` only when the
+    model provider's display name is `OpenAI`. Ours was `LiteLLM proxy`, and even
+    `web_search=live` didn't bring the tool back. The name is now `OpenAI`, with WebSockets
+    still off (gotcha 14). **Every Codex run before this, study 001 included, had no web
+    search**, although its scenarios said `web: on`. Whether a search works through LiteLLM
+    is not proven yet; the study 002 smoke test checks it.
+20. **Opus 5.6 needs newer agents.** Claude Code added it in 2.1.354. OpenCode 2.6.4's
+    bundled model list lacks it; 2.7.0's has it.
+21. **"Same model" isn't the same settings.** With default settings, Claude Code asks for
+    `effort: medium`, OpenCode sends no effort value, and Codex asks for `low`.
+22. **Claude Code loads `WebSearch` on demand.** Its first request lists only `ToolSearch`;
+    the model has to look search up before using it.
 
 ## M8: Claude Code as an MCP client on the host (2026-12-25)
 

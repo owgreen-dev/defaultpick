@@ -160,6 +160,9 @@ gaps between agents as real.
 - One version of each agent and one model per vendor, in December 2026.
 - Small starter apps with fake providers. "Works" means it passes our tests, not that it is
   secure or ready for production.
+- Codex had no web search. Our proxy settings hid its search tool, which we found on
+  2026-12-31, after publishing. Claude Code had the tool and never used it. With search,
+  Codex might have picked differently.
 - 18 to 20 trials per agent and task: enough to see large differences only.
 - We left out XML/EDI parsing and translation tasks, because the author maintains a library
   in each area.
