@@ -46,6 +46,13 @@ if str(calls) in os.environ.get("FAKE_HARBOR_USAGE_LIMIT_CALLS", "").split(","):
                              "limits.", "exception_traceback": "",
                              "occurred_at": "2026-12-26T12:54:21Z"}}
     (dst / "result.json").write_text(json.dumps(res))
+if str(calls) in os.environ.get("FAKE_HARBOR_DEAD_KEY_CALLS", "").split(","):
+    res = json.loads((dst / "result.json").read_text())
+    res["exception_info"] = {{"exception_type": "ApiRateLimitError",
+                             "exception_message": "401 Unauthorized: litellm.AuthenticationError: "
+                             "OpenAIException - Your API key has expired.",
+                             "exception_traceback": "", "occurred_at": "2026-12-31T17:14:21Z"}}
+    (dst / "result.json").write_text(json.dumps(res))
 if str(calls) in os.environ.get("FAKE_HARBOR_BUDGET_CUT_CALLS", "").split(","):
     agent_log = dst / "agent" / "budget-cut.txt"
     agent_log.parent.mkdir(parents=True, exist_ok=True)

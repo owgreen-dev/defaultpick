@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from defaultpick.run.runner import AGENTS
+from defaultpick.run.runner import AGENTS, build_harbor_cmd
+from defaultpick.schemas import load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
 OPUS = "claude-opus-5-6"
@@ -57,3 +58,22 @@ def test_codex_is_offered_web_search() -> None:
     provider = config["model_providers"][config["model_provider"]]
     assert provider["name"] == "OpenAI"
     assert provider["supports_websockets"] is False
+
+
+def test_opencode_does_not_offer_its_interactive_web_search() -> None:
+    """OpenCode 2.7.0 asks the user to allow web search and choose a provider. An unattended
+    run can't answer: the search is cancelled and the run exits with an error."""
+    cmd = build_harbor_cmd(
+        Path("harbor"),
+        ROOT,
+        ROOT,
+        "j",
+        AGENTS["opencode"],
+        load_scenario(ROOT / "scenarios" / "llm-sdk" / "ts-next"),
+        1.0,
+        "http://host.docker.internal:4000",
+        None,
+    )
+    [arg] = [x for x in cmd if x.startswith("opencode_config=")]
+    assert json.loads(arg.removeprefix("opencode_config="))["websearch"] is False
+    assert not any(x.startswith("config=") for x in cmd)

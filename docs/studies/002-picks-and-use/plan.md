@@ -110,6 +110,10 @@ Each entry is one library on one stack, chosen before any directed trial runs.
 - [x] Opus 5.6 served by the proxy under its exact ID.
 - [x] Codex is offered web search.
 - [ ] A web search works through the proxy for each agent, or the plan says it doesn't (0a).
+      First try, 2026-12-31 ($4.39): OpenCode's search needs a person to allow it, so it is now
+      off (harbor-notes gotcha 23). Claude Code is offered search but didn't use it in 5 trials
+      (nor in 240 in study 001), so whether it works is unproven. Codex: not tested, the OpenAI
+      key had expired. Other sites are blocked for all agents, as in study 001.
 - [x] Clerk: correct code for the current `@clerk/nextjs` (7.15.3) passes our tests
       (`scenarios/auth/ts-next/reference/clerk-nextjs`).
 - [x] Every reference solution of the 35 tasks passes again on the new images ($0,

@@ -44,6 +44,17 @@ USAGE_LIMIT = "ApiUsageLimitError"
 reached your specified API usage limits"). Every later call to that provider fails the same
 way until the limit resets or is raised, so retrying only wastes time."""
 
+KEY_REJECTED = "ApiKeyRejected"
+"""The provider refused the key (expired, revoked or wrong; seen 2026-12-31). Like
+USAGE_LIMIT, every later call fails the same way."""
+
+PROVIDER_REFUSED = (USAGE_LIMIT, KEY_REJECTED)
+
+# What the agent prints when the provider, not the agent, ended the run. Harbor reports these
+# as a rate limit or a plain non-zero exit.
+_KEY_REJECTED_TEXT = "litellm.AuthenticationError"
+_OVERLOADED_TEXT = "currently experiencing high demand, which may cause temporary errors"
+
 ARTIFACT_COPY_FAILED = "ArtifactCopyFailed"
 """Harbor could not copy /app out of the sandbox (it logs this as best-effort and goes on,
 so the verifier grades a partial workspace). Seen with absolute symlinks in M5."""
@@ -57,7 +68,13 @@ def infra_exception(trial_dir: Path) -> str | None:
     result_file = trial_dir / "result.json"
     if result_file.is_file():
         result = obj(json.loads(result_file.read_text()))
-        exc = obj(result.get("exception_info")).get("exception_type")
+        info = obj(result.get("exception_info"))
+        exc = info.get("exception_type")
+        message = str(info.get("exception_message") or "")
+        if isinstance(exc, str) and _KEY_REJECTED_TEXT in message:
+            return KEY_REJECTED
+        if exc == "NonZeroAgentExitCodeError" and _OVERLOADED_TEXT in message:
+            return "ApiOverloadedError"
         if isinstance(exc, str) and exc not in AGENT_EXCEPTIONS:
             return exc
     log = trial_dir / "trial.log"

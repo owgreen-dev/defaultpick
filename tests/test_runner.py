@@ -827,6 +827,19 @@ def test_provider_usage_limit_is_not_retried_and_stops_that_provider(
     assert [r.attempts for r in recs if r.status == "infra_error"] == [1]
 
 
+def test_a_rejected_key_stops_that_provider_and_a_resume_runs_those_trials(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2026-12-31: the OpenAI key had expired; five Codex trials made 14 useless attempts."""
+    monkeypatch.setenv("FAKE_HARBOR_DEAD_KEY_CALLS", "1")
+    run_dir = _run(tmp_path, fake_harbor, ["codex"], 2, budget=5.0, concurrency=1)
+    assert len(_calls(tmp_path)) == 1  # no retry, no later trial with that key
+    assert [r.outcome for r in _results(run_dir)] == ["infra_error", "skipped"]
+    monkeypatch.delenv("FAKE_HARBOR_DEAD_KEY_CALLS")
+    _run(tmp_path, fake_harbor, ["codex"], 2, budget=5.0, concurrency=1, resume=run_dir)
+    assert [r.outcome for r in _results(run_dir)] == ["candidate", "candidate"]
+
+
 def test_resume_runs_only_the_missing_trials_in_the_same_run(
     tmp_path: Path, fake_harbor: Path
 ) -> None:

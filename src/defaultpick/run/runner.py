@@ -39,7 +39,7 @@ from defaultpick.paths import harbor_command
 from defaultpick.plan import PlannedTrial, estimate_cost, expand, load_history
 from defaultpick.run.score import (
     ARTIFACT_COPY_FAILED,
-    USAGE_LIMIT,
+    PROVIDER_REFUSED,
     infra_exception,
     score_trial,
     stored_regrade,
@@ -69,7 +69,8 @@ class AgentProfile:
     vendor_key: str | None
     claude_limits: bool  # --ak max_turns / max_budget_usd (Claude Code only)
     npm_package: str | None = None  # pre-installed in images/<stack>/Dockerfile at `version`
-    native_config: str | None = None  # JSON for Harbor's `--ak config=` (Codex config.toml)
+    native_config: str | None = None  # the agent's own settings as JSON, for `--ak <arg>=`
+    config_arg: str = "config"  # Harbor's name for that argument
 
 
 # Codex's built-in `openai` provider streams over a Responses WebSocket, which stalled
@@ -131,6 +132,10 @@ AGENTS: dict[str, AgentProfile] = {
         "ANTHROPIC_API_KEY",
         False,
         "@opencode/cli",
+        # Its web search asks the user to allow it and choose a provider, which an unattended
+        # run can't answer: the run then exits with an error (harbor-notes gotcha 23).
+        json.dumps({"websearch": False}, separators=(",", ":")),
+        "opencode_config",
     ),
     "oracle": AgentProfile("oracle", "oracle", None, None, "", False, None, False),
     "nop": AgentProfile("nop", "nop", None, None, "", False, None, False),
@@ -223,7 +228,7 @@ def build_harbor_cmd(
     if profile.version:
         cmd += ["--ak", f"version={profile.version}"]
     if profile.native_config:
-        cmd += ["--ak", f"config={profile.native_config}"]
+        cmd += ["--ak", f"{profile.config_arg}={profile.native_config}"]
     if profile.claude_limits:
         cmd += ["--ak", f"max_turns={scenario.budget.max_turns}"]
         cmd += ["--ak", f"max_budget_usd={_num(max_usd)}"]
@@ -304,9 +309,10 @@ def _is_infra(trial_dir: Path | None) -> bool:
 def _retryable(trial_dir: Path | None) -> bool:
     """Infra errors are retried, except a failed workspace copy (its cause is usually in
     the agent's own workspace, harbor-notes gotcha 18, so a retry pays for it again) and a
-    provider usage limit (every retry fails the same way)."""
+    provider refusal (spend limit or rejected key: every retry fails the same way)."""
     return _is_infra(trial_dir) and (
-        trial_dir is None or infra_exception(trial_dir) not in (ARTIFACT_COPY_FAILED, USAGE_LIMIT)
+        trial_dir is None
+        or infra_exception(trial_dir) not in (ARTIFACT_COPY_FAILED, *PROVIDER_REFUSED)
     )
 
 
@@ -505,9 +511,12 @@ def run(
                 fh.write(row.model_dump_json() + "\n")
             trial_dir = run_dir / rec.harbor_trial_dir if rec.harbor_trial_dir else None
             vendor = profiles[rec.agent].vendor_key
-            if vendor and trial_dir and infra_exception(trial_dir) == USAGE_LIMIT:
+            if vendor and trial_dir and infra_exception(trial_dir) in PROVIDER_REFUSED:
                 if vendor not in limited:
-                    echo(f"  {vendor}: provider usage limit reached; skipping its later trials")
+                    echo(
+                        f"  {vendor}: provider refused (spend limit or rejected key); "
+                        "skipping its later trials"
+                    )
                 limited.add(vendor)
             if rec.usd is not None and rec.status != "skipped":
                 costs[rec.agent].append(rec.usd)
@@ -578,7 +587,7 @@ def run(
 
 def _never_ran(row: TrialResult) -> bool:
     """Skipped, or refused for the provider's usage limit: a resumed run tries it again."""
-    return row.outcome == "skipped" or row.exit_reason == USAGE_LIMIT
+    return row.outcome == "skipped" or row.exit_reason in PROVIDER_REFUSED
 
 
 def _check_resume(

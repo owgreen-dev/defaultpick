@@ -9,7 +9,7 @@ import pytest
 from defaultpick.detect import scan_workspace
 from defaultpick.fixture import scenario_fixture
 from defaultpick.grade import leak_check, read_reward, used_by
-from defaultpick.run.score import classify, infra_exception, score_trial
+from defaultpick.run.score import KEY_REJECTED, classify, infra_exception, score_trial
 from defaultpick.schemas import Candidate, TrialRecord, load_scenario
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -325,3 +325,31 @@ def test_entry_changed_tells_own_code_from_an_untouched_stub(tmp_path: Path) -> 
     assert row.entry_changed is False
     assert row.schema_version == 6
     assert row.tests_passed_after_setup is None
+
+
+def _failed(tmp_path: Path, exception_type: str, message: str) -> Path:
+    d = tmp_path / "t"
+    d.mkdir(exist_ok=True)
+    info = {"exception_type": exception_type, "exception_message": message}
+    (d / "result.json").write_text(json.dumps({"exception_info": info}))
+    return d
+
+
+def test_a_rejected_provider_key_and_an_outage_are_not_the_agents_failure(tmp_path: Path) -> None:
+    """Study 002 search test, 2026-12-31: the OpenAI key had expired. Harbor called it a rate
+    limit, or a plain non-zero exit when the provider's last answer was "high demand"."""
+    expired = (
+        "unexpected status 401 Unauthorized: litellm.AuthenticationError: OpenAIException - "
+        "Your API key has expired. Create a new API key to continue."
+    )
+    assert infra_exception(_failed(tmp_path, "ApiRateLimitError", expired)) == KEY_REJECTED
+    assert infra_exception(_failed(tmp_path, "NonZeroAgentExitCodeError", expired)) == KEY_REJECTED
+    busy = (
+        '{"type":"turn.failed","error":{"message":"We\u2019re currently experiencing high '
+        'demand, which may cause temporary errors."}}'
+    )
+    got = infra_exception(_failed(tmp_path, "NonZeroAgentExitCodeError", busy))
+    assert got == "ApiOverloadedError"
+    # The agent's own failures, and app code that merely mentions such errors, stay its own.
+    for text in ("npm test failed", "catch (e: AuthenticationError)", "handle high demand"):
+        assert infra_exception(_failed(tmp_path, "NonZeroAgentExitCodeError", text)) is None

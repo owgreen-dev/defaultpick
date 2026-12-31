@@ -509,6 +509,14 @@ and answers with an error, so no model was called.
     `effort: medium`, OpenCode sends no effort value, and Codex asks for `low`.
 22. **Claude Code loads `WebSearch` on demand.** Its first request lists only `ToolSearch`;
     the model has to look search up before using it.
+23. **OpenCode 2.7.0's web search needs a person.** The first search asks the user to allow it
+    and choose a provider (most need their own API key). In `opencode run` it is cancelled, and
+    the run exits with an error after finishing the work ("Cancelled a request for input this
+    run cannot answer: Web Search"). Harbor then labelled 3 of 4 such trials as infrastructure
+    errors, so each was retried twice. We send `websearch: false` (`--ak opencode_config=`).
+24. **An expired provider key looks like a rate limit.** LiteLLM's 401 reaches Codex, which
+    reports 429 or "high demand". `infra_exception` now reads the message: a rejected key stops
+    that provider's trials, and an outage is never counted as the agent's failure.
 
 ## M8: Claude Code as an MCP client on the host (2026-12-25)
 
