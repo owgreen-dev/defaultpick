@@ -52,6 +52,7 @@ from defaultpick.schemas import RunManifest, Scenario, TrialResult, load_scenari
 from defaultpick.stats import min_trials
 from defaultpick.study import StudyError, build_study, load_runs
 from defaultpick.study import to_markdown as study_markdown
+from defaultpick.topup import plan_topup
 
 app = typer.Typer(help="Measure whether coding agents pick and correctly use libraries.")
 console = Console()
@@ -446,7 +447,9 @@ def check_library(
     checks = plan_checks(dirs)
     _need_docker()
     typer.echo(f"{len(checks)} trials in {len(dirs)} scenarios, {lanes} at a time", err=True)
-    pairs = run_checks(checks, library_run_fn(runs_dir, LIBRARY_SEED), lanes)
+    pairs = run_checks(
+        checks, library_run_fn(runs_dir, LIBRARY_SEED), lanes, lambda m: typer.echo(m, err=True)
+    )
     rows = merge_rows(read_record(record), record_rows(pairs))
     write_record(record, rows)
     failed = 0
@@ -621,6 +624,17 @@ def export(
     )
 
 
+def _run_dirs(runs: list[str], runs_dir: Path) -> list[Path]:
+    """Each run as given if it holds results, else under runs_dir if it exists there."""
+    out: list[Path] = []
+    for r in runs:
+        under = runs_dir / r
+        out.append(
+            Path(r) if (Path(r) / "results.jsonl").is_file() or not under.exists() else under
+        )
+    return out
+
+
 @app.command()
 def study(
     runs: Annotated[
@@ -639,9 +653,8 @@ def study(
     if len(pair) != 2 or pair[0] == pair[1]:
         typer.echo("--harness must name two agents, e.g. claude-code,opencode", err=True)
         raise typer.Exit(code=2)
-    dirs = [Path(r) if (Path(r) / "results.jsonl").is_file() else runs_dir / r for r in runs]
     try:
-        rows = load_runs([d if d.exists() else Path(r) for d, r in zip(dirs, runs, strict=True)])
+        rows = load_runs(_run_dirs(runs, runs_dir))
         known = {
             i: load_scenario(REPO_ROOT / "scenarios" / i)
             for i in sorted({r.scenario_id for r in rows})
@@ -661,6 +674,62 @@ def study(
         f"{len(result.cells)} cells, {result.n_rows} trials from {len(result.runs)} run(s); "
         f"wrote {out / 'study.md'} and {out / 'study.json'}"
     )
+
+
+def _with_provider(agent: str, model: str) -> str:
+    """Rows store the bare model name; `run --model` wants provider/name."""
+    default = AGENTS[agent].model if agent in AGENTS else None
+    if "/" in model or not default or "/" not in default:
+        return model
+    return f"{default.split('/', 1)[0]}/{model}"
+
+
+@app.command()
+def topup(
+    runs: Annotated[
+        list[str], typer.Argument(help="Run ids under --runs-dir, or run directories.")
+    ],
+    trials: Annotated[int, typer.Option("--trials", min=1, help="Trials to add per cell.")] = 10,
+    cap_usd: Annotated[
+        float | None,
+        typer.Option("--cap-usd", min=0.01, help="Leave out cells past this expected cost."),
+    ] = None,
+    runs_dir: RunsDirOpt = Path("runs"),
+) -> None:
+    """List the cells whose top pick is unclear, and the commands that add trials to them.
+    Give all runs of the cells, top-ups included: a cell is topped up once. Runs nothing."""
+    try:
+        p = plan_topup(load_runs(_run_dirs(runs, runs_dir)), trials, cap_usd)
+    except StudyError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(code=1) from e
+    n_unclear = len(p.selected) + len(p.over_cap) + len(p.already)
+    typer.echo(f"{n_unclear} of {p.n_cells} cells unclear")
+    for title, cells in (
+        ("top up", p.selected),
+        ("over the cap", p.over_cap),
+        ("topped up already", p.already),
+    ):
+        for c in cells:
+            typer.echo(
+                f"  {title}: {c.scenario_id} {c.agent}: {c.top} {c.top_k}/{c.n_valid} vs "
+                f"{c.runner_up or 'any other'} {c.runner_up_k}/{c.n_valid}, "
+                f"overlap {c.overlap * 100:.0f} points"
+            )
+    for scenario_id, agent in p.no_valid:
+        typer.echo(f"  no valid trials: {scenario_id} {agent}")
+    if not p.selected:
+        return
+    typer.echo(f"{trials * len(p.selected)} trials, about ${p.usd:.2f}. Add --budget-usd and run:")
+    for agent, model in sorted({(c.agent, c.model or "") for c in p.selected}):
+        ids = sorted(
+            c.scenario_id for c in p.selected if (c.agent, c.model or "") == (agent, model)
+        )
+        typer.echo(
+            f"defaultpick run {' '.join('scenarios/' + i for i in ids)} --agents {agent} "
+            + (f"--model {_with_provider(agent, model)} " if model else "")
+            + f"--trials {trials}"
+        )
 
 
 @app.command()

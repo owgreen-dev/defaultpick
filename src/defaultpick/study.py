@@ -116,7 +116,7 @@ def _had_setup_pass(rows: Sequence[TrialResult]) -> bool:
     return any(r.tests_passed_after_setup is not None for r in rows)
 
 
-def _label(r: TrialResult) -> str:
+def pick_label(r: TrialResult) -> str:
     """Pick label: the candidate, or the path for trials without a candidate."""
     if r.outcome == "candidate" and r.picked:
         return r.picked
@@ -154,8 +154,8 @@ def _per_working(usd: float, n_works: int) -> float | None:
 def _cell(scenario: Scenario, agent: str, rows: Sequence[TrialResult]) -> StudyCell:
     valid = [r for r in rows if r.outcome not in EXCLUDED]
     n = len(valid)
-    top = _top([_label(r) for r in valid])
-    top_rows = [r for r in valid if _label(r) == top]
+    top = _top([pick_label(r) for r in valid])
+    top_rows = [r for r in valid if pick_label(r) == top]
     picked = {r.picked for r in valid if r.outcome == "candidate" and r.picked}
     packages = [
         StudyPackage(
@@ -230,14 +230,14 @@ def _harness(valid: Sequence[TrialResult], pair: tuple[str, str], q: float) -> l
         if not a or not b:
             continue
         raw.append((sid, "works", None, rate(_k(a, works), len(a)), rate(_k(b, works), len(b))))
-        top = _top([_label(r) for r in here])
+        top = _top([pick_label(r) for r in here])
         raw.append(
             (
                 sid,
                 "top_pick",
                 top,
-                rate(_k(a, lambda r, top=top: _label(r) == top), len(a)),
-                rate(_k(b, lambda r, top=top: _label(r) == top), len(b)),
+                rate(_k(a, lambda r, top=top: pick_label(r) == top), len(a)),
+                rate(_k(b, lambda r, top=top: pick_label(r) == top), len(b)),
             )
         )
     rows: list[StudyHarness] = []

@@ -160,7 +160,8 @@ def uses_candidate(f: SourceFile, c: Candidate) -> bool:
 
 
 def reachable(files: dict[str, SourceFile], entry_file: str | None) -> set[str]:
-    """Files connected to the entry file by local imports (either direction)."""
+    """Files connected to the entry file by local imports (either direction) or, in Go, by
+    being in the same package (folder), which needs no import. Go test files are not."""
     if not entry_file or entry_file not in files:
         return set()
     graph: dict[str, set[str]] = {k: set() for k in files}
@@ -169,6 +170,13 @@ def reachable(files: dict[str, SourceFile], entry_file: str | None) -> set[str]:
             if target in graph:
                 graph[name].add(target)
                 graph[target].add(name)
+    packages: dict[str, list[str]] = {}
+    for name, sf in files.items():
+        if sf.ecosystem == "go" and not name.endswith("_test.go"):
+            packages.setdefault(name.rpartition("/")[0], []).append(name)
+    for members in packages.values():
+        for name in members:
+            graph[name].update(m for m in members if m != name)
     seen = {entry_file}
     queue = deque([entry_file])
     while queue:

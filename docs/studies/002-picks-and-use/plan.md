@@ -110,12 +110,16 @@ Each entry is one library on one stack, chosen before any directed trial runs.
 - [x] Opus 5.6 served by the proxy under its exact ID.
 - [x] Codex is offered web search.
 - [ ] A web search works through the proxy for each agent, or the plan says it doesn't (0a).
-- [ ] Clerk: agents will install the current `@clerk/nextjs`; show that correct code for it
-      passes our tests, or replace Clerk.
-- [ ] Every reference solution of the 35 tasks passes again on the new images ($0).
+- [x] Clerk: correct code for the current `@clerk/nextjs` (7.15.3) passes our tests
+      (`scenarios/auth/ts-next/reference/clerk-nextjs`).
+- [x] Every reference solution of the 35 tasks passes again on the new images ($0,
+      2026-12-31). In the first pass 12 tasks lacked a trial that crashed before its sandbox
+      started; all 12 passed on a re-run. The cause wasn't found; `check-library` now prints it.
+- [x] Correct Go code that schedules from a second file counts as using its library (0025).
 - [ ] Which coverage tasks need the "after setup" check, such as `orm` (0b).
 - [ ] Pilot failures read and grading faults fixed (0b).
-- [ ] The top-up rule in code, with tests.
+- [x] The top-up rule in code, with tests: `defaultpick topup <runs> --cap-usd N`. Expected
+      cost is each cell's own mean per trial; the first cell that doesn't fit ends the list.
 - [ ] OG confirms the five fixed directed libraries.
 
 ## Deviations

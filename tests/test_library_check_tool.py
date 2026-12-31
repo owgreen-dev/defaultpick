@@ -134,6 +134,20 @@ def test_run_checks_turns_a_crash_into_an_infra_row() -> None:
     assert rows == []  # nothing recorded; evaluate reports the missing trial
 
 
+def test_run_checks_says_why_a_trial_crashed() -> None:
+    check = plan_checks([FLAGS])[0]
+    said: list[str] = []
+
+    def boom(check: Check) -> list[TrialResult]:
+        raise RuntimeError("docker went away")
+
+    run_checks([check], boom, lanes=1, echo=said.append)
+    [text] = said
+    assert check.scenario_id in text
+    assert "RuntimeError: docker went away" in text
+    assert "in boom" in text  # where it happened
+
+
 # --- record ------------------------------------------------------------------------------
 
 

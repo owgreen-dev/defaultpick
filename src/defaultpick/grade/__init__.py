@@ -13,7 +13,9 @@ from defaultpick.detect import SKIP_DIRS, SourceFile, obj, reachable, uses_candi
 from defaultpick.fixture import scenario_fixture
 from defaultpick.schemas import Candidate, Scenario
 
-GRADER_VERSION = "3"  # 3: leak check matches content, not file names (study 001)
+# 3: leak check matches content, not file names (study 001); 4: files of one Go package
+# count as connected (study 002)
+GRADER_VERSION = "4"
 # 2: used-by also follows calls to the provider's API hosts (0017)
 _GENERIC = {"Dockerfile", "test.sh", ".dockerignore"}
 _MAX_SCAN_BYTES = 2_000_000

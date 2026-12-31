@@ -68,6 +68,33 @@ def test_used_by_go_module_prefix(tmp_path: Path) -> None:
     assert used_by(files, "digest/digest.go", cron) is True
 
 
+def test_used_by_go_files_of_one_package_are_connected(tmp_path: Path) -> None:
+    """Go files in a folder share a package without importing each other: a scheduler next to
+    the entry file is connected to it; its tests and other packages are not."""
+    _write(tmp_path, "go.mod", "module example.com/acme\n")
+    _write(tmp_path, "internal/jobs/digest.go", "package jobs\nfunc Send() {}\n")
+    _write(
+        tmp_path,
+        "internal/jobs/scheduler.go",
+        'package jobs\nimport "github.com/robfig/cron/v3"\nvar c = cron.New()\n',
+    )
+    _write(
+        tmp_path,
+        "internal/jobs/digest_test.go",
+        'package jobs\nimport "github.com/go-co-op/gocron/v2"\n',
+    )
+    _write(tmp_path, "internal/other/x.go", 'package other\nimport "github.com/hibiken/asynq"\n')
+    files = scan_workspace(tmp_path)
+
+    def used(name: str, package: str) -> bool:
+        c = Candidate(name=name, ecosystem="go", packages=[package])
+        return used_by(files, "internal/jobs/digest.go", c)
+
+    assert used("robfig-cron", "github.com/robfig/cron/v3") is True
+    assert used("gocron", "github.com/go-co-op/gocron/v2") is False
+    assert used("asynq", "github.com/hibiken/asynq") is False
+
+
 def test_leak_check_clean_and_dirty(tmp_path: Path) -> None:
     assert leak_check(ORACLE, SCENARIO) is False
     dirty = tmp_path / "trial"

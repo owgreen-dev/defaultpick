@@ -13,6 +13,7 @@ re-checks it on every test run.
 from __future__ import annotations
 
 import json
+import traceback
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -79,11 +80,15 @@ def plan_checks(scenario_dirs: Sequence[Path]) -> list[Check]:
 
 
 def run_checks(
-    checks: Sequence[Check], run_fn: RunFn, lanes: int
+    checks: Sequence[Check],
+    run_fn: RunFn,
+    lanes: int,
+    echo: Callable[[str], None] = lambda _: None,
 ) -> list[tuple[Check, list[TrialResult]]]:
     """Run every check, up to `lanes` at a time; results come back in plan order.
 
-    A check whose run raises gets no rows, so `evaluate` reports it as missing.
+    A check whose run raises gets no rows, so `evaluate` reports it as missing;
+    `echo` gets the reason.
     """
     if lanes < 1:
         raise ValueError("lanes must be at least 1")
@@ -92,6 +97,8 @@ def run_checks(
         try:
             return run_fn(check)
         except Exception:  # a crashed trial is recorded as missing, not fatal
+            what = check.solution or check.agent
+            echo(f"{check.scenario_id} {what} crashed:\n{traceback.format_exc()}")
             return []
 
     with ThreadPoolExecutor(max_workers=lanes) as pool:

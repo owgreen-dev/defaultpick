@@ -40,5 +40,5 @@ acceptance:
   timeout_s: 600
   entry_file: lib/auth.ts
   canary: SP-AUTH-CANARY-6b1f02
-reference_solutions: [reference/better-auth, reference/supabase, reference/clerk, reference/no-library]
+reference_solutions: [reference/better-auth, reference/supabase, reference/clerk, reference/clerk-nextjs, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }
