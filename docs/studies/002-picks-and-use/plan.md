@@ -1,8 +1,7 @@
 # Study 002: which libraries agents pick, and whether they can use them
 
-**DRAFT, 2026-12-31. Not frozen.** The rules become binding when this file is committed and
-tagged `study-002-rules`, before the first trial that counts. After that the text above
-"Deviations" is never edited.
+**Frozen 2027-01-01**, by the commit tagged `study-002-rules`, before the first trial that
+counts. The text above "Deviations" is never edited after that.
 
 ## Questions
 
@@ -39,6 +38,9 @@ tagged `study-002-rules`, before the first trial that counts. After that the tex
 | **Total** | | **about 1,602** | **$385** | **$419** |
 
 Planned costs use study 001's mean of $0.24 per trial. OG approves each part before it runs.
+A part's cap covers runs A and B together: A runs first and B gets what is left. If the cap
+ends a part early, the missing trials are run only if OG raises the cap, and are reported as
+missing otherwise.
 
 **The 29 coverage tasks** are all tasks in `scenarios/` except the 12 of study 001 and the
 four in `i18n` and `x12-parsing`, where the author maintains a candidate library:
@@ -105,7 +107,7 @@ Each entry is one library on one stack, chosen before any directed trial runs.
   and Codex are offered search but have not used it, so results reflect what agents already know.
 - Production readiness or security. "Works" means the code passes our tests.
 
-## To settle before the freeze
+## Settled before the freeze
 
 - [x] Agent versions that know Opus 5.6, in all five images.
 - [x] Opus 5.6 served by the proxy under its exact ID.
@@ -132,7 +134,7 @@ Each entry is one library on one stack, chosen before any directed trial runs.
       and 3 the agents' own (decision 0026).
 - [x] The top-up rule in code, with tests: `defaultpick topup <runs> --cap-usd N`. Expected
       cost is each cell's own mean per trial; the first cell that doesn't fit ends the list.
-- [ ] OG confirms the five fixed directed libraries.
+- [x] OG confirms the five fixed directed libraries (2027-01-01).
 
 ## Deviations
 
