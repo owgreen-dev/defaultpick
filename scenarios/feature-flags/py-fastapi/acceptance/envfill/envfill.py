@@ -351,6 +351,25 @@ def _auth_value(name: str, seg: list[str], s: set[str]) -> str | None:
     return None
 
 
+def _login_provider_value(seg: list[str], s: set[str]) -> str | None:
+    """Settings of a login provider the code doesn't name (OIDC_ISSUER, GOOGLE_CLIENT_ID):
+    the local Auth0 stand-in, which speaks standard OpenID Connect."""
+    issuer = f"https://{AUTH0_DOMAIN}/"
+    if "JWKS" in s:
+        return issuer + ".well-known/jwks.json"
+    if s & {"DISCOVERY", "WELLKNOWN"} or {"WELL", "KNOWN"} <= s:
+        return issuer + ".well-known/openid-configuration"
+    if "ISSUER" in s:
+        return issuer
+    if seg[-1] == "AUDIENCE":
+        return issuer + "api/v2/"
+    if seg[-2:] == ["CLIENT", "ID"]:
+        return "0" * 32
+    if seg[-2:] == ["CLIENT", "SECRET"]:
+        return "test-secret"
+    return None
+
+
 def _llm_value(seg: list[str], s: set[str]) -> str | None:
     """Values for LLM provider settings: test keys and the providers' real base URLs."""
     if seg[-1] in {"KEY", "APIKEY"} or seg[-2:] == ["API", "TOKEN"]:
@@ -466,7 +485,8 @@ def exports(
 ) -> list[str]:
     """`export NAME=value` lines for names found under `root` and not set in `environ`.
 
-    With `auth`, also for SDK_READ_NAMES (settings auth SDKs read themselves); with
+    With `auth`, also for SDK_READ_NAMES (settings auth SDKs read themselves), and settings
+    of an unnamed login provider point at the local one; with
     `llm`, also for LLM_SDK_READ_NAMES; with `storage`, also for STORAGE_SDK_READ_NAMES.
     With `email`, the app's own address is https, as production email code may require.
     """
@@ -478,6 +498,9 @@ def exports(
         if name in environ:
             continue
         value = value_for(name)
+        seg = _segments(name)
+        if auth and not AUTH_PROVIDERS & set(seg) and value in {None, APP_URL}:
+            value = _login_provider_value(seg, set(seg)) or value
         if email and value == APP_URL and "AUTH" not in _segments(name):
             value = EMAIL_APP_URL
         if value is not None:

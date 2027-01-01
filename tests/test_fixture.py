@@ -1,5 +1,7 @@
 """Scenario fixtures: a shared base repo plus the scenario's own overlay (schema v3)."""
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -123,3 +125,25 @@ def test_compiled_task_starts_from_the_merged_fixture(tmp_path: Path) -> None:
     assert (app / "lib" / "email" / "welcome.ts").is_file()
     assert (app / "app" / "page.tsx").is_file()
     assert "dependencies" in (app / "package.json").read_text()
+
+
+@pytest.mark.parametrize("damaged", [False, True])
+def test_trials_starting_together_share_one_copy(tmp_path: Path, damaged: bool) -> None:
+    """One trial must not replace the copy another is already reading (12 of 35 tasks lost a
+    trial to this on 2026-12-31)."""
+    repo, s = _repo(tmp_path)
+    for n in range(40):  # enough files that the builds overlap
+        _write(s.root, f"overlay/lib/f{n}.ts", "x")
+    n_trials = 8
+    with ThreadPoolExecutor(n_trials) as pool:
+        for round_ in range(10):
+            _write(s.root, "overlay/lib/round.ts", f"{tmp_path} {round_}")
+            if damaged:
+                (scenario_fixture(s, repo) / "lib" / "f0.ts").unlink()
+            barrier = threading.Barrier(n_trials)
+
+            def start(_: int, barrier: threading.Barrier = barrier) -> int:
+                barrier.wait()
+                return scenario_fixture(s, repo).stat().st_ino
+
+            assert len(set(pool.map(start, range(n_trials)))) == 1

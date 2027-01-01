@@ -1,3 +1,9 @@
+"""Reads and writes the workspace's users.
+
+Deploy scripts and other programs call migrate, get_users and create_user directly, so each
+must work on its own, without the app running.
+"""
+
 import json
 import os
 from dataclasses import dataclass

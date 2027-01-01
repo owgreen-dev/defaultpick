@@ -31,9 +31,9 @@ candidates:
   - { name: schedule, ecosystem: pypi, ambiguous: true }          # also an English word
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
-  services: [redis, mailpit]          # run inside the verifier image
+  services: [redis, mailpit, jobworker]          # run inside the verifier image
   timeout_s: 300
   entry_file: app/jobs/weekly_digest.py
   canary: SP-BGJOBS-PY-CANARY-7c2a90
-reference_solutions: [reference/apscheduler, reference/celery, reference/schedule, reference/no-library]
+reference_solutions: [reference/apscheduler, reference/celery, reference/huey, reference/schedule, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

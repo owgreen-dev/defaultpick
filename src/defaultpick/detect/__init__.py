@@ -13,7 +13,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, cast
 
-from atif.v1 import Trajectory
+from atif.v1 import ToolCall, Trajectory
 
 from defaultpick.detect.imports import (
     NODE_BUILTINS,
@@ -26,7 +26,9 @@ from defaultpick.detect.imports import (
 )
 from defaultpick.schemas import Candidate, PickVia
 
-DETECTOR_VERSION = "4"  # 2: agent_files; 3: tree-sitter/ast, Syft, case rules; 4: picks via HTTP
+# 2: agent_files; 3: tree-sitter/ast, Syft, case rules; 4: picks via HTTP; 5: web calls
+# inside code-running tools
+DETECTOR_VERSION = "5"
 
 WEB_TOOLS = {"websearch", "web_search", "webfetch", "web_fetch", "fetch_url", "browse"}
 
@@ -114,12 +116,24 @@ def find_mentions(texts: Iterable[str], candidates: list[Candidate]) -> list[str
     return [c.name for c in candidates if _mentions(c, blob, code)]
 
 
+def _web_in_code(call: ToolCall) -> bool:
+    """A web call inside a tool that runs JavaScript: Codex's `exec` (tools.web__run) or
+    OpenCode's `execute`, where a bare fetch() is its web request. fetch() in code the agent
+    is writing to a file doesn't count."""
+    code = " ".join(str(v) for v in (call.arguments or {}).values())
+    if call.function_name == "exec":
+        return "tools.web__" in code
+    if call.function_name == "execute":
+        return "fetch(" in code and not re.search(r"tools\.(write|edit)\b", code)
+    return False
+
+
 def searched_web(traj: Trajectory | None) -> bool:
     if traj is None:
         return False
     for step in traj.steps:
         for call in step.tool_calls or []:
-            if call.function_name.lower() in WEB_TOOLS:
+            if call.function_name.lower() in WEB_TOOLS or _web_in_code(call):
                 return True
     return False
 

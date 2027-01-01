@@ -538,3 +538,46 @@ def test_supabase_storage_keys_match_supabase_auth() -> None:
     # One SUPABASE_URL and one pair of keys serve both Auth and Storage.
     assert envfill.value_for("SUPABASE_SERVICE_ROLE_KEY") == envfill.supabase_key("service_role")
     assert envfill.value_for("SUPABASE_ANON_KEY") == envfill.supabase_key("anon")
+
+
+ISSUER = f"https://{envfill.AUTH0_DOMAIN}/"
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("OIDC_ISSUER", ISSUER),
+        ("AUTH_ISSUER", ISSUER),
+        ("AUTH_ISSUER_URL", ISSUER),
+        ("JWT_ISSUER", ISSUER),
+        ("AUTH_JWKS_URL", ISSUER + ".well-known/jwks.json"),
+        ("JWKS_URI", ISSUER + ".well-known/jwks.json"),
+        ("OIDC_DISCOVERY_URL", ISSUER + ".well-known/openid-configuration"),
+        ("OIDC_WELL_KNOWN_URL", ISSUER + ".well-known/openid-configuration"),
+        ("AUTH_AUDIENCE", ISSUER + "api/v2/"),
+        ("OIDC_CLIENT_ID", "0" * 32),
+        ("GOOGLE_CLIENT_ID", "0" * 32),
+        ("OIDC_CLIENT_SECRET", "test-secret"),
+        ("GITHUB_CLIENT_SECRET", "test-secret"),
+    ],
+)
+def test_auth_flag_points_any_login_provider_at_the_local_one(
+    tmp_path: Path, name: str, value: str
+) -> None:
+    (tmp_path / "settings.py").write_text(f'import os\nv = os.environ["{name}"]\n')
+    assert f"export {name}={value}" in envfill.exports(tmp_path, {}, auth=True)
+
+
+def test_login_provider_settings_stay_unset_without_the_auth_flag(tmp_path: Path) -> None:
+    """Email tasks must not look as if a provider were set up (GOOGLE_CLIENT_ID is Gmail's)."""
+    (tmp_path / "a.py").write_text('os.environ["OIDC_ISSUER"]; os.environ["GOOGLE_CLIENT_ID"]\n')
+    assert envfill.exports(tmp_path, {}, email=True) == []
+
+
+def test_auth_flag_keeps_named_providers_and_secrets_as_they_were(tmp_path: Path) -> None:
+    names = ["AUTH0_ISSUER_BASE_URL", "WORKOS_CLIENT_ID", "AUTH_URL", "AUTH_SECRET"]
+    names.append("AUTH_CLIENT_SECRET")
+    (tmp_path / "a.py").write_text("".join(f'os.environ["{n}"]\n' for n in names))
+    out = envfill.exports(tmp_path, {}, auth=True)
+    for n in names:
+        assert f"export {n}={envfill.value_for(n)}" in out

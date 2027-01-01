@@ -71,6 +71,22 @@ func expected() ([]string, error) {
 	return out, nil
 }
 
+func allArrived(n int, within time.Duration) bool {
+	for deadline := time.Now().Add(within); time.Now().Before(deadline); {
+		if got, err := recipients(); err == nil && len(got) >= n {
+			return true
+		}
+		time.Sleep(250 * time.Millisecond)
+	}
+	return false
+}
+
+func startWorker() bool {
+	cmd := exec.Command("python3", "/tests/jobworker/jobworker.py", "/app", "/logs/verifier")
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	return cmd.Run() == nil
+}
+
 func check(name string, err error) bool {
 	if err != nil {
 		fmt.Printf("FAIL %s: %v\n", name, err)
@@ -122,15 +138,14 @@ func emailsEveryUserOnce() error {
 	if err != nil {
 		return err
 	}
-	var got []string
-	for i := 0; i < 40; i++ {
-		if got, err = recipients(); err == nil && len(got) >= len(want) {
-			break
-		}
-		time.Sleep(250 * time.Millisecond)
+	// Queued emails need the app's own worker (decision 0026).
+	if !allArrived(len(want), 10*time.Second) && startWorker() {
+		allArrived(len(want), 90*time.Second)
+		time.Sleep(2 * time.Second)
 	}
 	time.Sleep(time.Second) // catch duplicates that arrive late
-	if got, err = recipients(); err != nil {
+	got, err := recipients()
+	if err != nil {
 		return err
 	}
 	if !slices.Equal(got, want) {

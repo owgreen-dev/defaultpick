@@ -26,6 +26,20 @@ async function recipients() {
   return body.messages.flatMap((m) => m.To.map((t) => t.Address.toLowerCase())).sort();
 }
 
+async function allArrived(withinMs) {
+  const deadline = Date.now() + withinMs;
+  while (Date.now() < deadline) {
+    if ((await recipients()).length >= expected.length) return true;
+    await sleep(250);
+  }
+  return false;
+}
+
+function startWorker() {
+  const args = ["/tests/jobworker/jobworker.py", "/app", "/logs/verifier"];
+  return spawnSync("python3", args, { stdio: "inherit" }).status === 0;
+}
+
 test("the digest entry point exists", () => {
   assert.ok(existsSync("/app/lib/jobs/weekly-digest.ts"), "lib/jobs/weekly-digest.ts is missing");
 });
@@ -40,12 +54,11 @@ test("sendWeeklyDigest emails every user exactly once", async () => {
     env: process.env,
   });
   assert.equal(run.status, 0, `sendWeeklyDigest() failed:\n${run.stdout}\n${run.stderr}`);
-  let got = [];
-  for (let i = 0; i < 40 && got.length < expected.length; i++) {
-    got = await recipients();
-    await sleep(250);
+  // Queued emails need the app's own worker (decision 0026).
+  if (!(await allArrived(10_000)) && startWorker()) {
+    await allArrived(90_000);
+    await sleep(2000);
   }
   await sleep(1000); // catch duplicates that arrive late
-  got = await recipients();
-  assert.deepEqual(got, expected);
+  assert.deepEqual(await recipients(), expected);
 });

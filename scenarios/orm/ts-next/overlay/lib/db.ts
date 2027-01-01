@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+// Deploy scripts and other programs call migrate, getUsers and createUser directly, so each
+// must work on its own, without the app running.
+
 export type User = {
   id: string;
   name: string;

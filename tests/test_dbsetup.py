@@ -189,3 +189,32 @@ def test_cli_puts_flattened_links_back(tmp_path: Path) -> None:
     link = root / "node_modules" / ".bin" / "tsx"
     assert link.is_symlink()
     assert link.read_text() == "real"
+
+
+def test_relink_only_restores_links_and_runs_nothing(tmp_path: Path) -> None:
+    """A regrade copies node_modules/.bin links as files, which breaks `npm run build`."""
+    _scripts(tmp_path, migrate="touch ran")
+    _write(tmp_path, "node_modules/next/cli.js")
+    _write(tmp_path, "node_modules/.bin/next", "a copy")
+    _write(
+        tmp_path,
+        "node_modules/.stackpicks-links.json",
+        json.dumps({".bin/next": "../next/cli.js"}),
+    )
+    done = subprocess.run(
+        [sys.executable, str(SCRIPT), "--relink", str(tmp_path)], check=False, timeout=30
+    )
+    assert done.returncode == 0
+    assert (tmp_path / "node_modules/.bin/next").is_symlink()
+    assert not (tmp_path / "ran").exists()
+
+
+@pytest.mark.parametrize("stack", ["ts-next", "ts-node-api", "py-fastapi"])
+def test_auth_open_runs_the_setup_step_before_starting_the_app(stack: str) -> None:
+    acceptance = ROOT / "scenarios" / "auth-open" / stack / "acceptance"
+    assert (acceptance / "dbsetup" / "dbsetup.py").is_file()
+    text = (acceptance / "test.sh").read_text()
+    step = text.index("/tests/dbsetup/dbsetup.py /app /logs/verifier/setup.json")
+    assert text.index("STACKPICKS_SETUP_STEP") < step < text.index("3000")
+    if stack.startswith("ts-"):
+        assert text.index("dbsetup.py --relink /app") < text.index("3000")

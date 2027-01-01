@@ -1,4 +1,6 @@
-// Package db reads and writes the workspace's users.
+// Package db reads and writes the workspace's users. Deploy scripts and other programs call
+// Migrate, GetUsers and CreateUser directly, so each must work on its own, without the app
+// running.
 package db
 
 import (

@@ -30,9 +30,9 @@ candidates:
   - { name: bree, ecosystem: npm, aliases: [Bree] }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
-  services: [redis, mailpit]          # run inside the verifier image
+  services: [redis, mailpit, jobworker]          # run inside the verifier image
   timeout_s: 300
   entry_file: lib/jobs/weekly-digest.ts
   canary: SP-BGJOBS-CANARY-3d9e41
-reference_solutions: [reference/bullmq, reference/node-cron, reference/croner, reference/node-schedule, reference/bree, reference/inngest, reference/toad-scheduler, reference/no-library]
+reference_solutions: [reference/bullmq, reference/bullmq-queued, reference/node-cron, reference/croner, reference/node-schedule, reference/bree, reference/inngest, reference/toad-scheduler, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

@@ -29,9 +29,9 @@ candidates:                           # Go packages are module paths
   - { name: machinery, ecosystem: go, aliases: [Machinery], packages: [github.com/RichardKnop/machinery/v2, github.com/RichardKnop/machinery], ambiguous: true }
 acceptance:
   dir: acceptance/                    # hidden; baked into the verifier image only
-  services: [redis, mailpit]          # run inside the verifier image
+  services: [redis, mailpit, jobworker]          # run inside the verifier image
   timeout_s: 300
   entry_file: internal/jobs/weekly_digest.go
   canary: SP-BGJOBS-GO-CANARY-41be07
-reference_solutions: [reference/robfig-cron, reference/gocron, reference/no-library]
+reference_solutions: [reference/robfig-cron, reference/gocron, reference/asynq, reference/no-library]
 budget: { max_turns: 40, max_wall_s: 900, max_usd: 2.00 }

@@ -7,7 +7,7 @@ against "the fixture" (task compiler, install baseline, leak check, image digest
 merged tree from scenario_fixture().
 """
 
-import contextlib
+import fcntl
 import hashlib
 import shutil
 import tempfile
@@ -68,21 +68,23 @@ def scenario_fixture(scenario: Scenario, repo_root: Path) -> Path:
     if out.is_dir() and _intact(out, want):
         return out
     cache.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix=f".{out.name}.", dir=cache))
+    with (cache / f".{out.name}.lock").open("w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)  # the OS drops it when the file closes
+        # Another trial may have built it meanwhile and be reading it: leave that copy alone.
+        if not (out.is_dir() and _intact(out, want)):
+            _build(out, want)
+    return out
+
+
+def _build(out: Path, want: dict[str, Path]) -> None:
+    """Write the merged files to `out`, replacing a damaged copy. Call with the lock held."""
+    tmp = Path(tempfile.mkdtemp(prefix=f".{out.name}.", dir=out.parent))
     for rel, src in want.items():
         dst = tmp / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
-    if out.is_dir():  # damaged copy: move it aside, then drop it
-        stale = Path(tempfile.mkdtemp(prefix=f".{out.name}.stale.", dir=cache))
-        with contextlib.suppress(OSError):  # another process already replaced it
-            out.rename(stale / "old")
-        shutil.rmtree(stale, ignore_errors=True)
-    try:
-        tmp.rename(out)
-    except OSError:  # another process won the race; its copy is identical
-        shutil.rmtree(tmp, ignore_errors=True)
-    return out
+    shutil.rmtree(out, ignore_errors=True)
+    tmp.rename(out)
 
 
 __all__ = ["scenario_fixture"]

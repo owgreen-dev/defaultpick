@@ -13,6 +13,7 @@ the workspace and records what ran. The rules, in order; only the first that mat
   g  the first `psql ... -f <file>.sql` command in README.md (files inside the workspace)
 Exit code 3: no step found. A step that fails still exits 0, because that is the agent's
 result and the hidden tests then show it. Stdlib only; needs DATABASE_URL and PG* set.
+`python3 dbsetup.py --relink /app` only puts back the node_modules links that a regrade lost.
 Canonical copy: scenarios/_shared/dbsetup/ (tests/test_scenario_library.py keeps copies equal).
 """
 
@@ -150,4 +151,7 @@ def main(root: Path, out: Path) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--relink":
+        relink(Path(sys.argv[2]))
+        sys.exit(0)
     sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2])))

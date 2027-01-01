@@ -267,3 +267,18 @@ def test_vector_search_verifier_gets_pgvector_from_pinned_image(stack: str) -> N
     )
     ext = "/usr/share/postgresql/15/extension/"
     assert f"COPY --from=pgvector {ext}vector* {ext}" in text
+
+
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "go-chi/overlay/internal/db/db.go",
+        "ts-next/overlay/lib/db.ts",
+        "py-fastapi/overlay/app/db.py",
+    ],
+)
+def test_orm_starter_code_says_each_function_is_called_on_its_own(rel: str) -> None:
+    """The hidden test calls them without starting the app, so the agent must be told (0026)."""
+    source = (ROOT / "scenarios" / "orm" / rel).read_text()
+    text = " ".join(source.replace("//", " ").replace("*", " ").split())
+    assert "each must work on its own, without the app running" in text

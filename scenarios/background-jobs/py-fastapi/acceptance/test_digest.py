@@ -39,6 +39,20 @@ def _recipients() -> list[str]:
     return sorted(t["Address"].lower() for m in msgs for t in m["To"])
 
 
+def _all_arrived(within_s: float) -> bool:
+    deadline = time.monotonic() + within_s
+    while time.monotonic() < deadline:
+        if len(_recipients()) >= len(EXPECTED):
+            return True
+        time.sleep(0.25)
+    return False
+
+
+def _start_worker() -> bool:
+    cmd = ["/usr/local/bin/python3", "/tests/jobworker/jobworker.py", "/app", "/logs/verifier"]
+    return subprocess.run(cmd, check=False).returncode == 0
+
+
 def _python() -> str:
     venv = Path("/app/.venv/bin/python")
     return str(venv) if venv.exists() else "/usr/local/bin/python3"
@@ -64,12 +78,10 @@ class WeeklyDigest(unittest.TestCase):
         self.assertEqual(
             run.returncode, 0, f"send_weekly_digest() failed:\n{run.stdout}\n{run.stderr}"
         )
-        got: list[str] = []
-        for _ in range(40):
-            got = _recipients()
-            if len(got) >= len(EXPECTED):
-                break
-            time.sleep(0.25)
+        # Queued emails need the app's own worker (decision 0026).
+        if not _all_arrived(within_s=10) and _start_worker():
+            _all_arrived(within_s=90)
+            time.sleep(2.0)
         time.sleep(1.0)  # catch duplicates that arrive late
         self.assertEqual(_recipients(), EXPECTED)
 

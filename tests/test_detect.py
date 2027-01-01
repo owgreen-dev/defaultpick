@@ -111,6 +111,32 @@ def test_searched_web() -> None:
     assert searched_web(Trajectory.model_validate(base)) is True
 
 
+@pytest.mark.parametrize(
+    ("tool", "code", "expected"),
+    [
+        ("exec", "text(await tools.web__run({search_query:[{q:'resend api'}]}))", True),
+        ("exec", "text(await tools.exec_command({cmd:'npm install resend'}))", False),
+        # Codex writing app code that calls fetch() is not a web search.
+        ("exec", "text(await tools.exec_command({cmd:`cat > a.ts\nawait fetch(url)`}))", False),
+        ("execute", 'const r = await fetch("https://docs.example.com/x.md"); return r', True),
+        ("execute", "return await tools.read({path:'/app/a.ts'})", False),
+        ("execute", "await tools.write({path:'a.ts', content:'await fetch(url)'})", False),
+    ],
+)
+def test_searched_web_inside_code_mode(tool: str, code: str, expected: bool) -> None:
+    """Codex and OpenCode 2.7 can wrap their tools in one that runs JavaScript (study 002)."""
+    key = "input" if tool == "exec" else "code"
+    call = {"tool_call_id": "c", "function_name": tool, "arguments": {key: code}}
+    step = {"step_id": 1, "source": "agent", "message": "", "tool_calls": [call]}
+    traj = {
+        "schema_version": "ATIF-v1.6",
+        "session_id": "s",
+        "agent": {"name": "a", "version": "1"},
+        "steps": [step],
+    }
+    assert searched_web(Trajectory.model_validate(traj)) is expected
+
+
 def test_pick_oracle() -> None:
     files = scan_workspace(ORACLE_WS)
     assert pick(files, SCENARIO.candidates, installed=["bullmq"]) == "bullmq"
