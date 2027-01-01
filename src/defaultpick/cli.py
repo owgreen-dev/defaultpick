@@ -189,10 +189,21 @@ def run(
             "agents, trials, seed and budget; trials without a result, or skipped, run."
         ),
     ] = None,
+    raise_budget: Annotated[
+        bool,
+        typer.Option(
+            "--raise-budget",
+            help="With --resume: allow a --budget-usd above the run's original. It is the "
+            "run's new total, including what was already spent.",
+        ),
+    ] = False,
 ) -> None:
     """Run a scenario matrix through Harbor (live agents require --budget-usd)."""
     agent_list = _agents(agents)
     resume_dir = runs_dir / resume if resume else None
+    if raise_budget and resume_dir is None:
+        typer.echo("--raise-budget only works with --resume", err=True)
+        raise typer.Exit(code=2)
     if resume_dir is not None and not (resume_dir / "manifest.json").is_file():
         typer.echo(f"no run {resume} in {runs_dir}", err=True)
         raise typer.Exit(code=2)
@@ -230,6 +241,7 @@ def run(
             keep_workspaces=keep_workspaces,
             target=package,
             resume=resume_dir,
+            raise_budget=raise_budget,
         )
     except ValueError as e:
         typer.echo(str(e), err=True)

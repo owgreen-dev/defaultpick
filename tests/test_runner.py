@@ -888,6 +888,48 @@ def test_resume_runs_trials_that_were_skipped_or_refused_for_quota(
     assert cap == pytest.approx(5.0 - sum(r.usd for r in before))  # refused trials count too
 
 
+def test_resume_can_raise_the_budget_only_when_told_to(
+    tmp_path: Path, fake_harbor: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2027-01-01: study 002 part 1 hit its cap with 17 of 180 trials skipped."""
+    FakeProxy.instances.clear()
+    monkeypatch.setenv("FAKE_HARBOR_USAGE_LIMIT_CALLS", "2")
+    run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 4, budget=5.0)
+    monkeypatch.delenv("FAKE_HARBOR_USAGE_LIMIT_CALLS")
+    before = _results(run_dir)
+    files = {p: (run_dir / p).read_text() for p in ("manifest.json", "results.jsonl")}
+
+    def resume(budget: float, raise_budget: bool) -> Path:
+        return _run(
+            tmp_path,
+            fake_harbor,
+            ["claude-code"],
+            4,
+            budget=budget,
+            resume=run_dir,
+            raise_budget=raise_budget,
+        )
+
+    with pytest.raises(ValueError, match=r"budget_usd .*--raise-budget"):
+        resume(7.0, False)
+    with pytest.raises(ValueError, match="below"):
+        resume(4.0, True)
+    assert {p: (run_dir / p).read_text() for p in files} == files  # refusals change nothing
+
+    resume(7.0, True)
+    assert not {r.outcome for r in _results(run_dir)} & {"infra_error", "skipped"}
+    _, cap = FakeProxy.instances[-1].teams[0]
+    assert cap == pytest.approx(7.0 - sum(r.usd for r in before))  # a total, not an extra
+    assert (run_dir / "manifest.json").read_text() == files["manifest.json"]
+    assert "budget raised from $5 to $7" in (run_dir / "logs" / "resume-1.txt").read_text()
+
+
+def test_raise_budget_needs_a_run_to_resume(tmp_path: Path, fake_harbor: Path) -> None:
+    with pytest.raises(ValueError, match="--resume"):
+        _run(tmp_path, fake_harbor, ["claude-code"], 1, budget=5.0, raise_budget=True)
+    assert not list((tmp_path / "runs").glob("*"))
+
+
 def test_resume_refuses_a_different_matrix(tmp_path: Path, fake_harbor: Path) -> None:
     run_dir = _run(tmp_path, fake_harbor, ["claude-code"], 1, budget=5.0)
     with pytest.raises(ValueError, match="trials_per_cell"):

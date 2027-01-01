@@ -350,6 +350,7 @@ def run(
     keep_workspaces: bool = False,
     target: str | None = None,
     resume: Path | None = None,
+    raise_budget: bool = False,
 ) -> Path:
     """Run the matrix and return the run directory.
 
@@ -361,7 +362,11 @@ def run(
     resume: an earlier run directory to finish. The matrix must match its manifest. Trials
     without a result row run, and so do those skipped or refused for a provider usage limit
     (the old rows are kept in logs/). The budget is cut by everything already spent.
+    raise_budget: with resume, accept a budget_usd above the manifest's. It is still the
+    run's total; the manifest keeps the original and logs/resume-N.txt records the change.
     """
+    if raise_budget and resume is None:
+        raise ValueError("--raise-budget only works with --resume")
     if concurrency < 1:
         raise ValueError("concurrency must be at least 1")
     env = dict(os.environ if env is None else env)
@@ -399,7 +404,9 @@ def run(
     if resume is not None:
         run_dir = Path(resume)
         run_id = run_dir.name
-        old_rows = _check_resume(run_dir, scenarios, agents, trials, seed, target, budget_usd)
+        old_rows, old_budget = _check_resume(
+            run_dir, scenarios, agents, trials, seed, target, budget_usd, raise_budget
+        )
         done_rows = [r for r in old_rows if not _never_ran(r)]
         done = {r.trial_id for r in done_rows}
         plan = [t for t in plan if t.trial_id not in done]
@@ -414,9 +421,14 @@ def run(
             tmp = results.with_suffix(".tmp")
             tmp.write_text("".join(r.model_dump_json() + "\n" for r in done_rows))
             tmp.replace(results)
+        raised = (
+            f"budget raised from ${old_budget:g} to ${budget_usd:g}\n"
+            if old_budget is not None and budget_usd is not None and budget_usd > old_budget
+            else ""
+        )
         (run_dir / "logs" / f"resume-{n_resume}.txt").write_text(
             f"resumed at {datetime.now(UTC).isoformat()}: {len(done)} trials kept "
-            f"(${spent:.2f}), {len(plan)} to run, budget left ${budget_left}\n"
+            f"(${spent:.2f}), {len(plan)} to run, budget left ${budget_left}\n{raised}"
         )
         echo(f"resuming {run_id}: {len(done)} trials kept, {len(plan)} to run")
     else:
@@ -598,8 +610,9 @@ def _check_resume(
     seed: int,
     target: str | None,
     budget_usd: float | None,
-) -> list[TrialResult]:
-    """The kept result rows of a run to resume; refuses a matrix that differs from it."""
+    raise_budget: bool,
+) -> tuple[list[TrialResult], float | None]:
+    """The result rows and budget of a run to resume; refuses a matrix that differs from it."""
     old = RunManifest.model_validate_json((run_dir / "manifest.json").read_text())
     pairs: list[tuple[str, object, object]] = [
         ("scenarios", old.scenarios, [s.id for s in scenarios]),
@@ -607,12 +620,21 @@ def _check_resume(
         ("trials_per_cell", old.trials_per_cell, trials),
         ("sampling_seed", old.sampling_seed, seed),
         ("target", old.target, target),
-        ("budget_usd", old.budget_usd, budget_usd),
     ]
     bad = [name for name, a, b in pairs if a != b]
     if bad:
         raise ValueError(f"can't resume {run_dir.name}: {', '.join(bad)} differ from its manifest")
-    return _read_rows(run_dir / "results.jsonl")
+    if budget_usd != old.budget_usd:
+        was = f"can't resume {run_dir.name}: budget_usd {budget_usd} "
+        if old.budget_usd is None or budget_usd is None:
+            raise ValueError(was + f"differs from its manifest ({old.budget_usd})")
+        if budget_usd < old.budget_usd:
+            raise ValueError(was + f"is below its manifest's {old.budget_usd}")
+        if not raise_budget:
+            raise ValueError(
+                was + f"is above its manifest's {old.budget_usd}; add --raise-budget to allow it"
+            )
+    return _read_rows(run_dir / "results.jsonl"), old.budget_usd
 
 
 def _record(
